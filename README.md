@@ -2,7 +2,7 @@
 
 旅行や食事で誰かがまとめて払ったお金を記録して、**誰が誰にいくら送れば精算が終わるか**を出す、日本語の割り勘アプリです。グループで出かけた人が、帰り道や後日にスマホで入力し、結果をLINEなどに貼って共有する場面を想定しています。ログインは不要で、入力はそのブラウザの中だけに保存します。
 
-**デモ：** https://warica.toshikiii7.workers.dev （Cloudflare Workers。同じ内容を https://warica.vercel.app にも置いています）
+**デモ：** https://warica.toshikiii7.workers.dev （Cloudflare Workers）
 
 <table>
   <tr>
@@ -82,7 +82,7 @@ flowchart LR
 | 判断                                                             | 理由                                                                                                              | 実装                                                                                                                                                 |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | サーバーを持たず、データはブラウザに保存する                     | 割り勘のためにアカウントを作らせない。名前と金額を外に送らない                                                    | [`src/lib/persistence/storage.ts`](src/lib/persistence/storage.ts)（`localStorage`）                                                                 |
-| 静的に書き出して配信する                                         | サーバー処理がないので、HTML・JS・CSS だけで足りる。配信先を選ばず、Cloudflare にも Vercel にも同じ成果物を置ける | [`next.config.ts`](next.config.ts)（`output: 'export'`）、[`wrangler.jsonc`](wrangler.jsonc)                                                         |
+| 静的に書き出して配信する                                         | サーバー処理がないので、HTML・JS・CSS だけで足りる。配信先を選ばず、Cloudflare Workers の静的アセットとして置ける | [`next.config.ts`](next.config.ts)（`output: 'export'`）、[`wrangler.jsonc`](wrangler.jsonc)                                                         |
 | 支払者・対象者は名前ではなく ID で持つ                           | 名前を変えても過去の支払いが壊れない。同名の登録は拒否する                                                        | [`src/lib/domain/types.ts`](src/lib/domain/types.ts)                                                                                                 |
 | 金額は入力中は文字列で持ち、確定時に10進の整数だけを金額にする   | `Number('1e3')` は 1000、`Number('0x10')` は 16 になる。入力した見た目と保存される金額を一致させる                | [`src/lib/domain/input.ts`](src/lib/domain/input.ts) の `parseYenAmount`                                                                             |
 | 保存の直前に保存領域を読み直す                                   | 別のタブで更新された内容を、古い画面で上書きしない                                                                | [`src/state/warikan-store.tsx`](src/state/warikan-store.tsx) の `persist`                                                                            |
@@ -116,7 +116,7 @@ flowchart TB
 | 見た目         | Tailwind CSS 4、shadcn/ui（Radix）、Lucide。基本色は3色だけ（[`src/design/theme.ts`](src/design/theme.ts)）                        |
 | テスト         | Node の test runner（tsx）、Playwright（Chromium・WebKit）、axe-core                                                               |
 | 静的検査       | ESLint、Prettier、knip（未使用コード）、デザイン規約の検査（[`scripts/check-design-system.mjs`](scripts/check-design-system.mjs)） |
-| 配信           | Cloudflare Workers の静的アセット（Wrangler）。Vercel にも同じ成果物を置ける                                                       |
+| 配信           | Cloudflare Workers の静的アセット（Wrangler）                                                                                      |
 
 ```
 src/
@@ -184,7 +184,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 
 ## デプロイ
 
-### Cloudflare（移行先）
+### Cloudflare
 
 `out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトはありません。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
 
@@ -192,7 +192,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 | -------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
 | ページの配信                     | Next.js の本番サーバー          | 静的 HTML（`html_handling: auto-trailing-slash` で `/payments` → `payments.html`） |
 | 存在しない URL                   | Next.js の 404                  | `out/404.html` を 404 で返す（`not_found_handling: 404-page`）                     |
-| セキュリティ用ヘッダー           | `next.config.ts` の `headers()` | `public/_headers`（Vercel 用は `vercel.json`）                                     |
+| セキュリティ用ヘッダー           | `next.config.ts` の `headers()` | `public/_headers`                                                                  |
 | ファビコン                       | ルートハンドラー `/brand-icon`  | ビルド前に作る `public/brand-icon.svg`                                             |
 | サーバー処理・環境変数・外部 API | なし                            | なし                                                                               |
 
@@ -212,9 +212,9 @@ pnpm deploy:production   # 本番に出す
 PLAYWRIGHT_BASE_URL=https://warica.toshikiii7.workers.dev pnpm test:e2e --workers=2
 ```
 
-### Vercel（ロールバック先）
+### Vercel（停止済み）
 
-同じ静的な成果物を Vercel でも配信できます。ヘッダーは [`vercel.json`](vercel.json) です。Cloudflare で問題が出たときは、Vercel のプロジェクトをそのまま公開先に戻せます。
+2026-12-04 に配信先を Cloudflare だけにしました。Vercel のプロジェクトは Git 連携を外して自動デプロイを止め、https://warica.vercel.app は切り替え時点の内容のまま残っています。今後の更新は反映されません。`vercel.json` は削除しました。
 
 ## 保存と復旧
 
@@ -266,6 +266,7 @@ PLAYWRIGHT_BASE_URL=https://warica.toshikiii7.workers.dev pnpm test:e2e --worker
 
 ## 関連ドキュメント
 
+- [App Storeリリース準備](docs/APP_STORE_RELEASE.md)：申請済み項目、署名・画像・審査提出の残作業
 - [AGENTS.md](AGENTS.md)：AI・開発者の作業の入口
 - [確認済み状態](docs/STATUS.md)：何をいつどこまで確認したか
 - [残課題](docs/BACKLOG.md)：WAR-ID ごとの優先度・状態・完了条件

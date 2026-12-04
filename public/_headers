@@ -1,4 +1,4 @@
-# Cloudflare Workers 静的アセットのレスポンスヘッダー。Vercel では vercel.json に同じ内容を書いている。
+# Cloudflare Workers 静的アセットのレスポンスヘッダー。
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

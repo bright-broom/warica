@@ -1,5 +1,7 @@
 # 公開環境の検証記録
 
+> 2026-09-13 時点の Vercel での記録。2026-12-04 以降の公開先は Cloudflare（https://warica.toshikiii7.workers.dev ）で、Vercel は自動デプロイを止めている。
+
 検証日: 2026-09-13（日本時間）
 
 ## 確認対象
