@@ -38,6 +38,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
           '--normal-text': 'var(--popover-foreground)',
           '--normal-border': 'var(--border)',
           '--border-radius': 'var(--radius)',
+          // sonner 既定の ui-sans-serif 系は iOS の WebView で日本語の字形が見つからず □ になる。本文と同じ指定にそろえる
+          fontFamily: 'var(--app-font)',
         } as React.CSSProperties
       }
       {...props}

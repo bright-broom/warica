@@ -14,6 +14,31 @@
 
 残作業：XcodeのApple AccountログインとTeam・署名設定、配布ビルドのアップロード、審査連絡先の入力、配信地域の決定、プライバシー回答の公開、コンテンツ配信権の回答、iPad対応を含む画像・実機検証、最終的な提出要件の確認。XcodeのApple Accounts画面は未ログインだった。審査連絡先への登録済み連絡先の転記と配信地域はユーザー回答待ち。
 
+### 同日の続き（申請情報の完成とビルドのアップロード）
+
+上の残作業のうち、次を済ませた（詳細は[検証記録](verification/2026-12-04-app-store/README.md)）。
+
+- iPad 対応：iPad 13インチ Simulator で確認し、2064×2752 の画像2枚を登録。
+- 配信地域：中国本土を除く174地域。今後の新地域にも自動で配信。
+- プライバシー「データの収集なし」を公開。コンテンツ配信権は「サードパーティのコンテンツなし」。
+- 審査連絡先を保存。リリースは承認後に自動公開。
+- Xcode にログインし、ビルド 1.0 (1) をアップロード。処理完了後にバージョンへ選択し、2026-12-05 0:06 JST に審査へ提出（状態：審査待ち）。
+
+チームにデバイスが未登録のため、Xcode の自動署名ではアーカイブ時の開発用プロファイルが作れない（`Your team has no devices`）。次の手順でアップロードした。`ExportOptions.plist` は `method=app-store-connect`・`destination=upload`・`teamID=4B3XTBAKXR`・`signingStyle=automatic`。
+
+```bash
+CAPACITOR_BUILD=1 ./node_modules/.bin/next build && ./node_modules/.bin/cap copy ios
+cd ios/App
+xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath ~/Desktop/WARICA.xcarchive \
+  DEVELOPMENT_TEAM=4B3XTBAKXR CODE_SIGNING_ALLOWED=NO archive
+xcodebuild -exportArchive -archivePath ~/Desktop/WARICA.xcarchive \
+  -exportOptionsPlist ExportOptions.plist -exportPath ~/Desktop/WARICA-export \
+  -allowProvisioningUpdates
+```
+
+次回アップロードでは `CURRENT_PROJECT_VERSION`（ビルド番号）を上げる。2027年4月以降は iOS 27 SDK 以上と最小対応 iOS 15.0 以上が必要。
+
 以下のメタデータは元の案。実際の保存では「最小限の送金回数」の保証を外し、オフライン対応は記録・精算計算に限定して説明した。PayPayや外部共有には通信や対応アプリが必要で、WARICA自体は送金しないことを明記した。
 
 ## 1. 技術構成とネイティブ統合
@@ -100,6 +125,7 @@ pnpm ios:open
   - [ ] キーボード表示時に入力欄・ボタンが操作可能
   - [ ] 機内モード（完全オフライン）での起動・入力・再起動後のデータ保持
   - [ ] PayPay 請求リンクの登録と外部遷移（実機確認：WAR-007）
-- [x] iPhone用スクリーンショットを登録した（2026-12-04の画面では6.1／6.3インチが必須。6.3インチと任意の6.9インチを登録。iPadは未登録）
+- [x] iPhone用スクリーンショットを登録した（2026-12-04の画面では6.1／6.3インチが必須。6.3インチと任意の6.9インチを登録）
+- [x] iPad 13インチのスクリーンショットを2枚登録した（2026-12-04、Simulator で撮影）
 - [x] `https://warica.brightbroom.dpdns.org/privacy` が本番で HTTP 200 を返すことを確認した（2026-12-04。Vercel の URL から変更）
-- [ ] TestFlight ビルドをアップロードし、App Store 審査へ提出した
+- [x] ビルドをアップロードし、App Store 審査へ提出した（2026-12-05、審査待ち。TestFlight での配布テストは未実施）
