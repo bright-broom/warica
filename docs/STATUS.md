@@ -4,10 +4,11 @@ AI・開発者は[AGENTS.md](../AGENTS.md)から本書、次に[BACKLOG.md](BACK
 
 ## 2026-12-04 の更新（配信先を Cloudflare だけにする）
 
-公開先を Cloudflare Workers（https://warica.toshikiii7.workers.dev ）に一本化した。Cloudflare の Workers Builds は `main` の `6405bb1`（PR #34）をバージョン `04feb167` として本番に出していることをダッシュボードで確認。公開URLの `/`・`/payments`・`/privacy` が200、存在しないURLが404、`_headers` のヘッダーが付くことを curl で確認した（全操作のE2Eは今回未実施）。
+公開先を Cloudflare Workers に一本化し、カスタムドメイン https://warica.brightbroom.dpdns.org を付けた（https://warica.toshikiii7.workers.dev も同じ Worker で有効）。Cloudflare の Workers Builds は `main` の `6405bb1`（PR #34）をバージョン `04feb167` として本番に出していることをダッシュボードで確認。公開URLの `/`・`/payments`・`/privacy` が200、存在しないURLが404、`_headers` のヘッダーが付くことを curl で確認した（全操作のE2Eは今回未実施）。
 
 - Vercel のプロジェクト `warica` は Git 連携を外し、自動デプロイを止めた。プロジェクトは削除しておらず、https://warica.vercel.app は切り替え時点の内容のまま残る（以後の更新は反映されない）。
-- App Store Connect のプライバシーポリシーURLを `https://warica.toshikiii7.workers.dev/privacy` に変更し、再読み込み後も保存されていることを確認。サポートURLは GitHub のままで変更なし。
+- Worker `warica` にダッシュボードからカスタムドメイン `warica.brightbroom.dpdns.org`（ゾーン brightbroom.dpdns.org）を追加。`wrangler.jsonc` には書いていない。
+- App Store Connect のプライバシーポリシーURLを `https://warica.brightbroom.dpdns.org/privacy` に変更し、再読み込み後も保存されていることを確認。サポートURLは GitHub のままで変更なし。
 - リポジトリから `vercel.json` を削除し、README・リリースガイド等の参照を Cloudflare に合わせた。
 
 ## 2026-12-04 の更新（App Store申請準備）
