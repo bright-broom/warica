@@ -68,7 +68,10 @@
   "pnpm": {
     "overrides": {
       "@typescript-eslint/typescript-estree>minimatch": "^11.0.1",
-      "next>postcss": "^8.5.23"
+      "next>postcss": "^8.5.23",
+      "@capacitor/cli>tar": "^8.0.0",
+      "cross-spawn": "^7.1.0",
+      "ws": "^8.23.0"
     }
   }
 }
