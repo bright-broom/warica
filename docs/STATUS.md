@@ -2,6 +2,16 @@
 
 AI・開発者は[AGENTS.md](../AGENTS.md)から本書、次に[BACKLOG.md](BACKLOG.md)を読む。本書は**何が確認済みで、何が未確認かの正本**。課題の状態・完了条件はBACKLOG、製品の使い方は[README](../README.md)で管理する。
 
+## 2026-12-04 の更新（App Store 申請情報の完成とビルドのアップロード）
+
+対象：`fix/toast-font`（`54b6190`、`main` 未統合）。iOS 版の申請情報を揃え、ビルド 1.0 (1) を App Store Connect にアップロードした。2026-12-05 0:06 JST にビルドを選択して審査に提出し、状態が「審査待ち」になったことを確認した。審査結果と公開は未確認で、[WAR-015](BACKLOG.md#war-015)で追う。
+
+- 通知（sonner）の日本語が iOS の WebView で □ になる不具合を、通知の書体を本文と同じ `--app-font` にそろえて直した。iPad Simulator の Release ビルドで「¥4,500 追加しました」が正しく表示されることを確認。
+- iPad 13インチ Simulator（iPad Pro 13-inch (M5)）で2列レイアウト・支払い登録・精算結果・再起動後のデータ保持を確認し、2064×2752 の画像2枚を iPad 13インチ欄に登録した。キーボードの補助バー表示時に WebView 下へ黒い帯が出る（操作には影響しない、未修正）。
+- App Store Connect：配信地域は中国本土を除く174地域（今後の新地域も自動配信）。プライバシー回答「データの収集なし」を公開。コンテンツ配信権は「サードパーティのコンテンツなし」。審査連絡先を保存し、再読み込み後も残ることを確認。リリースは承認後に自動公開。Apple シリコン Mac での配信は初期値のオンのまま。
+- ビルド：`CAPACITOR_BUILD=1` で Web を再ビルドして `cap copy ios`。チームにデバイス未登録のため自動署名の開発用プロファイルが作れず、署名なしでアーカイブし、書き出し時に配布用に署名してアップロードした（`Upload succeeded`）。実機・TestFlight での動作確認ではない。
+- アップロード時の警告：2027年4月以降は iOS 27 SDK 以上でのビルドと、最小対応 iOS 15.0 以上が必要になる（現状は iOS 26.2 SDK・iOS 14.0）。
+
 ## 2026-12-04 の更新（配信先を Cloudflare だけにする）
 
 公開先を Cloudflare Workers に一本化し、カスタムドメイン https://warica.brightbroom.dpdns.org を付けた（https://warica.toshikiii7.workers.dev も同じ Worker で有効）。Cloudflare の Workers Builds は `main` の `6405bb1`（PR #34）をバージョン `04feb167` として本番に出していることをダッシュボードで確認。公開URLの `/`・`/payments`・`/privacy` が200、存在しないURLが404、`_headers` のヘッダーが付くことを curl で確認した（全操作のE2Eは今回未実施）。
