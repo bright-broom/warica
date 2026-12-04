@@ -8,7 +8,7 @@
 
 - Bundle ID `app.warica.ios` を登録し、[App Store Connectのアプリ](https://appstoreconnect.apple.com/apps/6842946495/distribution)を作成した。Apple ID：`6842946495`、SKU：`warica-ios`、言語：日本語、バージョン：`1.0`、状態：提出準備中。
 - 名前、サブタイトル、概要、プロモーション文、キーワード、サポートURL、著作権、審査メモを保存。カテゴリはファイナンス／ユーティリティ、価格は無料、年齢制限は4+。「サインインが必要です」はオフ。
-- プライバシーポリシーURLを保存し、22:08 JSTにHTTP 200を再確認。同日、URLを `https://warica.toshikiii7.workers.dev/privacy` に変更した（Vercel の自動デプロイ停止に合わせて）。「データ収集なし」は下書き保存済み。公開時の正確性・法令準拠・変更時更新への同意はユーザー確認待ち。
+- プライバシーポリシーURLを保存し、22:08 JSTにHTTP 200を再確認。同日、URLを `https://warica.brightbroom.dpdns.org/privacy`（Cloudflare のカスタムドメイン）に変更した（Vercel の自動デプロイ停止に合わせて）。「データ収集なし」は下書き保存済み。公開時の正確性・法令準拠・変更時更新への同意はユーザー確認待ち。
 - iPhoneの必須欄（Dynamic Island搭載・中型）に1206×2622の画像を1枚、大型の任意欄に1320×2868の画像を1枚登録し、各欄の画像数1を確認した。画像と検証範囲は[検証記録](verification/2026-12-04-app-store/README.md)を参照。
 - Xcode 26.3で署名なしのSimulator Releaseビルド成功。専用の空のSimulatorで起動と6,000円の支払い登録を確認した。実機・TestFlight・配布署名・アーカイブの検証ではない。
 
@@ -27,7 +27,7 @@
   - `@capacitor/status-bar` / `@capacitor/keyboard`: Safe Area・ステータスバー・キーボード表示制御
 - **プライバシーマニフェスト**: `ios/App/App/PrivacyInfo.xcprivacy` 配置済み（`NSPrivacyTracking = false`, `UserDefaults = CA92.1`）
 - **Info.plist**: 日本語 (`ja`)、`arm64`、`ITSAppUsesNonExemptEncryption = false`、`LSApplicationQueriesSchemes = [paypay]` 設定済み
-- **プライバシーポリシー画面**: `/privacy`（Web 公開 URL: `https://warica.toshikiii7.workers.dev/privacy` を App Store Connect の Privacy Policy URL にそのまま指定可能）
+- **プライバシーポリシー画面**: `/privacy`（Web 公開 URL: `https://warica.brightbroom.dpdns.org/privacy` を App Store Connect の Privacy Policy URL にそのまま指定可能）
 
 ## 2. ビルド・同期コマンド
 
@@ -74,7 +74,7 @@ pnpm ios:open
   > ・完全オフライン動作・データはすべて端末内のみに保存
 - **キーワード（100文字以内）**:
   > 割り勘,わりかん,立て替え,精算,旅行,飲み会,食事,計算,PayPay,グループ,会計,ワリカ
-- **プライバシーポリシー URL**: `https://warica.toshikiii7.workers.dev/privacy`（2026-12-04 に Vercel から変更）
+- **プライバシーポリシー URL**: `https://warica.brightbroom.dpdns.org/privacy`（2026-12-04 に Vercel から変更）
 - **サポート URL**: `https://github.com/bright-broom/warica`（または専用サポートページ）
 
 ## 5. App Privacy（プライバシーのプラクティス）回答ガイド
@@ -101,5 +101,5 @@ pnpm ios:open
   - [ ] 機内モード（完全オフライン）での起動・入力・再起動後のデータ保持
   - [ ] PayPay 請求リンクの登録と外部遷移（実機確認：WAR-007）
 - [x] iPhone用スクリーンショットを登録した（2026-12-04の画面では6.1／6.3インチが必須。6.3インチと任意の6.9インチを登録。iPadは未登録）
-- [x] `https://warica.toshikiii7.workers.dev/privacy` が本番で HTTP 200 を返すことを確認した（2026-12-04。Vercel の URL から変更）
+- [x] `https://warica.brightbroom.dpdns.org/privacy` が本番で HTTP 200 を返すことを確認した（2026-12-04。Vercel の URL から変更）
 - [ ] TestFlight ビルドをアップロードし、App Store 審査へ提出した
