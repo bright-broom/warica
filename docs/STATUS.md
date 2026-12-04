@@ -2,6 +2,22 @@
 
 AI・開発者は[AGENTS.md](../AGENTS.md)から本書、次に[BACKLOG.md](BACKLOG.md)を読む。本書は**何が確認済みで、何が未確認かの正本**。課題の状態・完了条件はBACKLOG、製品の使い方は[README](../README.md)で管理する。
 
+## 2026-12-04 の更新（配信先を Cloudflare だけにする）
+
+公開先を Cloudflare Workers（https://warica.toshikiii7.workers.dev ）に一本化した。Cloudflare の Workers Builds は `main` の `6405bb1`（PR #34）をバージョン `04feb167` として本番に出していることをダッシュボードで確認。公開URLの `/`・`/payments`・`/privacy` が200、存在しないURLが404、`_headers` のヘッダーが付くことを curl で確認した（全操作のE2Eは今回未実施）。
+
+- Vercel のプロジェクト `warica` は Git 連携を外し、自動デプロイを止めた。プロジェクトは削除しておらず、https://warica.vercel.app は切り替え時点の内容のまま残る（以後の更新は反映されない）。
+- App Store Connect のプライバシーポリシーURLを `https://warica.toshikiii7.workers.dev/privacy` に変更し、再読み込み後も保存されていることを確認。サポートURLは GitHub のままで変更なし。
+- リポジトリから `vercel.json` を削除し、README・リリースガイド等の参照を Cloudflare に合わせた。
+
+## 2026-12-04 の更新（App Store申請準備）
+
+`6405bb1`（PR #34）を対象に、Bundle ID登録とApp Store Connectのアプリ作成、主要メタデータ・無料価格・年齢制限4+・iPhone画像2サイズの保存を確認した。アプリは提出準備中で、ビルドは未アップロード、審査未提出。プライバシー回答は下書き。XcodeのApple Accountは未ログイン。
+
+申請の正本は[リリースガイド](APP_STORE_RELEASE.md)、結果と限界は[検証記録](verification/2026-12-04-app-store/README.md)、残課題は[WAR-015](BACKLOG.md#war-015)を参照。Simulatorの署名なしReleaseビルド・起動・合成支払い登録は確認済み。実機や配布署名の成功を意味しない。
+
+同日の再開時に`pnpm build:ios`によるWeb再ビルド・iOS同期・pod installが成功。Xcodeの未ログインを再確認した。再同期後のネイティブビルド・配布署名・アップロードは未実施。
+
 ## 2026-11-25 の更新（ポートフォリオ公開に向けた改善）
 
 PR #31（`feature/portfolio-release`）で `main` に統合（`afb82eb`）。ローカルの本番ビルドを `wrangler dev` で配信して確認したうえで、Cloudflare Workers（https://warica.toshikiii7.workers.dev ）に公開し、公開URLでも E2E を実行した（143件成功・1件対象外）。
