@@ -7,6 +7,7 @@ import type { NextConfig } from 'next';
  */
 const nextConfig: NextConfig = {
   output: 'export',
+  ...(process.env.CAPACITOR_BUILD === '1' ? { trailingSlash: true } : {}),
   poweredByHeader: false,
 };
 

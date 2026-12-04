@@ -44,5 +44,10 @@ next-env.d.ts
 /playwright-report/
 /artifacts/
 
+# iOS / Capacitor build outputs
+/ios/App/Pods/
+/ios/App/App/public/
+/ios/DerivedData/
+
 # cloudflare (wrangler dev のローカル状態)
 /.wrangler/

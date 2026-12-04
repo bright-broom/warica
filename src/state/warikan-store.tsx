@@ -38,6 +38,7 @@ import {
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
 import { calculateMemberBalances, calculateSettlements } from '@/lib/domain/calculations';
+import { isNativeApp, mirrorStateToNative, readMirroredStateFromNative } from '@/lib/platform';
 
 const CAPACITY_ERROR_MESSAGE =
   'イベントの保存容量（2MB）を超えるため、この変更は保存していません。バックアップを書き出してから、不要な支払いを削除してください。';
@@ -80,6 +81,21 @@ function useStore() {
 
   useEffect(() => {
     load();
+    if (!isNativeApp()) return;
+    // Recover from iOS UserDefaults mirror if WKWebView localStorage was evicted by the OS.
+    void readMirroredStateFromNative().then((mirrored) => {
+      if (!mirrored || rawRef.current !== null) return;
+      const parsed = parseState(mirrored);
+      if (!parsed.ok) return;
+      const restored = saveToStorage(parsed.data, null);
+      if (!restored.ok) return;
+      rawRef.current = restored.data;
+      stateRef.current = parsed.data;
+      setState(parsed.data);
+      setStorageError('');
+      setStorageConflict(false);
+      setLoadBlocked(false);
+    });
   }, []);
 
   useEffect(() => {
@@ -119,6 +135,7 @@ function useStore() {
       rawRef.current = result.data;
       setStorageError('');
       setStorageConflict(false);
+      void mirrorStateToNative(result.data);
       return true;
     }
     setStorageError(result.error);

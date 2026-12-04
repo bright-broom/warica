@@ -26,6 +26,7 @@ import { EmptyState, Notice, cx } from '@/components/ui';
 import { navigation, routes, type Step } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
+import { exportJsonBackup, initNativePlatform, triggerHaptic } from '@/lib/platform';
 import { yen } from '@/lib/domain/calculations';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -41,6 +42,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const steps = navigation(state);
   const current = steps.find((step) => step.href === path);
   const usable = isLoaded && !loadBlocked;
+  useEffect(() => {
+    void initNativePlatform();
+  }, []);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [path, store.eventRevision]);
@@ -95,6 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       (step) => step.href === routes.payments,
     )!.ready;
     router.push(ready ? routes.payments : routes.members);
+    void triggerHaptic('success');
     toast.success('支払いをリセットしました');
   }
   async function discardBrokenDraft() {
@@ -111,15 +116,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (workspace.discardDrafts()) setMessage('下書きを破棄しました。入力を再開できます。');
   }
   function download() {
-    const url = URL.createObjectURL(
-      new Blob([serializeState(state)], { type: 'application/json' }),
-    );
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `warica-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage('バックアップをダウンロードしました。');
+    void exportJsonBackup(
+      `warica-${new Date().toISOString().slice(0, 10)}.json`,
+      serializeState(state),
+    ).then((ok) => {
+      setMessage(
+        ok
+          ? 'バックアップをダウンロードしました。'
+          : 'バックアップを書き出せませんでした。もう一度お試しください。',
+      );
+    });
   }
 
   async function importFile(file?: File) {
@@ -165,7 +171,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         本文へ移動
       </a>
-      <header className="flex h-16 shrink-0 items-center justify-between gap-3 sm:h-20">
+      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 pt-[env(safe-area-inset-top)] sm:min-h-20">
         <Link
           href={routes.members}
           className="flex min-w-0 items-center gap-2.5 rounded-control"

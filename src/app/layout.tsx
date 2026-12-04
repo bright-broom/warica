@@ -11,11 +11,12 @@ export const metadata: Metadata = {
   description:
     '旅行や食事の立て替えを記録して、誰が誰にいくら送れば精算が終わるかを計算します。ログイン不要、データはブラウザの中だけに保存します。',
   applicationName: 'WARICA',
-  icons: { icon: '/brand-icon.svg' },
+  icons: { icon: '/brand-icon.svg', apple: '/apple-touch-icon.png' },
 };
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: palette.sub,
   colorScheme: 'light',
 };

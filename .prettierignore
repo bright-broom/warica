@@ -1,4 +1,6 @@
 .next/
+out/
+ios/
 node_modules/
 pnpm-lock.yaml
 artifacts/

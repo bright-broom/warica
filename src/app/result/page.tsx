@@ -23,6 +23,7 @@ import { useWarikanStore } from '@/state/warikan-store';
 import { settlementKey } from '@/lib/domain/paypay';
 import type { MemberBalance, Settlement } from '@/lib/domain/types';
 import { settlementText, yen } from '@/lib/domain/calculations';
+import { shareNativeText, triggerHaptic } from '@/lib/platform';
 import { scrollToContent } from '@/lib/scroll';
 
 export default function ResultPage() {
@@ -39,8 +40,15 @@ export default function ResultPage() {
     return `${state.eventName}\n${settlement.from} → ${settlement.to}：${yen(settlement.amount)}${link ? `\n${link.url}` : ''}`;
   }
   async function copy(value = text) {
+    if (await shareNativeText({ title: `${state.eventName || '割り勘'}｜精算結果`, text: value })) {
+      void triggerHaptic('light');
+      setShowText(false);
+      setMessage('共有シートを開きました。');
+      return;
+    }
     try {
       await navigator.clipboard.writeText(value);
+      void triggerHaptic('light');
       setCopiedText(value);
       setShowText(false);
       setMessage('コピーしました。LINEなどに貼り付けて送れます。');
