@@ -232,7 +232,7 @@
 
 状態：完了（2026-11-25）。分類：公開。追加：2026-11-25。
 
-- **対応結果**：Cloudflare の Workers Builds をリポジトリにつなぎ（ビルド `pnpm build`、デプロイ `npx wrangler deploy`、専用のビルドトークン、プレビュービルド有効）、`main`（`afb82eb`）を https://warica.toshikiii7.workers.dev に公開。直リンク・再読み込み（/payments・/result）200、存在しない URL 404、`_headers` の6つのヘッダーを確認。公開URLに対する E2E は143件成功・1件対象外。Vercel（https://warica.vercel.app ）はロールバック先として残した。独自ドメインは使っていない。2026-12-04 に Vercel の Git 連携を外して自動デプロイを止め、`vercel.json` を削除、App Store Connect のプライバシーポリシーURLも Cloudflare に変更した（プロジェクトは未削除）。
+- **対応結果**：Cloudflare の Workers Builds をリポジトリにつなぎ（ビルド `pnpm build`、デプロイ `npx wrangler deploy`、専用のビルドトークン、プレビュービルド有効）、`main`（`afb82eb`）を https://warica.toshikiii7.workers.dev に公開。直リンク・再読み込み（/payments・/result）200、存在しない URL 404、`_headers` の6つのヘッダーを確認。公開URLに対する E2E は143件成功・1件対象外。Vercel（https://warica.vercel.app ）はロールバック先として残した。独自ドメインは使っていない。2026-12-04 に Vercel の Git 連携を外して自動デプロイを止め、`vercel.json` を削除、App Store Connect のプライバシーポリシーURLも Cloudflare のカスタムドメイン（https://warica.brightbroom.dpdns.org ）に変更した（Vercel プロジェクトは未削除）。
 
 - **済み**：静的書き出し（`output: 'export'`）、`wrangler.jsonc`（静的アセットのみ・`auto-trailing-slash`・`404-page`）、`public/_headers`、`vercel.json`（ロールバック先の Vercel 用ヘッダー）。`pnpm start`（wrangler dev）で直リンク・再読み込み・404・ヘッダーを確認し、E2E 全件をこの配信で実行。
 - **保留の理由**：作業環境に Cloudflare の認証（`wrangler login` または API トークン）がない。

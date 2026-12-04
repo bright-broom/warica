@@ -2,7 +2,7 @@
 
 旅行や食事で誰かがまとめて払ったお金を記録して、**誰が誰にいくら送れば精算が終わるか**を出す、日本語の割り勘アプリです。グループで出かけた人が、帰り道や後日にスマホで入力し、結果をLINEなどに貼って共有する場面を想定しています。ログインは不要で、入力はそのブラウザの中だけに保存します。
 
-**デモ：** https://warica.toshikiii7.workers.dev （Cloudflare Workers）
+**デモ：** https://warica.brightbroom.dpdns.org （Cloudflare Workers）
 
 <table>
   <tr>
@@ -186,7 +186,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 
 ### Cloudflare
 
-`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトはありません。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
+`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトはありません。カスタムドメイン `warica.brightbroom.dpdns.org` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
 
 | 使っている機能                   | Vercel（これまで）              | Cloudflare                                                                         |
 | -------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
@@ -196,7 +196,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 | ファビコン                       | ルートハンドラー `/brand-icon`  | ビルド前に作る `public/brand-icon.svg`                                             |
 | サーバー処理・環境変数・外部 API | なし                            | なし                                                                               |
 
-Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.toshikiii7.workers.dev ）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
+Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.brightbroom.dpdns.org 。カスタムドメイン。https://warica.toshikiii7.workers.dev でも同じ内容）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
 
 手元から出すとき（Cloudflare のアカウントでログインが必要です）：
 
@@ -209,7 +209,7 @@ pnpm deploy:production   # 本番に出す
 公開した URL に対して E2E を流すこともできます。
 
 ```sh
-PLAYWRIGHT_BASE_URL=https://warica.toshikiii7.workers.dev pnpm test:e2e --workers=2
+PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers=2
 ```
 
 ### Vercel（停止済み）
