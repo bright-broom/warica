@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "pnpm generate:icons && next build",
+    "build:ios": "CAPACITOR_BUILD=1 pnpm build && cap sync ios",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios",
     "start": "wrangler dev --ip 127.0.0.1 --port 3100",
     "lint": "eslint . --max-warnings=0 && pnpm check:design",
     "typecheck": "next typegen && tsc --noEmit",
@@ -21,6 +24,14 @@
     "deploy:production": "pnpm build && wrangler deploy"
   },
   "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/ios": "^7.6.11",
+    "@capacitor/keyboard": "^7.0.6",
+    "@capacitor/preferences": "^7.0.4",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/status-bar": "^7.0.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.62.0",
@@ -34,6 +45,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
+    "@capacitor/cli": "^7.6.11",
     "@eslint/eslintrc": "^3.3.7",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "^4.3.3",
@@ -56,7 +68,10 @@
   "pnpm": {
     "overrides": {
       "@typescript-eslint/typescript-estree>minimatch": "^11.0.1",
-      "next>postcss": "^8.5.23"
+      "next>postcss": "^8.5.23",
+      "@capacitor/cli>tar": "^8.0.0",
+      "cross-spawn": "^7.1.0",
+      "ws": "^8.23.0"
     }
   }
 }

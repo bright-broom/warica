@@ -9,12 +9,14 @@ import { routes } from '@/config/navigation';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
 import { useWarikanStore } from '@/state/warikan-store';
 import { yen } from '@/lib/domain/calculations';
+import { triggerHaptic } from '@/lib/platform';
 import { scrollToContent } from '@/lib/scroll';
 
 export default function PaymentsPage() {
   const { state, total } = useWarikanStore();
   const workspace = usePaymentWorkspace();
   function complete({ amount, edited }: { amount: number; edited: boolean }) {
+    void triggerHaptic('success');
     toast.success(`${yen(amount)} ${edited ? '更新しました' : '追加しました'}`);
   }
   return (
