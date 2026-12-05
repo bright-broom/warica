@@ -107,7 +107,47 @@ pnpm ios:open
 - **このアプリからデータを収集しますか？**: **いいえ（このアプリからデータは収集しません）**
 - すべてのデータは端末内（`localStorage` + `UserDefaults` ミラー）のみで完結し、外部送信・トラッキング・広告 SDK は一切ありません。
 
-## 6. App Review 審査メモ（Review Notes 記載例）
+## 6. App Review 審査メモ（Review Notes）
+
+1.0 の初回提出（2026-12-04）は Guideline 2.1「Information Needed」で差し戻され、次の情報を求められた。
+
+1. 実機（最新 iOS）での画面録画。アプリの起動から始め、典型的な操作を見せる。
+2. 目的と対象者
+3. 主な機能の使い方
+4. 利用している外部サービス
+5. 地域による違い
+6. 規制業種・第三者の保護素材の証明
+
+再提出用のメモは英語で次のとおり。録画は App Review に関する情報の「添付ファイル」に付ける。
+
+```
+1. Screen recording
+A screen recording captured on a physical iPhone running the latest iOS is attached to this App Review Information section. It starts by launching the app and shows the typical flow: naming an event, adding members, adding payments, viewing the settlement result, copying and sharing it, and the optional PayPay link helper.
+The app has no account registration, no login, no user-generated content shared with other users, and no paid content or in-app purchases.
+
+2. Purpose and target audience
+WARICA is a bill-splitting calculator for small groups in Japan (friends, family, coworkers) who share costs on trips, dinners and events. When several people pay for shared expenses, it records who paid how much and for whom, and calculates who should send how much to whom so that everyone ends up paying their fair share, to the yen. It removes the tedious, error-prone manual calculation after a group outing.
+
+3. How to use the main features
+No login, credentials or sample files are needed. On first launch a sample event 「みんなでごはん」 with two members is shown.
+- Members (first screen): enter an event name and add member names, then tap 「支払いを記録する」.
+- Payments: enter what it was for, the amount, who paid and who shares it, then tap 「この支払いを追加する」.
+- Result: shows each transfer (e.g. 「はる → あおい：¥1,000」). Tap a transfer to copy it, or share the summary through the iOS share sheet.
+- Optional: a user can attach a PayPay payment request link that they created themselves in the PayPay app; WARICA only stores and opens that link.
+- Backup: export the data as a JSON file through the share sheet and import it again from the menu.
+All data is stored only on the device, and recording and calculation work offline.
+
+4. External services
+None. WARICA has no servers, accounts, analytics, advertising, AI services or payment processors. It does not process, hold or send money. The PayPay helper only opens a link (https://paypay.ne.jp/...) that the user created in the PayPay app; any payment happens inside PayPay, outside WARICA. Sharing uses the standard iOS share sheet.
+
+5. Regional differences
+The app works the same in every region where it is available. The interface is Japanese and amounts are in Japanese yen. It is not distributed in mainland China.
+
+6. Regulated industry / third-party material
+Not applicable. WARICA is a calculation and record-keeping tool. It does not provide financial or payment services and contains no protected third-party material. PayPay is mentioned only to describe opening the user's own PayPay link.
+```
+
+初回提出時の日本語メモ（参考）：
 
 ```
 ・ログインやアカウントは不要です。起動後すぐに初期イベント「みんなでごはん（メンバーA・B）」が表示され、そのまま支払い入力から精算結果の共有までお試しいただけます。
