@@ -473,6 +473,7 @@ test('replacing an event clears drafts and individual transfers can be copied wi
     .getByRole('alertdialog')
     .getByRole('button', { name: '読み込む', exact: true })
     .click();
+  await expect(page).toHaveURL(/\/$/);
   await page.getByLabel('イベント名', { exact: true }).fill('新しい集まり');
   for (const name of ['A', 'B']) {
     await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
@@ -537,6 +538,39 @@ test('shadcn controls support keyboard selection, help, tooltips and safe confir
   await expect(trigger).toBeFocused();
   await expect(page.getByLabel('金額', { exact: true })).toBeVisible();
   await noOverflow(page);
+});
+
+test('closing a confirmation does not take focus back from a field the user moved to', async ({
+  page,
+}) => {
+  // WAR-016: the focus restore runs after the closing animation. On a slow CI runner it fired
+  // while the next field was already being typed into, and the typed text was lost.
+  await page.goto('/');
+  const memberName = page.getByLabel('メンバーの名前', { exact: true });
+  const eventName = page.getByLabel('イベント名', { exact: true });
+  await memberName.focus();
+  await offerBackup(page, serializeState(emptyState()));
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog.getByRole('button', { name: 'キャンセル' })).toBeFocused();
+  // Close, then move to another field while the closing animation is still running
+  // (the focus trap is already released then, as it was on the CI runner).
+  await page.evaluate(async () => {
+    const dialogElement = document.querySelector<HTMLElement>('[role="alertdialog"]')!;
+    const cancel = [...dialogElement.querySelectorAll('button')].find(
+      (button) => button.textContent === 'キャンセル',
+    )!;
+    cancel.click();
+    while (dialogElement.isConnected && dialogElement.dataset.state !== 'closed')
+      await new Promise(requestAnimationFrame);
+    if (!dialogElement.isConnected) throw new Error('The dialog closed without an animation');
+    document.getElementById('event-name')!.focus();
+  });
+  await expect(dialog).toBeHidden();
+  // Let the deferred focus restore run before checking where focus ended up.
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  await expect(eventName).toBeFocused();
+  await eventName.fill('新しい集まり');
+  await expect(eventName).toHaveValue('新しい集まり');
 });
 
 test('failed draft saves preserve inputs through cancelled reset and storage retry', async ({
