@@ -73,6 +73,9 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
             className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-panel border-main/15"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
+              // 閉じる動きの間に利用者が別の欄へ移っていたら、そのフォーカスを奪わない
+              const active = document.activeElement;
+              if (active instanceof HTMLElement && active !== document.body) return;
               if (trigger.current?.isConnected) trigger.current.focus();
               else document.querySelector('main')?.focus();
             }}
