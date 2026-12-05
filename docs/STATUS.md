@@ -2,6 +2,10 @@
 
 AI・開発者は[AGENTS.md](../AGENTS.md)から本書、次に[BACKLOG.md](BACKLOG.md)を読む。本書は**何が確認済みで、何が未確認かの正本**。課題の状態・完了条件はBACKLOG、製品の使い方は[README](../README.md)で管理する。
 
+## 2026-12-05 の更新（App Store 審査の差し戻しと再提出）
+
+初回提出は Guideline 2.1「Information Needed」で差し戻された（アプリの内容の不備ではなく、追加情報の要求）。英語の回答を App Review のメモに入れ、TestFlight 経由で所有者の iPhone に入れたビルド 1 の画面録画を添付して再提出し、「審査待ち」を確認した。これは TestFlight での実機インストールと起動・主要操作の録画であり、WAR-006〜008 の実機検証の代わりにはしない。審査結果は[WAR-015](BACKLOG.md#war-015)で追う。
+
 ## 2026-12-04 の更新（App Store 申請情報の完成とビルドのアップロード）
 
 対象：`fix/toast-font`（`54b6190`、`main` 未統合）。iOS 版の申請情報を揃え、ビルド 1.0 (1) を App Store Connect にアップロードした。2026-12-05 0:06 JST にビルドを選択して審査に提出し、状態が「審査待ち」になったことを確認した。審査結果と公開は未確認で、[WAR-015](BACKLOG.md#war-015)で追う。
