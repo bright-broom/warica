@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, FileWarning } from 'lucide-react';
 import { ActionLink } from '@/components/actions';
+import { TransferFlow } from '@/components/TransferFlow';
 import { AppStoreLink } from '@/components/site/AppStoreLink';
 import { ActionRow, EmptyState, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { routes } from '@/config/navigation';
@@ -35,6 +36,8 @@ export default function SharePage() {
       </EmptyState>
     );
   const { eventName, total, memberCount, paymentCount, transfers } = result.data;
+  // リンクにはメンバーの順番が入らないので、受け取る人から順に見分けを付ける
+  const people = [...new Set(transfers.flatMap(({ from, to }) => [to, from]))];
   return (
     <>
       <PageHeader step="共有された精算結果" title={eventName || '割り勘'}>
@@ -52,14 +55,12 @@ export default function SharePage() {
         {transfers.length ? (
           <ol data-testid="shared-transfers" className="divide-y divide-border">
             {transfers.map(({ from, to, amount }) => (
-              <li key={`${from}-${to}`} className="flex items-center justify-between gap-4 py-4">
-                <span className="min-w-0 font-semibold wrap-anywhere">
-                  {from}
-                  <span className="font-normal text-muted-foreground"> から </span>
-                  {to}
-                  <span className="font-normal text-muted-foreground"> へ</span>
-                </span>
-                <strong className="text-lg tabular-nums">{yen(amount)}</strong>
+              <li key={`${from}-${to}`} className="py-4 first:pt-0 last:pb-0">
+                <TransferFlow
+                  from={{ name: from, index: people.indexOf(from) }}
+                  to={{ name: to, index: people.indexOf(to) }}
+                  amount={amount}
+                />
               </li>
             ))}
           </ol>

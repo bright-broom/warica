@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { TransferFlow } from '@/components/TransferFlow';
 import { StartLink } from '@/components/site/PageLinks';
 import { ActionRow, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { guides } from '@/content/guides';
@@ -34,6 +35,7 @@ export default async function GuidePage({ params }: Props) {
   const { members, payments, eventName } = guide.example;
   const transfers = calculateSettlements(calculateMemberBalances(members, payments));
   const name = (id: string) => members.find((member) => member.id === id)!.name;
+  const order = (id: string) => members.findIndex((member) => member.id === id);
   return (
     <>
       <PageHeader step="使い方ガイド" title={guide.heading}>
@@ -58,18 +60,16 @@ export default async function GuidePage({ params }: Props) {
           ))}
         </ul>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.exampleNote}</p>
-        <div className="mt-4 rounded-control accent-faint p-4">
+        <div className="mt-4 rounded-control border border-border p-4">
           <h2 className="text-sm font-semibold">精算結果：送金は{transfers.length}回</h2>
-          <ul className="mt-2 space-y-1">
+          <ul className="mt-3 space-y-4">
             {transfers.map((transfer) => (
-              <li
-                key={`${transfer.fromId}-${transfer.toId}`}
-                className="flex justify-between gap-4"
-              >
-                <span>
-                  {transfer.from} → {transfer.to}
-                </span>
-                <strong className="tabular-nums">{yen(transfer.amount)}</strong>
+              <li key={`${transfer.fromId}-${transfer.toId}`}>
+                <TransferFlow
+                  from={{ name: transfer.from, index: order(transfer.fromId) }}
+                  to={{ name: transfer.to, index: order(transfer.toId) }}
+                  amount={transfer.amount}
+                />
               </li>
             ))}
           </ul>

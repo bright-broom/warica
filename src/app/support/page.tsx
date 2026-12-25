@@ -40,7 +40,7 @@ const questions = [
 export default function SupportPage() {
   return (
     <>
-      <PageHeader step="WARICA" title="よくある質問・サポート" />
+      <PageHeader title="よくある質問・サポート" />
       <Panel>
         <dl className="space-y-5 text-sm leading-7">
           {questions.map(({ q, a }) => (

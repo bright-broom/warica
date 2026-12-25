@@ -31,6 +31,9 @@ import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/sto
 import { exportJsonBackup, initNativePlatform, triggerHaptic } from '@/lib/platform';
 import { yen } from '@/lib/domain/calculations';
 
+const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8 lg:px-12';
+const headerAction = 'h-11 min-w-11 gap-2 px-3 text-sm hover:bg-main/10 disabled:opacity-40';
+
 export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   const path = normalizePath(usePathname()),
@@ -165,131 +168,134 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div
-      className="mx-auto min-h-dvh max-w-6xl px-4 max-lg:flex max-lg:h-dvh max-lg:flex-col sm:px-8 lg:px-12"
-      data-testid="app-shell"
-    >
+    <div className="min-h-dvh max-lg:flex max-lg:h-dvh max-lg:flex-col" data-testid="app-shell">
       <a
         className="sr-only z-50 rounded-control bg-main p-4 text-sub focus:not-sr-only focus:fixed focus:top-4"
         href="#main"
       >
         本文へ移動
       </a>
-      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 pt-[env(safe-area-inset-top)] sm:min-h-20">
-        <Link
-          href={routes.members}
-          className="flex min-w-0 items-center gap-2.5 rounded-control"
-          aria-label="WARICA メンバーの画面へ"
-        >
-          <span className="flex size-9 items-center justify-center rounded-control accent-surface">
-            <Split size={20} strokeWidth={2.4} aria-hidden="true" />
-          </span>
-          <span className="text-xl font-bold tracking-tight">warica</span>
-          <span className="hidden truncate text-sm text-muted-foreground sm:inline">
-            割り勘の精算
-          </span>
-        </Link>
-        {!isDocument && (
-          <div className="flex items-center gap-1">
-            {path !== routes.events && (
-              <Button
-                asChild
-                variant="ghost"
-                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground"
-              >
-                <Link href={routes.events} aria-label="イベント一覧" title="イベント一覧">
-                  <CalendarDays className="size-[18px]" aria-hidden="true" />
-                  <span>イベント</span>
-                </Link>
-              </Button>
-            )}
-            {current && (
-              <Button
-                variant="ghost"
-                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
-                aria-label="支払いをリセット"
-                title="支払いをリセット"
-                disabled={!usable}
-                onClick={(event) => {
-                  event.currentTarget.focus();
-                  void resetPayments();
-                }}
-              >
-                <RotateCcw className="size-[18px]" aria-hidden="true" />
-                <span className="hidden sm:inline">支払いをリセット</span>
-              </Button>
+      {/* アプリのアイコンと同じミントの帯。いまのイベント・合計・手順を、どの画面でも同じ場所に出す */}
+      <header className="z-20 shrink-0 accent-surface pt-[env(safe-area-inset-top)] lg:sticky lg:top-0">
+        <div className={container}>
+          <div className="flex min-h-13 items-center justify-between gap-3 lg:min-h-16">
+            <Link
+              href={routes.members}
+              className="flex min-h-11 min-w-0 items-center gap-2 rounded-control"
+              aria-label="WARICA メンバーの画面へ"
+            >
+              <Split size={22} strokeWidth={2.6} aria-hidden="true" />
+              <span className="text-xl font-bold tracking-tight">warica</span>
+            </Link>
+            {!isDocument && (
+              <div className="-mr-2 flex items-center">
+                {path !== routes.events && (
+                  <Button asChild variant="ghost" className={headerAction}>
+                    <Link href={routes.events} aria-label="イベント一覧" title="イベント一覧">
+                      <CalendarDays className="size-[18px]" aria-hidden="true" />
+                      <span>イベント</span>
+                    </Link>
+                  </Button>
+                )}
+                {current && (
+                  <Button
+                    variant="ghost"
+                    className={headerAction}
+                    aria-label="支払いをリセット"
+                    title="支払いをリセット"
+                    disabled={!usable}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      void resetPayments();
+                    }}
+                  >
+                    <RotateCcw className="size-[18px]" aria-hidden="true" />
+                    <span className="hidden sm:inline">支払いをリセット</span>
+                  </Button>
+                )}
+              </div>
             )}
           </div>
-        )}
+          {current && (
+            <div className="lg:flex lg:items-end lg:justify-between lg:gap-8">
+              <dl
+                aria-label="イベントの概要"
+                className="flex min-w-0 items-end justify-between gap-4 pb-3 lg:justify-start lg:gap-8"
+              >
+                <div className="min-w-0">
+                  <dt className="sr-only">イベント</dt>
+                  <dd className="truncate text-base font-bold lg:text-lg">
+                    {state.eventName || '名称未設定'}
+                  </dd>
+                  <dt className="sr-only">人数と支払いの件数</dt>
+                  <dd className="text-xs leading-5 tabular-nums">
+                    {state.members.length}人・支払い{state.payments.length}件
+                  </dd>
+                </div>
+                <div className="shrink-0 text-right lg:text-left">
+                  <dt className="text-xs leading-4">立て替え合計</dt>
+                  <dd className="text-2xl leading-8 font-bold tabular-nums">{yen(total)}</dd>
+                </div>
+              </dl>
+              <nav
+                data-ui="navigation"
+                aria-label="割り勘の手順"
+                className="hidden shrink-0 lg:block"
+              >
+                <ol className="flex gap-1">
+                  {steps.map((step, index) => {
+                    const active = path === step.href;
+                    const content = (
+                      <>
+                        <StepNumber index={index} active={active} />
+                        <span>{step.label}</span>
+                      </>
+                    );
+                    const style = cx(
+                      'flex h-13 items-center gap-2.5 rounded-t-control px-5 text-sm font-semibold',
+                      active && 'bg-canvas',
+                    );
+                    return (
+                      <li key={step.href}>
+                        {step.ready && usable ? (
+                          <Link
+                            href={step.href}
+                            className={cx(style, !active && 'hover:bg-main/10')}
+                            aria-current={active ? 'step' : undefined}
+                          >
+                            {content}
+                          </Link>
+                        ) : (
+                          <span
+                            className={cx(style, 'cursor-not-allowed')}
+                            aria-disabled="true"
+                            title={step.blockedTitle}
+                          >
+                            {content}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            </div>
+          )}
+          {current && <Progress steps={steps} path={path} />}
+        </div>
       </header>
-      {current && <Progress steps={steps} path={path} />}
-      <div className="grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
-        <aside className="hidden lg:sticky lg:top-8 lg:block lg:min-w-0">
-          <nav data-ui="navigation" aria-label="割り勘の手順">
-            <ol className="grid gap-1">
-              {steps.map((step, index) => {
-                const active = path === step.href;
-                const content = (
-                  <>
-                    <StepNumber index={index} active={active} />
-                    <span>{step.label}</span>
-                  </>
-                );
-                const style = cx(
-                  'flex h-12 w-full items-center gap-3 rounded-control px-3 text-sm font-semibold',
-                  active && 'accent-soft',
-                );
-                return (
-                  <li key={step.href}>
-                    {step.ready && usable ? (
-                      <Link
-                        href={step.href}
-                        className={cx(style, !active && 'hover:bg-muted')}
-                        aria-current={active ? 'step' : undefined}
-                      >
-                        {content}
-                      </Link>
-                    ) : (
-                      <span
-                        className={cx(style, 'cursor-not-allowed text-muted-foreground')}
-                        aria-disabled="true"
-                        title={step.blockedTitle}
-                      >
-                        {content}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-          <dl
-            aria-label="イベントの概要"
-            className="mt-6 space-y-3 border-t border-border px-3 pt-6 text-sm"
-          >
-            <div className="space-y-0.5">
-              <dt className="text-xs text-muted-foreground">イベント</dt>
-              <dd className="font-semibold wrap-anywhere">{state.eventName || '未設定'}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <dt className="text-xs text-muted-foreground">メンバー</dt>
-              <dd className="tabular-nums">{state.members.length}人</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <dt className="text-xs text-muted-foreground">支払い</dt>
-              <dd className="tabular-nums">{state.payments.length}件</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <dt className="text-xs text-muted-foreground">立て替え合計</dt>
-              <dd className="font-semibold tabular-nums">{yen(total)}</dd>
-            </div>
-          </dl>
-        </aside>
+      <div
+        className={cx(
+          container,
+          'max-lg:flex max-lg:min-h-0 max-lg:flex-1 max-lg:flex-col',
+          !current && 'lg:max-w-3xl',
+        )}
+      >
         <main
           ref={mainRef}
           id="main"
           tabIndex={-1}
-          className="relative min-h-0 min-w-0 space-y-4 scroll-pt-4 scroll-pb-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] outline-none max-lg:h-full max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-5 lg:pb-12"
+          className="relative min-h-0 min-w-0 space-y-4 scroll-pt-4 scroll-pb-24 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] outline-none max-lg:-mx-4 max-lg:h-full max-lg:px-4 sm:max-lg:-mx-8 sm:max-lg:px-8 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-5 lg:pt-8 lg:pb-12"
         >
           {(storageError || workspace.storageError) && (
             <Notice alert>
@@ -396,7 +402,7 @@ function StepNumber({ index, active }: { index: number; active: boolean }) {
       aria-hidden="true"
       className={cx(
         'flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums',
-        active ? 'bg-main text-sub' : 'border border-input',
+        active ? 'bg-main text-sub' : 'border border-main/40',
       )}
     >
       {index + 1}
@@ -411,40 +417,30 @@ function StepNumber({ index, active }: { index: number; active: boolean }) {
 function Progress({ steps, path }: { steps: readonly Step[]; path: string }) {
   const currentIndex = steps.findIndex((step) => step.href === path);
   return (
-    <ol
-      aria-label="進み具合"
-      className="mb-3 grid shrink-0 grid-cols-3 gap-1 text-xs font-semibold lg:hidden"
-    >
+    <ol aria-label="進み具合" className="grid grid-cols-3 gap-1.5 pb-2.5 text-xs lg:hidden">
       {steps.map((step, index) => {
         const active = index === currentIndex;
         // 前の段階でも、次の段階を開ける条件を満たしていなければ完了とは示さない
         const done = currentIndex > index && !!steps[index + 1]?.ready;
         return (
-          <li
-            key={step.href}
-            aria-current={active ? 'step' : undefined}
-            className={cx(
-              'flex h-9 items-center gap-1.5 rounded-control px-2',
-              active ? 'accent-soft text-main' : 'text-muted-foreground',
-            )}
-          >
-            {done ? (
-              <span className="flex size-5 items-center justify-center rounded-full bg-main text-sub">
-                <Check className="size-3" aria-hidden="true" />
-                <span className="sr-only">完了：</span>
-              </span>
-            ) : (
-              <span
-                aria-hidden="true"
-                className={cx(
-                  'flex size-5 items-center justify-center rounded-full tabular-nums',
-                  active ? 'bg-main text-sub' : 'border border-input',
-                )}
-              >
-                {index + 1}
-              </span>
-            )}
-            <span className="truncate">{step.label}</span>
+          <li key={step.href} aria-current={active ? 'step' : undefined}>
+            <span
+              aria-hidden="true"
+              className={cx('block h-1 rounded-full', active || done ? 'bg-main' : 'bg-main/20')}
+            />
+            <span className={cx('mt-1 flex items-center gap-1 leading-4', active && 'font-bold')}>
+              {done ? (
+                <>
+                  <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                  <span className="sr-only">完了：</span>
+                </>
+              ) : (
+                <span aria-hidden="true" className="tabular-nums">
+                  {index + 1}
+                </span>
+              )}
+              <span className="truncate">{step.label}</span>
+            </span>
           </li>
         );
       })}
