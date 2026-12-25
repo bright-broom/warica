@@ -41,6 +41,30 @@ test('the add button stays reachable while the payment form is on a phone screen
   await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(5);
 });
 
+test('the next amount field is not hidden when the keyboard shrinks a small phone', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Phones resize when the keyboard opens.');
+  const width = page.viewportSize()!.width;
+  await page.setViewportSize({ width, height: 667 });
+  await page.goto('/payments');
+  const amount = page.getByLabel('金額', { exact: true });
+  await amount.fill('9600');
+  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await expect(amount).toBeFocused();
+  // iPhone SE で数字キーボードと補助バーが出たときの高さ
+  await page.setViewportSize({ width, height: 407 });
+  await expect
+    .poll(async () => {
+      const field = (await amount.boundingBox())!;
+      const bar = (await page.locator('[data-ui="sticky-action"]').boundingBox())!;
+      const header = (await page.locator('header').boundingBox())!;
+      return field.y >= header.y + header.height && field.y + field.height <= bar.y;
+    })
+    .toBe(true);
+});
+
 test('a transfer reads from the sender on the left to the receiver on the right', async ({
   page,
 }) => {

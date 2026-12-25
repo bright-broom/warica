@@ -195,7 +195,7 @@ export function Notice({ children, alert = false }: { children: ReactNode; alert
 /** 補足の説明。見出しを押すと開く。 */
 export function Help({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Collapsible className="mt-4 flex flex-col items-end text-sm leading-6 text-muted-foreground">
+    <Collapsible className="relative z-20 mt-4 flex flex-col items-end text-sm leading-6 text-muted-foreground">
       <CollapsibleTrigger asChild>
         <Button
           variant="ghost"
@@ -259,8 +259,8 @@ export function ActionRow({ children }: { children: ReactNode }) {
 const stickyEdges = {
   /** 本文の直下。画面の端まで広げる */
   page: '-mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0',
-  /** パネルの中。パネルの端まで広げる */
-  panel: '-mx-4 px-4 sm:-mx-5 sm:px-5',
+  /** パネルの中。パネルの端まで広げる。ホームバーの分の余白は、後に続く内容と重ねて間延びを防ぐ */
+  panel: '-mx-4 mb-[calc(-1*env(safe-area-inset-bottom))] px-4 sm:-mx-5 sm:px-5 lg:mb-0',
 };
 /**
  * 主要な操作を画面の下に出し続ける帯。左に今の状態、右に操作を1つ置く。
