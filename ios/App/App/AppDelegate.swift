@@ -7,8 +7,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // キーボードの出し入れで WebView の下が見えたとき、黒ではなく紙面の色にする（design/theme.ts の sub）
-        window?.backgroundColor = UIColor(red: 244 / 255, green: 248 / 255, blue: 247 / 255, alpha: 1)
+        // キーボードの出し入れで WebView の下が見えたとき、黒ではなく画面の地の色にする（globals.css の canvas）
+        window?.backgroundColor = UIColor(red: 255 / 255, green: 247 / 255, blue: 222 / 255, alpha: 1)
         return true
     }
 
