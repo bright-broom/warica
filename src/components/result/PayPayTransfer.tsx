@@ -72,7 +72,7 @@ export function PayPayTransfer({
           ref={trigger}
           variant="ghost"
           size={link ? 'icon' : 'default'}
-          className="h-11 gap-2 rounded-control text-sm text-muted-foreground"
+          className="h-11 gap-2 rounded-control px-2 text-xs text-muted-foreground sm:px-4 sm:text-sm"
           aria-label={`${label}請求リンクを${link ? '編集' : '登録'}`}
           aria-expanded={open}
           aria-controls={`${inputId}-editor`}
