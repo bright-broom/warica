@@ -53,6 +53,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     mainRef.current?.scrollTo({ top: 0 });
   }, [path, store.eventRevision]);
   useEffect(() => {
+    // キーボードが出て画面が縮んだとき、入力中の欄をキーボードより上に出す
+    const reveal = () => {
+      const field = document.activeElement;
+      if (field?.matches('input, textarea, select') && mainRef.current?.contains(field))
+        field.scrollIntoView({ block: 'nearest' });
+    };
+    window.addEventListener('resize', reveal);
+    return () => window.removeEventListener('resize', reveal);
+  }, []);
+  useEffect(() => {
     if (!storageError && !workspace.storageError) return;
     const protect = (event: BeforeUnloadEvent) => {
       event.preventDefault();
