@@ -38,7 +38,18 @@ import {
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
 import { calculateMemberBalances, calculateSettlements } from '@/lib/domain/calculations';
-import { isNativeApp, mirrorStateToNative, readMirroredStateFromNative } from '@/lib/platform';
+import {
+  ARCHIVE_KEY,
+  nextEvent,
+  parseArchive,
+  readArchive,
+  toArchivedEvent,
+  toEntry,
+  worthKeeping,
+  writeArchive,
+  type ArchiveEntry,
+} from '@/lib/persistence/event-archive';
+import { isNativeApp, mirrorToNative, readMirrorFromNative } from '@/lib/platform';
 
 const CAPACITY_ERROR_MESSAGE =
   'イベントの保存容量（2MB）を超えるため、この変更は保存していません。バックアップを書き出してから、不要な支払いを削除してください。';
@@ -57,6 +68,8 @@ function useStore() {
   const [notice, setNotice] = useState('');
   // Only explicit replacement resets drafts and page inputs; initial load/retry can restore them.
   const [eventRevision, setEventRevision] = useState(0);
+  // 保存したイベントの一覧が変わったことを、一覧の画面に知らせる
+  const [archiveRevision, setArchiveRevision] = useState(0);
 
   function load() {
     const result = loadFromStorage();
@@ -83,7 +96,7 @@ function useStore() {
     load();
     if (!isNativeApp()) return;
     // Recover from iOS UserDefaults mirror if WKWebView localStorage was evicted by the OS.
-    void readMirroredStateFromNative().then((mirrored) => {
+    void readMirrorFromNative(STORAGE_KEY).then((mirrored) => {
       if (!mirrored || rawRef.current !== null) return;
       const parsed = parseState(mirrored);
       if (!parsed.ok) return;
@@ -95,6 +108,12 @@ function useStore() {
       setStorageError('');
       setStorageConflict(false);
       setLoadBlocked(false);
+    });
+    void readMirrorFromNative(ARCHIVE_KEY).then((mirrored) => {
+      const current = readArchive();
+      if (!mirrored || !current.ok || current.data.length) return;
+      const events = parseArchive(mirrored);
+      if (events.ok && writeArchive(events.data).ok) setArchiveRevision((n) => n + 1);
     });
   }, []);
 
@@ -135,7 +154,7 @@ function useStore() {
       rawRef.current = result.data;
       setStorageError('');
       setStorageConflict(false);
-      void mirrorStateToNative(result.data);
+      void mirrorToNative(STORAGE_KEY, result.data);
       return true;
     }
     setStorageError(result.error);
@@ -193,6 +212,41 @@ function useStore() {
     return { ok: true, data: undefined };
   }
 
+  function saveArchive(events: readonly ArchiveEntry[]): Result<void> {
+    const result = writeArchive(events);
+    if (!result.ok) return result;
+    void mirrorToNative(ARCHIVE_KEY, result.data);
+    setArchiveRevision((n) => n + 1);
+    return { ok: true, data: undefined };
+  }
+
+  /**
+   * いまのイベントを一覧に残してから、別のイベントに切り替える。
+   * 先に一覧へ書くので、途中で止まっても同じイベントが重複するだけで、失われることはない。
+   */
+  function switchEvent(next: WarikanState, openedId?: string): Result<void> {
+    if (!isLoaded || loadBlocked)
+      return { ok: false, error: '保存データの読み込みを完了してください。' };
+    const archive = readArchive();
+    if (!archive.ok) return archive;
+    const current = stateRef.current;
+    const keep = worthKeeping(current, archive.data.map(toArchivedEvent));
+    if (keep) {
+      const saved = saveArchive([toEntry(current), ...archive.data]);
+      if (!saved.ok) return saved;
+    }
+    const replaced = replaceEvent(next);
+    if (!replaced.ok) {
+      if (keep) saveArchive(archive.data);
+      return replaced;
+    }
+    if (openedId) {
+      const latest = readArchive();
+      if (latest.ok) saveArchive(latest.data.filter((event) => event.id !== openedId));
+    }
+    return replaced;
+  }
+
   const balances = useMemo(
     () => calculateMemberBalances(state.members, state.payments),
     [state.members, state.payments],
@@ -203,6 +257,7 @@ function useStore() {
     state,
     getCurrentState: () => stateRef.current,
     eventRevision,
+    archiveRevision,
     isLoaded,
     loadBlocked,
     storageError,
@@ -300,6 +355,21 @@ function useStore() {
       // Persist before clearing the workspace. A new stamp invalidates old drafts
       // even if sessionStorage cannot be updated after the confirmed reset.
       return replaceEvent({ ...stateRef.current, payments: [], paypayLinks: [] });
+    },
+    startEvent: (keepMembers: boolean) => switchEvent(nextEvent(stateRef.current, keepMembers)),
+    openEvent(id: string): Result<void> {
+      const archive = readArchive();
+      if (!archive.ok) return archive;
+      const entry = archive.data.find((event) => event.id === id);
+      const state = entry && toArchivedEvent(entry).state;
+      if (!state)
+        return { ok: false, error: 'このイベントを開けません。一覧を読み込み直してください。' };
+      return switchEvent(state, id);
+    },
+    deleteEvent(id: string): Result<void> {
+      const archive = readArchive();
+      if (!archive.ok) return archive;
+      return saveArchive(archive.data.filter((event) => event.id !== id));
     },
     savePayPayLink(settlement: Settlement, input: string): Result<void> {
       const current = stateRef.current;

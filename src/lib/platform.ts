@@ -6,9 +6,6 @@ import { InAppReview } from '@capacitor-community/in-app-review';
 import { Preferences } from '@capacitor/preferences';
 import { Share } from '@capacitor/share';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { STORAGE_KEY } from './persistence/storage';
-
-const NATIVE_MIRROR_KEY = STORAGE_KEY;
 
 export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform();
@@ -42,20 +39,20 @@ export async function triggerHaptic(kind: 'light' | 'success'): Promise<void> {
  * Mirror the latest valid serialized ledger into native iOS UserDefaults so OS WebView
  * storage eviction cannot silently wipe user data.
  */
-export async function mirrorStateToNative(serialized: string): Promise<void> {
+export async function mirrorToNative(key: string, value: string): Promise<void> {
   if (!isNativeApp()) return;
   try {
-    await Preferences.set({ key: NATIVE_MIRROR_KEY, value: serialized });
+    await Preferences.set({ key, value });
   } catch {
     /* Best-effort durability mirror; localStorage remains primary synchronous store. */
   }
 }
 
 /** Read mirrored ledger from native UserDefaults if localStorage was evicted by iOS. */
-export async function readMirroredStateFromNative(): Promise<string | null> {
+export async function readMirrorFromNative(key: string): Promise<string | null> {
   if (!isNativeApp()) return null;
   try {
-    const { value } = await Preferences.get({ key: NATIVE_MIRROR_KEY });
+    const { value } = await Preferences.get({ key });
     return value;
   } catch {
     return null;

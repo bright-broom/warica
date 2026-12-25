@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy, Link2, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarPlus, Check, Copy, Link2, Share2 } from 'lucide-react';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import {
   ActionRow,
@@ -196,6 +196,9 @@ export default function ResultPage() {
       <ActionRow>
         <ActionLink href={routes.payments} icon={ArrowLeft}>
           支払いを追加・編集する
+        </ActionLink>
+        <ActionLink href={routes.events} icon={CalendarPlus}>
+          次のイベントを始める
         </ActionLink>
       </ActionRow>
     </>

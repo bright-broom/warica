@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ArrowUpFromLine,
   Check,
+  CalendarDays,
   FileWarning,
   RefreshCw,
   RotateCcw,
@@ -44,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = steps.find((step) => step.href === path);
   const usable = isLoaded && !loadBlocked;
   // 記事・サポート・共有された結果は、この端末の保存データを使わない
-  const isDocument = !current;
+  const isDocument = !current && path !== routes.events;
   useEffect(() => {
     void initNativePlatform();
   }, []);
@@ -189,23 +190,39 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </Link>
         {!isDocument && (
-          <Button
-            variant="ghost"
-            className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
-            aria-label="支払いをリセット"
-            title="支払いをリセット"
-            disabled={!usable}
-            onClick={(event) => {
-              event.currentTarget.focus();
-              void resetPayments();
-            }}
-          >
-            <RotateCcw className="size-[18px]" aria-hidden="true" />
-            <span className="hidden sm:inline">支払いをリセット</span>
-          </Button>
+          <div className="flex items-center gap-1">
+            {path !== routes.events && (
+              <Button
+                asChild
+                variant="ghost"
+                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground"
+              >
+                <Link href={routes.events} aria-label="イベント一覧" title="イベント一覧">
+                  <CalendarDays className="size-[18px]" aria-hidden="true" />
+                  <span>イベント</span>
+                </Link>
+              </Button>
+            )}
+            {current && (
+              <Button
+                variant="ghost"
+                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
+                aria-label="支払いをリセット"
+                title="支払いをリセット"
+                disabled={!usable}
+                onClick={(event) => {
+                  event.currentTarget.focus();
+                  void resetPayments();
+                }}
+              >
+                <RotateCcw className="size-[18px]" aria-hidden="true" />
+                <span className="hidden sm:inline">支払いをリセット</span>
+              </Button>
+            )}
+          </div>
         )}
       </header>
-      {!isDocument && <Progress steps={steps} path={path} />}
+      {current && <Progress steps={steps} path={path} />}
       <div className="grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
         <aside className="hidden lg:sticky lg:top-8 lg:block lg:min-w-0">
           <nav data-ui="navigation" aria-label="割り勘の手順">
