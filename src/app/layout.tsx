@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description,
   // iPhone の Safari で、App Store への案内を画面上部に出す
   itunes: { appId: site.appStoreId },
+  // Google Search Console の所有権の確認。消すと確認が外れる
+  verification: { google: '-BsVAj1c7s_CzPVSeFlYq6ZfjOw51-QXrcsmKOFCt1w' },
   openGraph: {
     type: 'website',
     siteName: 'WARICA',
