@@ -53,14 +53,20 @@ export function AppShell({ children }: { children: ReactNode }) {
     mainRef.current?.scrollTo({ top: 0 });
   }, [path, store.eventRevision]);
   useEffect(() => {
-    // キーボードが出て画面が縮んだとき、入力中の欄をキーボードより上に出す
-    const reveal = () => {
+    // キーボードが出て本文が縮んだとき、入力中の欄をキーボードより上に出す。
+    // iOS では window の resize が本文の高さより先に届くため、本文そのものの大きさを見る
+    const main = mainRef.current;
+    if (!main) return;
+    let height = main.clientHeight;
+    const observer = new ResizeObserver(() => {
+      const shrunk = main.clientHeight < height;
+      height = main.clientHeight;
       const field = document.activeElement;
-      if (field?.matches('input, textarea, select') && mainRef.current?.contains(field))
+      if (shrunk && field?.matches('input, textarea, select') && main.contains(field))
         field.scrollIntoView({ block: 'nearest' });
-    };
-    window.addEventListener('resize', reveal);
-    return () => window.removeEventListener('resize', reveal);
+    });
+    observer.observe(main);
+    return () => observer.disconnect();
   }, []);
   useEffect(() => {
     if (!storageError && !workspace.storageError) return;
