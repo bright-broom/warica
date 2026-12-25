@@ -19,13 +19,18 @@
   --primary-foreground: var(--brand-sub);
   --secondary: var(--brand-sub);
   --secondary-foreground: var(--brand-main);
-  --muted: color-mix(in srgb, var(--brand-main) 5%, var(--brand-sub));
+  --muted: color-mix(in srgb, var(--brand-accent) 14%, var(--brand-sub));
   /* 小さい補足文字でも紙面上で 4.5:1 以上を保つ濃さ */
   --muted-foreground: color-mix(in srgb, var(--brand-main) 75%, var(--brand-sub));
   --accent-foreground: var(--brand-main);
   --destructive: var(--brand-main);
   --destructive-foreground: var(--brand-sub);
-  --border: color-mix(in srgb, var(--brand-main) 12%, var(--brand-sub));
+  /* 線も灰色にせず、黄みを残す */
+  --border: color-mix(
+    in srgb,
+    var(--brand-main) 9%,
+    color-mix(in srgb, var(--brand-accent) 22%, var(--brand-sub))
+  );
   --input: color-mix(in srgb, var(--brand-main) 32%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
@@ -34,7 +39,7 @@
     'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
   --app-control-radius: 0.875rem;
   --app-panel-radius: 1.25rem;
-  --app-canvas: color-mix(in srgb, var(--brand-main) 4%, var(--brand-sub));
+  --app-canvas: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-sub));
   --app-paper: color-mix(in srgb, var(--brand-sub) 15%, white);
 }
 

@@ -247,7 +247,10 @@ function BalanceRow({
             {balance.balance === 0 ? '—' : yen(Math.abs(balance.balance))}
           </dd>
         </dl>
-        <div aria-hidden="true" className="relative my-2 h-2 overflow-hidden rounded-full bg-muted">
+        <div
+          aria-hidden="true"
+          className="relative my-2 h-2 overflow-hidden rounded-full bg-border"
+        >
           <span
             className={cx(
               'absolute inset-y-0',

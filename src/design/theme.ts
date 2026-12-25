@@ -2,12 +2,12 @@ import type { CSSProperties } from 'react';
 
 /**
  * WARICA の基本色はこの3色だけ。面・線・薄い強調色はすべてここから混色して作る。
- * main: 茄子紺。文字・線・主要操作 / sub: 紙面 / accent: 柚子色。現在位置・選択中・合計などの強調
+ * main: 墨茶。黄みを含んだ濃い色。文字・線・主要操作 / sub: ごく淡い黄の紙面 / accent: 柚子色。現在位置・選択中・合計などの強調
  */
 export const palette = {
-  main: '#35204F',
-  sub: '#F8F6FB',
-  accent: '#FFCF4D',
+  main: '#2C2410',
+  sub: '#FFFDF6',
+  accent: '#FFCE2E',
 } as const;
 
 /**
@@ -20,7 +20,7 @@ const memberColors = [
   '#BCD6FF',
   '#F9BFD8',
   '#DDE08A',
-  '#D2C3F6',
+  '#DDD3BF',
   '#A5E0E3',
   '#F1CB9B',
 ] as const;
