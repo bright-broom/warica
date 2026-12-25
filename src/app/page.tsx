@@ -20,9 +20,9 @@ import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 import type { Result } from '@/lib/domain/types';
 
 const EVENT_CHOICES = [
-  { label: '週末の旅行', icon: Plane },
-  { label: 'みんなでごはん', icon: Utensils },
-  { label: 'ホームパーティー', icon: House },
+  { label: '週末の旅行', short: '旅行', icon: Plane },
+  { label: 'みんなでごはん', short: 'ごはん', icon: Utensils },
+  { label: 'ホームパーティー', short: 'パーティ', icon: House },
 ];
 
 /** IME の変換確定の Enter で送信しない */
@@ -57,8 +57,8 @@ export default function MembersPage() {
   }
   return (
     <>
-      <PageHeader step="ステップ 1 / 3" title="メンバー">
-        旅行や食事の立て替えを記録して、誰が誰にいくら送ればよいかを計算します。ログインは不要で、入力はこの端末の中だけに保存されます。
+      <PageHeader title="メンバー">
+        立て替えを記録すると、誰が誰にいくら送ればよいかが分かります。ログイン不要。入力はこの端末の中だけに保存します。
       </PageHeader>
       <Panel>
         <Field id="event-name" label="イベント名">
@@ -72,9 +72,10 @@ export default function MembersPage() {
             autoComplete="off"
           />
         </Field>
-        <div className="mt-3 flex justify-end sm:justify-start">
+        <div className="mt-3">
           <ChoiceChips
             label="イベント名の候補"
+            hint="候補から選ぶ"
             value={state.eventName}
             onValueChange={(value) => show(setEventName(value))}
             choices={EVENT_CHOICES}
@@ -82,10 +83,7 @@ export default function MembersPage() {
         </div>
       </Panel>
       <Panel>
-        <SectionHeader
-          title="メンバー"
-          description="割り勘する人を2人以上登録します。名前は精算結果やコピーした文章に出ます。"
-        >
+        <SectionHeader title="メンバー" description="割り勘する人を2人以上登録します。">
           <Badge>{state.members.length}人</Badge>
         </SectionHeader>
         <form className="flex items-end gap-2" onSubmit={add}>
@@ -119,7 +117,7 @@ export default function MembersPage() {
         )}
         {state.members.length ? (
           <ul data-testid="member-list" className="mt-5 divide-y divide-border">
-            {state.members.map((member) => (
+            {state.members.map((member, index) => (
               <li key={member.id} className="flex min-h-14 min-w-0 items-center gap-2 py-2">
                 {editId === member.id ? (
                   <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -150,8 +148,10 @@ export default function MembersPage() {
                   </div>
                 ) : (
                   <>
-                    <Avatar name={member.name} />
-                    <span className="min-w-0 flex-1 font-medium wrap-anywhere">{member.name}</span>
+                    <Avatar name={member.name} index={index} />
+                    <span className="ml-1 min-w-0 flex-1 font-semibold wrap-anywhere">
+                      {member.name}
+                    </span>
                     <IconAction
                       icon={Pencil}
                       label={`${member.name}の名前を編集`}

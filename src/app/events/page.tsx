@@ -7,6 +7,7 @@ import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import {
   ActionRow,
+  AvatarStack,
   Badge,
   EmptyState,
   Notice,
@@ -92,10 +93,15 @@ export default function EventsPage() {
         旅行や飲み会ごとに分けて記録します。別のイベントに切り替えても、いまの内容は一覧に残ります。
       </PageHeader>
       {error && <Notice alert>{error}</Notice>}
-      <Panel>
-        <SectionHeader title="いま開いているイベント" />
-        <p className="font-semibold wrap-anywhere">{nameOf(state)}</p>
-        <p className="mt-1 text-sm text-muted-foreground tabular-nums">{summary(state)}</p>
+      <Panel tone="accent">
+        <h2 className="text-sm font-semibold">いま開いているイベント</h2>
+        <div className="mt-1 flex items-start justify-between gap-4">
+          <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">
+            {nameOf(state)}
+          </p>
+          <AvatarStack names={state.members.map((member) => member.name)} />
+        </div>
+        <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
       </Panel>
       <Panel>
         <SectionHeader

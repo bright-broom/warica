@@ -25,17 +25,17 @@
   --accent-foreground: var(--brand-main);
   --destructive: var(--brand-main);
   --destructive-foreground: var(--brand-sub);
-  --border: color-mix(in srgb, var(--brand-main) 16%, var(--brand-sub));
+  --border: color-mix(in srgb, var(--brand-main) 12%, var(--brand-sub));
   --input: color-mix(in srgb, var(--brand-main) 32%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
   --app-font:
-    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo',
-    system-ui, sans-serif;
-  --app-control-radius: 0.75rem;
-  --app-panel-radius: 1rem;
+    var(--font-numerals), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+  --app-control-radius: 0.875rem;
+  --app-panel-radius: 1.25rem;
   --app-canvas: color-mix(in srgb, var(--brand-main) 4%, var(--brand-sub));
-  --app-paper: color-mix(in srgb, var(--brand-sub) 55%, white);
+  --app-paper: color-mix(in srgb, var(--brand-sub) 15%, white);
 }
 
 /* 3色の役割だけを Tailwind に渡す。標準のカラーパレットは使わない。 */
@@ -79,15 +79,15 @@
   background-color: var(--brand-accent);
 }
 @utility accent-soft {
-  background-color: color-mix(in srgb, var(--brand-accent) 30%, var(--app-paper));
+  background-color: color-mix(in srgb, var(--brand-accent) 38%, var(--app-paper));
 }
 @utility accent-faint {
-  background-color: color-mix(in srgb, var(--brand-accent) 12%, var(--app-paper));
+  background-color: color-mix(in srgb, var(--brand-accent) 16%, var(--app-paper));
 }
 
 @layer base {
   html {
-    @apply bg-canvas text-main font-sans antialiased scroll-pt-4 scroll-pb-6 lg:scroll-pb-8;
+    @apply bg-canvas text-main font-sans antialiased scroll-pt-4 scroll-pb-6 tabular-nums lg:scroll-pb-8;
   }
   body {
     @apply min-w-0 leading-relaxed;
@@ -115,7 +115,7 @@
 
 /* 共通部品の見た目。ページ側では className を足さず、ここと ui/index.tsx で管理する。 */
 [data-ui='panel'] {
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--brand-main) 7%, var(--brand-sub));
   background-color: var(--app-paper);
 }
 /* 支払いの編集中は、どのパネルを直しているかを枠で示す */
@@ -123,23 +123,25 @@
   border-color: var(--brand-main);
   border-width: 2px;
 }
-[data-ui='panel'][data-tone='inverse'] {
-  border-color: var(--brand-main);
-  background-color: var(--brand-main);
+/* 画面でいちばん伝えたい金額を載せる面。1画面に1つだけ置く */
+[data-ui='panel'][data-tone='accent'] {
+  border-color: var(--brand-accent);
+  background-color: var(--brand-accent);
 }
 :is([data-slot='input'], [data-slot='textarea'], [data-slot='native-select']) {
   border: 1px solid var(--input);
-  background-color: var(--app-paper);
+  background-color: var(--background);
 }
 :is([data-slot='input'], [data-slot='textarea'], [data-slot='native-select']):focus {
   border-color: var(--brand-main);
+  background-color: var(--app-paper);
 }
 :is([data-slot='input'], [data-slot='textarea'])[aria-invalid='true'] {
   border-color: var(--brand-main);
   border-width: 2px;
 }
 [data-ui='button'] {
-  font-weight: 600;
+  font-weight: 700;
   transition-duration: 120ms;
 }
 [data-ui='button'][data-variant='outline'] {
@@ -183,5 +185,18 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* 幅の広い PC では、入力と記録・結果と内訳を左右に並べて一度に見えるようにする */
+@media (width >= 85rem) {
+  .split-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .split-columns > * {
+    margin-block: 0;
   }
 }

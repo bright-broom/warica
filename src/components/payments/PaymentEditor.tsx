@@ -7,7 +7,16 @@ import { FieldSet, FieldLegend } from '@/components/ui/field';
 import { NativeSelectOption } from '@/components/ui/native-select';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { ActionButton, IconAction } from '@/components/actions';
-import { Field, Help, Notice, Panel, SectionHeader, SelectInput, TextInput } from '@/components/ui';
+import {
+  Avatar,
+  Field,
+  Help,
+  Notice,
+  Panel,
+  SectionHeader,
+  SelectInput,
+  TextInput,
+} from '@/components/ui';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 import { calculatePaymentSplit, yen } from '@/lib/domain/calculations';
@@ -15,10 +24,10 @@ import { validateAmount } from '@/lib/domain/validation';
 import { MAX_AMOUNT_INPUT_LENGTH, normalizeYenInput, parseYenAmount } from '@/lib/domain/input';
 
 const MEMO_CHOICES = [
-  { label: '食事', icon: Utensils },
-  { label: '宿泊', icon: BedDouble },
-  { label: '交通', icon: TrainFront },
-  { label: 'カフェ', icon: Coffee },
+  { label: '食事', short: '食事', icon: Utensils },
+  { label: '宿泊', short: '宿泊', icon: BedDouble },
+  { label: '交通', short: '交通', icon: TrainFront },
+  { label: 'カフェ', short: 'カフェ', icon: Coffee },
 ];
 
 export function PaymentEditor({
@@ -91,7 +100,7 @@ export function PaymentEditor({
         description={
           editingId
             ? '内容を直して「変更を保存する」を押すと、精算結果に反映されます。'
-            : '1回の立て替えを1件として記録します。'
+            : '続けて追加すると、支払った人と対象者を引き継ぎます。'
         }
       >
         {editingId && (
@@ -152,7 +161,7 @@ export function PaymentEditor({
                 amountError ? 'text-sm font-medium text-main' : 'text-xs text-muted-foreground'
               }
             >
-              {amountError || '1〜1,000,000円の整数。全角数字や「12,800」の貼り付けも使えます'}
+              {amountError || '1〜1,000,000円。「12,800」の貼り付けも使えます'}
             </p>
           </Field>
           <Field id="payer" label="支払った人">
@@ -185,9 +194,10 @@ export function PaymentEditor({
               placeholder="例：1日目の夕食"
             />
           </Field>
-          <div className="flex justify-end sm:justify-start">
+          <div>
             <ChoiceChips
               label="支払い内容の候補"
+              hint="候補から選ぶ"
               value={memo}
               onValueChange={(memo) => updateDraft({ memo })}
               choices={MEMO_CHOICES}
@@ -215,15 +225,15 @@ export function PaymentEditor({
             </ActionButton>
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2">
-            {members.map((member) => (
+            {members.map((member, index) => (
               <Label
                 key={member.id}
                 htmlFor={`participant-${member.id}`}
-                className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 rounded-control pr-0 pl-3 text-sm font-medium has-data-[state=checked]:accent-faint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
+                className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 rounded-control pr-0 pl-2.5 text-sm font-semibold has-data-[state=checked]:accent-faint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
               >
                 <Checkbox
                   id={`participant-${member.id}`}
-                  className="relative size-control rounded-control border-0 shadow-none after:absolute after:inset-3.5 after:rounded-sm after:border after:border-input data-[state=checked]:bg-transparent data-[state=checked]:text-main data-[state=checked]:after:border-main [&_svg]:size-4"
+                  className="relative size-control rounded-control border-0 shadow-none after:absolute after:inset-3.5 after:rounded-sm after:border after:border-input data-[state=checked]:bg-transparent data-[state=checked]:text-sub data-[state=checked]:after:border-main data-[state=checked]:after:bg-main [&_[data-slot=checkbox-indicator]]:relative [&_[data-slot=checkbox-indicator]]:z-10 [&_svg]:size-3.5"
                   checked={participants.includes(member.id)}
                   onCheckedChange={(checked) =>
                     updateDraft({
@@ -235,6 +245,7 @@ export function PaymentEditor({
                   }
                 />
                 <span className="min-w-0 flex-1 wrap-anywhere">{member.name}</span>
+                <Avatar name={member.name} index={index} size="sm" />
               </Label>
             ))}
           </div>
@@ -258,7 +269,7 @@ export function PaymentEditor({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <div className="min-w-0" aria-live="polite">
             <span className="block text-xs text-muted-foreground">1人あたり</span>
-            <strong className="block text-xl font-semibold tracking-tight tabular-nums wrap-anywhere">
+            <strong className="block text-2xl font-extrabold tracking-tight tabular-nums wrap-anywhere">
               {shares.length
                 ? shares[0] === shares[shares.length - 1]
                   ? yen(shares[0])

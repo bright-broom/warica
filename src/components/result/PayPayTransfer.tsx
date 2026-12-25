@@ -1,5 +1,5 @@
 'use client';
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Check, ExternalLink, Link2, Pencil, Trash2 } from 'lucide-react';
 import { useWarikanStore } from '@/state/warikan-store';
 import { PAYPAY_GUIDE_URL, settlementKey } from '@/lib/domain/paypay';
@@ -10,7 +10,14 @@ import { Field, Help, Notice, TextInput } from '@/components/ui';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
 
-export function PayPayTransfer({ settlement }: { settlement: Settlement }) {
+export function PayPayTransfer({
+  settlement,
+  children,
+}: {
+  settlement: Settlement;
+  /** 同じ行の右端に並べる、この送金への操作 */
+  children?: ReactNode;
+}) {
   const store = useWarikanStore();
   const link = store.state.paypayLinks?.find(
     (item) => settlementKey(item) === settlementKey(settlement),
@@ -63,7 +70,7 @@ export function PayPayTransfer({ settlement }: { settlement: Settlement }) {
         )}
         <Button
           ref={trigger}
-          variant={link ? 'ghost' : 'outline'}
+          variant="ghost"
           size={link ? 'icon' : 'default'}
           className="gap-2 rounded-control"
           aria-label={`${label}請求リンクを${link ? '編集' : '登録'}`}
@@ -78,10 +85,11 @@ export function PayPayTransfer({ settlement }: { settlement: Settlement }) {
           ) : (
             <>
               <Link2 className="size-4" aria-hidden="true" />
-              請求リンクを登録
+              PayPayリンク
             </>
           )}
         </Button>
+        {children}
       </div>
       {link && !open && (
         <p className="mt-2 text-right text-xs text-muted-foreground">宛先・金額はPayPayで確認</p>

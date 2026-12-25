@@ -9,6 +9,7 @@ import type {
 } from 'react';
 import { ChevronDown, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { memberColor } from '@/design/theme';
 import { Card, CardHeader, CardTitle } from './card';
 import { Badge as BadgePrimitive } from './badge';
 import { Avatar as AvatarPrimitive, AvatarFallback } from './avatar';
@@ -25,7 +26,7 @@ export const cx = cn;
 
 const panelTones = {
   default: '',
-  inverse: 'text-sub',
+  accent: 'text-main',
 };
 export function Panel({
   tone = 'default',
@@ -38,7 +39,7 @@ export function Panel({
       data-ui="panel"
       data-tone={tone}
       className={cn(
-        'block min-w-0 rounded-panel p-4 shadow-none sm:p-6',
+        '@container block min-w-0 rounded-panel p-4 shadow-none sm:p-6',
         panelTones[tone],
         className,
       )}
@@ -46,7 +47,7 @@ export function Panel({
   );
 }
 
-/** 画面の見出し。今どの段階で、何をする画面かを最初に伝える。 */
+/** 画面の見出し。何をする画面かを最初に伝える。段階は手順のナビ・進み具合が示す。 */
 export function PageHeader({
   step,
   title,
@@ -57,11 +58,15 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="space-y-1.5 px-1 pt-1">
+    <div className="space-y-2 px-1 pt-1">
       {step && <p className="text-xs font-semibold text-muted-foreground">{step}</p>}
-      <h1 className="text-2xl font-bold tracking-tight sm:text-[1.75rem]">{title}</h1>
+      <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl">
+        {title}
+      </h1>
       {children && (
-        <div className="max-w-prose text-sm leading-6 text-muted-foreground">{children}</div>
+        <div className="max-w-3xl text-sm leading-6 text-pretty text-muted-foreground">
+          {children}
+        </div>
       )}
     </div>
   );
@@ -79,7 +84,7 @@ export function SectionHeader({
   return (
     <CardHeader data-ui="section-header" className="mb-4 grid gap-1 p-0">
       <div className="flex min-h-8 items-center gap-2">
-        <CardTitle className="text-base font-semibold" role="heading" aria-level={2}>
+        <CardTitle className="text-lg font-bold" role="heading" aria-level={2}>
           {title}
         </CardTitle>
         <div className="ml-auto flex items-center gap-2">{children}</div>
@@ -106,10 +111,23 @@ export function Badge({ children, className, ...props }: HTMLAttributes<HTMLSpan
   );
 }
 
-export function Avatar({ name }: { name: string }) {
+const avatarSizes = { sm: 'size-7', md: 'size-10', lg: 'size-12' };
+/** 名前の頭文字。index（メンバーの登録順）で色を決め、どの画面でも同じ人を同じ色で示す。 */
+export function Avatar({
+  name,
+  index,
+  size = 'md',
+}: {
+  name: string;
+  index: number;
+  size?: keyof typeof avatarSizes;
+}) {
   return (
-    <AvatarPrimitive aria-hidden="true" className="size-9 shrink-0">
-      <AvatarFallback className="accent-soft text-sm font-semibold text-main">
+    <AvatarPrimitive aria-hidden="true" className={cn('shrink-0', avatarSizes[size])}>
+      <AvatarFallback
+        style={{ backgroundColor: memberColor(index) }}
+        className={cn('font-bold text-main', size === 'sm' ? 'text-xs' : 'text-base')}
+      >
         {Array.from(name)[0] || '?'}
       </AvatarFallback>
     </AvatarPrimitive>
@@ -120,7 +138,7 @@ const fieldStyle =
   'min-h-control min-w-0 rounded-control px-4 py-3 text-base text-main shadow-none placeholder:text-muted-foreground focus-visible:ring-main/15 disabled:opacity-40';
 const inputVariants = {
   default: '',
-  amount: 'h-16 pl-10 pr-3 text-3xl font-semibold tracking-tight tabular-nums',
+  amount: 'h-16 pl-10 pr-3 text-3xl font-bold tracking-tight tabular-nums',
 };
 export function TextInput({
   className,
@@ -238,6 +256,17 @@ export function EmptyState({
       <Heading className="text-base font-semibold text-main">{title}</Heading>
       {children && <div className="max-w-prose text-muted-foreground">{children}</div>}
       {action && <div className="flex w-full flex-wrap justify-end gap-2 pt-1">{action}</div>}
+    </div>
+  );
+}
+
+/** 参加している人を重ねて見せる。人数は必ず文字でも書く。 */
+export function AvatarStack({ names, max = 6 }: { names: readonly string[]; max?: number }) {
+  return (
+    <div aria-hidden="true" className="flex -space-x-2">
+      {names.slice(0, max).map((name, index) => (
+        <Avatar key={`${index}-${name}`} name={name} index={index} size="sm" />
+      ))}
     </div>
   );
 }

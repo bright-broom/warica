@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { WarikanProvider } from '@/state/warikan-store';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
 import { ApplicationUI } from '@/components/layout/ApplicationUI';
@@ -6,6 +7,16 @@ import { AppShell } from '@/components/layout/AppShell';
 import { palette, themeVariables } from '@/design/theme';
 import { site } from '@/config/site';
 import './globals.css';
+
+// 金額を読みやすくする欧文書体。英数字と ¥ だけに使い、日本語は端末の書体のまま表示する
+const numerals = localFont({
+  src: '../design/fonts/red-hat-display-latin.woff2',
+  weight: '300 900',
+  variable: '--font-numerals',
+  display: 'swap',
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0020-007E, U+00A5' }],
+});
 
 const title = '割り勘計算アプリ WARICA｜立て替えの精算を無料でかんたんに';
 const description =
@@ -40,7 +51,7 @@ export const viewport: Viewport = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" style={themeVariables}>
+    <html lang="ja" className={numerals.variable} style={themeVariables}>
       <body>
         <ApplicationUI>
           <WarikanProvider>

@@ -62,7 +62,7 @@ for (const path of ['/', '/payments', '/result'] as const) {
     await expect(page.locator('header').getByRole('button')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'メニュー', exact: true })).toHaveCount(0);
     await expect(page.locator('header').getByRole('status')).toHaveCount(0);
-    await expect(page.locator('[data-ui=panel]').first()).toHaveCSS('border-radius', '16px');
+    await expect(page.locator('[data-ui=panel]').first()).toHaveCSS('border-radius', '20px');
     const saved = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
     const draft = await page.evaluate((key) => sessionStorage.getItem(key), DRAFT_KEY);
     const trigger = page.getByRole('button', { name: '支払いをリセット', exact: true });

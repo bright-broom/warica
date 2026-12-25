@@ -41,6 +41,10 @@ export function PaymentHistory({
     () => new Map(members.map((member) => [member.id, member.name])),
     [members],
   );
+  const order = useMemo(
+    () => new Map(members.map((member, position) => [member.id, position])),
+    [members],
+  );
   const index = useMemo(() => createPaymentSearchIndex(payments, members), [payments, members]);
   const matching = useMemo(() => searchPayments(index, query), [index, query]);
   const lastPage = Math.max(0, Math.ceil(matching.length / PAGE_SIZE) - 1);
@@ -63,10 +67,7 @@ export function PaymentHistory({
       className="scroll-mt-4 outline-none"
     >
       <Panel>
-        <SectionHeader
-          title="支払いの記録"
-          description="新しい順に20件ずつ表示します。検索しても合計と精算結果は変わりません。"
-        >
+        <SectionHeader title="支払いの記録" description="新しい順に20件ずつ表示します。">
           <Badge>{payments.length}件</Badge>
         </SectionHeader>
         <div className="mb-3 flex items-center gap-2">
@@ -119,13 +120,11 @@ export function PaymentHistory({
               return (
                 <li
                   key={payment.id}
-                  className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[2.25rem_minmax(0,1fr)_auto]"
+                  className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-4 first:pt-0 last:pb-0 @lg:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
                 >
-                  <Avatar name={payer ?? '?'} />
-                  <div className="min-w-0 space-y-2 text-xs text-muted-foreground wrap-anywhere">
-                    <h3 className="text-[0.9375rem] font-semibold text-main">
-                      {payment.memo || '立て替え'}
-                    </h3>
+                  <Avatar name={payer ?? '?'} index={order.get(payment.payerId) ?? 0} />
+                  <div className="min-w-0 space-y-1 text-xs leading-5 text-muted-foreground wrap-anywhere">
+                    <h3 className="text-base font-bold text-main">{payment.memo || '立て替え'}</h3>
                     <p>
                       支払った人：<span className="font-medium text-main">{payer}</span>
                     </p>
@@ -142,8 +141,8 @@ export function PaymentHistory({
                       </p>
                     )}
                   </div>
-                  <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 sm:col-start-3 sm:flex-col sm:items-end">
-                    <strong className="text-lg font-semibold tabular-nums">
+                  <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 @lg:col-start-3 @lg:flex-col @lg:items-end">
+                    <strong className="text-xl font-extrabold tracking-tight tabular-nums">
                       {yen(payment.amount)}
                     </strong>
                     {onEdit && (
