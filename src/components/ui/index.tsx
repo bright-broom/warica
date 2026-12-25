@@ -9,7 +9,7 @@ import type {
 } from 'react';
 import { ChevronDown, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { memberColor } from '@/design/theme';
+import { memberColor, personTone } from '@/design/theme';
 import { Card, CardHeader, CardTitle } from './card';
 import { Badge as BadgePrimitive } from './badge';
 import { Avatar as AvatarPrimitive, AvatarFallback } from './avatar';
@@ -122,10 +122,12 @@ export function Avatar({
   index: number;
   size?: keyof typeof avatarSizes;
 }) {
+  const tone = personTone(index);
   return (
     <AvatarPrimitive aria-hidden="true" className={cn('shrink-0', avatarSizes[size])}>
       <AvatarFallback
-        style={{ backgroundColor: memberColor(index) }}
+        data-person={tone}
+        style={{ backgroundColor: memberColor(tone) }}
         className={cn('font-bold text-main', size === 'sm' ? 'text-xs' : 'text-base')}
       >
         {Array.from(name)[0] || '?'}

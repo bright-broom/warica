@@ -26,8 +26,8 @@ const memberColors = [
 ] as const;
 
 /** 登録順に色を割り当てる。9人目からは最初の色に戻る。 */
-export const memberColor = (index: number) =>
-  `var(--member-${(Math.max(0, index) % memberColors.length) + 1})`;
+export const personTone = (index: number) => Math.max(0, index) % memberColors.length;
+export const memberColor = (tone: number) => `var(--member-${tone + 1})`;
 
 export const themeVariables = {
   '--brand-main': palette.main,
