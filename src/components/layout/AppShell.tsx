@@ -24,7 +24,7 @@ import { useConfirmation } from '@/components/layout/ApplicationUI';
 import { ActionButton, ActionLink } from '@/components/actions';
 import { EmptyState, Notice, cx } from '@/components/ui';
 import { SiteFooter } from '@/components/site/SiteFooter';
-import { navigation, routes, type Step } from '@/config/navigation';
+import { navigation, normalizePath, routes, type Step } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
 import { exportJsonBackup, initNativePlatform, triggerHaptic } from '@/lib/platform';
@@ -32,7 +32,7 @@ import { yen } from '@/lib/domain/calculations';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
-  const path = usePathname(),
+  const path = normalizePath(usePathname()),
     router = useRouter();
   const store = useWarikanStore();
   const confirm = useConfirmation();

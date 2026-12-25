@@ -7,6 +7,9 @@ export const routes = {
   result: '/result',
 } as const;
 
+/** iOS アプリ用の書き出しは URL の末尾に / が付く。画面の判定では外してそろえる。 */
+export const normalizePath = (path: string): string => path.replace(/(.)\/$/, '$1');
+
 export type Step = {
   href: string;
   label: string;
