@@ -255,7 +255,12 @@ PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers
 
   りく → あおい：¥14,766
   はる → あおい：¥3,467
+
+  WARICA（無料の割り勘アプリ）で計算
+  https://warica.brightbroom.dpdns.org
   ```
+
+- **共有リンク**：精算結果を URL の `#` 以降に入れたリンクをコピー（iOS アプリでは共有）します。受け取った人はアプリなしで見られます。入るのはイベント名・合計・人数・件数・送金だけで、サーバーには送りません。
 
 - **PayPay の請求リンク**：受け取る人が PayPay（LINE のトークの「送る・受け取る」）で精算額の請求リンクを作り、送金の行に貼り付けます。送る人はその行のボタンからリンクを開きます。WARICA はリンクの形式（HTTPS と PayPay のドメイン）を確かめて開くだけで、リンクの発行・宛先や金額の照会・送金・送金完了の判定はしません。精算の内容が変わると、その行のリンクは外れます。作り方は [PayPay 公式ガイド](https://paypay.ne.jp/guide/receive/)を参照してください。
 
