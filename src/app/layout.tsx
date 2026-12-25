@@ -4,12 +4,28 @@ import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
 import { ApplicationUI } from '@/components/layout/ApplicationUI';
 import { AppShell } from '@/components/layout/AppShell';
 import { palette, themeVariables } from '@/design/theme';
+import { site } from '@/config/site';
 import './globals.css';
 
+const title = '割り勘計算アプリ WARICA｜立て替えの精算を無料でかんたんに';
+const description =
+  '旅行や飲み会の立て替えを記録するだけで、誰が誰にいくら送ればよいかを計算する無料の割り勘アプリ。ログイン・広告なし。iPhoneアプリとブラウザで使えます。';
+
 export const metadata: Metadata = {
-  title: 'WARICA — 立て替えから、誰が誰にいくら送るかを出す割り勘アプリ',
-  description:
-    '旅行や食事の立て替えを記録して、誰が誰にいくら送れば精算が終わるかを計算します。ログイン不要、データはブラウザの中だけに保存します。',
+  metadataBase: new URL(site.origin),
+  title,
+  description,
+  // iPhone の Safari で、App Store への案内を画面上部に出す
+  itunes: { appId: site.appStoreId },
+  openGraph: {
+    type: 'website',
+    siteName: 'WARICA',
+    locale: 'ja_JP',
+    title,
+    description,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'WARICA — 割り勘・立て替え精算' }],
+  },
+  twitter: { card: 'summary_large_image' },
   applicationName: 'WARICA',
   icons: { icon: '/brand-icon.svg', apple: '/apple-touch-icon.png' },
 };

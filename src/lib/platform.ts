@@ -2,6 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Keyboard } from '@capacitor/keyboard';
+import { InAppReview } from '@capacitor-community/in-app-review';
 import { Preferences } from '@capacitor/preferences';
 import { Share } from '@capacitor/share';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -75,6 +76,23 @@ export async function shareNativeText(options: { title: string; text: string }):
     return true;
   } catch {
     return false;
+  }
+}
+
+const REVIEW_KEY = 'warica-review-requested';
+
+/**
+ * 共有を終えた後に、iOS 標準の評価の案内を一度だけ頼む。表示するかどうかは iOS が決める。
+ */
+export async function requestReviewOnce(): Promise<void> {
+  if (!isNativeApp()) return;
+  try {
+    const { value } = await Preferences.get({ key: REVIEW_KEY });
+    if (value) return;
+    await Preferences.set({ key: REVIEW_KEY, value: new Date().toISOString() });
+    await InAppReview.requestReview();
+  } catch {
+    /* 評価の案内は出なくても、共有の操作には影響しない。 */
   }
 }
 

@@ -255,7 +255,7 @@ test('clipboard success, deletion cancellation and stale-tab protection', async 
     page.getByRole('status').filter({ hasText: 'コピーしました。LINEなどに貼り付けて送れます。' }),
   ).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    '週末の京都旅行｜精算結果\n合計 ¥3,000 / 3人 / 1件\n\nはる → あおい：¥1,000\nりく → あおい：¥1,000',
+    '週末の京都旅行｜精算結果\n合計 ¥3,000 / 3人 / 1件\n\nはる → あおい：¥1,000\nりく → あおい：¥1,000\n\nWARICA（無料の割り勘アプリ）で計算\nhttps://warica.brightbroom.dpdns.org',
   );
   await goToStep(page, '/');
   await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue('週末の京都旅行');

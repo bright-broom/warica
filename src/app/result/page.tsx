@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Link2, Share2 } from 'lucide-react';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import {
   ActionRow,
@@ -23,7 +23,9 @@ import { useWarikanStore } from '@/state/warikan-store';
 import { settlementKey } from '@/lib/domain/paypay';
 import type { MemberBalance, Settlement } from '@/lib/domain/types';
 import { settlementText, yen } from '@/lib/domain/calculations';
-import { shareNativeText, triggerHaptic } from '@/lib/platform';
+import { site, withCredit } from '@/config/site';
+import { encodeSharedResult, toSharedResult } from '@/lib/domain/share-link';
+import { isNativeApp, requestReviewOnce, shareNativeText, triggerHaptic } from '@/lib/platform';
 import { scrollToContent } from '@/lib/scroll';
 
 export default function ResultPage() {
@@ -32,7 +34,10 @@ export default function ResultPage() {
   const [showText, setShowText] = useState(false);
   const [shareText, setShareText] = useState('');
   const [copiedText, setCopiedText] = useState('');
-  const text = settlementText(state);
+  const text = withCredit(settlementText(state));
+  const shareHash = encodeSharedResult(toSharedResult(state));
+  const shareUrl = shareHash && `${site.origin}/share#${shareHash}`;
+  const native = isNativeApp();
   function transferText(settlement: Settlement) {
     const link = state.paypayLinks?.find(
       (item) => settlementKey(item) === settlementKey(settlement),
@@ -43,7 +48,8 @@ export default function ResultPage() {
     if (await shareNativeText({ title: `${state.eventName || '割り勘'}｜精算結果`, text: value })) {
       void triggerHaptic('light');
       setShowText(false);
-      setMessage('共有シートを開きました。');
+      setMessage('共有しました。');
+      void requestReviewOnce();
       return;
     }
     try {
@@ -100,14 +106,22 @@ export default function ResultPage() {
         >
           <Badge>{settlements.length}件</Badge>
         </SectionHeader>
-        <div className="mb-4 flex justify-end">
+        <div className="mb-4 flex flex-col-reverse items-end gap-2 sm:flex-row sm:justify-end">
+          {shareUrl && !state.payments.some((p) => p.needsReview) && (
+            <ActionButton
+              icon={copiedText === shareUrl ? Check : Link2}
+              onClick={() => void copy(shareUrl)}
+            >
+              共有リンク
+            </ActionButton>
+          )}
           <ActionButton
-            icon={copiedText === text ? Check : Copy}
+            icon={copiedText === text ? Check : native ? Share2 : Copy}
             variant="primary"
-            aria-label="送金一覧を一括コピー"
+            aria-label={native ? '精算結果を共有' : '送金一覧を一括コピー'}
             onClick={() => void copy()}
           >
-            一括コピー
+            {native ? '結果を共有' : '一括コピー'}
           </ActionButton>
         </div>
         {/* コピーの結果と、コピーできなかったときの文章は、押したボタンのすぐ下に出す */}
