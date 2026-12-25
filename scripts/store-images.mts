@@ -24,7 +24,6 @@ const shots: Shot[] = [
     open: async (page) => {
       await page.goto(`${base}/result`);
       await page.getByTestId('transfer-list').waitFor();
-      await page.locator('#main').evaluate((main) => main.scrollTo({ top: 326 }));
     },
   },
   {

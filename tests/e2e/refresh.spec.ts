@@ -152,6 +152,12 @@ test('browser reload preserves the ledger and drafts; reset confirmation remains
   await expect(page.getByTestId('payment-list')).toContainText('¥3,000');
   await page.getByRole('button', { name: '支払いをリセット', exact: true }).click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
+  // 開く動きの途中の薄い色ではなく、開き終えた表示を検査する
+  await page
+    .getByRole('alertdialog')
+    .evaluate((dialog) =>
+      Promise.all(dialog.getAnimations().map((animation) => animation.finished)),
+    );
   const report = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();

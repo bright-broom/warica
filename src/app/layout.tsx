@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { WarikanProvider } from '@/state/warikan-store';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
 import { ApplicationUI } from '@/components/layout/ApplicationUI';
@@ -6,6 +7,15 @@ import { AppShell } from '@/components/layout/AppShell';
 import { palette, themeVariables } from '@/design/theme';
 import { site } from '@/config/site';
 import './globals.css';
+
+// 金額を見分けやすくするための数字だけの書体（Gabarito を数字と¥に絞ったもの。約4KB）
+const figures = localFont({
+  src: './fonts/figures.woff2',
+  variable: '--font-figures',
+  weight: '400 900',
+  display: 'swap',
+  adjustFontFallback: false,
+});
 
 const title = '割り勘計算アプリ WARICA｜立て替えの精算を無料でかんたんに';
 const description =
@@ -35,12 +45,12 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: palette.sub,
+  themeColor: palette.accent,
   colorScheme: 'light',
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" style={themeVariables}>
+    <html lang="ja" className={figures.variable} style={themeVariables}>
       <body>
         <ApplicationUI>
           <WarikanProvider>

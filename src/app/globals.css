@@ -29,13 +29,14 @@
   --input: color-mix(in srgb, var(--brand-main) 32%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
+  /* 数字と¥だけは var(--font-figures)。ほかの文字は入っていないので、次の書体で表示される */
   --app-font:
-    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo',
-    system-ui, sans-serif;
+    var(--font-figures), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
   --app-control-radius: 0.75rem;
   --app-panel-radius: 1rem;
-  --app-canvas: color-mix(in srgb, var(--brand-main) 4%, var(--brand-sub));
-  --app-paper: color-mix(in srgb, var(--brand-sub) 55%, white);
+  --app-canvas: var(--brand-sub);
+  --app-paper: white;
 }
 
 /* 3色の役割だけを Tailwind に渡す。標準のカラーパレットは使わない。 */
@@ -166,6 +167,36 @@
 [data-slot='alert-dialog-content'] {
   border: 1px solid var(--border);
   background-color: var(--app-paper);
+}
+
+/*
+ * 人の見分け。メンバーの登録順で決まり、どの画面でも同じ人は同じ見た目になる。
+ * 3色から作り、名前の頭文字も必ず出すので、色だけに頼らない。
+ */
+[data-person='0'] {
+  background-color: var(--brand-accent);
+  color: var(--brand-main);
+}
+[data-person='1'] {
+  background-color: var(--brand-main);
+  color: var(--brand-sub);
+}
+[data-person='2'] {
+  background-color: color-mix(in srgb, var(--brand-main) 70%, var(--brand-accent));
+  color: var(--brand-sub);
+}
+[data-person='3'] {
+  background-color: color-mix(in srgb, var(--brand-accent) 35%, var(--app-paper));
+  color: var(--brand-main);
+}
+[data-person='4'] {
+  background-color: var(--app-paper);
+  color: var(--brand-main);
+  box-shadow: inset 0 0 0 2px var(--brand-main);
+}
+[data-person='5'] {
+  background-color: color-mix(in srgb, var(--brand-main) 20%, var(--app-paper));
+  color: var(--brand-main);
 }
 
 @media (width < 64rem) {

@@ -1,15 +1,16 @@
 'use client';
 import type { LucideIcon } from 'lucide-react';
-import { cx } from './ui';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
-type Choice = { label: string; icon: LucideIcon };
+type Choice = {
+  label: string;
+  icon: LucideIcon;
+  /** スマホで出す短い名前（label の一部） */ short?: string;
+};
 
 /**
  * よく使う値をワンタップで入れる候補。選ぶと入力欄の値が置き換わる。
- * 640px 以上はアイコンと文字、スマホは親指の届く右側に収まるようアイコンだけにする
- * （名前は読み上げとツールチップで伝える）。
+ * 640px 以上はアイコンと文字、スマホは親指の届く右側に収まるよう文字だけにする。
  */
 export function ChoiceChips({
   label,
@@ -27,33 +28,25 @@ export function ChoiceChips({
     <ToggleGroup
       type="single"
       spacing={1}
-      // スマホは右半分（約 9.5rem）に収める：3つまでは1行、4つは2つずつ2行
-      className={cx(
-        'flex flex-wrap justify-end gap-2 sm:max-w-none sm:justify-start',
-        choices.length <= 3 ? 'max-w-[9.5rem]' : 'max-w-[6.25rem]',
-      )}
+      // スマホは右半分（9.5rem）に収め、2つずつ折り返す
+      className="flex max-w-[9.5rem] flex-wrap justify-end gap-2 sm:max-w-none sm:justify-start"
       aria-label={label}
       value={value}
       onValueChange={(next) => {
         if (next) onValueChange(next);
       }}
     >
-      {choices.map(({ label, icon: Icon }) => (
-        <Tooltip key={label}>
-          <TooltipTrigger asChild>
-            <ToggleGroupItem
-              value={label}
-              aria-label={label}
-              className="size-11 min-w-11 rounded-full p-0 text-sm font-medium sm:h-11 sm:w-auto sm:px-4"
-            >
-              <Icon className="size-4" aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">{label}</span>
-            </ToggleGroupItem>
-          </TooltipTrigger>
-          <TooltipContent sideOffset={6} className="sm:hidden">
-            {label}
-          </TooltipContent>
-        </Tooltip>
+      {choices.map(({ label, short, icon: Icon }) => (
+        <ToggleGroupItem
+          key={label}
+          value={label}
+          aria-label={label}
+          className="h-11 min-w-11 rounded-full px-3 text-sm font-medium sm:px-4"
+        >
+          <Icon className="hidden size-4 sm:block" aria-hidden="true" />
+          <span className="sm:hidden">{short ?? label}</span>
+          <span className="hidden sm:inline">{label}</span>
+        </ToggleGroupItem>
       ))}
     </ToggleGroup>
   );
