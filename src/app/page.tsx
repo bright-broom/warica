@@ -58,7 +58,7 @@ export default function MembersPage() {
   return (
     <>
       <PageHeader step="ステップ 1 / 3" title="メンバー">
-        旅行や食事の立て替えを記録して、誰が誰にいくら送ればよいかを計算します。ログインは不要で、入力はこのブラウザの中だけに保存されます。
+        旅行や食事の立て替えを記録して、誰が誰にいくら送ればよいかを計算します。ログインは不要で、入力はこの端末の中だけに保存されます。
       </PageHeader>
       <Panel>
         <Field id="event-name" label="イベント名">

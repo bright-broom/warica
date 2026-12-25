@@ -1,8 +1,11 @@
-'use client';
-import { ArrowLeft } from 'lucide-react';
-import { ActionLink } from '@/components/actions';
+import type { Metadata } from 'next';
+import { HomeLink } from '@/components/site/PageLinks';
 import { ActionRow, PageHeader, Panel, SectionHeader } from '@/components/ui';
-import { routes } from '@/config/navigation';
+
+export const metadata: Metadata = {
+  title: 'プライバシーポリシー｜WARICA',
+  alternates: { canonical: '/privacy' },
+};
 
 export default function PrivacyPage() {
   return (
@@ -29,7 +32,7 @@ export default function PrivacyPage() {
           <section className="space-y-1">
             <h2 className="font-semibold">3. 外部サービスとの連携</h2>
             <p className="text-muted-foreground">
-              精算結果の共有（LINE等）やPayPay請求リンクを開く操作は、利用者が明示的にタップした場合のみ端末の共有機能または外部アプリ・ブラウザへ遷移します。遷移先のプライバシー方針は各提供元の規約に従います。
+              共有リンクには、イベント名・合計・人数・件数と、誰が誰にいくら送るかが入ります。内容はリンクの「#」より後ろにあり、開いても本アプリのサーバーには送信されません。リンクを知っている人は内容を見られます。精算結果の共有（LINE等）やPayPay請求リンクを開く操作は、利用者が明示的にタップした場合のみ端末の共有機能または外部アプリ・ブラウザへ遷移します。遷移先のプライバシー方針は各提供元の規約に従います。
             </p>
           </section>
           <section className="space-y-1">
@@ -41,9 +44,7 @@ export default function PrivacyPage() {
         </div>
       </Panel>
       <ActionRow>
-        <ActionLink href={routes.members} icon={ArrowLeft} variant="ghost">
-          ホームに戻る
-        </ActionLink>
+        <HomeLink />
       </ActionRow>
     </>
   );

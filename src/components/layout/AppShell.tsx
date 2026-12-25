@@ -23,6 +23,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import { ActionButton, ActionLink } from '@/components/actions';
 import { EmptyState, Notice, cx } from '@/components/ui';
+import { SiteFooter } from '@/components/site/SiteFooter';
 import { navigation, routes, type Step } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
@@ -42,6 +43,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const steps = navigation(state);
   const current = steps.find((step) => step.href === path);
   const usable = isLoaded && !loadBlocked;
+  // 記事・サポート・共有された結果は、この端末の保存データを使わない
+  const isDocument = !current;
   useEffect(() => {
     void initNativePlatform();
   }, []);
@@ -185,22 +188,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             割り勘の精算
           </span>
         </Link>
-        <Button
-          variant="ghost"
-          className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
-          aria-label="支払いをリセット"
-          title="支払いをリセット"
-          disabled={!usable}
-          onClick={(event) => {
-            event.currentTarget.focus();
-            void resetPayments();
-          }}
-        >
-          <RotateCcw className="size-[18px]" aria-hidden="true" />
-          <span className="hidden sm:inline">支払いをリセット</span>
-        </Button>
+        {!isDocument && (
+          <Button
+            variant="ghost"
+            className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
+            aria-label="支払いをリセット"
+            title="支払いをリセット"
+            disabled={!usable}
+            onClick={(event) => {
+              event.currentTarget.focus();
+              void resetPayments();
+            }}
+          >
+            <RotateCcw className="size-[18px]" aria-hidden="true" />
+            <span className="hidden sm:inline">支払いをリセット</span>
+          </Button>
+        )}
       </header>
-      <Progress steps={steps} path={path} />
+      {!isDocument && <Progress steps={steps} path={path} />}
       <div className="grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
         <aside className="hidden lg:sticky lg:top-8 lg:block lg:min-w-0">
           <nav data-ui="navigation" aria-label="割り勘の手順">
@@ -301,7 +306,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
           {notice && <Notice>{notice}</Notice>}
           {message && <Notice>{message}</Notice>}
-          {!isLoaded ? (
+          {isDocument ? (
+            children
+          ) : !isLoaded ? (
             <div className="flex justify-center py-20" role="status">
               <Spinner className="size-6 motion-reduce:animate-none" aria-hidden="true" />
               <span className="sr-only">読み込み中</span>
@@ -351,6 +358,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ) : (
             <Fragment key={store.eventRevision}>{children}</Fragment>
           )}
+          {(isDocument || path === routes.members) && <SiteFooter />}
           <Input
             ref={inputRef}
             type="file"

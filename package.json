@@ -1,6 +1,6 @@
 {
   "name": "warica",
-  "version": "0.2.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -20,10 +20,12 @@
     "check:design": "node scripts/check-design-system.mjs",
     "generate:icons": "tsx scripts/generate-brand-icon.mts",
     "check:unused": "knip",
+    "images:store": "tsx scripts/store-images.mts",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "deploy:production": "pnpm build && wrangler deploy"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "7.1.0",
     "@capacitor/core": "^7.6.11",
     "@capacitor/filesystem": "^7.1.9",
     "@capacitor/haptics": "^7.0.5",

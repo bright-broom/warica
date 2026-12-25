@@ -41,6 +41,16 @@ xcodebuild -exportArchive -archivePath ~/Desktop/WARICA.xcarchive \
 
 以下のメタデータは元の案。実際の保存では「最小限の送金回数」の保証を外し、オフライン対応は記録・精算計算に限定して説明した。PayPayや外部共有には通信や対応アプリが必要で、WARICA自体は送金しないことを明記した。
 
+## 1.1 のメタデータ（2026-12-25）
+
+App Store の検索は名前・サブタイトル・キーワードを合わせて使うため、同じ語を重ねない。他社の商標はキーワードに入れない。
+
+- **サブタイトル**：`旅行・飲み会・グループの会計をかんたん計算`
+- **キーワード**：`わりかん,ワリカン,割勘,建て替え,幹事,旅費,送金,シェア,友達,カップル,同棲,合宿,サークル,BBQ,女子会,お金,支払い,メモ,ランチ,ドライブ`
+- **プロモーション用テキスト**：`忘年会・新年会・旅行の精算に。立て替えを記録するだけで、誰が誰にいくら送るかが分かります。結果はリンクで送れるので、友だちはアプリがなくても見られます。`
+- **サポートURL**：`https://warica.brightbroom.dpdns.org/support`／**マーケティングURL**：`https://warica.brightbroom.dpdns.org`
+- **画像**：`pnpm images:store`（macOS で実行）の出力。iPhone 6.9／6.3インチ、iPad 13インチを各5枚
+
 ## 1. 技術構成とネイティブ統合
 
 - **方式**: Next.js 15 静的エクスポート（`CAPACITOR_BUILD=1 pnpm build` → `out/`）＋ Capacitor 7 (`ios/`)
@@ -74,7 +84,7 @@ pnpm ios:open
 3. **General → Identity**:
    - **Version (`MARKETING_VERSION`)**: `1.0.0`（初回リリース）
    - **Build (`CURRENT_PROJECT_VERSION`)**: `1`（アップロードごとにインクリメント）
-   - **Minimum Deployments**: iOS 14.0 以上（Capacitor 7 要件）
+   - **Minimum Deployments**: iOS 15.0 以上（1.1 で変更）
 4. **Product → Archive** → **Distribute App → App Store Connect** で TestFlight へアップロード。
 
 ## 4. App Store Connect メタデータ案（日本語）
