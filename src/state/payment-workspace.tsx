@@ -77,6 +77,7 @@ function useWorkspace() {
   return {
     draft: value.editing?.draft ?? value.draft,
     editingId: value.editing?.id,
+    hasDraft: !!value.editing || !!value.draft.amount.trim() || !!value.draft.memo.trim(),
     storageError,
     readBlocked: readBlocked.current,
     retryStorage() {
