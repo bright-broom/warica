@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react';
 
 /**
  * WARICA の基本色はこの3色だけ。面・線・薄い強調色はすべてここから混色して作る。
- * main: 墨茶。黄みを含んだ濃い色。文字・線・主要操作 / sub: ごく淡い黄の紙面 / accent: 柚子色。現在位置・選択中・合計などの強調
+ * main: 墨茶。黄みを含んだ濃い色。文字・線・主要操作 / sub: ごく淡い黄の紙面
+ * accent: 柚子色。上の帯・現在位置・選択中・合計などの強調
  */
 export const palette = {
   main: '#2C2410',
@@ -11,10 +12,10 @@ export const palette = {
 } as const;
 
 /**
- * メンバーを見分けるための色。アバターの面だけに使い、名前か頭文字を必ず添える。
- * どの色も上に main の文字を載せて 7:1 以上になる明るさにそろえている。
+ * 人を見分けるための色。アバターの面だけに使い、名前の頭文字を必ず添える。
+ * どの色も、上に main の文字を載せて 9:1 以上になる明るさにそろえている。
  */
-const memberColors = [
+export const personColors = [
   '#FFC4AD',
   '#B5E2C4',
   '#BCD6FF',
@@ -25,13 +26,8 @@ const memberColors = [
   '#F1CB9B',
 ] as const;
 
-/** 登録順に色を割り当てる。9人目からは最初の色に戻る。 */
-export const memberColor = (index: number) =>
-  `var(--member-${(Math.max(0, index) % memberColors.length) + 1})`;
-
 export const themeVariables = {
   '--brand-main': palette.main,
   '--brand-sub': palette.sub,
   '--brand-accent': palette.accent,
-  ...Object.fromEntries(memberColors.map((color, index) => [`--member-${index + 1}`, color])),
 } as CSSProperties;

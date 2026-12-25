@@ -9,7 +9,7 @@ import type {
 } from 'react';
 import { ChevronDown, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { memberColor } from '@/design/theme';
+import { personColors } from '@/design/theme';
 import { Card, CardHeader, CardTitle } from './card';
 import { Badge as BadgePrimitive } from './badge';
 import { Avatar as AvatarPrimitive, AvatarFallback } from './avatar';
@@ -26,7 +26,7 @@ export const cx = cn;
 
 const panelTones = {
   default: '',
-  accent: 'text-main',
+  inverse: 'text-sub',
 };
 export function Panel({
   tone = 'default',
@@ -39,7 +39,7 @@ export function Panel({
       data-ui="panel"
       data-tone={tone}
       className={cn(
-        '@container block min-w-0 rounded-panel p-4 shadow-none sm:p-6',
+        'block min-w-0 rounded-panel p-4 shadow-none sm:p-5',
         panelTones[tone],
         className,
       )}
@@ -47,7 +47,7 @@ export function Panel({
   );
 }
 
-/** 画面の見出し。何をする画面かを最初に伝える。段階は手順のナビ・進み具合が示す。 */
+/** 画面の見出し。今どの段階で、何をする画面かを最初に伝える。 */
 export function PageHeader({
   step,
   title,
@@ -58,15 +58,11 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="space-y-2 px-1 pt-1">
+    <div className="space-y-1 px-1">
       {step && <p className="text-xs font-semibold text-muted-foreground">{step}</p>}
-      <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl">
-        {title}
-      </h1>
+      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
       {children && (
-        <div className="max-w-3xl text-sm leading-6 text-pretty text-muted-foreground">
-          {children}
-        </div>
+        <div className="max-w-prose text-sm leading-6 text-muted-foreground">{children}</div>
       )}
     </div>
   );
@@ -82,9 +78,9 @@ export function SectionHeader({
   children?: ReactNode;
 }) {
   return (
-    <CardHeader data-ui="section-header" className="mb-4 grid gap-1 p-0">
+    <CardHeader data-ui="section-header" className="mb-3 grid gap-0.5 p-0">
       <div className="flex min-h-8 items-center gap-2">
-        <CardTitle className="text-lg font-bold" role="heading" aria-level={2}>
+        <CardTitle className="text-base font-semibold" role="heading" aria-level={2}>
           {title}
         </CardTitle>
         <div className="ml-auto flex items-center gap-2">{children}</div>
@@ -111,22 +107,15 @@ export function Badge({ children, className, ...props }: HTMLAttributes<HTMLSpan
   );
 }
 
-const avatarSizes = { sm: 'size-7', md: 'size-10', lg: 'size-12' };
-/** 名前の頭文字。index（メンバーの登録順）で色を決め、どの画面でも同じ人を同じ色で示す。 */
-export function Avatar({
-  name,
-  index,
-  size = 'md',
-}: {
-  name: string;
-  index: number;
-  size?: keyof typeof avatarSizes;
-}) {
+/** 人のアイコン。index はメンバーの登録順。同じ人がどの画面でも同じ色になる。 */
+export function Avatar({ name, index }: { name: string; index: number }) {
+  const person = Math.max(0, index) % personColors.length;
   return (
-    <AvatarPrimitive aria-hidden="true" className={cn('shrink-0', avatarSizes[size])}>
+    <AvatarPrimitive aria-hidden="true" className="size-9 shrink-0">
       <AvatarFallback
-        style={{ backgroundColor: memberColor(index) }}
-        className={cn('font-bold text-main', size === 'sm' ? 'text-xs' : 'text-base')}
+        data-person={person}
+        style={{ backgroundColor: personColors[person] }}
+        className="text-sm font-bold text-main"
       >
         {Array.from(name)[0] || '?'}
       </AvatarFallback>
@@ -138,7 +127,7 @@ const fieldStyle =
   'min-h-control min-w-0 rounded-control px-4 py-3 text-base text-main shadow-none placeholder:text-muted-foreground focus-visible:ring-main/15 disabled:opacity-40';
 const inputVariants = {
   default: '',
-  amount: 'h-16 pl-10 pr-3 text-3xl font-bold tracking-tight tabular-nums',
+  amount: 'h-16 pl-11 pr-3 text-4xl font-bold tracking-tight tabular-nums',
 };
 export function TextInput({
   className,
@@ -260,25 +249,48 @@ export function EmptyState({
   );
 }
 
-/** 参加している人を重ねて見せる。人数は必ず文字でも書く。 */
-export function AvatarStack({ names, max = 6 }: { names: readonly string[]; max?: number }) {
+/**
+ * 画面の最後に置く「戻る」「次へ」の並び。主要な操作は右に置く。
+ * スマホでは横幅いっぱいのボタンを縦に積む（中心が右半分から外れず、親指で押しやすい）。
+ */
+export function ActionRow({ children }: { children: ReactNode }) {
   return (
-    <div aria-hidden="true" className="flex -space-x-2">
-      {names.slice(0, max).map((name, index) => (
-        <Avatar key={`${index}-${name}`} name={name} index={index} size="sm" />
-      ))}
+    <div className="flex flex-col items-stretch gap-2 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
+      {children}
     </div>
   );
 }
 
+const stickyEdges = {
+  /** 本文の直下。画面の端まで広げる */
+  page: '-mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0',
+  /** パネルの中。パネルの端まで広げる */
+  panel: '-mx-4 px-4 sm:-mx-5 sm:px-5',
+};
 /**
- * 画面の最後に置く「戻る」「次へ」の並び。主要な操作は右に置く。
- * スマホでは縦に積み、どの操作も親指の届く右側に寄せる。
+ * 主要な操作を画面の下に出し続ける帯。左に今の状態、右に操作を1つ置く。
+ * 置いた場所まで来たら、ふつうの行として止まる。PC では帯にしない。
  */
-export function ActionRow({ children }: { children: ReactNode }) {
+export function StickyAction({
+  status,
+  edge,
+  children,
+}: {
+  status: ReactNode;
+  edge: keyof typeof stickyEdges;
+  children: ReactNode;
+}) {
   return (
-    <div className="ml-auto flex w-fit flex-col items-stretch gap-2 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
-      {children}
+    <div
+      data-ui="sticky-action"
+      className={cn(
+        // 本文の下の余白の分だけ下げて、帯の下に中身が見えないようにする
+        'sticky -bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-10 flex min-w-0 items-center justify-between gap-3 border-t border-border bg-paper pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:static lg:pb-3',
+        stickyEdges[edge],
+      )}
+    >
+      <div className="min-w-0 text-sm">{status}</div>
+      <div className="flex shrink-0 justify-end">{children}</div>
     </div>
   );
 }

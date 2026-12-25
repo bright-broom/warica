@@ -15,7 +15,7 @@ export function PayPayTransfer({
   children,
 }: {
   settlement: Settlement;
-  /** 同じ行の右端に並べる、この送金への操作 */
+  /** 同じ行の右端に並べる操作（この送金のコピー） */
   children?: ReactNode;
 }) {
   const store = useWarikanStore();
@@ -72,7 +72,7 @@ export function PayPayTransfer({
           ref={trigger}
           variant="ghost"
           size={link ? 'icon' : 'default'}
-          className="gap-2 rounded-control"
+          className="h-11 gap-2 rounded-control px-2 text-xs text-muted-foreground sm:px-4 sm:text-sm"
           aria-label={`${label}請求リンクを${link ? '編集' : '登録'}`}
           aria-expanded={open}
           aria-controls={`${inputId}-editor`}
@@ -84,8 +84,8 @@ export function PayPayTransfer({
             <Pencil className="size-5" aria-hidden="true" />
           ) : (
             <>
-              <Link2 className="size-4" aria-hidden="true" />
-              PayPayリンク
+              <Link2 className="hidden size-4 sm:block" aria-hidden="true" />
+              PayPay請求リンク
             </>
           )}
         </Button>

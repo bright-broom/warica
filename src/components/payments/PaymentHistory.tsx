@@ -20,6 +20,8 @@ import { createPaymentSearchIndex, searchPayments } from '@/lib/domain/payment-h
 import { scrollToContent } from '@/lib/scroll';
 
 const PAGE_SIZE = 20;
+/** これより多いときだけ、検索と件数の範囲を出す */
+const SEARCH_FROM = 6;
 
 export function PaymentHistory({
   onEdit,
@@ -38,11 +40,7 @@ export function PaymentHistory({
   const sectionRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const names = useMemo(
-    () => new Map(members.map((member) => [member.id, member.name])),
-    [members],
-  );
-  const order = useMemo(
-    () => new Map(members.map((member, position) => [member.id, position])),
+    () => new Map(members.map((member, index) => [member.id, { name: member.name, index }])),
     [members],
   );
   const index = useMemo(() => createPaymentSearchIndex(payments, members), [payments, members]);
@@ -67,72 +65,77 @@ export function PaymentHistory({
       className="scroll-mt-4 outline-none"
     >
       <Panel>
-        <SectionHeader title="支払いの記録" description="新しい順に20件ずつ表示します。">
+        <SectionHeader title="支払いの記録">
           <Badge>{payments.length}件</Badge>
         </SectionHeader>
-        <div className="mb-3 flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <TextInput
-              ref={searchRef}
-              type="search"
-              aria-label="支払いの履歴を内容・名前で検索"
-              placeholder="内容・名前で検索"
-              className="pr-10 [&::-webkit-search-cancel-button]:appearance-none"
-              value={query}
-              maxLength={100}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(0);
-              }}
-            />
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
-          </div>
-          {query && (
-            <IconAction
-              label="履歴の検索をクリア"
-              icon={X}
-              onClick={() => {
-                setQuery('');
-                setPage(0);
-                searchRef.current?.focus();
-              }}
-            />
-          )}
-        </div>
-        <p
-          role="status"
-          aria-atomic="true"
-          className="mb-4 text-right text-xs text-muted-foreground tabular-nums"
-        >
-          <span className="sr-only">表示中：</span>
-          {matching.length
-            ? `${start + 1}–${start + visible.length} / ${matching.length}件`
-            : '0件'}
-        </p>
+        {(payments.length >= SEARCH_FROM || query) && (
+          <>
+            <div className="mb-3 flex items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <TextInput
+                  ref={searchRef}
+                  type="search"
+                  aria-label="支払いの履歴を内容・名前で検索"
+                  placeholder="内容・名前で検索"
+                  className="pr-10 [&::-webkit-search-cancel-button]:appearance-none"
+                  value={query}
+                  maxLength={100}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setPage(0);
+                  }}
+                />
+                <Search
+                  size={18}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                />
+              </div>
+              {query && (
+                <IconAction
+                  label="履歴の検索をクリア"
+                  icon={X}
+                  onClick={() => {
+                    setQuery('');
+                    setPage(0);
+                    searchRef.current?.focus();
+                  }}
+                />
+              )}
+            </div>
+            <p
+              role="status"
+              aria-atomic="true"
+              className="mb-4 text-right text-xs text-muted-foreground tabular-nums"
+            >
+              <span className="sr-only">表示中：</span>
+              {matching.length
+                ? `${start + 1}–${start + visible.length} / ${matching.length}件`
+                : '0件'}
+            </p>
+          </>
+        )}
         {visible.length ? (
           <ul data-testid="payment-list" className="divide-y divide-border">
             {visible.map((payment) => {
               const payer = names.get(payment.payerId);
+              const everyone = payment.participantIds.length === members.length;
               return (
                 <li
                   key={payment.id}
-                  className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-4 first:pt-0 last:pb-0 @lg:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+                  className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 py-3 first:pt-0 last:pb-0"
                 >
-                  <Avatar name={payer ?? '?'} index={order.get(payment.payerId) ?? 0} />
-                  <div className="min-w-0 space-y-1 text-xs leading-5 text-muted-foreground wrap-anywhere">
-                    <h3 className="text-base font-bold text-main">{payment.memo || '立て替え'}</h3>
+                  <Avatar name={payer?.name ?? '?'} index={payer?.index ?? 0} />
+                  <div className="min-w-0 space-y-0.5 text-xs leading-5 text-muted-foreground wrap-anywhere">
+                    <h3 className="text-[0.9375rem] leading-6 font-semibold text-main">
+                      {payment.memo || '立て替え'}
+                    </h3>
                     <p>
-                      支払った人：<span className="font-medium text-main">{payer}</span>
-                    </p>
-                    <p>
-                      対象：{payment.participantIds.map((id) => names.get(id)).join('、')}
-                      <span className="ml-1 tabular-nums">
-                        （{payment.participantIds.length}人）
-                      </span>
+                      {payer?.name}が支払い
+                      <br />
+                      {everyone
+                        ? `全員（${payment.participantIds.length}人）で割り勘`
+                        : `${payment.participantIds.map((id) => names.get(id)?.name).join('・')}で割り勘`}
                     </p>
                     {payment.needsReview && (
                       <p className="inline-flex items-center gap-1.5 font-medium text-main">
@@ -141,12 +144,12 @@ export function PaymentHistory({
                       </p>
                     )}
                   </div>
-                  <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 @lg:col-start-3 @lg:flex-col @lg:items-end">
-                    <strong className="text-xl font-extrabold tracking-tight tabular-nums">
+                  <div className="flex flex-col items-end">
+                    <strong className="text-xl font-bold tabular-nums">
                       {yen(payment.amount)}
                     </strong>
                     {onEdit && (
-                      <div className="ml-auto flex">
+                      <div className="-mr-3 flex">
                         <IconAction
                           label={`${payment.memo || '立て替え'}を編集`}
                           icon={Pencil}

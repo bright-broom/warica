@@ -7,7 +7,7 @@ import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import {
   ActionRow,
-  AvatarStack,
+  Avatar,
   Badge,
   EmptyState,
   Notice,
@@ -29,6 +29,26 @@ const summary = (state: WarikanState) =>
   `${state.members.length}人・支払い${state.payments.length}件・${yen(
     state.payments.reduce((sum, payment) => sum + payment.amount, 0),
   )}`;
+
+/** メンバーのアイコンの並び。名前は読み上げ用の文でも伝える */
+function People({ state }: { state: WarikanState }) {
+  const shown = state.members.slice(0, 6);
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-1">
+      <span className="sr-only">
+        メンバー：{state.members.map((member) => member.name).join('、')}
+      </span>
+      {shown.map((member, index) => (
+        <Avatar key={member.id} name={member.name} index={index} />
+      ))}
+      {state.members.length > shown.length && (
+        <span aria-hidden="true" className="ml-1 text-sm tabular-nums">
+          ほか{state.members.length - shown.length}人
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function EventsPage() {
   const store = useWarikanStore();
@@ -93,15 +113,11 @@ export default function EventsPage() {
         旅行や飲み会ごとに分けて記録します。別のイベントに切り替えても、いまの内容は一覧に残ります。
       </PageHeader>
       {error && <Notice alert>{error}</Notice>}
-      <Panel tone="accent">
-        <h2 className="text-sm font-semibold">いま開いているイベント</h2>
-        <div className="mt-1 flex items-start justify-between gap-4">
-          <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">
-            {nameOf(state)}
-          </p>
-          <AvatarStack names={state.members.map((member) => member.name)} />
-        </div>
-        <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
+      <Panel>
+        <SectionHeader title="いま開いているイベント" />
+        <p className="font-semibold wrap-anywhere">{nameOf(state)}</p>
+        <p className="mt-1 mb-3 text-sm text-muted-foreground tabular-nums">{summary(state)}</p>
+        <People state={state} />
       </Panel>
       <Panel>
         <SectionHeader
@@ -142,6 +158,7 @@ export default function EventsPage() {
                       <br />
                       {new Date(event.savedAt).toLocaleDateString('ja-JP')}に保存
                     </p>
+                    {event.state && <People state={event.state} />}
                   </div>
                   {event.state && (
                     <IconAction

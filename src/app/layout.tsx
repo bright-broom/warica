@@ -8,14 +8,13 @@ import { palette, themeVariables } from '@/design/theme';
 import { site } from '@/config/site';
 import './globals.css';
 
-// 金額を読みやすくする欧文書体。英数字と ¥ だけに使い、日本語は端末の書体のまま表示する
-const numerals = localFont({
-  src: '../design/fonts/red-hat-display-latin.woff2',
-  weight: '300 900',
-  variable: '--font-numerals',
+// 金額を見分けやすくするための数字だけの書体（Gabarito を数字と¥に絞ったもの。約4KB）
+const figures = localFont({
+  src: './fonts/figures.woff2',
+  variable: '--font-figures',
+  weight: '400 900',
   display: 'swap',
   adjustFontFallback: false,
-  declarations: [{ prop: 'unicode-range', value: 'U+0020-007E, U+00A5' }],
 });
 
 const title = '割り勘計算アプリ WARICA｜立て替えの精算を無料でかんたんに';
@@ -46,12 +45,12 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: palette.sub,
+  themeColor: palette.accent,
   colorScheme: 'light',
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={numerals.variable} style={themeVariables}>
+    <html lang="ja" className={figures.variable} style={themeVariables}>
       <body>
         <ApplicationUI>
           <WarikanProvider>
