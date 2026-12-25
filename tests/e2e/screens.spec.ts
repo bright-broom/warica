@@ -13,6 +13,30 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test('the next amount field is not hidden when the keyboard shrinks a small phone', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Phones resize when the keyboard opens.');
+  const width = page.viewportSize()!.width;
+  await page.setViewportSize({ width, height: 667 });
+  await page.goto('/payments');
+  const amount = page.getByLabel('金額', { exact: true });
+  await amount.fill('9600');
+  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await expect(amount).toBeFocused();
+  // 金額欄が画面の下寄りにある位置から、iPhone SE で数字キーボードと補助バーが出たときの高さへ
+  await page.getByRole('main').evaluate((main) => main.scrollTo({ top: 0 }));
+  await page.setViewportSize({ width, height: 407 });
+  await expect
+    .poll(async () => {
+      const field = (await amount.boundingBox())!;
+      const main = (await page.getByRole('main').boundingBox())!;
+      return field.y >= main.y && field.y + field.height <= 407;
+    })
+    .toBe(true);
+});
+
 test('a transfer reads from the sender on the left to the receiver on the right', async ({
   page,
 }) => {

@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'out',
   ios: {
     contentInset: 'never',
-    backgroundColor: '#FFFDF6',
+    backgroundColor: '#FFF7DE',
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     limitsNavigationsToAppBoundDomains: false,
@@ -15,7 +15,7 @@ const config: CapacitorConfig = {
     StatusBar: {
       overlaysWebView: true,
       style: 'LIGHT',
-      backgroundColor: '#FFFDF6',
+      backgroundColor: '#FFF7DE',
     },
     Keyboard: {
       resizeOnFullScreen: true,
