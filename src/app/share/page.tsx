@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, FileWarning } from 'lucide-react';
 import { ActionLink } from '@/components/actions';
-import { TransferFlow } from '@/components/TransferFlow';
+import { TransferFlow } from '@/components/result/TransferFlow';
 import { AppStoreLink } from '@/components/site/AppStoreLink';
 import { ActionRow, EmptyState, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { routes } from '@/config/navigation';
@@ -36,17 +36,18 @@ export default function SharePage() {
       </EmptyState>
     );
   const { eventName, total, memberCount, paymentCount, transfers } = result.data;
-  // リンクにはメンバーの順番が入らないので、受け取る人から順に見分けを付ける
-  const people = [...new Set(transfers.flatMap(({ from, to }) => [to, from]))];
+  const people = [...new Set(transfers.flatMap(({ from, to }) => [from, to]))];
   return (
     <>
       <PageHeader step="共有された精算結果" title={eventName || '割り勘'}>
         送った人が WARICA で計算した結果です。送金は PayPay や振込などで各自が行います。
       </PageHeader>
-      <Panel tone="inverse" aria-label="精算の概要">
-        <p className="text-xs text-sub/80">立て替え合計</p>
-        <p className="text-4xl font-semibold tracking-tight tabular-nums">{yen(total)}</p>
-        <p className="mt-2 text-sm text-sub/80 tabular-nums">
+      <Panel tone="accent" aria-label="精算の概要">
+        <p className="text-sm font-semibold">立て替え合計</p>
+        <p className="text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
+          {yen(total)}
+        </p>
+        <p className="mt-3 text-sm font-semibold tabular-nums">
           {memberCount}人・支払い{paymentCount}件
         </p>
       </Panel>
@@ -55,7 +56,7 @@ export default function SharePage() {
         {transfers.length ? (
           <ol data-testid="shared-transfers" className="divide-y divide-border">
             {transfers.map(({ from, to, amount }) => (
-              <li key={`${from}-${to}`} className="py-4 first:pt-0 last:pb-0">
+              <li key={`${from}-${to}`} className="py-5 first:pt-1 last:pb-0">
                 <TransferFlow
                   from={{ name: from, index: people.indexOf(from) }}
                   to={{ name: to, index: people.indexOf(to) }}

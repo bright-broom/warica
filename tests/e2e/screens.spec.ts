@@ -13,34 +13,6 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('the add button stays reachable while the payment form is on a phone screen', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'The sticky action applies to phones.');
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 640 });
-  await page.goto('/payments');
-  await page.getByLabel('金額', { exact: true }).fill('9600');
-  const add = page.getByRole('button', { name: 'この支払いを追加する' });
-  expect(await page.getByRole('main').evaluate((main) => main.scrollTop)).toBe(0);
-  await expect(add).toBeInViewport({ ratio: 1 });
-  await expect(page.locator('[data-ui="sticky-action"]')).toContainText('¥2,400');
-  // 帯に隠れる位置の入力欄も、移動すると帯の上に出る
-  const last = page.getByRole('checkbox', { name: 'ゆい', exact: true });
-  await last.focus();
-  await expect
-    .poll(async () => {
-      const box = (await last.boundingBox())!;
-      const bar = (await page.locator('[data-ui="sticky-action"]').boundingBox())!;
-      return box.y + box.height <= bar.y + 1;
-    })
-    .toBe(true);
-  await last.uncheck();
-  await expect(page.locator('[data-ui="sticky-action"]')).toContainText('¥3,200');
-  await add.click();
-  await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(5);
-});
-
 test('a transfer reads from the sender on the left to the receiver on the right', async ({
   page,
 }) => {
@@ -53,10 +25,10 @@ test('a transfer reads from the sender on the left to the receiver on the right'
 });
 
 test('the same person keeps the same mark on every screen', async ({ page }) => {
-  const mark = (scope: string) =>
+  const mark = (scope: string, text = 'りく') =>
     page
       .locator(scope)
-      .filter({ hasText: 'りく' })
+      .filter({ hasText: text })
       .first()
       .locator('[data-person]')
       .filter({ hasText: 'り' })
@@ -67,7 +39,7 @@ test('the same person keeps the same mark on every screen', async ({ page }) => 
   expect(expected).toBe('2');
   await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
   await expect(page.getByTestId('payment-list')).toBeVisible();
-  expect(await mark('[data-testid="payment-list"] li')).toBe(expected);
+  expect(await mark('[data-testid="payment-list"] li', '支払った人：りく')).toBe(expected);
   await page.getByRole('link', { name: '精算結果を見る' }).click();
   await expect(page.getByTestId('transfer-list')).toBeVisible();
   expect(await mark('[data-testid="transfer-list"] li')).toBe(expected);

@@ -15,6 +15,8 @@ test('all pages and confirmation expose accessible names and readable text', asy
     // タッチ操作ではツールチップは開かないので、ポインターを外してから検査する。
     await page.mouse.move(0, 0);
     await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
+    // 通知は3秒で薄れて消える。途中の半透明の文字を測らないよう、消えてから検査する。
+    await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
     // Inspect the settled UI, rather than sampling toast/dialog fade transitions.
     await page.evaluate(
       () =>

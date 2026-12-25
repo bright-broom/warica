@@ -24,6 +24,7 @@ const shots: Shot[] = [
     open: async (page) => {
       await page.goto(`${base}/result`);
       await page.getByTestId('transfer-list').waitFor();
+      await page.locator('#main').evaluate((main) => main.scrollTo({ top: 240 }));
     },
   },
   {
@@ -161,7 +162,7 @@ if (!process.argv.includes('--og-only')) {
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
           <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;letter-spacing:-.01em">${shot.caption}</h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
-            <div style="background:color-mix(in srgb, ${palette.main} 4%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
+            <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
               <img src="${image}" style="display:block;width:100%">
             </div>
