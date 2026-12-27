@@ -49,7 +49,7 @@ export function ChoiceChips({
               <ToggleGroupItem
                 value={label}
                 aria-label={label}
-                className="h-12 w-[2.875rem] min-w-[2.875rem] flex-col gap-0.5 rounded-control p-0 text-[0.625rem] leading-none font-semibold sm:h-11 sm:w-auto sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm"
+                className="h-12 w-auto min-w-[2.875rem] flex-col gap-0.5 rounded-control px-0.5 py-0 text-[0.625rem] leading-none font-semibold sm:h-11 sm:w-auto sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm"
               >
                 <Icon className="size-4" aria-hidden="true" />
                 <span className="tracking-tighter sm:hidden">{short}</span>
