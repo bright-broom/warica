@@ -35,7 +35,7 @@ async function seed(page: Page, state: WarikanState, draft?: string) {
 async function storedState(page: Page) {
   const raw = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
   const parsed = parseState(raw!);
-  if (!parsed.ok) throw new Error(parsed.error.key);
+  if (!parsed.ok) throw new Error(parsed.error);
   return parsed.data;
 }
 
@@ -50,7 +50,7 @@ test('WAR-001: amounts in exponent, hex or signed notation are rejected and kept
     await amount.fill(value);
     await expect(amount).toHaveValue(value);
     await expect(amount).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.getByText('¥1〜¥1,000,000で入力してください')).toBeVisible();
+    await expect(page.getByText('1〜1,000,000円の整数で入力してください')).toBeVisible();
     await expect(add).toBeDisabled();
   }
   await amount.fill('１２，８００');

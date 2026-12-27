@@ -1,5 +1,4 @@
 'use client';
-import { useI18n } from '@/i18n/context';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
@@ -16,7 +15,7 @@ import { Avatar, Badge, EmptyState, Panel, SectionHeader, TextInput } from '@/co
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import { IconAction } from '@/components/actions';
 import type { Payment } from '@/lib/domain/types';
-import { calculateShares } from '@/lib/domain/calculations';
+import { yen } from '@/lib/domain/calculations';
 import { createPaymentSearchIndex, searchPayments } from '@/lib/domain/payment-history';
 import { scrollToContent } from '@/lib/scroll';
 
@@ -29,14 +28,10 @@ export function PaymentHistory({
   onEdit?: (payment: Payment) => void;
   onRemove?: (id: string) => void;
 }) {
-  const { messages, t, money, list } = useI18n();
-  const m = messages.history;
-  const titleOf = (payment: Payment) => payment.memo || messages.common.defaultPayment;
   const confirm = useConfirmation();
   const {
     state: { payments, members },
     removePayment,
-    currency,
   } = useWarikanStore();
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
@@ -59,13 +54,6 @@ export function PaymentHistory({
   useEffect(() => {
     setPage((current) => Math.min(current, lastPage));
   }, [lastPage]);
-  /** 均等でない支払いは、1人ずつの負担額も書く */
-  const participantLabels = (payment: Payment) => {
-    const shares = payment.split ? calculateShares(payment) : null;
-    return payment.participantIds.map((id, i) =>
-      shares ? `${names.get(id)} ${money(shares[i], currency)}` : (names.get(id) ?? ''),
-    );
-  };
   function changePage(next: number) {
     setPage(next);
     sectionRef.current?.focus({ preventScroll: true });
@@ -74,22 +62,22 @@ export function PaymentHistory({
   return (
     <section
       ref={sectionRef}
-      aria-label={m.title}
+      aria-label="支払いの記録"
       tabIndex={-1}
       className="scroll-mt-4 outline-none"
     >
       <Panel>
-        <SectionHeader title={m.title} description={m.description}>
-          <Badge>{t(messages.common.items, { count: payments.length })}</Badge>
+        <SectionHeader title="支払いの記録" description="新しい順に20件ずつ表示します。">
+          <Badge>{payments.length}件</Badge>
         </SectionHeader>
         <div className="mb-3 flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <TextInput
               ref={searchRef}
               type="search"
-              aria-label={m.search}
-              placeholder={m.searchPlaceholder}
-              className="pe-10 [&::-webkit-search-cancel-button]:appearance-none"
+              aria-label="支払いの履歴を内容・名前で検索"
+              placeholder="内容・名前で検索"
+              className="pr-10 [&::-webkit-search-cancel-button]:appearance-none"
               value={query}
               maxLength={100}
               onChange={(event) => {
@@ -100,12 +88,12 @@ export function PaymentHistory({
             <Search
               size={18}
               aria-hidden="true"
-              className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
           </div>
           {query && (
             <IconAction
-              label={m.clearSearch}
+              label="履歴の検索をクリア"
               icon={X}
               onClick={() => {
                 setQuery('');
@@ -118,16 +106,12 @@ export function PaymentHistory({
         <p
           role="status"
           aria-atomic="true"
-          className="mb-4 text-end text-xs text-muted-foreground tabular-nums"
+          className="mb-4 text-right text-xs text-muted-foreground tabular-nums"
         >
-          <span className="sr-only">{m.showing}</span>
+          <span className="sr-only">表示中：</span>
           {matching.length
-            ? t(m.range, {
-                start: start + 1,
-                end: start + visible.length,
-                total: matching.length,
-              })
-            : t(messages.common.items, { count: 0 })}
+            ? `${start + 1}–${start + visible.length} / ${matching.length}件`
+            : '0件'}
         </p>
         {visible.length ? (
           <ul data-testid="payment-list" className="divide-y divide-border">
@@ -140,48 +124,43 @@ export function PaymentHistory({
                 >
                   <Avatar name={payer ?? '?'} index={order.get(payment.payerId) ?? 0} />
                   <div className="min-w-0 space-y-1 text-xs leading-5 text-muted-foreground wrap-anywhere">
-                    <h3 className="text-base font-bold text-main">{titleOf(payment)}</h3>
+                    <h3 className="text-base font-bold text-main">{payment.memo || '立て替え'}</h3>
                     <p>
-                      {m.payer}
-                      <span className="font-medium text-main">{payer}</span>
+                      支払った人：<span className="font-medium text-main">{payer}</span>
                     </p>
                     <p>
-                      {m.participants}
-                      {list(participantLabels(payment))}
-                      <span className="ms-1 tabular-nums">
-                        ({t(messages.common.people, { count: payment.participantIds.length })})
+                      対象：{payment.participantIds.map((id) => names.get(id)).join('、')}
+                      <span className="ml-1 tabular-nums">
+                        （{payment.participantIds.length}人）
                       </span>
                     </p>
                     {payment.needsReview && (
                       <p className="inline-flex items-center gap-1.5 font-medium text-main">
                         <TriangleAlert size={14} aria-hidden="true" />
-                        {m.needsReview}
+                        旧データ・対象者を要確認
                       </p>
                     )}
                   </div>
                   <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 @lg:col-start-3 @lg:flex-col @lg:items-end">
                     <strong className="text-xl font-extrabold tracking-tight tabular-nums">
-                      {money(payment.amount, currency)}
+                      {yen(payment.amount)}
                     </strong>
                     {onEdit && (
-                      <div className="ms-auto flex">
+                      <div className="ml-auto flex">
                         <IconAction
-                          label={t(m.edit, { name: titleOf(payment) })}
+                          label={`${payment.memo || '立て替え'}を編集`}
                           icon={Pencil}
                           onClick={() => onEdit(payment)}
                         />
                         <IconAction
-                          label={t(m.remove, { name: titleOf(payment) })}
+                          label={`${payment.memo || '立て替え'}を削除`}
                           icon={Trash2}
                           onClick={async () => {
                             if (
                               await confirm({
-                                title: m.removeTitle,
-                                description: t(m.removeDescription, {
-                                  name: titleOf(payment),
-                                  amount: money(payment.amount, currency),
-                                }),
-                                action: messages.common.delete,
+                                title: '支払いを削除',
+                                description: `「${payment.memo || '立て替え'}」${yen(payment.amount)}を削除しますか？`,
+                                action: '削除する',
                                 icon: Trash2,
                               })
                             ) {
@@ -200,33 +179,31 @@ export function PaymentHistory({
         ) : (
           <EmptyState
             icon={query ? Search : ReceiptText}
-            title={query ? m.notFound : m.empty}
+            title={query ? '見つかりませんでした' : '支払いはありません'}
             headingLevel={3}
           >
-            {query && m.notFoundReason}
+            {query && '別の言葉で検索するか、検索をクリアしてください。'}
           </EmptyState>
         )}
         {lastPage > 0 && (
           <nav
-            aria-label={m.pages}
+            aria-label="支払い履歴のページ"
             className="mt-5 flex items-center justify-end gap-2 border-t border-border pt-3"
           >
             <span
-              className="me-1 text-xs text-muted-foreground tabular-nums"
-              aria-label={t(m.page, { total: lastPage + 1, page: currentPage + 1 })}
+              className="mr-1 text-xs text-muted-foreground tabular-nums"
+              aria-label={`${lastPage + 1}ページ中${currentPage + 1}ページ`}
             >
               {currentPage + 1} / {lastPage + 1}
             </span>
             <IconAction
-              label={m.newer}
-              className="rtl:-scale-x-100"
+              label="新しい支払いのページ"
               icon={ChevronLeft}
               disabled={currentPage === 0}
               onClick={() => changePage(currentPage - 1)}
             />
             <IconAction
-              label={m.older}
-              className="rtl:-scale-x-100"
+              label="古い支払いのページ"
               icon={ChevronRight}
               disabled={currentPage === lastPage}
               onClick={() => changePage(currentPage + 1)}

@@ -11,7 +11,6 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL,
-    locale: 'ja-JP',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

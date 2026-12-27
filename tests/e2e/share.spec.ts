@@ -5,7 +5,6 @@ import { encodeSharedResult } from '../../src/lib/domain/share-link';
 const key = 'warican-app-data-v2';
 const hash = encodeSharedResult({
   eventName: '京都旅行',
-  currency: 'JPY',
   total: 12000,
   memberCount: 3,
   paymentCount: 2,
@@ -58,15 +57,7 @@ test('articles and support are in the static HTML, with a link to the App Store'
   page,
   request,
 }) => {
-  for (const path of [
-    '/guide/ryokou',
-    '/guide/nomikai',
-    '/guide/keisha',
-    '/guide/hasuu',
-    '/about',
-    '/support',
-    '/privacy',
-  ]) {
+  for (const path of ['/guide/ryokou', '/guide/nomikai', '/guide/hasuu', '/support', '/privacy']) {
     const html = await (await request.get(path)).text();
     expect(html).toContain('apple-itunes-app');
     expect(html).toContain('id6842946495');

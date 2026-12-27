@@ -78,18 +78,14 @@ export async function shareNativeText(options: { title: string; text: string }):
 
 const REVIEW_KEY = 'warica-review-requested';
 
-/** 同じ人に続けて頼まない間隔。年間の回数の上限は iOS が守る */
-const REVIEW_INTERVAL = 30 * 24 * 60 * 60 * 1000;
-
 /**
- * 結果を共有した後と、すべての送金が済んだ後に、iOS 標準の評価の案内を頼む。
- * 表示するかどうかは iOS が決める。
+ * 共有を終えた後に、iOS 標準の評価の案内を一度だけ頼む。表示するかどうかは iOS が決める。
  */
-export async function requestReview(): Promise<void> {
+export async function requestReviewOnce(): Promise<void> {
   if (!isNativeApp()) return;
   try {
     const { value } = await Preferences.get({ key: REVIEW_KEY });
-    if (value && Date.now() - Date.parse(value) < REVIEW_INTERVAL) return;
+    if (value) return;
     await Preferences.set({ key: REVIEW_KEY, value: new Date().toISOString() });
     await InAppReview.requestReview();
   } catch {
@@ -101,11 +97,7 @@ export async function requestReview(): Promise<void> {
  * Export a JSON backup file.
  * Uses native Filesystem + Share Sheet on iOS, and standard anchor download on Web.
  */
-export async function exportJsonBackup(
-  filename: string,
-  content: string,
-  labels: { title: string; share: string },
-): Promise<boolean> {
+export async function exportJsonBackup(filename: string, content: string): Promise<boolean> {
   if (isNativeApp()) {
     try {
       const saved = await Filesystem.writeFile({
@@ -115,9 +107,9 @@ export async function exportJsonBackup(
         encoding: Encoding.UTF8,
       });
       await Share.share({
-        title: labels.title,
+        title: 'WARICA バックアップ',
         url: saved.uri,
-        dialogTitle: labels.share,
+        dialogTitle: 'バックアップを保存・共有',
       });
       return true;
     } catch {

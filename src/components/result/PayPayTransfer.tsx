@@ -1,10 +1,10 @@
 'use client';
-import { useI18n } from '@/i18n/context';
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Check, ExternalLink, Link2, Pencil, Trash2 } from 'lucide-react';
 import { useWarikanStore } from '@/state/warikan-store';
 import { PAYPAY_GUIDE_URL, settlementKey } from '@/lib/domain/paypay';
 import type { Settlement } from '@/lib/domain/types';
+import { yen } from '@/lib/domain/calculations';
 import { ActionButton } from '@/components/actions';
 import { Field, Help, Notice, TextInput } from '@/components/ui';
 import { Button } from '@/components/ui/button';
@@ -18,18 +18,16 @@ export function PayPayTransfer({
   /** 同じ行の右端に並べる、この送金への操作 */
   children?: ReactNode;
 }) {
-  const { messages, t, money, explain } = useI18n();
-  const m = messages.paypay;
-  const names = { from: settlement.from, to: settlement.to };
   const store = useWarikanStore();
   const link = store.state.paypayLinks?.find(
     (item) => settlementKey(item) === settlementKey(settlement),
   );
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState('');
   const inputId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
+  const label = `${settlement.from}から${settlement.to}へのPayPay`;
   const needsReview = store.state.payments.some((payment) => payment.needsReview);
 
   function close() {
@@ -46,7 +44,7 @@ export function PayPayTransfer({
     event.preventDefault();
     const result = store.savePayPayLink(settlement, input);
     if (result.ok) close();
-    else setError(explain(result.error));
+    else setError(result.error);
   }
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="col-span-full min-w-0">
@@ -58,15 +56,15 @@ export function PayPayTransfer({
               target="_blank"
               rel="noopener noreferrer"
               referrerPolicy="no-referrer"
-              aria-label={t(m.openLabel, names)}
+              aria-label={`${label}を開く`}
               onClick={(event) => {
                 if (!store.preparePayPayHandoff(settlement, link.url)) {
                   event.preventDefault();
-                  setError(m.openFailed);
+                  setError('保存と精算内容を確認してから、もう一度開いてください。');
                 }
               }}
             >
-              {m.open} <ExternalLink className="size-4" aria-hidden="true" />
+              PayPayを開く <ExternalLink className="size-4" aria-hidden="true" />
             </a>
           </Button>
         )}
@@ -75,25 +73,27 @@ export function PayPayTransfer({
           variant="ghost"
           size={link ? 'icon' : 'default'}
           className="gap-2 rounded-control"
-          aria-label={t(link ? m.edit : m.register, names)}
+          aria-label={`${label}請求リンクを${link ? '編集' : '登録'}`}
           aria-expanded={open}
           aria-controls={`${inputId}-editor`}
           onClick={open ? close : edit}
           disabled={needsReview}
-          title={needsReview ? m.blocked : undefined}
+          title={needsReview ? '先に旧データの対象者を確認してください' : undefined}
         >
           {link ? (
             <Pencil className="size-5" aria-hidden="true" />
           ) : (
             <>
               <Link2 className="size-4" aria-hidden="true" />
-              {m.link}
+              PayPayリンク
             </>
           )}
         </Button>
         {children}
       </div>
-      {link && !open && <p className="mt-2 text-end text-xs text-muted-foreground">{m.check}</p>}
+      {link && !open && (
+        <p className="mt-2 text-right text-xs text-muted-foreground">宛先・金額はPayPayで確認</p>
+      )}
       {error && !open && (
         <div className="mt-2">
           <Notice alert>{error}</Notice>
@@ -111,9 +111,9 @@ export function PayPayTransfer({
           }}
         >
           <p className="text-sm leading-6 wrap-anywhere">
-            {t(m.madeBy, { name: settlement.to, amount: money(settlement.amount, 'JPY') })}
+            {settlement.to}が{yen(settlement.amount)}で作成した請求リンク
           </p>
-          <Field id={inputId} label={m.field}>
+          <Field id={inputId} label="PayPay請求リンク">
             <TextInput
               id={inputId}
               value={input}
@@ -135,43 +135,43 @@ export function PayPayTransfer({
               {error}
             </p>
           )}
-          <div className="ms-auto flex w-fit flex-col items-stretch gap-2 sm:flex-row-reverse sm:items-center">
+          <div className="ml-auto flex w-fit flex-col items-stretch gap-2 sm:flex-row-reverse sm:items-center">
             <ActionButton
               type="submit"
               icon={Check}
               variant="primary"
-              aria-label={m.save}
+              aria-label="請求リンクを登録する"
               disabled={!input.trim()}
             >
-              {m.saveShort}
+              登録する
             </ActionButton>
-            <ActionButton variant="ghost" aria-label={m.cancel} onClick={close}>
-              {messages.common.cancel}
+            <ActionButton variant="ghost" aria-label="リンク編集をキャンセル" onClick={close}>
+              キャンセル
             </ActionButton>
             {link && (
               <ActionButton
                 icon={Trash2}
                 variant="ghost"
-                aria-label={t(m.remove, names)}
+                aria-label={`${label}請求リンクを削除`}
                 onClick={() => {
                   const result = store.removePayPayLink(settlement);
                   if (result.ok) close();
-                  else setError(explain(result.error));
+                  else setError(result.error);
                 }}
               >
-                {m.removeShort}
+                リンクを削除
               </ActionButton>
             )}
           </div>
-          <Help label={m.howTo}>
-            {m.howToBody}
+          <Help label="請求リンクの作り方">
+            受け取る人がPayPayで本人確認を済ませ、LINEのトークで「＋」→「送る・受け取る」→「請求リンクを作成」。精算額で作成し、共有されたリンクを貼り付けてください。
             <a
               href={PAYPAY_GUIDE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="ms-1 underline underline-offset-4"
+              className="ml-1 underline underline-offset-4"
             >
-              {m.guide}
+              公式ガイド
             </a>
           </Help>
         </form>

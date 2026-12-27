@@ -1,4 +1,3 @@
-import { failure } from '@/i18n/error';
 import { emptyState, initialState, type Result, type WarikanState } from '../domain/types';
 import { parseState, serializeState, type StoragePort } from './storage';
 
@@ -21,11 +20,13 @@ export interface ArchivedEvent {
   readonly state: WarikanState | null;
 }
 
+const UNREADABLE = '保存したイベントの一覧を読み込めません。元のデータは変更していません。';
+
 export function parseArchive(raw: string | null): Result<readonly ArchiveEntry[]> {
   if (raw === null) return { ok: true, data: [] };
   try {
     const value = JSON.parse(raw) as { version?: unknown; events?: unknown } | null;
-    if (value?.version !== 1 || !Array.isArray(value.events)) throw new Error('Unreadable archive');
+    if (value?.version !== 1 || !Array.isArray(value.events)) throw new Error(UNREADABLE);
     const ids = new Set<string>();
     const events = value.events.map((item: unknown): ArchiveEntry => {
       const { id, savedAt, raw } = (item ?? {}) as Record<string, unknown>;
@@ -37,13 +38,13 @@ export function parseArchive(raw: string | null): Result<readonly ArchiveEntry[]
         !Number.isFinite(Date.parse(savedAt)) ||
         typeof raw !== 'string'
       )
-        throw new Error('Unreadable archive');
+        throw new Error(UNREADABLE);
       ids.add(id);
       return { id, savedAt, raw };
     });
     return { ok: true, data: events };
   } catch {
-    return failure('errors.archiveUnreadable');
+    return { ok: false, error: UNREADABLE };
   }
 }
 
@@ -51,7 +52,7 @@ export function readArchive(storage?: StoragePort): Result<readonly ArchiveEntry
   try {
     return parseArchive((storage ?? window.localStorage).getItem(ARCHIVE_KEY));
   } catch {
-    return failure('errors.archiveUnreadable');
+    return { ok: false, error: UNREADABLE };
   }
 }
 
@@ -60,13 +61,20 @@ export function writeArchive(
   storage?: StoragePort,
 ): Result<string> {
   if (events.length > MAX_ARCHIVED_EVENTS)
-    return failure('errors.archiveLimit', { max: MAX_ARCHIVED_EVENTS });
+    return {
+      ok: false,
+      error: `保存できるイベントは${MAX_ARCHIVED_EVENTS}件までです。不要なイベントを削除してください。`,
+    };
   const raw = JSON.stringify({ version: 1, events });
   try {
     (storage ?? window.localStorage).setItem(ARCHIVE_KEY, raw);
     return { ok: true, data: raw };
   } catch {
-    return failure('errors.archiveFull');
+    return {
+      ok: false,
+      error:
+        '保存容量が足りないため、イベントを保存できませんでした。内容は変わっていません。不要なイベントを削除してください。',
+    };
   }
 }
 
@@ -93,5 +101,4 @@ export function worthKeeping(state: WarikanState, archived: readonly ArchivedEve
 export const nextEvent = (current: WarikanState, keepMembers: boolean): WarikanState => ({
   ...emptyState(),
   members: keepMembers ? current.members : [],
-  ...(current.currency ? { currency: current.currency } : {}),
 });

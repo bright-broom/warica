@@ -38,7 +38,7 @@ test('typing an event name with 6,000 payments survives an immediate reload', as
   expect(raw).not.toBeNull();
   const loaded = parseState(raw!);
   expect(loaded.ok).toBe(true);
-  if (!loaded.ok) throw new Error(loaded.error.key);
+  if (!loaded.ok) throw new Error(loaded.error);
   expect(loaded.data).toEqual({ ...state, eventName: 'Updated', lastUpdated: expect.any(String) });
   expect(errors).toEqual([]);
 });
