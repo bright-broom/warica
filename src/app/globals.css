@@ -97,6 +97,10 @@
   body {
     @apply min-w-0 leading-relaxed;
   }
+  /* 韓国語は、単語の途中ではなく空白で折り返す */
+  :lang(ko) {
+    @apply break-keep;
+  }
   button,
   a,
   input,

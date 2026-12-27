@@ -217,7 +217,7 @@ export function Help({ label, children }: { label: string; children: ReactNode }
       <CollapsibleTrigger asChild>
         <Button
           variant="ghost"
-          className="group h-11 gap-1.5 px-3 text-sm font-medium text-muted-foreground"
+          className="group min-h-11 gap-1.5 px-3 text-sm font-medium text-muted-foreground"
         >
           <Info className="size-4" aria-hidden="true" />
           {label}

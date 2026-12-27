@@ -35,7 +35,7 @@ export function SiteFooter() {
           >
             {m.tellFriends}
           </ActionButton>
-          <Button asChild variant="outline" className="h-12 gap-2 px-5 text-[0.9375rem]">
+          <Button asChild variant="outline" className="gap-2 px-5 text-[0.9375rem]">
             <a href={site.reviewUrl} target="_blank" rel="noreferrer">
               <Star className="size-[18px]" aria-hidden="true" />
               <span>{m.writeReview}</span>

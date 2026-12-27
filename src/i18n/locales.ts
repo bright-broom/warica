@@ -61,7 +61,7 @@ export type Locale = (typeof allLocales)[number]['code'];
  * 翻訳がそろい、公開している言語。ここに入れるまで、URL・言語の選択・検索向けの指定・アプリの
  * どこにも出ない。messages と content の両方を訳してから加える（tests/unit/i18n.test.ts で確かめる）。
  */
-const released: readonly Locale[] = ['ja', 'en'];
+const released: readonly Locale[] = ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'fr', 'de'];
 export const locales = allLocales.filter(({ code }) => released.includes(code));
 
 /** これまでの URL（/、/payments など）で表示する言語。ほかの言語は /en/ のように先頭に付ける */
