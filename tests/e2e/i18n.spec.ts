@@ -144,3 +144,19 @@ test('every script and style of each page loads, with names Cloudflare serves as
     await page.goto(path, { waitUntil: 'networkidle' });
   expect(broken).toEqual([]);
 });
+
+test('amounts read the same in every browser', async ({ page }) => {
+  // HUF の小数の桁数は、ブラウザによって答えが違う
+  const raw = serializeState({
+    ...state,
+    currency: 'HUF',
+    payments: [{ ...state.payments[0], amount: 96000, split: undefined }],
+  });
+  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    STORAGE_KEY,
+    raw,
+  ] as const);
+  await page.goto('/en/result');
+  await expect(page.getByTestId('transfer-list')).toContainText('32,000');
+  await expect(page.getByTestId('transfer-list')).not.toContainText('.00');
+});

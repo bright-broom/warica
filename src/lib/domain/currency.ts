@@ -76,10 +76,26 @@ export const defaultCurrency: Currency = 'JPY';
 export const isCurrency = (value: unknown): value is Currency =>
   currencies.some((currency) => currency === value);
 
-/** 小数の桁数（円は0、ドルは2、クウェート・ディナールは3）。金額はすべて最小単位の整数で持つ */
+/**
+ * 通貨の小数の桁数。保存する金額の単位になるため、Intl には聞かず、ここで固定する。
+ * HUF・IDR・PKR・COP は環境によって0桁と2桁に分かれ、端末をまたぐと金額が100倍ずれる。
+ * 公開後に桁数を変えると、保存済みの金額の意味が変わるので変えないこと。
+ */
+const NO_FRACTION: readonly Currency[] = [
+  'JPY',
+  'KRW',
+  'VND',
+  'IDR',
+  'PKR',
+  'UGX',
+  'ISK',
+  'HUF',
+  'CLP',
+  'COP',
+];
+const THREE_DIGITS: readonly Currency[] = ['KWD', 'BHD', 'OMR', 'JOD', 'TND'];
 export const fractionDigits = (currency: Currency): number =>
-  new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions()
-    .maximumFractionDigits ?? 0;
+  NO_FRACTION.includes(currency) ? 0 : THREE_DIGITS.includes(currency) ? 3 : 2;
 
 /** 1件に入れられる最大額（最小単位）。桁の大きい通貨でも旅行の支払いが収まる値にする */
 const LARGE_UNIT: readonly Currency[] = [
@@ -104,9 +120,13 @@ export const maxAmount = (currency: Currency): number =>
 export function formatMoney(amount: number, currency: Currency, locale: string): string {
   // 円は、これまでと同じ半角の ¥ で表示する
   if (currency === 'JPY' && locale === 'ja') return `¥${amount.toLocaleString('ja-JP')}`;
-  return new Intl.NumberFormat(intlLocales(locale), { style: 'currency', currency }).format(
-    amount / 10 ** fractionDigits(currency),
-  );
+  const digits = fractionDigits(currency);
+  return new Intl.NumberFormat(intlLocales(locale), {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(amount / 10 ** digits);
 }
 
 /** 入力欄の前に置く記号 */

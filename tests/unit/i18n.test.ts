@@ -104,3 +104,14 @@ test('the iOS app declares every released language', () => {
     locales.map(({ code }) => code),
   );
 });
+
+test('currency units never depend on the browser', () => {
+  // Chrome は0桁、Safari は2桁と答える通貨。端末が違っても同じ金額に読む
+  for (const currency of ['HUF', 'IDR', 'PKR', 'COP'] as const) {
+    assert.equal(fractionDigits(currency), 0);
+    assert.match(formatMoney(9600, currency, 'en'), /9,600$/);
+  }
+  const digits = currencies.map((currency) => `${currency}${fractionDigits(currency)}`);
+  assert.equal(digits.filter((item) => item.endsWith('0')).length, 10);
+  assert.equal(digits.filter((item) => item.endsWith('3')).length, 5);
+});
