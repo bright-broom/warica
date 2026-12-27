@@ -205,30 +205,30 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {messages.common.skipToContent}
       </a>
-      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 pt-[env(safe-area-inset-top)] sm:min-h-20">
+      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 max-[22rem]:gap-1 pt-[env(safe-area-inset-top)] sm:min-h-20">
         <Link
           href={href(routes.members)}
-          className="flex min-w-0 items-center gap-2.5 rounded-control"
+          className="flex min-w-0 items-center gap-2.5 rounded-control max-[22rem]:gap-1.5"
           aria-label={m.home}
         >
-          <span className="flex size-9 items-center justify-center rounded-control accent-surface">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-control accent-surface">
             <Split size={20} strokeWidth={2.4} aria-hidden="true" />
           </span>
-          <span className="text-2xl font-extrabold tracking-tight">warica</span>
+          <span className="text-2xl font-extrabold tracking-tight max-[22rem]:text-xl">warica</span>
           <span className="hidden truncate text-sm leading-8 text-muted-foreground sm:inline">
             {m.tagline}
           </span>
         </Link>
         {!isDocument && (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 max-[22rem]:gap-0">
             {path !== routes.events && (
               <Button
                 asChild
                 variant="ghost"
-                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground"
+                className="h-control min-w-control gap-2 px-3 text-sm max-[22rem]:gap-1 max-[22rem]:px-1.5 text-muted-foreground"
               >
                 <Link href={href(routes.events)} aria-label={m.eventList} title={m.eventList}>
-                  <CalendarDays className="size-[18px]" aria-hidden="true" />
+                  <CalendarDays className="size-[18px] max-[22rem]:hidden" aria-hidden="true" />
                   <span>{m.events}</span>
                 </Link>
               </Button>

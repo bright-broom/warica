@@ -65,6 +65,20 @@ for (const { code } of others) {
           .map((item) => item.innerText?.slice(0, 40));
       });
       expect(overflow, `${code} ${path}`).toEqual([]);
+      // ボタンの文字が、ボタンの枠から出ていないか
+      const spilled = await page
+        .locator('button, a')
+        .evaluateAll((items) =>
+          items
+            .filter(
+              (item) =>
+                item.clientWidth > 1 &&
+                !item.className.includes('sr-only') &&
+                item.scrollWidth > item.clientWidth + 1,
+            )
+            .map((item) => item.textContent),
+        );
+      expect(spilled, `${code} ${path}`).toEqual([]);
       // 手順の文字は、字の上下が高い言語でも切らずに見せる
       const clipped = await page
         .locator('[aria-current="step"] span:not([aria-hidden], .sr-only)')
