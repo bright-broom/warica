@@ -212,7 +212,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Split size={20} strokeWidth={2.4} aria-hidden="true" />
           </span>
           <span className="text-2xl font-extrabold tracking-tight">warica</span>
-          <span className="hidden truncate text-sm text-muted-foreground sm:inline">
+          <span className="hidden truncate text-sm leading-8 text-muted-foreground sm:inline">
             {m.tagline}
           </span>
         </Link>
@@ -495,7 +495,7 @@ function Progress({ steps, path }: { steps: readonly Step[]; path: string }) {
                   <span className="sr-only">{messages.common.completedStep}</span>
                 </>
               )}
-              <span className="truncate">{step.label}</span>
+              <span className="min-w-0 wrap-break-word">{step.label}</span>
             </span>
           </li>
         );
