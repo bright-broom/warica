@@ -2,9 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { ARCHIVE_KEY } from '../../src/lib/persistence/event-archive';
 import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
-import { guides } from '../../src/content/guides';
+import { trip } from '../fixtures';
 
-const trip = guides[0].example;
 async function setup(page: Page) {
   await page.addInitScript(
     ([key, raw]) => {

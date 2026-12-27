@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
@@ -58,7 +58,11 @@ type TextProps = {
   variant?: Variant;
 };
 function Content({ children, icon: Icon, trailingIcon }: TextProps) {
-  const icon = Icon && <Icon className="size-[18px]" aria-hidden="true" />;
+  // 前後を示す矢印は、右から左に書く言語で向きを逆にする
+  const directional = Icon === ArrowLeft || Icon === ArrowRight;
+  const icon = Icon && (
+    <Icon className={cn('size-[18px]', directional && 'rtl:-scale-x-100')} aria-hidden="true" />
+  );
   return (
     <>
       {!trailingIcon && icon}

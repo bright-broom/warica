@@ -87,7 +87,7 @@ export function SectionHeader({
         <CardTitle className="text-lg font-bold" role="heading" aria-level={2}>
           {title}
         </CardTitle>
-        <div className="ml-auto flex items-center gap-2">{children}</div>
+        <div className="ms-auto flex items-center gap-2">{children}</div>
       </div>
       {description && <p className="text-sm leading-6 text-muted-foreground">{description}</p>}
     </CardHeader>
@@ -140,7 +140,7 @@ const fieldStyle =
   'min-h-control min-w-0 rounded-control px-4 py-3 text-base text-main shadow-none placeholder:text-muted-foreground focus-visible:ring-main/15 disabled:opacity-40';
 const inputVariants = {
   default: '',
-  amount: 'h-16 pl-10 pr-3 text-3xl font-bold tracking-tight tabular-nums',
+  amount: 'h-16 ps-10 pe-3 text-3xl font-bold tracking-tight tabular-nums',
 };
 export function TextInput({
   className,
@@ -156,7 +156,7 @@ export function SelectInput({
   className,
   ...props
 }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>) {
-  return <NativeSelect {...props} className={cn(fieldStyle, 'pr-9', className)} />;
+  return <NativeSelect {...props} className={cn(fieldStyle, 'pe-9', className)} />;
 }
 export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
@@ -279,7 +279,7 @@ export function AvatarStack({ names, max = 6 }: { names: readonly string[]; max?
  */
 export function ActionRow({ children }: { children: ReactNode }) {
   return (
-    <div className="ml-auto flex w-fit flex-col items-stretch gap-2 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
+    <div className="ms-auto flex w-fit flex-col items-stretch gap-2 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
       {children}
     </div>
   );
