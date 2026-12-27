@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ms: Messages = {
@@ -289,6 +290,8 @@ export const ms: Messages = {
     draftAction: 'Buang dan teruskan',
     back: 'Kembali ke acara semasa',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Keputusan yang dikongsi',
     lead: 'Pengirim mengiranya dengan WARICA. Hantar wang sendiri melalui apl pembayaran atau pindahan bank.',

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const he: Messages = {
@@ -285,6 +286,8 @@ export const he: Messages = {
     draftAction: 'השלכה והמשך',
     back: 'חזרה לאירוע הנוכחי',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'תוצאות ששותפו',
     lead: 'השולח חישב זאת עם WARICA. את הכסף שולחים בעצמכם באפליקציית תשלום או בהעברה בנקאית.',

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const uk: Messages = {
@@ -291,6 +292,8 @@ export const uk: Messages = {
     draftAction: 'Відкинути й продовжити',
     back: 'Назад до поточної події',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Результати розрахунку',
     lead: 'Відправник порахував це у WARICA. Гроші ви надсилаєте самі через платіжний застосунок або банк.',

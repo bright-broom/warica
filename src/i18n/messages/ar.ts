@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ar: Messages = {
@@ -291,6 +292,8 @@ export const ar: Messages = {
     draftAction: 'تجاهل ومتابعة',
     back: 'العودة إلى المناسبة الحالية',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'نتائج تمت مشاركتها',
     lead: 'حسبها المرسل باستخدام WARICA. أرسلوا المال بأنفسكم عبر أي تطبيق دفع أو تحويل بنكي.',

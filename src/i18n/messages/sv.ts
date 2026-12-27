@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const sv: Messages = {
@@ -290,6 +291,8 @@ export const sv: Messages = {
     draftAction: 'Släng och fortsätt',
     back: 'Tillbaka till det aktuella evenemanget',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Delade resultat',
     lead: 'Avsändaren har räknat ut detta med WARICA. Ni skickar pengarna själva med en betalapp eller banköverföring.',

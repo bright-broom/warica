@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const kn: Messages = {
@@ -289,6 +290,8 @@ export const kn: Messages = {
     draftAction: 'ಬಿಟ್ಟು ಮುಂದುವರಿಯಿರಿ',
     back: 'ಈಗಿನ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಹಿಂತಿರುಗಿ',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'ಹಂಚಿಕೊಂಡ ಫಲಿತಾಂಶ',
     lead: 'ಕಳುಹಿಸಿದವರು ಇದನ್ನು WARICA ದಿಂದ ಲೆಕ್ಕ ಹಾಕಿದ್ದಾರೆ. ಪಾವತಿ ಆ್ಯಪ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ಮೂಲಕ ನೀವೇ ಹಣ ಕಳುಹಿಸಿ.',

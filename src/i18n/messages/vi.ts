@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const vi: Messages = {
@@ -285,6 +286,8 @@ export const vi: Messages = {
     draftAction: 'Bỏ và tiếp tục',
     back: 'Quay lại sự kiện hiện tại',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Kết quả được chia sẻ',
     lead: 'Người gửi đã tính bằng WARICA. Các bạn tự gửi tiền bằng ứng dụng thanh toán hoặc chuyển khoản.',

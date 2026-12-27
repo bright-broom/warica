@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ca: Messages = {
@@ -292,6 +293,8 @@ export const ca: Messages = {
     draftAction: 'Descarta i continua',
     back: 'Torna a l’esdeveniment actual',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Resultats compartits',
     lead: 'Qui t’ho ha enviat ha fet el càlcul amb WARICA. Cadascú envia els diners amb una app de pagaments o per transferència.',

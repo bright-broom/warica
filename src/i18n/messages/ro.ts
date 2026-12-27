@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ro: Messages = {
@@ -293,6 +294,8 @@ export const ro: Messages = {
     draftAction: 'Abandonează și continuă',
     back: 'Înapoi la evenimentul curent',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Rezultate distribuite',
     lead: 'Expeditorul a calculat cu WARICA. Banii îi trimiteți chiar voi, printr-o aplicație de plăți sau transfer bancar.',

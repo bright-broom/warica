@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const fi: Messages = {
@@ -289,6 +290,8 @@ export const fi: Messages = {
     draftAction: 'Hylkää ja jatka',
     back: 'Takaisin nykyiseen tapahtumaan',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Jaetut tulokset',
     lead: 'Lähettäjä laski tämän WARICAlla. Lähetätte rahat itse maksusovelluksella tai tilisiirtona.',

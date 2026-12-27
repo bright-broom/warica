@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const te: Messages = {
@@ -288,6 +289,8 @@ export const te: Messages = {
     draftAction: 'వదిలేసి కొనసాగు',
     back: 'ప్రస్తుత కార్యక్రమానికి తిరిగి వెళ్లు',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'షేర్ చేసిన ఫలితాలు',
     lead: 'పంపినవారు దీన్ని WARICAతో లెక్కించారు. చెల్లింపు యాప్ లేదా బ్యాంకు ద్వారా మీరే డబ్బు పంపండి.',

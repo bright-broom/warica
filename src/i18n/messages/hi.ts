@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const hi: Messages = {
@@ -286,6 +287,8 @@ export const hi: Messages = {
     draftAction: 'छोड़कर आगे बढ़ें',
     back: 'मौजूदा कार्यक्रम पर वापस जाएँ',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'साझा किए गए नतीजे',
     lead: 'भेजने वाले ने यह हिसाब WARICA से किया है। पैसे खुद किसी भुगतान ऐप या बैंक ट्रांसफ़र से भेजें।',

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const da: Messages = {
@@ -289,6 +290,8 @@ export const da: Messages = {
     draftAction: 'Kassér og fortsæt',
     back: 'Tilbage til den aktuelle begivenhed',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Delte resultater',
     lead: 'Afsenderen har beregnet dette med WARICA. I sender selv pengene med en betalingsapp eller bankoverførsel.',

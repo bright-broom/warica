@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ko: Messages = {
@@ -281,6 +282,8 @@ export const ko: Messages = {
     draftAction: '버리고 계속하기',
     back: '지금 모임으로 돌아가기',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: '공유된 정산 결과',
     lead: '보낸 사람이 WARICA로 계산한 결과예요. 송금은 송금 앱이나 계좌 이체로 각자 해 주세요.',

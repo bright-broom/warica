@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const th: Messages = {
@@ -282,6 +283,8 @@ export const th: Messages = {
     draftAction: 'ทิ้งแล้วทำต่อ',
     back: 'กลับไปกิจกรรมปัจจุบัน',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'ผลสรุปที่แชร์มา',
     lead: 'ผู้ส่งคำนวณด้วย WARICA โอนเงินกันเองผ่านแอปชำระเงินหรือธนาคาร',

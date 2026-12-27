@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { ArrowLeft, CalendarDays, FolderOpen, Trash2, UserPlus, Users } from 'lucide-react';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
+import { OpenLink } from '@/components/together/OpenLink';
+import { TogetherPanel } from '@/components/together/TogetherPanel';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import {
   ActionRow,
@@ -23,7 +25,7 @@ import { defaultCurrency } from '@/lib/domain/currency';
 import type { Result, WarikanState } from '@/lib/domain/types';
 import { readArchive, toArchivedEvent, type ArchivedEvent } from '@/lib/persistence/event-archive';
 import { triggerHaptic } from '@/lib/platform';
-import { usePaymentWorkspace } from '@/state/payment-workspace';
+import { useLeaveDraft } from '@/state/leave-draft';
 import { useWarikanStore } from '@/state/warikan-store';
 
 export default function EventsPage() {
@@ -38,7 +40,7 @@ export default function EventsPage() {
       total: money(totalAmount(state.payments), state.currency ?? defaultCurrency),
     });
   const store = useWarikanStore();
-  const workspace = usePaymentWorkspace();
+  const leaveDraft = useLeaveDraft();
   const confirm = useConfirmation();
   const router = useRouter();
   const [error, setError] = useState<Problem | null>(null);
@@ -50,18 +52,6 @@ export default function EventsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [archiveRevision]);
 
-  /** 入力途中の支払いがあるときだけ、消えることを確かめる */
-  async function leaveDraft() {
-    return (
-      !workspace.hasDraft ||
-      confirm({
-        title: m.draftTitle,
-        description: m.draftDescription,
-        action: m.draftAction,
-        icon: CalendarDays,
-      })
-    );
-  }
   function finish(result: Result<void>, message: string) {
     setError(result.ok ? null : result.error);
     if (!result.ok) return;
@@ -106,6 +96,7 @@ export default function EventsPage() {
         </div>
         <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
       </Panel>
+      <TogetherPanel />
       <Panel>
         <SectionHeader title={m.startTitle} description={m.startDescription} />
         <ActionRow>
@@ -163,6 +154,7 @@ export default function EventsPage() {
           )}
         </Panel>
       )}
+      <OpenLink />
       <ActionRow>
         <ActionLink href={href(routes.members)} icon={ArrowLeft} variant="ghost">
           {m.back}

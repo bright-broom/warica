@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const or: Messages = {
@@ -285,6 +286,8 @@ export const or: Messages = {
     draftAction: 'ଛାଡ଼ି ଆଗକୁ ବଢ଼ନ୍ତୁ',
     back: 'ବର୍ତ୍ତମାନର କାର୍ଯ୍ୟକ୍ରମକୁ ଫେରନ୍ତୁ',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'ସେୟାର ହୋଇଥିବା ଫଳାଫଳ',
     lead: 'ପଠାଇଥିବା ଲୋକ ଏହାକୁ WARICA ରେ ହିସାବ କରିଛନ୍ତି। ପେମେଣ୍ଟ ଆପ୍ କିମ୍ବା ବ୍ୟାଙ୍କ ମାଧ୍ୟମରେ ନିଜେ ପଇସା ପଠାନ୍ତୁ।',

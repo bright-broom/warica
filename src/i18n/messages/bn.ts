@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const bn: Messages = {
@@ -283,6 +284,8 @@ export const bn: Messages = {
     draftAction: 'বাদ দিয়ে এগোন',
     back: 'বর্তমান অনুষ্ঠানে ফিরুন',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'শেয়ার করা ফলাফল',
     lead: 'প্রেরক এটি WARICA দিয়ে হিসাব করেছেন। টাকা নিজেরা পেমেন্ট অ্যাপ বা ব্যাংকে পাঠান।',

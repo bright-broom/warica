@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ml: Messages = {
@@ -289,6 +290,8 @@ export const ml: Messages = {
     draftAction: 'ഒഴിവാക്കി തുടരുക',
     back: 'നിലവിലെ പരിപാടിയിലേക്ക് മടങ്ങുക',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'പങ്കിട്ട ഫലം',
     lead: 'അയച്ചയാൾ ഇത് WARICA ഉപയോഗിച്ച് കണക്കാക്കി. പേയ്‌മെന്റ് ആപ്പ് വഴിയോ ബാങ്ക് വഴിയോ പണം സ്വയം അയയ്ക്കുക.',

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const tr: Messages = {
@@ -286,6 +287,8 @@ export const tr: Messages = {
     draftAction: 'Sil ve devam et',
     back: 'Geçerli etkinliğe dön',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Paylaşılan sonuçlar',
     lead: 'Gönderen bunu WARICA ile hesapladı. Parayı bir ödeme uygulaması veya banka havalesiyle kendiniz gönderirsiniz.',

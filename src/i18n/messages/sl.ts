@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const sl: Messages = {
@@ -292,6 +293,8 @@ export const sl: Messages = {
     draftAction: 'Zavrzi in nadaljuj',
     back: 'Nazaj na trenutni dogodek',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Deljeni rezultati',
     lead: 'Pošiljatelj je to izračunal z aplikacijo WARICA. Denar si pošljete sami s plačilno aplikacijo ali nakazilom.',

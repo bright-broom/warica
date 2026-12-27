@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const cs: Messages = {
@@ -291,6 +292,8 @@ export const cs: Messages = {
     draftAction: 'Zahodit a pokračovat',
     back: 'Zpět na aktuální událost',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Sdílené výsledky',
     lead: 'Odesílatel to spočítal v aplikaci WARICA. Peníze si pošlete sami platební aplikací nebo převodem.',

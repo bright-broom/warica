@@ -80,7 +80,7 @@ export const en: Messages = {
   },
   members: {
     title: 'People',
-    lead: 'Record who paid, and see who owes whom and how much. No sign-up. Your entries stay on this device.',
+    lead: 'Record who paid, and see who owes whom and how much. No sign-up. Your entries stay on this device until you start sharing.',
     eventName: 'Event name',
     eventPlaceholder: 'e.g. Weekend in Rome',
     suggestions: 'Suggested event names',
@@ -281,6 +281,39 @@ export const en: Messages = {
     draftAction: 'Discard and continue',
     back: 'Back to the current event',
   },
+  together: {
+    title: 'Record together',
+    lead: 'Send a link so others can add expenses to this event. They don’t need the app or an account.',
+    storing:
+      'Sharing stores the event name, members and expenses on our server in encrypted form. Anyone with the link can view and edit them. They are deleted 90 days after the last change.',
+    start: 'Start sharing',
+    active: 'Sharing',
+    syncing: 'Checking for changes',
+    synced: 'Up to date',
+    offline:
+      'No connection. Your entries are saved on this device and will be sent once you’re online.',
+    failed: 'This event can’t be shared. It has too many expenses, or the data can’t be read.',
+    ended: 'Sharing has ended. Everything is still on this device.',
+    send: 'Send invite link',
+    invitation: 'Record the expenses for “{event}” with me',
+    leave: 'Stop sharing on this device',
+    leaveDescription:
+      'This device goes back to its own copy. Others keep sharing, but your changes no longer reach them.',
+    stop: 'End sharing for everyone',
+    stopDescription:
+      'Deletes the event from our server and turns off the invite link. Copies already on each device stay.',
+    resetShared: 'They will also disappear for everyone sharing this event.',
+    currencyLocked: 'You can’t change the currency while sharing.',
+    joinTitle: 'Shared event',
+    joinLead: 'Anyone with the link can view and edit the expenses.',
+    join: 'Join',
+    missing: 'Sharing has ended or the link has expired.',
+    connectionError: 'Couldn’t connect. Check your connection and try again.',
+    retry: 'Try again',
+    linkField: 'Paste an invite link',
+    openLink: 'Open link',
+    metaTitle: 'Shared event | WARICA',
+  },
   share: {
     step: 'Shared results',
     lead: 'The sender worked this out with WARICA. Send the money yourselves with any payment app or bank transfer.',
@@ -313,7 +346,7 @@ export const en: Messages = {
     description:
       'Record who paid on a trip or at dinner, and see who owes whom and how much. A free bill splitter with no sign-up and no ads, for iPhone and the web.',
     intro:
-      'WARICA is a free bill-splitting app. Record who paid on a trip or a night out, and it works out who owes whom. No ads, no sign-up, and your entries stay on your device.',
+      'WARICA is a free bill-splitting app. Record who paid on a trip or a night out, and it works out who owes whom. No ads, no sign-up, and your entries stay on your device until you start sharing.',
     getApp: 'Get the iPhone app (free)',
     tellFriends: 'Tell a friend',
     writeReview: 'Write a review',

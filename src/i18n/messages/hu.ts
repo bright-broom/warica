@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const hu: Messages = {
@@ -290,6 +291,8 @@ export const hu: Messages = {
     draftAction: 'Elvetés és folytatás',
     back: 'Vissza a jelenlegi eseményhez',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Megosztott eredmény',
     lead: 'A küldő ezt a WARICA alkalmazással számolta ki. A pénzt magatok külditek el fizetési alkalmazással vagy banki átutalással.',

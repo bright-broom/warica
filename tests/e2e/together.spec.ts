@@ -1,0 +1,158 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Browser, type Page } from '@playwright/test';
+
+/** 別々の端末として、保存領域を分けて開く */
+async function device(browser: Browser): Promise<Page> {
+  const context = await browser.newContext({ locale: 'ja-JP' });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text: string) => {
+          (window as unknown as { __copied: string }).__copied = text;
+        },
+      },
+    });
+  });
+  return context.newPage();
+}
+async function pay(page: Page, amount: string, memo: string) {
+  await page.getByLabel('金額', { exact: true }).fill(amount);
+  await page.getByLabel('何の支払い？').fill(memo);
+  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+}
+const status = (page: Page) => page.getByTestId('together-status');
+const history = (page: Page) => page.getByRole('main');
+async function share(page: Page): Promise<string> {
+  await page.goto('/');
+  await page.getByRole('button', { name: '共有を始める' }).click();
+  await expect(status(page)).toHaveText('最新の内容です');
+  await page.getByRole('button', { name: '参加リンクを送る' }).click();
+  const read = () => page.evaluate(() => (window as unknown as { __copied: string }).__copied);
+  await expect.poll(read).toContain('/join#');
+  return new URL((await read()).split('\n').at(-1)!).hash;
+}
+async function join(page: Page, hash: string) {
+  await page.goto(`/join${hash}`);
+  await page.getByRole('button', { name: '参加する' }).click();
+  await expect(page.getByLabel('金額', { exact: true })).toBeVisible();
+}
+
+test('two devices record one event together', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  await join(b, hash);
+  await pay(b, '3000', '夕食');
+  await a.goto('/payments');
+  await expect(history(a)).toContainText('夕食');
+  // 相手の画面を開いたままでも届く。入力中の内容は消えない
+  await b.getByLabel('何の支払い？').fill('入力の途中');
+  await pay(a, '1200', 'タクシー');
+  await expect(history(b)).toContainText('タクシー', { timeout: 10_000 });
+  await expect(b.getByLabel('何の支払い？')).toHaveValue('入力の途中');
+  await b.goto('/result');
+  await expect(b.getByTestId('transfer-list')).toContainText('¥2,100');
+  await b.getByRole('button', { name: /送金済みにする/ }).click();
+  await a.goto('/result');
+  await expect(a.getByTestId('paid-list')).toContainText('¥2,100');
+});
+
+test('changes made offline are combined, not overwritten', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  await join(b, await share(a));
+  await a.getByRole('link', { name: '支払いを記録する', exact: true }).click();
+  await a.context().setOffline(true);
+  await pay(a, '500', '圏外の支払い');
+  await pay(b, '700', '別の人の支払い');
+  await a.context().setOffline(false);
+  for (const page of [a, b])
+    for (const memo of ['圏外の支払い', '別の人の支払い'])
+      await expect(history(page)).toContainText(memo, { timeout: 15_000 });
+});
+
+test('two tabs of one browser keep up without a warning', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  await join(b, await share(a));
+  const second = await a.context().newPage();
+  await second.goto('/payments');
+  await a.goto('/payments');
+  await pay(b, '800', '相手の支払い');
+  for (const page of [a, second]) {
+    await expect(history(page)).toContainText('相手の支払い', { timeout: 15_000 });
+    await pay(page, '100', page === a ? 'タブ1' : 'タブ2');
+  }
+  for (const page of [a, second, b]) {
+    await expect(history(page)).toContainText('タブ1', { timeout: 15_000 });
+    await expect(history(page)).toContainText('タブ2', { timeout: 15_000 });
+    await expect(page.getByText('別の画面で保存データが変更されました')).toHaveCount(0);
+  }
+});
+
+test('ending the share removes it from the server and leaves local copies', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  await join(b, hash);
+  await pay(b, '3000', '残る支払い');
+  await a.getByRole('button', { name: '全員の共有を終える' }).click();
+  await a.getByRole('alertdialog').getByRole('button', { name: '全員の共有を終える' }).click();
+  await expect(a.getByRole('button', { name: '共有を始める' })).toBeVisible();
+  await b.getByRole('link', { name: 'イベント一覧' }).click();
+  await expect(b.getByText('共有は終了しました')).toBeVisible({ timeout: 10_000 });
+  await b.goto('/payments');
+  await expect(history(b)).toContainText('残る支払い');
+  await b.goto(`/join${hash}`);
+  await expect(b.getByText('この共有は終了したか、期限が切れています。')).toBeVisible();
+});
+
+test('leaving only affects this device, and the link opens the same event again', async ({
+  browser,
+}) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  await join(b, hash);
+  await b.goto('/events');
+  await b.getByRole('button', { name: 'この端末の共有をやめる' }).click();
+  await b.getByRole('alertdialog').getByRole('button', { name: 'この端末の共有をやめる' }).click();
+  await expect(b.getByRole('button', { name: '共有を始める' })).toBeVisible();
+  await expect(status(a)).toHaveText('最新の内容です');
+  // 受け取ったメッセージをそのまま貼り付けても開ける
+  await b.getByLabel('参加リンクを貼り付ける').fill(`https://example.com/join${hash}`);
+  await b.getByRole('button', { name: 'リンクを開く' }).click();
+  await expect(b.getByRole('button', { name: '参加する' })).toBeVisible();
+});
+
+test('the server sees no readable content and refuses strangers', async ({ browser, request }) => {
+  const a = await device(browser);
+  const bodies: (Buffer | null)[] = [];
+  let url = '';
+  a.on('request', (sent) => {
+    if (!sent.url().includes('/api/')) return;
+    url = sent.url();
+    bodies.push(sent.postDataBuffer());
+  });
+  const hash = await share(a);
+  expect(bodies.some((body) => body?.length)).toBe(true);
+  for (const body of bodies) expect(body?.toString('utf8') ?? '').not.toContain('eventName');
+  expect(url).not.toContain(hash.slice(1));
+  const address = url.replace(/\/live$/, '').replace(/^ws/, 'http');
+  expect((await request.get(address)).status()).toBe(403);
+  expect((await request.delete(address)).status()).toBe(403);
+  const wrong = { Authorization: `Bearer ${'x'.repeat(43)}` };
+  expect((await request.get(address, { headers: wrong })).status()).toBe(403);
+  // 使われていない保存領域に、書き換えから入ることはできない
+  expect((await request.get('/api/other')).status()).toBe(404);
+});
+
+test('sharing screens are readable and accessible', async ({ page, browser }) => {
+  const a = await device(browser);
+  const hash = await share(a);
+  await page.goto(`/join${hash}`);
+  await expect(page.getByRole('button', { name: '参加する' })).toBeVisible();
+  for (const target of [page, a]) {
+    expect(await target.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    const report = await new AxeBuilder({ page: target }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(report.violations).toEqual([]);
+  }
+});

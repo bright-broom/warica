@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ur: Messages = {
@@ -287,6 +288,8 @@ export const ur: Messages = {
     draftAction: 'چھوڑ کر آگے بڑھیں',
     back: 'موجودہ تقریب پر واپس جائیں',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'شیئر کیے گئے نتائج',
     lead: 'بھیجنے والے نے یہ حساب WARICA سے کیا ہے۔ رقم خود کسی ادائیگی ایپ یا بینک ٹرانسفر سے بھیجیں۔',

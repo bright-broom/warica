@@ -19,6 +19,7 @@ import {
   SelectInput,
   TextInput,
 } from '@/components/ui';
+import { TogetherPanel } from '@/components/together/TogetherPanel';
 import { Label } from '@/components/ui/label';
 import { navigation, routes } from '@/config/navigation';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
@@ -39,6 +40,7 @@ export default function MembersPage() {
     { label: m.party, short: m.partyShort, icon: House },
   ];
   const nameOfCurrency = useMemo(() => currencyNames(locale), [locale]);
+  const currencyLocked = !!state.payments.length || !!state.room;
   const [name, setName] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
   const [editId, setEditId] = useState<string | null>(null);
@@ -95,8 +97,8 @@ export default function MembersPage() {
             <SelectInput
               id="currency"
               value={currency}
-              disabled={!!state.payments.length}
-              aria-describedby={state.payments.length ? 'currency-hint' : undefined}
+              disabled={currencyLocked}
+              aria-describedby={currencyLocked ? 'currency-hint' : undefined}
               onChange={(e) => {
                 if (isCurrency(e.target.value)) show(setCurrency(e.target.value));
               }}
@@ -108,9 +110,9 @@ export default function MembersPage() {
               ))}
             </SelectInput>
           </Field>
-          {!!state.payments.length && (
+          {currencyLocked && (
             <p id="currency-hint" className="mt-2 text-xs text-muted-foreground">
-              {m.currencyLocked}
+              {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
             </p>
           )}
         </div>
@@ -208,6 +210,7 @@ export default function MembersPage() {
           <p className="mt-5 text-sm text-muted-foreground">{m.empty}</p>
         )}
       </Panel>
+      <TogetherPanel />
       {!payments.ready && (
         <p className="px-1 text-end text-sm text-muted-foreground" role="status">
           {payments.blockedReason}

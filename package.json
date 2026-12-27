@@ -10,7 +10,7 @@
     "ios:open": "cap open ios",
     "start": "wrangler dev --ip 127.0.0.1 --port 3100",
     "lint": "eslint . --max-warnings=0 && pnpm check:design",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc -p worker",
     "test": "tsx --test tests/unit/*.test.ts",
     "benchmark:storage": "tsx scripts/benchmark-storage.ts",
     "test:e2e": "playwright test",
@@ -49,6 +49,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@capacitor/cli": "^7.6.11",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@eslint/eslintrc": "^3.3.7",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "^4.3.3",

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const hr: Messages = {
@@ -290,6 +291,8 @@ export const hr: Messages = {
     draftAction: 'Odbaci i nastavi',
     back: 'Natrag na trenutačni događaj',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Podijeljeni rezultati',
     lead: 'Pošiljatelj je ovo izračunao u aplikaciji WARICA. Novac šaljete sami aplikacijom za plaćanje ili bankovnim prijenosom.',

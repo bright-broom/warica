@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const fr: Messages = {
@@ -293,6 +294,8 @@ export const fr: Messages = {
     draftAction: 'Abandonner et continuer',
     back: 'Retour à l’événement actuel',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Résultats partagés',
     lead: 'L’expéditeur a fait ce calcul avec WARICA. Chacun envoie l’argent avec une application de paiement ou par virement.',

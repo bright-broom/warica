@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const gu: Messages = {
@@ -285,6 +286,8 @@ export const gu: Messages = {
     draftAction: 'છોડીને આગળ વધો',
     back: 'હાલના પ્રસંગ પર પાછા જાઓ',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'શેર કરેલું પરિણામ',
     lead: 'મોકલનારે આ હિસાબ WARICA થી કર્યો છે. પૈસા જાતે પેમેન્ટ ઍપ અથવા બૅન્ક ટ્રાન્સફરથી મોકલો.',

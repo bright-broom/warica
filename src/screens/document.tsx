@@ -9,6 +9,7 @@ import { loadMessages } from '@/i18n';
 import { I18nProvider } from '@/i18n/context';
 import { defaultLocale, directionOf, localizePath, locales, type Locale } from '@/i18n/locales';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
+import { TogetherProvider } from '@/state/together';
 import { WarikanProvider } from '@/state/warikan-store';
 import '@/app/globals.css';
 
@@ -111,9 +112,11 @@ export async function RootDocument({
         <I18nProvider locale={locale} messages={await loadMessages(locale)}>
           <ApplicationUI>
             <WarikanProvider>
-              <PaymentWorkspaceProvider>
-                <AppShell>{children}</AppShell>
-              </PaymentWorkspaceProvider>
+              <TogetherProvider>
+                <PaymentWorkspaceProvider>
+                  <AppShell>{children}</AppShell>
+                </PaymentWorkspaceProvider>
+              </TogetherProvider>
             </WarikanProvider>
           </ApplicationUI>
         </I18nProvider>

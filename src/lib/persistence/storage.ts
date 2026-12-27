@@ -1,6 +1,7 @@
 import { failure, notice, type Notice } from '@/i18n/error';
 import { defaultCurrency, isCurrency, maxAmount } from '../domain/currency';
 import type { MessageKey } from '@/i18n/types';
+import { isSecret } from '../together/secret';
 import { parsePayPayLinks } from '../domain/paypay';
 import {
   initialState,
@@ -89,7 +90,8 @@ function parsePaidTransfers(
     )
   )
     throw reject('errors.dataInvalid');
-  return (value as unknown as PaidTransfer[]).map(({ fromId, toId, amount }) => ({
+  return (value as unknown as PaidTransfer[]).map(({ id, fromId, toId, amount }) => ({
+    ...(validId(id) ? { id } : {}),
     fromId,
     toId,
     amount,
@@ -184,6 +186,7 @@ export function parseState(raw: string): Result<WarikanState> {
       ...(data.paidTransfers !== undefined
         ? { paidTransfers: parsePaidTransfers(data.paidTransfers, members, currency) }
         : {}),
+      ...(isSecret(data.room) ? { room: data.room } : {}),
       lastUpdated: data.lastUpdated,
     };
     if (data.paypayLinks !== undefined) {

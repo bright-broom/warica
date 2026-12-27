@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const el: Messages = {
@@ -292,6 +293,8 @@ export const el: Messages = {
     draftAction: 'Απόρριψη και συνέχεια',
     back: 'Πίσω στην τρέχουσα εκδήλωση',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Κοινοποιημένα αποτελέσματα',
     lead: 'Ο αποστολέας τα υπολόγισε με το WARICA. Τα χρήματα τα στέλνετε εσείς με εφαρμογή πληρωμών ή τραπεζική μεταφορά.',

@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ta: Messages = {
@@ -292,6 +293,8 @@ export const ta: Messages = {
     draftAction: 'கைவிட்டுத் தொடர்',
     back: 'தற்போதைய நிகழ்வுக்குத் திரும்பு',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'பகிர்ந்த முடிவுகள்',
     lead: 'அனுப்பியவர் இதை WARICA மூலம் கணக்கிட்டார். பணம் செலுத்தும் ஆப் அல்லது வங்கி மூலம் நீங்களே பணம் அனுப்பவும்.',

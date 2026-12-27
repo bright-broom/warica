@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ptPT: Messages = {
@@ -290,6 +291,8 @@ export const ptPT: Messages = {
     draftAction: 'Descartar e continuar',
     back: 'Voltar a o evento atual',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Resultados partilhados',
     lead: 'Quem enviou fez o cálculo com o WARICA. Cada pessoa envia o dinheiro através de uma aplicação de pagamento ou transferência.',

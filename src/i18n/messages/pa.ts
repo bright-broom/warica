@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const pa: Messages = {
@@ -285,6 +286,8 @@ export const pa: Messages = {
     draftAction: 'ਛੱਡ ਕੇ ਅੱਗੇ ਵਧੋ',
     back: 'ਮੌਜੂਦਾ ਸਮਾਗਮ ’ਤੇ ਵਾਪਸ ਜਾਓ',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'ਸਾਂਝੇ ਕੀਤੇ ਨਤੀਜੇ',
     lead: 'ਭੇਜਣ ਵਾਲੇ ਨੇ ਇਹ ਹਿਸਾਬ WARICA ਨਾਲ ਕੀਤਾ ਹੈ। ਪੈਸੇ ਆਪ ਕਿਸੇ ਭੁਗਤਾਨ ਐਪ ਜਾਂ ਬੈਂਕ ਟ੍ਰਾਂਸਫ਼ਰ ਨਾਲ ਭੇਜੋ।',

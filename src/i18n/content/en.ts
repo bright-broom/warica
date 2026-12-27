@@ -25,8 +25,8 @@ export const en: Content = {
         body: 'Leftover cents are shared out down to the last one, and you can check each person’s share.',
       },
       link: {
-        title: 'Friends don’t need the app',
-        body: 'Send the results as a link. The people who receive it just open it in a browser.',
+        title: 'Record together, no app needed',
+        body: 'Send a link and everyone can add expenses in a browser. You can also share just the results.',
       },
       paid: {
         title: 'Track what’s paid',
@@ -43,9 +43,9 @@ export const en: Content = {
       payments: 'Record each expense as it happens',
       send: 'See the results and send them to your friends',
     },
-    privacyTitle: 'Your entries stay on your device',
+    privacyTitle: 'On your device until you share',
     privacyBody:
-      'Names and amounts are never sent to a WARICA server. The contents of a share link are inside the link itself, so only the people you give it to can see them.',
+      'Names and amounts are not sent to a WARICA server until you start “Record together”. Those events are stored encrypted, so we can’t read them, and are deleted 90 days after the last change.',
     endTitle: 'Try it with your next bill',
   },
   support: {
@@ -59,7 +59,7 @@ export const en: Content = {
       },
       friends: {
         q: 'Do my friends need the app?',
-        a: 'No. One person can record everything. Send the results as text or a share link, which opens in any browser.',
+        a: 'No. Send a “Record together” link and they can add expenses in a browser. One person can also record everything and send the results as text or a share link.',
       },
       link: {
         q: 'What does a share link contain?',
@@ -67,7 +67,7 @@ export const en: Content = {
       },
       data: {
         q: 'Where is my data kept?',
-        a: 'Only on your device. It does not sync with other devices.',
+        a: 'On your device. Only events where you started “Record together” are also stored on our server, encrypted, and kept in step on the devices that joined. They are deleted from the server 90 days after the last change, or when you end sharing.',
       },
       split: {
         q: 'Can one person pay more than the others?',
@@ -93,16 +93,16 @@ export const en: Content = {
   },
   privacy: {
     title: 'Privacy policy | WARICA',
-    lead: 'WARICA works without an account and saves only on your device. It does not collect personal information or send it to a server.',
+    lead: 'WARICA works without an account. Your entries are saved on your device. Only events where you start “Record together” are stored on our server, in encrypted form.',
     heading: 'How data is handled',
     sections: {
       collect: {
         title: '1. Data we collect',
-        body: 'The app needs no account or sign-in and collects no personal data, such as names, email addresses, location, advertising identifiers or usage logs.',
+        body: 'The app needs no account or sign-in and does not collect email addresses, location, advertising identifiers or usage logs. When you use “Record together”, we store the content described in section 2 in encrypted form. The encryption key exists only in the invite link and is never sent to the server, so the developer cannot read the content.',
       },
       storage: {
         title: '2. Where data is kept',
-        body: 'Event names, people’s names, expenses and PayPay request links are saved only on your device. They are never sent automatically to the developer or anyone else.',
+        body: 'Event names, people’s names, expenses and PayPay request links are saved on your device. Only for events where you start “Record together”, the event name, people’s names, currency, expenses and paid transfers are encrypted and stored on servers run by Cloudflare, Inc. (PayPay request links are not included). Anyone with the invite link can view and edit them. Your IP address, which reaches the server with each request, is used only to prevent abuse and is not stored by WARICA.',
       },
       external: {
         title: '3. Other services',
@@ -110,7 +110,7 @@ export const en: Content = {
       },
       remove: {
         title: '4. Deleting data',
-        body: 'You can delete everything saved on your device at any time by clearing it in the app or uninstalling the app.',
+        body: 'You can delete everything saved on your device at any time by clearing it in the app or uninstalling the app. Content stored on the server is deleted at once when you choose “End sharing for everyone”, or otherwise 90 days after the last change. Uninstalling the app does not delete it immediately. Copies that already reached other people’s devices stay there.',
       },
     },
   },

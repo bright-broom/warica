@@ -124,7 +124,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (
       !(await confirm({
         title: m.resetPayments,
-        description: m.resetDescription,
+        description: state.room
+          ? `${m.resetDescription} ${messages.together.resetShared}`
+          : m.resetDescription,
         action: m.resetAction,
         icon: RotateCcw,
       }))

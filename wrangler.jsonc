@@ -1,15 +1,27 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "warica",
-  // 静的アセットだけを配信する（Worker のスクリプトはない）
+  // 「みんなで記録」の API（/api/）だけを動かす。画面は今までどおり静的アセットで配信する
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-25",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // /payments → payments.html のように、拡張子なしの URL で HTML を返す（既定の動き）
     "html_handling": "auto-trailing-slash",
     // 存在しない URL には out/404.html を 404 で返す
     "not_found_handling": "404-page",
   },
-  // プルリクエストごとの確認用プレビュー（Workers Builds の `npx wrangler preview`）に必要。中身は上の設定を使う
-  "previews": {},
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  // 同じ IP アドレスからの回数の上限（60秒あたり）
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "2701", "simple": { "limit": 60, "period": 60 } },
+    { "name": "REQUEST_LIMIT", "namespace_id": "2702", "simple": { "limit": 900, "period": 60 } },
+  ],
+  // プルリクエストごとの確認用プレビュー。共有イベントの置き場所は、本番ともほかのプレビューとも別になる
+  "previews": {
+    "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  },
 }

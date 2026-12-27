@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const nl: Messages = {
@@ -290,6 +291,8 @@ export const nl: Messages = {
     draftAction: 'Weggooien en doorgaan',
     back: 'Terug naar het huidige evenement',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Gedeelde resultaten',
     lead: 'De afzender heeft dit met WARICA berekend. Jullie sturen het geld zelf met een betaalapp of overboeking.',

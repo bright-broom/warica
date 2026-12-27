@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const zhHans: Messages = {
@@ -278,6 +279,8 @@ export const zhHans: Messages = {
     draftAction: '放弃并继续',
     back: '返回当前活动',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: '分享的结算结果',
     lead: '这是发送者用 WARICA 计算的结果。请各自通过支付应用或银行转账付款。',

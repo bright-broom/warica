@@ -1,3 +1,4 @@
+import { en } from './en';
 import type { Messages } from '../types';
 
 export const ru: Messages = {
@@ -293,6 +294,8 @@ export const ru: Messages = {
     draftAction: 'Отбросить и продолжить',
     back: 'Назад к текущему событию',
   },
+  // 訳す前の仮の英語。公開までに置き換える
+  together: en.together,
   share: {
     step: 'Результаты расчёта',
     lead: 'Отправитель посчитал это в WARICA. Деньги вы отправляете сами через платёжное приложение или банк.',
