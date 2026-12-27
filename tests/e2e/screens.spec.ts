@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { trip as event } from '../fixtures';
+import { guides } from '../../src/content/guides';
 import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+
+const event = guides[0].example;
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(

@@ -1,6 +1,3 @@
-import type { Notice } from '@/i18n/error';
-import type { Currency } from './currency';
-
 type MemberId = string;
 type PaymentId = string;
 
@@ -9,26 +6,11 @@ export interface Member {
   readonly name: string;
 }
 
-/** ratio は比率、amount は1人ずつの負担額（合計は支払いの額と同じ） */
-export interface Split {
-  readonly type: 'ratio' | 'amount';
-  readonly values: readonly number[];
-}
-
-/** 済んだ送金。後から支払いが変わっても、送った事実として計算に残す */
-export interface PaidTransfer {
-  readonly fromId: MemberId;
-  readonly toId: MemberId;
-  readonly amount: number;
-}
-
 export interface Payment {
   readonly id: PaymentId;
   readonly payerId: MemberId;
   readonly amount: number;
   readonly participantIds: readonly MemberId[];
-  /** 均等でない割り方。values は participantIds と同じ並び。ないときは均等に割る */
-  readonly split?: Split;
   readonly memo: string;
   readonly createdAt: string;
   /** Old records did not store participants; ask the user to review them. */
@@ -42,9 +24,6 @@ export interface WarikanState {
   readonly members: readonly Member[];
   readonly payments: readonly Payment[];
   readonly lastUpdated: string;
-  /** ないときは円（通貨を選べなかった版の記録） */
-  readonly currency?: Currency;
-  readonly paidTransfers?: readonly PaidTransfer[];
   readonly paypayLinks?: readonly PayPayRequestLink[];
 }
 
@@ -68,7 +47,7 @@ export interface PayPayRequestLink extends Settlement {
   readonly url: string;
 }
 
-export type Result<T> = { ok: true; data: T } | { ok: false; error: Notice };
+export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export const emptyState = (): WarikanState => ({
   eventName: '',
@@ -77,14 +56,13 @@ export const emptyState = (): WarikanState => ({
   lastUpdated: new Date().toISOString(),
 });
 
-/** 初回の見本。lastUpdated が変わらない間は、読み直しても入力途中の下書きを引き継げる */
-export const initialState = (eventName = '', currency?: Currency): WarikanState => ({
-  eventName,
+/** Stable identity until the first edit lets an initial payment draft survive reloads. */
+export const initialState = (): WarikanState => ({
+  eventName: 'みんなでごはん',
   members: [
     { id: 'initial-a', name: 'A' },
     { id: 'initial-b', name: 'B' },
   ],
   payments: [],
-  ...(currency ? { currency } : {}),
   lastUpdated: '1970-01-01T00:00:00.000Z',
 });

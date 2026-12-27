@@ -1,5 +1,4 @@
 'use client';
-import { useI18n } from '@/i18n/context';
 import {
   createContext,
   useCallback,
@@ -58,7 +57,6 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
     setRequest(null);
     resolve?.(accepted);
   }
-  const { messages } = useI18n();
   const Icon = request?.icon ?? TriangleAlert;
   return (
     <TooltipProvider delayDuration={350}>
@@ -90,9 +88,7 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={() => finish(false)}>
-                {messages.common.cancel}
-              </AlertDialogCancel>
+              <AlertDialogCancel onClick={() => finish(false)}>キャンセル</AlertDialogCancel>
               <AlertDialogAction onClick={() => finish(true)}>{request?.action}</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

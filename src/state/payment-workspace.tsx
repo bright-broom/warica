@@ -1,7 +1,4 @@
 'use client';
-import { notice, type Notice } from '@/i18n/error';
-import { defaultCurrency } from '@/lib/domain/currency';
-import { amountToInput } from '@/lib/domain/input';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useWarikanStore } from '@/state/warikan-store';
 import type { Payment } from '@/lib/domain/types';
@@ -21,7 +18,7 @@ function useWorkspace() {
   const current = useRef(value);
   const revision = useRef<number | null>(null);
   const readBlocked = useRef(false);
-  const [storageError, setStorageError] = useState<Notice | null>(null);
+  const [storageError, setStorageError] = useState('');
 
   function persist(next = current.current): boolean {
     if (readBlocked.current) return false;
@@ -30,10 +27,10 @@ function useWorkspace() {
         DRAFT_KEY,
         serializeDraft(next, store.getCurrentState().lastUpdated),
       );
-      setStorageError(null);
+      setStorageError('');
       return true;
     } catch {
-      setStorageError(notice('errors.draftNotSaved'));
+      setStorageError('下書きを保存できません。再読み込みせずに保存を再試行してください。');
       return false;
     }
   }
@@ -44,15 +41,15 @@ function useWorkspace() {
         store.getCurrentState().lastUpdated,
         store.getCurrentState().members,
       );
-      if (!result.ok) throw new Error(result.error.key);
+      if (!result.ok) throw new Error(result.error);
       current.current = result.data;
       setValue(result.data);
       readBlocked.current = false;
-      setStorageError(null);
+      setStorageError('');
       return true;
     } catch {
       readBlocked.current = true;
-      setStorageError(notice('errors.draftUnreadable'));
+      setStorageError('下書きを読み込めません。再読み込みせずに保存を再試行してください。');
       return false;
     }
   }
@@ -91,13 +88,13 @@ function useWorkspace() {
       try {
         window.sessionStorage.removeItem(DRAFT_KEY);
       } catch {
-        setStorageError(notice('errors.draftNotCleared'));
+        setStorageError('下書きを消去できません。現在の入力は保持しています。');
         return false;
       }
       current.current = emptyWorkspace();
       setValue(current.current);
       readBlocked.current = false;
-      setStorageError(null);
+      setStorageError('');
       return true;
     },
     updateDraft(patch: Partial<PaymentDraft>) {
@@ -119,31 +116,15 @@ function useWorkspace() {
       );
     },
     startEditing(payment: Payment) {
-      const currency = store.getCurrentState().currency ?? defaultCurrency;
       update({
         ...current.current,
         editing: {
           id: payment.id,
           draft: {
             payerId: payment.payerId,
-            amount: amountToInput(payment.amount, currency),
+            amount: String(payment.amount),
             memo: payment.memo,
             participantIds: payment.participantIds,
-            ...(payment.split
-              ? {
-                  split: {
-                    type: payment.split.type,
-                    inputs: Object.fromEntries(
-                      payment.participantIds.map((id, i) => [
-                        id,
-                        payment.split!.type === 'amount'
-                          ? amountToInput(payment.split!.values[i], currency)
-                          : String(payment.split!.values[i]),
-                      ]),
-                    ),
-                  },
-                }
-              : {}),
           },
         },
       });
@@ -156,7 +137,7 @@ function useWorkspace() {
       update(
         previous.editing
           ? { ...previous, editing: null }
-          : { ...previous, draft: { ...previous.draft, amount: '', memo: '', split: undefined } },
+          : { ...previous, draft: { ...previous.draft, amount: '', memo: '' } },
       );
     },
   };

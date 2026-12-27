@@ -1,6 +1,4 @@
-import { failure } from '@/i18n/error';
-import { settlementPlan } from './calculations';
-import { defaultCurrency } from './currency';
+import { calculateMemberBalances, calculateSettlements } from './calculations';
 import type { PayPayRequestLink, Result, Settlement, WarikanState } from './types';
 
 export const PAYPAY_GUIDE_URL = 'https://paypay.ne.jp/guide/receive/';
@@ -22,7 +20,7 @@ export function validatePayPayUrl(input: string): Result<string> {
       throw new Error();
     return { ok: true, data: url.href };
   } catch {
-    return failure('errors.paypayUrl');
+    return { ok: false, error: 'PayPayで発行したHTTPSの請求リンクを貼り付けてください。' };
   }
 }
 
@@ -36,17 +34,13 @@ export function settlementKey(settlement: Settlement): string {
   ]);
 }
 
-/** PayPay は日本円だけを扱う */
-export const paypayAvailable = (state: Pick<WarikanState, 'currency'>): boolean =>
-  (state.currency ?? defaultCurrency) === 'JPY';
-
 export function currentSettlements(state: WarikanState) {
-  return settlementPlan(state).pending;
+  return calculateSettlements(calculateMemberBalances(state.members, state.payments));
 }
 
 /** Drop invalidated links at the mutation boundary, so reverting an amount cannot revive one. */
 export function retainPayPayLinks(state: WarikanState): readonly PayPayRequestLink[] {
-  if (!paypayAvailable(state) || state.payments.some((payment) => payment.needsReview)) return [];
+  if (state.payments.some((payment) => payment.needsReview)) return [];
   const keys = new Set(currentSettlements(state).map(settlementKey));
   return (state.paypayLinks ?? []).filter((link) => keys.has(settlementKey(link)));
 }
@@ -55,7 +49,8 @@ export function parsePayPayLinks(
   value: unknown,
   state: WarikanState,
 ): Result<readonly PayPayRequestLink[]> {
-  if (!Array.isArray(value) || value.length > 99) return failure('errors.paypayInvalid');
+  if (!Array.isArray(value) || value.length > 99)
+    return { ok: false, error: 'PayPayリンクの保存データが不正です。' };
   const transfers = new Map(
     currentSettlements(state).map((transfer) => [settlementKey(transfer), transfer]),
   );
@@ -63,7 +58,7 @@ export function parsePayPayLinks(
   const seen = new Set<string>();
   for (const item of value) {
     if (!item || typeof item !== 'object' || typeof item.url !== 'string')
-      return failure('errors.paypayInvalid');
+      return { ok: false, error: 'PayPayリンクの保存データが不正です。' };
     const key = settlementKey(item);
     const transfer = transfers.get(key);
     const url = validatePayPayUrl(item.url);
@@ -73,7 +68,7 @@ export function parsePayPayLinks(
       seen.has(key) ||
       state.payments.some((payment) => payment.needsReview)
     )
-      return failure('errors.paypayInvalid');
+      return { ok: false, error: 'PayPayリンクの宛先・金額・URLを確認できません。' };
     seen.add(key);
     links.push({ ...transfer, url: url.data });
   }

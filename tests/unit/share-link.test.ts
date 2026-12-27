@@ -6,24 +6,23 @@ import {
   toSharedResult,
   type SharedResult,
 } from '../../src/lib/domain/share-link';
-import { examples } from '../fixtures';
+import { guides } from '../../src/content/guides';
 
 const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
 test('a result survives the link, without payment memos', () => {
-  for (const example of examples) {
-    const result = toSharedResult(example);
+  for (const guide of guides) {
+    const result = toSharedResult(guide.example);
     const hash = encodeSharedResult(result)!;
     assert.match(hash, /^[\w-]+$/);
     assert.deepEqual(decodeSharedResult(hash), { ok: true, data: result });
-    assert.ok(!Buffer.from(hash, 'base64url').toString().includes(example.payments[0].memo));
+    assert.ok(!Buffer.from(hash, 'base64url').toString().includes(guide.example.payments[0].memo));
   }
 });
 
 test('names with emoji are preserved and a settled event has no transfers', () => {
   const result: SharedResult = {
     eventName: '🍣会',
-    currency: 'JPY',
     total: 2,
     memberCount: 2,
     paymentCount: 2,
@@ -41,7 +40,6 @@ test('too long results are not turned into a link', () => {
   assert.equal(
     encodeSharedResult({
       eventName: '大人数',
-      currency: 'JPY',
       total: 100000,
       memberCount: 100,
       paymentCount: 1,
@@ -62,9 +60,7 @@ test('broken or edited links are rejected', () => {
     [1, 'あ'.repeat(51), 3000, 2, 1, ['A', 'B'], [0, 1, 1500]],
     [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 2, 1500]],
     [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 0, 1500]],
-    [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 1, 10_000_000_001]],
-    [...valid, 'XYZ'],
-    [...valid, 'USD', 1],
+    [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 1, 3001]],
     [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 1, 1.5]],
     [1, '旅行', 3000, 2, 1, ['A', 'B'], [0, 1]],
     [1, '旅行', 3000, 2, 1, ['A', 'B', 'C'], []],

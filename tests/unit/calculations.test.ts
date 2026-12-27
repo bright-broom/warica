@@ -4,9 +4,8 @@ import {
   calculateMemberBalances,
   calculatePaymentSplit,
   calculateSettlements,
+  settlementText,
 } from '../../src/lib/domain/calculations';
-import { settlementText } from '../../src/lib/share-text';
-import { japanese } from '../fixtures';
 import { validatePayment, validateMemberName } from '../../src/lib/domain/validation';
 import { emptyState, type Payment, type Member } from '../../src/lib/domain/types';
 
@@ -144,19 +143,15 @@ test('invalid yen, foreign IDs and duplicate participants cannot enter the ledge
 });
 
 test('LINE copy includes exact transfers and preserves a legacy warning', () => {
-  const text = settlementText(
-    {
-      ...emptyState(),
-      eventName: '京都旅行',
-      members,
-      payments: [{ ...payment(3000, ['b']), needsReview: true }],
-    },
-    japanese,
-  );
+  const text = settlementText({
+    ...emptyState(),
+    eventName: '京都旅行',
+    members,
+    payments: [{ ...payment(3000, ['b']), needsReview: true }],
+  });
   assert.match(text, /はる → あおい：¥3,000/);
   assert.doesNotMatch(text, /【支払いの内訳】/);
   assert.match(text, /旧バージョン/);
-  assert.match(text, /合計 ¥3,000 \/ 3人 \/ 1件/);
 });
 
 test('participant selection order cannot change who bears the spare yen in a 100-member group', () => {

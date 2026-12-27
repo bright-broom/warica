@@ -63,7 +63,7 @@ test('both routes bound history rendering and search all records without filteri
     }),
   );
   await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
-  await expect(page.getByLabel('共有用テキスト')).toHaveValue(/合計 ¥1,001,000 \/ 2人 \/ 1,000件/);
+  await expect(page.getByLabel('共有用テキスト')).toHaveValue(/合計 ¥1,001,000 \/ 2人 \/ 1000件/);
   await expect(page.getByLabel('共有用テキスト')).toHaveValue(/はる → あおい：¥500,000/);
   const stored = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key)!).data.payments.length,

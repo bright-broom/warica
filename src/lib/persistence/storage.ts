@@ -1,19 +1,8 @@
-import { failure, notice, type Notice } from '@/i18n/error';
-import { defaultCurrency, isCurrency, maxAmount } from '../domain/currency';
-import type { MessageKey } from '@/i18n/types';
 import { parsePayPayLinks } from '../domain/paypay';
-import {
-  initialState,
-  type PaidTransfer,
-  type Payment,
-  type Result,
-  type Split,
-  type WarikanState,
-} from '../domain/types';
+import { initialState, type WarikanState, type Result, type Payment } from '../domain/types';
 import {
   MAX_MEMBERS,
   MAX_PAYMENTS,
-  validPaidTransfers,
   validateMemberName,
   validatePayment,
 } from '../domain/validation';
@@ -23,9 +12,11 @@ export const STORAGE_KEY = 'warican-app-data-v2';
 export const BACKUP_KEY = 'warican-backup-v2';
 export const MAX_FILE_SIZE = 2 * 1024 * 1024;
 export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
+export const STORAGE_CONFLICT_MESSAGE =
+  '別の画面で保存データが変更されました。この画面の入力は保持しています。必要ならバックアップしてから、最新の保存データを読み込んでください。';
 type SaveResult =
   | { ok: true; data: string }
-  | { ok: false; error: Notice; code: 'conflict' | 'invalid' | 'unavailable' };
+  | { ok: false; error: string; code: 'conflict' | 'invalid' | 'unavailable' };
 const object = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 const validId = (value: unknown): value is string =>
@@ -40,27 +31,10 @@ function checksum(data: unknown): string {
   return Math.abs(hash).toString(16);
 }
 
-/** 画面に出す理由を持つエラー。文ではなく項目名で伝える */
-class Rejected extends Error {
-  constructor(readonly reason: Notice) {
-    super(reason.key);
-  }
-}
-const reject = (key: MessageKey) => new Rejected(notice(key));
-
-/**
- * 通貨・割り方・送金済みのいずれかを使った記録は 3.2.0 にする。これらを知らない古い版が、
- * 円の均等割りとして読んで誤った額を出さないよう、読み込みの時点で止めるため。
- */
-const versionOf = (state: WarikanState) =>
-  state.currency || state.paidTransfers?.length || state.payments.some((p) => p.split)
-    ? '3.2.0'
-    : '3.1.0';
-
 export function serializeState(state: WarikanState): string {
   return JSON.stringify(
     {
-      metadata: { version: versionOf(state), timestamp: Date.now(), checksum: checksum(state) },
+      metadata: { version: '3.1.0', timestamp: Date.now(), checksum: checksum(state) },
       data: state,
     },
     null,
@@ -68,48 +42,21 @@ export function serializeState(state: WarikanState): string {
   );
 }
 
-const validSplitShape = (value: unknown): value is Split =>
-  object(value) &&
-  (value.type === 'ratio' || value.type === 'amount') &&
-  Array.isArray(value.values) &&
-  value.values.every((item) => typeof item === 'number');
-
-function parsePaidTransfers(
-  value: unknown,
-  members: WarikanState['members'],
-  currency: NonNullable<WarikanState['currency']>,
-): readonly PaidTransfer[] {
-  if (
-    !Array.isArray(value) ||
-    !value.every(object) ||
-    !validPaidTransfers(
-      value as unknown as PaidTransfer[],
-      members,
-      maxAmount(currency) * MAX_PAYMENTS,
-    )
-  )
-    throw reject('errors.dataInvalid');
-  return (value as unknown as PaidTransfer[]).map(({ fromId, toId, amount }) => ({
-    fromId,
-    toId,
-    amount,
-  }));
-}
-
 /** Validate every field before accepting a local record or imported backup. */
 export function parseState(raw: string): Result<WarikanState> {
   try {
-    if (new Blob([raw]).size > MAX_FILE_SIZE) throw reject('errors.fileTooLarge');
+    if (new Blob([raw]).size > MAX_FILE_SIZE)
+      throw new Error('ファイルが大きすぎます（上限2MB）。');
     const container: unknown = JSON.parse(raw);
     if (!object(container) || !object(container.metadata) || !object(container.data))
-      throw reject('errors.fileType');
+      throw new Error('WARICAのバックアップファイルを選択してください。');
     const { metadata, data } = container;
     if (
-      !['2.0.0', '3.0.0', '3.1.0', '3.2.0'].includes(String(metadata.version)) ||
+      !['2.0.0', '3.0.0', '3.1.0'].includes(String(metadata.version)) ||
       !Number.isFinite(metadata.timestamp) ||
       metadata.checksum !== checksum(data)
     )
-      throw reject('errors.fileIntegrity');
+      throw new Error('データの形式、バージョン、または整合性を確認できません。');
     if (
       typeof data.eventName !== 'string' ||
       data.eventName.length > 50 ||
@@ -117,11 +64,9 @@ export function parseState(raw: string): Result<WarikanState> {
       data.members.length > MAX_MEMBERS ||
       !Array.isArray(data.payments) ||
       data.payments.length > MAX_PAYMENTS ||
-      !validDate(data.lastUpdated) ||
-      (data.currency !== undefined && !isCurrency(data.currency))
+      !validDate(data.lastUpdated)
     )
-      throw reject('errors.dataInvalid');
-    const currency = data.currency ?? defaultCurrency;
+      throw new Error('イベントデータが不正です。');
     const members: WarikanState['members'][number][] = [];
     const memberIds = new Set<string>();
     for (const item of data.members) {
@@ -131,9 +76,9 @@ export function parseState(raw: string): Result<WarikanState> {
         typeof item.name !== 'string' ||
         memberIds.has(item.id)
       )
-        throw reject('errors.dataInvalid');
+        throw new Error('メンバーデータが不正です。');
       const result = validateMemberName(item.name, members);
-      if (!result.ok) throw new Rejected(result.error);
+      if (!result.ok) throw new Error(result.error);
       members.push({ id: item.id, name: result.data });
       memberIds.add(item.id);
     }
@@ -148,26 +93,23 @@ export function parseState(raw: string): Result<WarikanState> {
         typeof item.amount !== 'number' ||
         !validDate(item.createdAt) ||
         (item.memo !== undefined && typeof item.memo !== 'string') ||
-        (item.needsReview !== undefined && typeof item.needsReview !== 'boolean') ||
-        (item.split !== undefined && !validSplitShape(item.split))
+        (item.needsReview !== undefined && typeof item.needsReview !== 'boolean')
       )
-        throw reject('errors.dataInvalid');
+        throw new Error('支払いデータが不正です。');
       const legacy = metadata.version === '2.0.0' && item.participantIds === undefined;
       const participantIds = legacy ? members.map((m) => m.id) : item.participantIds;
       if (!Array.isArray(participantIds) || !participantIds.every(validId))
-        throw reject('errors.dataInvalid');
+        throw new Error('割り勘の対象者が不正です。');
       const result = validatePayment(
         {
           payerId: item.payerId,
           amount: item.amount,
           memo: (item.memo as string) ?? '',
           participantIds,
-          ...(item.split ? { split: item.split as Split } : {}),
         },
         members,
-        currency,
       );
-      if (!result.ok) throw new Rejected(result.error);
+      if (!result.ok) throw new Error(result.error);
       payments.push({
         ...result.data,
         id: item.id,
@@ -180,22 +122,23 @@ export function parseState(raw: string): Result<WarikanState> {
       eventName: data.eventName,
       members,
       payments,
-      ...(data.currency !== undefined ? { currency } : {}),
-      ...(data.paidTransfers !== undefined
-        ? { paidTransfers: parsePaidTransfers(data.paidTransfers, members, currency) }
-        : {}),
       lastUpdated: data.lastUpdated,
     };
     if (data.paypayLinks !== undefined) {
       const links = parsePayPayLinks(data.paypayLinks, state);
-      if (!links.ok) throw new Rejected(links.error);
+      if (!links.ok) throw new Error(links.error);
       return { ok: true, data: { ...state, paypayLinks: links.data } };
     }
     return { ok: true, data: state };
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Rejected ? error.reason : notice('errors.fileUnreadable'),
+      error:
+        error instanceof SyntaxError
+          ? 'ファイルを読み取れません。元のデータは変更していません。'
+          : error instanceof Error
+            ? error.message
+            : 'データを読み取れません。',
     };
   }
 }
@@ -214,10 +157,18 @@ export function loadFromStorage(storage?: StoragePort): LoadResult {
       const parsed = parseState(backup);
       if (parsed.ok) return { ok: true, data: { state: parsed.data, raw, recovered: true } };
     }
-    if (raw !== null || backup !== null) return failure('errors.storageUnreadable');
+    if (raw !== null || backup !== null)
+      return {
+        ok: false,
+        error: '保存データを読み取れません。元のデータを保護するため、自動保存を停止しました。',
+      };
     return { ok: true, data: { state: initialState(), raw: null, recovered: false } };
   } catch {
-    return failure('errors.storageUnavailable');
+    return {
+      ok: false,
+      error:
+        'このブラウザの保存データにアクセスできません。ブラウザの設定を確認して再試行してください。',
+    };
   }
 }
 
@@ -234,7 +185,7 @@ export function saveToStorage(
       return {
         ok: false,
         code: 'conflict',
-        error: notice('errors.conflict'),
+        error: STORAGE_CONFLICT_MESSAGE,
       };
     const serialized = serializeState(state);
     const validated = parseState(serialized);
@@ -253,7 +204,8 @@ export function saveToStorage(
     return {
       ok: false,
       code: 'unavailable',
-      error: notice('errors.saveUnavailable'),
+      error:
+        'ブラウザに保存できませんでした。入力はこの画面に残っています。保存を再試行するか、バックアップを書き出してください。',
     };
   }
 }

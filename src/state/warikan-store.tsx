@@ -1,7 +1,4 @@
 'use client';
-import { useI18n } from '@/i18n/context';
-import { failure, notice, type Notice } from '@/i18n/error';
-import { defaultCurrency, guessCurrency, type Currency } from '@/lib/domain/currency';
 
 import {
   createContext,
@@ -14,7 +11,6 @@ import {
 } from 'react';
 import {
   emptyState,
-  initialState,
   type WarikanState,
   type PaymentInput,
   type Result,
@@ -27,6 +23,7 @@ import {
   serializeState,
   MAX_FILE_SIZE,
   STORAGE_KEY,
+  STORAGE_CONFLICT_MESSAGE,
 } from '@/lib/persistence/storage';
 import {
   MAX_MEMBERS,
@@ -40,7 +37,7 @@ import {
   settlementKey,
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
-import { calculateMemberBalances, settlementPlan, totalAmount } from '@/lib/domain/calculations';
+import { calculateMemberBalances, calculateSettlements } from '@/lib/domain/calculations';
 import {
   ARCHIVE_KEY,
   nextEvent,
@@ -54,42 +51,40 @@ import {
 } from '@/lib/persistence/event-archive';
 import { isNativeApp, mirrorToNative, readMirrorFromNative } from '@/lib/platform';
 
+const CAPACITY_ERROR_MESSAGE =
+  'イベントの保存容量（2MB）を超えるため、この変更は保存していません。バックアップを書き出してから、不要な支払いを削除してください。';
+
 /** 画面上部の共通の保存エラーとして表示済みのエラーか（各画面で重ねて出さない） */
-export const isSharedStorageError = (error: Notice) => error.key === 'errors.capacity';
+export const isSharedStorageError = (error: string) => error === CAPACITY_ERROR_MESSAGE;
 
 function useStore() {
-  const { locale, messages } = useI18n();
   const [state, setState] = useState<WarikanState>(() => emptyState());
   const stateRef = useRef(state);
   const rawRef = useRef<string | null>(null);
   const [isLoaded, setLoaded] = useState(false);
   const [loadBlocked, setLoadBlocked] = useState(false);
-  const [storageError, setStorageError] = useState<Notice | null>(null);
+  const [storageError, setStorageError] = useState('');
   const [storageConflict, setStorageConflict] = useState(false);
-  const [message, setNotice] = useState<Notice | null>(null);
+  const [notice, setNotice] = useState('');
   // Only explicit replacement resets drafts and page inputs; initial load/retry can restore them.
   const [eventRevision, setEventRevision] = useState(0);
   // 保存したイベントの一覧が変わったことを、一覧の画面に知らせる
   const [archiveRevision, setArchiveRevision] = useState(0);
 
-  /** 初回の見本。端末の言語と地域に合わせる。円は、これまでの記録と同じ形にするため項目を付けない */
-  function sampleEvent() {
-    const currency = guessCurrency(window.navigator.languages, locale);
-    return initialState(messages.members.meal, currency === defaultCurrency ? undefined : currency);
-  }
-
   function load() {
     const result = loadFromStorage();
     if (result.ok) {
       rawRef.current = result.data.raw;
-      const first = result.data.raw === null && !result.data.recovered;
-      const loaded = first ? sampleEvent() : result.data.state;
-      stateRef.current = loaded;
-      setState(loaded);
-      setStorageError(null);
+      stateRef.current = result.data.state;
+      setState(result.data.state);
+      setStorageError('');
       setStorageConflict(false);
       setLoadBlocked(false);
-      setNotice(result.data.recovered ? notice('notices.recoveredOnStart') : null);
+      setNotice(
+        result.data.recovered
+          ? '直前のバックアップから復元しました。最新の入力が含まれているか確認してください。'
+          : '',
+      );
     } else {
       setStorageError(result.error);
       setLoadBlocked(true);
@@ -110,7 +105,7 @@ function useStore() {
       rawRef.current = restored.data;
       stateRef.current = parsed.data;
       setState(parsed.data);
-      setStorageError(null);
+      setStorageError('');
       setStorageConflict(false);
       setLoadBlocked(false);
     });
@@ -120,8 +115,6 @@ function useStore() {
       const events = parseArchive(mirrored);
       if (events.ok && writeArchive(events.data).ok) setArchiveRevision((n) => n + 1);
     });
-    // 保存データを読むのは、起動したときの一度だけ
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -137,10 +130,10 @@ function useStore() {
         // Read the current value: queued storage events may describe an older write.
         if (storage.getItem(STORAGE_KEY) !== rawRef.current) {
           setStorageConflict(true);
-          setStorageError(notice('errors.conflict'));
+          setStorageError(STORAGE_CONFLICT_MESSAGE);
         }
       } catch {
-        setStorageError(notice('errors.storageAccess'));
+        setStorageError('保存データにアクセスできません。現在の入力は保持しています。');
       }
     }
     function changed(event: StorageEvent) {
@@ -159,7 +152,7 @@ function useStore() {
     const result = saveToStorage(next, expectedRaw);
     if (result.ok) {
       rawRef.current = result.data;
-      setStorageError(null);
+      setStorageError('');
       setStorageConflict(false);
       void mirrorToNative(STORAGE_KEY, result.data);
       return true;
@@ -170,7 +163,8 @@ function useStore() {
   }
 
   function commit(next: WarikanState): Result<void> {
-    if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
+    if (!isLoaded || loadBlocked)
+      return { ok: false, error: '保存データの読み込みを完了してください。' };
     const updated = {
       ...next,
       ...(next.paypayLinks ? { paypayLinks: retainPayPayLinks(next) } : {}),
@@ -179,7 +173,7 @@ function useStore() {
     if (new Blob([serializeState(updated)]).size > MAX_FILE_SIZE) {
       // 呼び出し側が戻り値を表示しない操作（イベント名の入力など）でも理由が伝わるよう、
       // 共通の保存エラーとして出す。バックアップ・再試行の操作もそこに並ぶ（WAR-003）。
-      const error = notice('errors.capacity');
+      const error = CAPACITY_ERROR_MESSAGE;
       setStorageError(error);
       setStorageConflict(false);
       return { ok: false, error };
@@ -196,16 +190,20 @@ function useStore() {
   function replaceEvent(
     next: WarikanState,
     expectedRaw = rawRef.current,
-    nextNotice: Notice | null = null,
+    nextNotice = '',
   ): Result<void> {
-    if (!isLoaded) return failure('errors.notLoaded');
+    if (!isLoaded) return { ok: false, error: '保存データの読み込みを完了してください。' };
     // A fresh stamp also invalidates old session drafts if clearing them fails.
     // Avoid collisions with the current/imported event, even within one millisecond.
     let timestamp = Date.now();
     const previousStamps = [stateRef.current.lastUpdated, next.lastUpdated].map(Date.parse);
     while (previousStamps.includes(timestamp)) timestamp += 1;
     const updated = { ...next, lastUpdated: new Date(timestamp).toISOString() };
-    if (!persist(updated, expectedRaw)) return failure('errors.eventNotSaved');
+    if (!persist(updated, expectedRaw))
+      return {
+        ok: false,
+        error: 'イベントを保存できませんでした。現在のデータと下書きを保持しています。',
+      };
     stateRef.current = updated;
     setState(updated);
     setEventRevision((revision) => revision + 1);
@@ -227,7 +225,8 @@ function useStore() {
    * 先に一覧へ書くので、途中で止まっても同じイベントが重複するだけで、失われることはない。
    */
   function switchEvent(next: WarikanState, openedId?: string): Result<void> {
-    if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
+    if (!isLoaded || loadBlocked)
+      return { ok: false, error: '保存データの読み込みを完了してください。' };
     const archive = readArchive();
     if (!archive.ok) return archive;
     const current = stateRef.current;
@@ -252,12 +251,7 @@ function useStore() {
     () => calculateMemberBalances(state.members, state.payments),
     [state.members, state.payments],
   );
-  const { pending: settlements, paid } = useMemo(
-    () => settlementPlan(state),
-    // 送金の一覧は、名前の変更も含めてメンバー・支払い・送金済みだけで決まる
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [state.members, state.payments, state.paidTransfers],
-  );
+  const settlements = useMemo(() => calculateSettlements(balances), [balances]);
 
   return {
     state,
@@ -268,15 +262,14 @@ function useStore() {
     loadBlocked,
     storageError,
     storageConflict,
-    notice: message,
-    currency: state.currency ?? defaultCurrency,
+    notice,
     balances,
     settlements,
-    paid,
-    total: totalAmount(state.payments),
+    total: state.payments.reduce((sum, p) => sum + p.amount, 0),
     retryStorage: () => (loadBlocked ? load() : persist(stateRef.current)),
     loadLatest(beforeReplace: () => boolean): Result<void> {
-      if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
+      if (!isLoaded || loadBlocked)
+        return { ok: false, error: '保存データの読み込みを完了してください。' };
       // Validate first, then clear the user's draft, then publish the snapshot.
       // Never write the selected snapshot back over another tab's newer data.
       const latest = loadFromStorage();
@@ -284,13 +277,16 @@ function useStore() {
         setStorageError(latest.error);
         return latest;
       }
-      if (!beforeReplace()) return failure('errors.draftNotCleared');
+      if (!beforeReplace())
+        return { ok: false, error: '下書きを消去できませんでした。現在の入力を保持しています。' };
       rawRef.current = latest.data.raw;
       stateRef.current = latest.data.state;
       setState(latest.data.state);
-      setStorageError(null);
+      setStorageError('');
       setStorageConflict(false);
-      setNotice(latest.data.recovered ? notice('notices.recovered') : null);
+      setNotice(
+        latest.data.recovered ? '直前のバックアップから復元しました。内容を確認してください。' : '',
+      );
       setEventRevision((revision) => revision + 1);
       return { ok: true, data: undefined };
     },
@@ -299,7 +295,8 @@ function useStore() {
     },
     addMember(name: string): Result<void> {
       const current = stateRef.current;
-      if (current.members.length >= MAX_MEMBERS) return failure('errors.memberLimit');
+      if (current.members.length >= MAX_MEMBERS)
+        return { ok: false, error: 'メンバーは100人まで登録できます。' };
       const result = validateMemberName(name, current.members);
       if (!result.ok) return result;
       return commit({
@@ -322,17 +319,20 @@ function useStore() {
     removeMember(id: string): Result<void> {
       const current = stateRef.current;
       if (current.payments.some((p) => p.payerId === id || p.participantIds.includes(id)))
-        return failure('errors.memberInUse');
-      if (current.paidTransfers?.some((item) => item.fromId === id || item.toId === id))
-        return failure('errors.memberInTransfer');
+        return {
+          ok: false,
+          error: '支払いに含まれるメンバーです。先に該当する支払いを編集・削除してください。',
+        };
       return commit({ ...current, members: current.members.filter((m) => m.id !== id) });
     },
     savePayment(input: PaymentInput, id?: string): Result<void> {
       const current = stateRef.current;
-      if (!id && current.payments.length >= MAX_PAYMENTS) return failure('errors.paymentLimit');
-      const result = validatePayment(input, current.members, current.currency);
+      if (!id && current.payments.length >= MAX_PAYMENTS)
+        return { ok: false, error: '支払いは10,000件まで登録できます。' };
+      const result = validatePayment(input, current.members);
       if (!result.ok) return result;
-      if (id && !current.payments.some((p) => p.id === id)) return failure('errors.paymentMissing');
+      if (id && !current.payments.some((p) => p.id === id))
+        return { ok: false, error: '編集する支払いが見つかりません。' };
       const payments = id
         ? current.payments.map((p) =>
             p.id === id ? { ...result.data, id, createdAt: p.createdAt } : p,
@@ -344,51 +344,17 @@ function useStore() {
       return commit({ ...current, payments });
     },
     removePayment(id: string) {
-      const payments = stateRef.current.payments.filter((p) => p.id !== id);
       return commit({
         ...stateRef.current,
-        payments,
-        // 支払いがなくなったら、送金済みの記録だけを残しても精算できない
-        ...(payments.length || !stateRef.current.paidTransfers ? {} : { paidTransfers: [] }),
-      });
-    },
-    setCurrency(currency: Currency): Result<void> {
-      const current = stateRef.current;
-      if (current.payments.length) return failure('errors.currencyLocked');
-      return commit({ ...current, currency });
-    },
-    /** 送金済みにする。残りの送金がなくなったかを返す */
-    markPaid(settlement: Settlement): Result<{ finished: boolean }> {
-      const current = stateRef.current;
-      const { pending } = settlementPlan(current);
-      if (
-        current.payments.some((payment) => payment.needsReview) ||
-        !pending.some((item) => settlementKey(item) === settlementKey(settlement))
-      )
-        return failure('errors.transferChanged');
-      const { fromId, toId, amount } = settlement;
-      const saved = commit({
-        ...current,
-        paidTransfers: [...(current.paidTransfers ?? []), { fromId, toId, amount }],
-      });
-      return saved.ok ? { ok: true, data: { finished: pending.length === 1 } } : saved;
-    },
-    undoPaid(index: number) {
-      return commit({
-        ...stateRef.current,
-        paidTransfers: (stateRef.current.paidTransfers ?? []).filter((_, i) => i !== index),
+        payments: stateRef.current.payments.filter((p) => p.id !== id),
       });
     },
     resetPayments(): Result<void> {
-      if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
+      if (!isLoaded || loadBlocked)
+        return { ok: false, error: '保存データの読み込みを完了してください。' };
       // Persist before clearing the workspace. A new stamp invalidates old drafts
       // even if sessionStorage cannot be updated after the confirmed reset.
-      return replaceEvent({
-        ...stateRef.current,
-        payments: [],
-        paypayLinks: [],
-        paidTransfers: [],
-      });
+      return replaceEvent({ ...stateRef.current, payments: [], paypayLinks: [] });
     },
     startEvent: (keepMembers: boolean) => switchEvent(nextEvent(stateRef.current, keepMembers)),
     openEvent(id: string): Result<void> {
@@ -396,7 +362,8 @@ function useStore() {
       if (!archive.ok) return archive;
       const entry = archive.data.find((event) => event.id === id);
       const state = entry && toArchivedEvent(entry).state;
-      if (!state) return failure('errors.eventMissing');
+      if (!state)
+        return { ok: false, error: 'このイベントを開けません。一覧を読み込み直してください。' };
       return switchEvent(state, id);
     },
     deleteEvent(id: string): Result<void> {
@@ -410,7 +377,7 @@ function useStore() {
         (item) => settlementKey(item) === settlementKey(settlement),
       );
       if (!transfer || current.payments.some((payment) => payment.needsReview))
-        return failure('errors.transferChanged');
+        return { ok: false, error: '精算内容が変わりました。支払いを確認してください。' };
       const url = validatePayPayUrl(input);
       if (!url.ok) return url;
       return commit({
@@ -450,13 +417,16 @@ function useStore() {
         try {
           expectedRaw = window.localStorage.getItem(STORAGE_KEY);
         } catch {
-          return failure('errors.storageUnavailable');
+          return {
+            ok: false,
+            error: 'ブラウザの保存領域にアクセスできません。設定を確認してください。',
+          };
         }
       }
       return replaceEvent(
         result.data,
         expectedRaw,
-        loadBlocked ? notice('notices.recoveredFromFile') : null,
+        loadBlocked ? 'バックアップファイルから復元しました。' : '',
       );
     },
   };

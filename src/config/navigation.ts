@@ -1,5 +1,4 @@
 import { ArrowRightLeft, ReceiptText, Users, type LucideIcon } from 'lucide-react';
-import type { Messages } from '@/i18n/types';
 import type { WarikanState } from '@/lib/domain/types';
 
 export const routes = {
@@ -26,38 +25,31 @@ export type Step = {
 };
 
 /** 3つの画面の順番と、それぞれを開ける条件。ナビゲーションと各画面の案内はここから作る。 */
-export function navigation(state: WarikanState, m: Messages['steps']): readonly Step[] {
+export function navigation(state: WarikanState): readonly Step[] {
   const setupReady = !!state.eventName.trim() && state.members.length >= 2;
   return [
-    { href: routes.members, label: m.members, icon: Users, ready: true },
+    { href: routes.members, label: 'メンバー', icon: Users, ready: true },
     {
       href: routes.payments,
-      label: m.payments,
+      label: '支払い',
       icon: ReceiptText,
       ready: setupReady,
-      blockedTitle: m.membersMissing,
-      blockedReason: m.membersMissingReason,
-      recoveryLabel: m.addMembers,
+      blockedTitle: 'メンバー未登録',
+      blockedReason: '支払いを記録するには、イベント名と2人以上のメンバーが必要です。',
+      recoveryLabel: 'メンバーを登録する',
       recoveryHref: routes.members,
     },
     {
       href: routes.result,
-      label: m.result,
+      label: '精算結果',
       icon: ArrowRightLeft,
       ready: setupReady && state.payments.length > 0,
-      blockedTitle: m.paymentsMissing,
-      blockedReason: setupReady ? m.paymentsMissingReason : m.resultNeedsMembers,
-      recoveryLabel: setupReady ? m.addPayments : m.addMembers,
+      blockedTitle: '支払い未登録',
+      blockedReason: setupReady
+        ? '精算結果は、支払いを1件以上記録すると表示されます。'
+        : '精算するには、先にイベント名と2人以上のメンバーを登録してください。',
+      recoveryLabel: setupReady ? '支払いを記録する' : 'メンバーを登録する',
       recoveryHref: setupReady ? routes.payments : routes.members,
     },
   ];
 }
-
-/** 画面を開ける条件だけを調べる（文は要らないとき） */
-export const canOpen = (state: WarikanState, href: string): boolean => {
-  const setupReady = !!state.eventName.trim() && state.members.length >= 2;
-  return (
-    href === routes.members ||
-    (setupReady && (href === routes.payments || state.payments.length > 0))
-  );
-};
