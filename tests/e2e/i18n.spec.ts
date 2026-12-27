@@ -65,6 +65,13 @@ for (const { code } of others) {
           .map((item) => item.innerText?.slice(0, 40));
       });
       expect(overflow, `${code} ${path}`).toEqual([]);
+      // 手順の文字は、字の上下が高い言語でも切らずに見せる
+      const clipped = await page
+        .locator('[aria-current="step"] span:not([aria-hidden], .sr-only)')
+        .evaluateAll(
+          (items) => items.filter((item) => getComputedStyle(item).overflow !== 'visible').length,
+        );
+      expect(clipped, `${code} ${path}`).toBe(0);
     }
   });
 }
