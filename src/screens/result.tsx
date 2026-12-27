@@ -136,8 +136,8 @@ export default function ResultPage() {
           <SectionHeader title={m.transfers} description={m.transfersDescription}>
             <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
           </SectionHeader>
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="min-w-0 text-xs leading-5 text-muted-foreground">{m.shareHint}</p>
+          <div className="mb-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-3">
+            <p className="min-w-28 flex-1 text-xs leading-5 text-muted-foreground">{m.shareHint}</p>
             <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row">
               {shareUrl && !state.payments.some((p) => p.needsReview) && (
                 <ActionButton

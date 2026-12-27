@@ -76,7 +76,7 @@ SOFTWARE.
 
 ## Red Hat Display
 
-Latin letters and numerals use Red Hat Display (latin subset, variable weight) distributed by @fontsource-variable/red-hat-display 5.3.1, stored in `src/design/fonts/`.
+Latin letters and numerals use Red Hat Display (latin and latin-ext subsets, variable weight) distributed by @fontsource-variable/red-hat-display 5.3.1, stored in `src/design/fonts/`.
 
 Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont) RedHatDisplay-Italic[wght].ttf: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
 
