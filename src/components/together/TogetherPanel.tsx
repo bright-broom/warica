@@ -3,7 +3,16 @@ import { useState } from 'react';
 import { Check, Link2, LogOut, Unlink, Users } from 'lucide-react';
 import { ActionButton } from '@/components/actions';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
-import { ActionRow, Badge, Field, Notice, Panel, SectionHeader, TextInput } from '@/components/ui';
+import {
+  ActionRow,
+  Badge,
+  Field,
+  Notice,
+  Panel,
+  SectionHeader,
+  TextInput,
+  cx,
+} from '@/components/ui';
 import { routes } from '@/config/navigation';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
@@ -123,7 +132,9 @@ export function TogetherPanel() {
       ) : (
         <>
           {ended && <Notice>{m.ended}</Notice>}
-          <p className="text-xs leading-5 text-muted-foreground">{m.storing}</p>
+          <p className={cx('text-xs leading-5 text-muted-foreground', ended && 'mt-4')}>
+            {m.storing}
+          </p>
           <ActionRow>
             <ActionButton
               icon={Users}
