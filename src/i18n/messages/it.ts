@@ -304,6 +304,8 @@ export const it: Messages = {
     ended: 'La condivisione è terminata. Tutto resta su questo dispositivo.',
     send: 'Invia link di invito',
     invitation: 'Registra con me le spese di “{event}”',
+    code: 'Codice QR di invito',
+    codeHint: 'Inquadralo con la fotocamera di un altro telefono per aprire l’invito.',
     leave: 'Interrompi su questo dispositivo',
     leaveDescription:
       'Questo dispositivo torna ad avere una copia propria. Gli altri continuano a condividere, ma non riceveranno più le tue modifiche.',

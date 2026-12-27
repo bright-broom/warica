@@ -306,6 +306,8 @@ export const sv: Messages = {
     ended: 'Delningen har avslutats. Allt finns kvar på den här enheten.',
     send: 'Skicka inbjudningslänk',
     invitation: 'Registrera utgifterna för ”{event}” med mig',
+    code: 'QR-kod för inbjudan',
+    codeHint: 'Skanna den med en annan telefons kamera för att öppna inbjudan.',
     leave: 'Sluta dela på den här enheten',
     leaveDescription:
       'Enheten får tillbaka sin egen kopia. De andra fortsätter dela men får inte längre dina ändringar.',

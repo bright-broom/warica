@@ -306,6 +306,8 @@ export const cs: Messages = {
     ended: 'Sdílení skončilo. Vše zůstává v tomto zařízení.',
     send: 'Poslat odkaz s pozvánkou',
     invitation: 'Zapisujte se mnou výdaje k události „{event}“',
+    code: 'QR kód s pozvánkou',
+    codeHint: 'Naskenujte ho fotoaparátem jiného telefonu a pozvánka se otevře.',
     leave: 'Přestat sdílet v tomto zařízení',
     leaveDescription:
       'Toto zařízení se vrátí k vlastní kopii. Ostatní budou sdílet dál, ale vaše změny už nedostanou.',

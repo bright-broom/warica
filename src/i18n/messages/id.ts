@@ -301,6 +301,8 @@ export const id: Messages = {
     ended: 'Berbagi telah berakhir. Semuanya masih ada di perangkat ini.',
     send: 'Kirim tautan undangan',
     invitation: 'Catat pengeluaran “{event}” bersama saya',
+    code: 'Kode QR undangan',
+    codeHint: 'Pindai dengan kamera ponsel lain untuk membuka undangan.',
     leave: 'Berhenti berbagi di perangkat ini',
     leaveDescription:
       'Perangkat ini kembali ke salinannya sendiri. Yang lain tetap berbagi, tetapi tidak akan menerima perubahan Anda lagi.',

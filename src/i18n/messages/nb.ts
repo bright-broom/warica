@@ -304,6 +304,8 @@ export const nb: Messages = {
     ended: 'Delingen er avsluttet. Alt ligger fortsatt på denne enheten.',
     send: 'Send invitasjonslenke',
     invitation: 'Registrer utgiftene for «{event}» sammen med meg',
+    code: 'QR-kode for invitasjon',
+    codeHint: 'Skann den med kameraet på en annen telefon for å åpne invitasjonen.',
     leave: 'Slutt å dele på denne enheten',
     leaveDescription:
       'Enheten går tilbake til sin egen kopi. De andre fortsetter å dele, men får ikke lenger endringene dine.',

@@ -300,6 +300,8 @@ export const vi: Messages = {
     ended: 'Đã kết thúc chia sẻ. Mọi thứ vẫn còn trên thiết bị này.',
     send: 'Gửi liên kết mời',
     invitation: 'Cùng mình ghi lại các khoản chi của “{event}” nhé',
+    code: 'Mã QR mời',
+    codeHint: 'Quét bằng camera của điện thoại khác để mở lời mời.',
     leave: 'Ngừng chia sẻ trên thiết bị này',
     leaveDescription:
       'Thiết bị này quay về bản riêng của mình. Những người khác vẫn tiếp tục chia sẻ nhưng sẽ không nhận được thay đổi của bạn nữa.',

@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
 
 /** 別々の端末として、保存領域を分けて開く */
 async function device(browser: Browser): Promise<Page> {
@@ -55,6 +57,24 @@ test('two devices record one event together', async ({ browser }) => {
   await b.getByRole('button', { name: /送金済みにする/ }).click();
   await a.goto('/result');
   await expect(a.getByTestId('paid-list')).toContainText('¥2,100');
+});
+
+test('someone nearby joins by scanning the code on the screen', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  await a.getByRole('button', { name: '参加用QRコード' }).click();
+  const code = a.getByRole('img', { name: '参加用QRコード' });
+  await expect(code).toBeVisible();
+  // カメラと同じく、画面に出た絵だけを読む
+  const { data, width, height } = PNG.sync.read(await code.screenshot());
+  const scanned = jsQR(new Uint8ClampedArray(data), width, height)?.data;
+  expect(scanned).toBeTruthy();
+  const link = new URL(scanned!);
+  expect(link.pathname + link.hash).toBe(`/join${hash}`);
+  await join(b, link.hash);
+  await pay(b, '3000', 'QRで参加した人の支払い');
+  await a.goto('/payments');
+  await expect(history(a)).toContainText('QRで参加した人の支払い');
 });
 
 test('changes made offline are combined, not overwritten', async ({ browser }) => {
@@ -164,6 +184,7 @@ test('the server sees no readable content and refuses strangers', async ({ brows
 test('sharing screens are readable and accessible', async ({ page, browser }) => {
   const a = await device(browser);
   const hash = await share(a);
+  await a.getByRole('button', { name: '参加用QRコード' }).click();
   await page.goto(`/join${hash}`);
   await expect(page.getByRole('button', { name: '参加する' })).toBeVisible();
   for (const target of [page, a]) {

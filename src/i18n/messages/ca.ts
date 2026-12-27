@@ -308,6 +308,8 @@ export const ca: Messages = {
     ended: 'S’ha deixat de compartir. Tot continua en aquest dispositiu.',
     send: 'Envia l’enllaç d’invitació',
     invitation: 'Anota amb mi les despeses de «{event}»',
+    code: 'Codi QR d’invitació',
+    codeHint: 'Escaneja’l amb la càmera d’un altre mòbil per obrir la invitació.',
     leave: 'Deixa de compartir en aquest dispositiu',
     leaveDescription:
       'Aquest dispositiu torna a tenir la seva còpia. Els altres continuen compartint, però ja no rebran els teus canvis.',

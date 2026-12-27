@@ -306,6 +306,8 @@ export const sk: Messages = {
     ended: 'Zdieľanie sa skončilo. Všetko zostáva v tomto zariadení.',
     send: 'Poslať odkaz s pozvánkou',
     invitation: 'Zapisujte so mnou výdavky k udalosti „{event}“',
+    code: 'QR kód s pozvánkou',
+    codeHint: 'Naskenujte ho fotoaparátom iného telefónu a pozvánka sa otvorí.',
     leave: 'Prestať zdieľať v tomto zariadení',
     leaveDescription:
       'Toto zariadenie sa vráti k vlastnej kópii. Ostatní budú zdieľať ďalej, ale vaše zmeny už nedostanú.',

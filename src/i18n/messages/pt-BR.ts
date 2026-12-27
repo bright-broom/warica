@@ -306,6 +306,8 @@ export const ptBR: Messages = {
     ended: 'O compartilhamento terminou. Tudo continua neste aparelho.',
     send: 'Enviar link de convite',
     invitation: 'Registre comigo as despesas de “{event}”',
+    code: 'QR Code do convite',
+    codeHint: 'Escaneie com a câmera de outro celular para abrir o convite.',
     leave: 'Parar de compartilhar neste aparelho',
     leaveDescription:
       'Este aparelho volta a ter sua própria cópia. Os outros continuam compartilhando, mas não receberão mais suas alterações.',

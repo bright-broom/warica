@@ -59,7 +59,11 @@ for (const { code } of others) {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       if (path.startsWith('/join'))
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trip');
-      if (path === '/events') await expect(page.getByTestId('together-status')).toBeVisible();
+      if (path === '/events') {
+        await expect(page.getByTestId('together-status')).toBeVisible();
+        await page.locator('button[aria-expanded="false"]').first().click();
+        await expect(page.getByRole('main').locator('svg[role="img"]')).toBeVisible();
+      }
       const html = page.locator('html');
       await expect(html).toHaveAttribute('lang', code);
       await expect(html).toHaveAttribute('dir', directionOf(code));

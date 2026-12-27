@@ -306,6 +306,8 @@ export const nl: Messages = {
     ended: 'Het delen is beëindigd. Alles staat nog op dit apparaat.',
     send: 'Uitnodigingslink sturen',
     invitation: 'Noteer samen met mij de uitgaven voor ‘{event}’',
+    code: 'QR-code voor uitnodiging',
+    codeHint: 'Scan de code met de camera van een andere telefoon om de uitnodiging te openen.',
     leave: 'Stoppen op dit apparaat',
     leaveDescription:
       'Dit apparaat krijgt weer een eigen kopie. Anderen blijven delen, maar ontvangen je wijzigingen niet meer.',
