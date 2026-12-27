@@ -126,6 +126,48 @@ pnpm ios:open
 
 ## 6. App Review 審査メモ（Review Notes）
 
+### 1.5 で使うメモ
+
+1.0 のメモには「サーバーはない」「ほかの利用者と共有する内容はない」とあり、1.5 では事実と違う。次の文に**置き換える**（App Store Connect の上限は4,000文字）。
+
+```
+WHAT IS NEW IN 1.5
+"Record together" (みんなで記録): the user can choose to share one event through an invite link, so that people they invite can add expenses to it. It is optional and off by default. Everything else works as before, on the device and offline.
+
+HOW TO TEST (no login or sample files needed)
+1. Launch the app. A sample event with two members is shown.
+2. Scroll to "Record together" and tap 共有を始める (Start sharing).
+3. Tap 参加リンクを送る (Send invite link) and open the link in any browser on another device. Tap 参加する (Join).
+4. Add an expense on either device. It appears on the other within a few seconds.
+5. Tap 全員の共有を終える (End sharing for everyone) to delete the event from our server at once.
+A received link can also be opened in the app: イベント (Events) > 参加リンクを貼り付ける (Paste an invite link).
+The app follows the device language; the labels above are for Japanese.
+
+PRIVACY
+- Events that are not shared stay only on the device.
+- A shared event (event name, member names, currency, expenses, paid transfers) is encrypted on the device with AES-256-GCM before it is sent. The key is derived from a random secret that exists only in the invite link and is never sent to our server. We store only ciphertext and cannot read it. For this reason we answer "Data Not Collected".
+- The stored ciphertext is deleted 90 days after the last change, or immediately when a user ends sharing for everyone.
+- IP addresses are used only for rate limiting and are not stored by the app's service.
+- There are no accounts, analytics, advertising, tracking or third-party SDKs that collect data.
+- Privacy policy: https://warica.brightbroom.dpdns.org/privacy
+
+SHARED CONTENT
+There is no public feed, search, profile, chat or contact with strangers. Only people who receive a private invite link from the user can see an event. Any participant can leave, or end sharing for everyone.
+
+ENCRYPTION
+The app uses only the encryption built into iOS (Web Crypto in WebKit, and HTTPS).
+
+EXTERNAL SERVICES
+Our own small service hosted on Cloudflare stores the encrypted shared events. The app does not process, hold or send money. The optional PayPay helper only opens a request link that the user created in the PayPay app.
+```
+
+1.5 の提出前に決めたこと・確かめたこと（2026-12-27）：
+
+- プライバシーの回答は「データの収集なし」のまま（所有者の判断）。根拠は上の PRIVACY
+- `ITSAppUsesNonExemptEncryption` は `false` のまま。使う暗号は iOS に組み込まれたものだけで、[Apple の表](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/)では App Store Connect への書類は不要。Apple は、これとは別に米国政府への年次の自己分類報告が要る場合があると案内している。WARICA に要るかは未確認
+
+### 1.0 で使ったメモ
+
 1.0 の初回提出（2026-12-04）は Guideline 2.1「Information Needed」で差し戻され、次の情報を求められた。
 
 1. 実機（最新 iOS）での画面録画。アプリの起動から始め、典型的な操作を見せる。
