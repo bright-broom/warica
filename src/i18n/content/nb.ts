@@ -25,8 +25,8 @@ export const nb: Content = {
         body: 'Det som blir til overs, fordeles helt ned til siste øre, og du kan kontrollere delen til hver person.',
       },
       link: {
-        title: 'Venner trenger ikke appen',
-        body: 'Send resultatene som en lenke. De som får den, åpner den bare i nettleseren.',
+        title: 'Registrer sammen, uten appen',
+        body: 'Send en lenke, så kan alle legge til utgifter i nettleseren. Du kan også dele bare resultatet.',
       },
       paid: {
         title: 'Oversikt over hva som er betalt',
@@ -43,9 +43,9 @@ export const nb: Content = {
       payments: 'Registrer hver utgift med en gang',
       send: 'Se resultatene og send dem til vennene',
     },
-    privacyTitle: 'Det du skriver, blir på enheten din',
+    privacyTitle: 'På enheten din til du deler',
     privacyBody:
-      'Navn og beløp sendes aldri til en WARICA-server. Innholdet i en delingslenke ligger i selve lenken, så bare de du gir den til, kan se det.',
+      'Navn og beløp sendes ikke til en WARICA-server før du bruker «Registrer sammen». Disse arrangementene lagres kryptert, så vi kan ikke lese dem, og slettes 90 dager etter siste endring.',
     endTitle: 'Prøv det med neste regning',
   },
   support: {
@@ -59,7 +59,7 @@ export const nb: Content = {
       },
       friends: {
         q: 'Trenger vennene mine appen?',
-        a: 'Nei. Én person kan registrere alt. Send resultatene som tekst eller som en delingslenke, som åpnes i alle nettlesere.',
+        a: 'Nei. Send en lenke fra «Registrer sammen», så kan de legge til utgifter i nettleseren. Én person kan også registrere alt og sende resultatet som tekst eller lenke.',
       },
       link: {
         q: 'Hva inneholder en delingslenke?',
@@ -67,7 +67,7 @@ export const nb: Content = {
       },
       data: {
         q: 'Hvor ligger dataene mine?',
-        a: 'Bare på enheten din. De synkroniseres ikke med andre enheter.',
+        a: 'På enheten din. Bare arrangementer der du bruker «Registrer sammen», lagres også kryptert på serveren vår og holdes like på enhetene som er med. De slettes fra serveren 90 dager etter siste endring, eller når du avslutter delingen for alle.',
       },
       split: {
         q: 'Kan én person betale mer enn de andre?',
@@ -93,16 +93,16 @@ export const nb: Content = {
   },
   privacy: {
     title: 'Personvernerklæring | WARICA',
-    lead: 'WARICA fungerer uten konto og lagrer bare på enheten din. Appen samler ikke inn personlig informasjon og sender den ikke til en server.',
+    lead: 'WARICA fungerer uten konto. Det du skriver, lagres på enheten din. Bare arrangementer der du bruker «Registrer sammen», lagres på serveren vår, i kryptert form.',
     heading: 'Slik behandles data',
     sections: {
       collect: {
         title: '1. Data vi samler inn',
-        body: 'Appen krever ingen konto eller innlogging og samler ikke inn personopplysninger som navn, e-postadresser, posisjon, annonse-ID-er eller brukslogger.',
+        body: 'Appen krever verken konto eller innlogging og samler ikke inn e-postadresser, posisjon, annonse-ID-er eller brukslogger. Når du bruker «Registrer sammen», lagrer vi innholdet som er beskrevet i punkt 2, i kryptert form. Krypteringsnøkkelen finnes bare i invitasjonslenken og sendes aldri til serveren, så utvikleren kan ikke lese innholdet.',
       },
       storage: {
         title: '2. Hvor dataene ligger',
-        body: 'Navn på arrangementer og personer, utgifter og PayPay-betalingsforespørsler lagres bare på enheten din. De sendes aldri automatisk til utvikleren eller noen andre.',
+        body: 'Navn på arrangementer og personer, utgifter og PayPay-lenker lagres på enheten din. Bare for arrangementer der du bruker «Registrer sammen», krypteres navnet på arrangementet, navnene på personene, valuta, utgifter og gjennomførte betalinger og lagres på servere som drives av Cloudflare, Inc. (PayPay-lenker er ikke med). Alle med invitasjonslenken kan se og endre dem. IP-adressen din, som når serveren ved hver tilkobling, brukes bare til å hindre misbruk og lagres ikke av WARICA.',
       },
       external: {
         title: '3. Andre tjenester',
@@ -110,7 +110,7 @@ export const nb: Content = {
       },
       remove: {
         title: '4. Sletting av data',
-        body: 'Du kan når som helst slette alt som er lagret på enheten, ved å tømme det i appen eller avinstallere appen.',
+        body: 'Du kan når som helst slette alt som er lagret på enheten, ved å tømme det i appen eller avinstallere appen. Innhold på serveren slettes med en gang når du velger «Avslutt for alle», ellers 90 dager etter siste endring. Det slettes ikke straks om du avinstallerer appen. Kopier som allerede har nådd andres enheter, blir værende der.',
       },
     },
   },

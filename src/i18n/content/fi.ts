@@ -25,8 +25,8 @@ export const fi: Content = {
         body: 'Ylijäävä osa jaetaan viimeistä senttiä myöten, ja voit tarkistaa jokaisen osuuden.',
       },
       link: {
-        title: 'Ystävät eivät tarvitse sovellusta',
-        body: 'Lähetä tulokset linkkinä. Vastaanottajat vain avaavat sen selaimessa.',
+        title: 'Kirjatkaa yhdessä ilman sovellusta',
+        body: 'Lähetä linkki, niin kaikki voivat lisätä kuluja selaimessa. Voit myös jakaa pelkän tuloksen.',
       },
       paid: {
         title: 'Seuraa maksettuja',
@@ -43,9 +43,9 @@ export const fi: Content = {
       payments: 'Kirjaa jokainen kulu heti',
       send: 'Katso tulokset ja lähetä ne ystäville',
     },
-    privacyTitle: 'Syöttämäsi tiedot pysyvät laitteellasi',
+    privacyTitle: 'Laitteellasi, kunnes jaat',
     privacyBody:
-      'Nimiä ja summia ei koskaan lähetetä WARICAn palvelimelle. Jakolinkin sisältö on itse linkissä, joten sen näkevät vain ne, joille annat linkin.',
+      'Nimiä ja summia ei lähetetä WARICAn palvelimelle, ennen kuin käytät toimintoa ”Kirjaa yhdessä”. Nämä tapahtumat tallennetaan salattuina, joten emme voi lukea niitä, ja ne poistetaan 90 päivän kuluttua viimeisestä muutoksesta.',
     endTitle: 'Kokeile seuraavan laskun kanssa',
   },
   support: {
@@ -59,7 +59,7 @@ export const fi: Content = {
       },
       friends: {
         q: 'Tarvitsevatko ystäväni sovelluksen?',
-        a: 'Eivät. Yksi henkilö voi kirjata kaiken. Lähetä tulokset tekstinä tai jakolinkkinä, joka avautuu missä tahansa selaimessa.',
+        a: 'Eivät. Lähetä linkki toiminnolla ”Kirjaa yhdessä”, niin he voivat lisätä kuluja selaimessa. Yksi henkilö voi myös kirjata kaiken ja lähettää tuloksen tekstinä tai linkkinä.',
       },
       link: {
         q: 'Mitä jakolinkki sisältää?',
@@ -67,7 +67,7 @@ export const fi: Content = {
       },
       data: {
         q: 'Missä tietoni säilytetään?',
-        a: 'Vain laitteellasi. Niitä ei synkronoida muihin laitteisiin.',
+        a: 'Laitteellasi. Vain tapahtumat, joissa käytät toimintoa ”Kirjaa yhdessä”, tallennetaan salattuina myös palvelimellemme ja pidetään samoina mukana olevilla laitteilla. Ne poistetaan palvelimelta 90 päivän kuluttua viimeisestä muutoksesta tai kun lopetat jakamisen kaikilta.',
       },
       split: {
         q: 'Voiko yksi henkilö maksaa muita enemmän?',
@@ -93,16 +93,16 @@ export const fi: Content = {
   },
   privacy: {
     title: 'Tietosuojakäytäntö | WARICA',
-    lead: 'WARICA toimii ilman tiliä ja tallentaa vain laitteellesi. Se ei kerää henkilötietoja eikä lähetä niitä palvelimelle.',
+    lead: 'WARICA toimii ilman tiliä. Syöttämäsi tiedot tallennetaan laitteellesi. Vain tapahtumat, joissa käytät toimintoa ”Kirjaa yhdessä”, tallennetaan palvelimellemme salattuina.',
     heading: 'Tietojen käsittely',
     sections: {
       collect: {
         title: '1. Kerättävät tiedot',
-        body: 'Sovellus ei vaadi tiliä tai kirjautumista eikä kerää henkilötietoja, kuten nimiä, sähköpostiosoitteita, sijaintia, mainostunnisteita tai käyttölokeja.',
+        body: 'Sovellus ei vaadi tiliä eikä kirjautumista, eikä se kerää sähköpostiosoitteita, sijaintia, mainostunnisteita tai käyttölokeja. Kun käytät toimintoa ”Kirjaa yhdessä”, tallennamme kohdassa 2 kuvatun sisällön salattuna. Salausavain on vain kutsulinkissä, eikä sitä koskaan lähetetä palvelimelle, joten kehittäjä ei voi lukea sisältöä.',
       },
       storage: {
         title: '2. Missä tiedot säilytetään',
-        body: 'Tapahtumien ja henkilöiden nimet, kulut ja PayPay-maksupyynnöt tallennetaan vain laitteellesi. Niitä ei koskaan lähetetä automaattisesti kehittäjälle tai kenellekään muulle.',
+        body: 'Tapahtumien ja henkilöiden nimet, kulut ja PayPay-linkit tallennetaan laitteellesi. Vain tapahtumissa, joissa käytät toimintoa ”Kirjaa yhdessä”, tapahtuman nimi, henkilöiden nimet, valuutta, kulut ja tehdyt maksut salataan ja tallennetaan Cloudflare, Inc:n palvelimille (PayPay-linkkejä ei tallenneta). Kuka tahansa kutsulinkin saanut voi katsoa ja muokata niitä. IP-osoitettasi, joka välittyy palvelimelle yhteyden yhteydessä, käytetään vain väärinkäytön estämiseen, eikä WARICA tallenna sitä.',
       },
       external: {
         title: '3. Muut palvelut',
@@ -110,7 +110,7 @@ export const fi: Content = {
       },
       remove: {
         title: '4. Tietojen poistaminen',
-        body: 'Voit milloin tahansa poistaa kaiken laitteelle tallennetun tyhjentämällä tiedot sovelluksessa tai poistamalla sovelluksen.',
+        body: 'Voit milloin tahansa poistaa kaiken laitteelle tallennetun tyhjentämällä tiedot sovelluksessa tai poistamalla sovelluksen. Palvelimella oleva sisältö poistetaan heti, kun valitset ”Lopeta kaikilta”, tai muuten 90 päivän kuluttua viimeisestä muutoksesta. Sovelluksen poistaminen ei poista sitä heti. Muiden laitteille jo päätyneet kopiot jäävät niille.',
       },
     },
   },

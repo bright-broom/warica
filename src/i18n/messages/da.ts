@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const da: Messages = {
@@ -89,7 +88,7 @@ export const da: Messages = {
   },
   members: {
     title: 'Personer',
-    lead: 'Registrer, hvem der betalte, og se, hvem der skylder hvem og hvor meget. Uden konto. Det, du skriver, bliver på denne enhed.',
+    lead: 'Registrer, hvem der betalte, og se, hvem der skylder hvem og hvor meget. Uden konto. Det, du skriver, bliver på denne enhed, indtil du begynder at dele.',
     eventName: 'Begivenhedens navn',
     eventPlaceholder: 'f.eks. Weekend i Aarhus',
     suggestions: 'Forslag til navne',
@@ -290,8 +289,40 @@ export const da: Messages = {
     draftAction: 'Kassér og fortsæt',
     back: 'Tilbage til den aktuelle begivenhed',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Registrer sammen',
+    lead: 'Send et link, så andre kan tilføje udgifter til denne begivenhed. De behøver hverken appen eller en konto.',
+    storing:
+      'Når du deler, gemmes begivenhedens navn, personer og udgifter krypteret på vores server. Alle med linket kan se og redigere dem. De slettes 90 dage efter den seneste ændring.',
+    start: 'Begynd at dele',
+    active: 'Deles',
+    syncing: 'Søger efter ændringer',
+    synced: 'Opdateret',
+    offline:
+      'Ingen forbindelse. Det, du skriver, er gemt på denne enhed og sendes, når du er online igen.',
+    failed:
+      'Begivenheden kan ikke deles. Den har for mange udgifter, eller dataene kan ikke læses.',
+    ended: 'Delingen er afsluttet. Alt ligger stadig på denne enhed.',
+    send: 'Send invitationslink',
+    invitation: 'Registrer udgifterne til “{event}” sammen med mig',
+    leave: 'Stop deling på denne enhed',
+    leaveDescription:
+      'Enheden går tilbage til sin egen kopi. De andre deler fortsat, men får ikke længere dine ændringer.',
+    stop: 'Afslut for alle',
+    stopDescription:
+      'Sletter begivenheden fra vores server og slår invitationslinket fra. Kopier, der allerede er på enhederne, bliver liggende.',
+    resetShared: 'De forsvinder også hos alle, der deler begivenheden.',
+    currencyLocked: 'Du kan ikke skifte valuta, mens du deler.',
+    joinTitle: 'Delt begivenhed',
+    joinLead: 'Alle med linket kan se og redigere udgifterne.',
+    join: 'Deltag',
+    missing: 'Delingen er afsluttet, eller linket er udløbet.',
+    connectionError: 'Der kunne ikke oprettes forbindelse. Tjek forbindelsen, og prøv igen.',
+    retry: 'Prøv igen',
+    linkField: 'Indsæt et invitationslink',
+    openLink: 'Åbn link',
+    metaTitle: 'Delt begivenhed | WARICA',
+  },
   share: {
     step: 'Delte resultater',
     lead: 'Afsenderen har beregnet dette med WARICA. I sender selv pengene med en betalingsapp eller bankoverførsel.',
@@ -328,7 +359,7 @@ export const da: Messages = {
     description:
       'Registrer, hvem der betalte på turen eller til middagen, og se, hvem der skylder hvem og hvor meget. Gratis, uden konto og uden reklamer, til iPhone og web.',
     intro:
-      'WARICA er en gratis app til at dele udgifter. Registrer, hvem der betalte på en tur eller en aften i byen, så beregner den, hvem der skylder hvem. Ingen reklamer, ingen konto, og det, du skriver, bliver på din enhed.',
+      'WARICA er en gratis app til at dele udgifter. Registrer, hvem der betalte på en tur eller en aften i byen, så beregner den, hvem der skylder hvem. Ingen reklamer, ingen konto. Det, du skriver, bliver på denne enhed, indtil du begynder at dele.',
     getApp: 'Hent iPhone-appen (gratis)',
     tellFriends: 'Fortæl det til en ven',
     writeReview: 'Skriv en anmeldelse',

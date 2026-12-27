@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const id: Messages = {
@@ -85,7 +84,7 @@ export const id: Messages = {
   },
   members: {
     title: 'Anggota',
-    lead: 'Catat siapa yang membayar, lalu lihat siapa berutang kepada siapa dan berapa. Tanpa pendaftaran. Isian Anda tetap di perangkat ini.',
+    lead: 'Catat siapa yang membayar, lalu lihat siapa berutang kepada siapa dan berapa. Tanpa pendaftaran. Isian Anda tetap di perangkat ini sampai Anda mulai berbagi.',
     eventName: 'Nama acara',
     eventPlaceholder: 'mis. Akhir pekan di Bandung',
     suggestions: 'Saran nama acara',
@@ -286,8 +285,40 @@ export const id: Messages = {
     draftAction: 'Buang dan lanjutkan',
     back: 'Kembali ke acara saat ini',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Catat bersama',
+    lead: 'Kirim tautan agar orang lain bisa menambahkan pengeluaran ke acara ini. Mereka tidak perlu aplikasi atau akun.',
+    storing:
+      'Saat dibagikan, nama acara, anggota, dan pengeluaran disimpan di server kami dalam bentuk terenkripsi. Siapa pun yang memiliki tautan dapat melihat dan mengubahnya. Data dihapus 90 hari setelah perubahan terakhir.',
+    start: 'Mulai berbagi',
+    active: 'Dibagikan',
+    syncing: 'Memeriksa perubahan',
+    synced: 'Sudah terbaru',
+    offline:
+      'Tidak ada koneksi. Isian Anda tersimpan di perangkat ini dan akan dikirim saat Anda online.',
+    failed:
+      'Acara ini tidak dapat dibagikan. Pengeluarannya terlalu banyak atau datanya tidak dapat dibaca.',
+    ended: 'Berbagi telah berakhir. Semuanya masih ada di perangkat ini.',
+    send: 'Kirim tautan undangan',
+    invitation: 'Catat pengeluaran “{event}” bersama saya',
+    leave: 'Berhenti berbagi di perangkat ini',
+    leaveDescription:
+      'Perangkat ini kembali ke salinannya sendiri. Yang lain tetap berbagi, tetapi tidak akan menerima perubahan Anda lagi.',
+    stop: 'Akhiri untuk semua',
+    stopDescription:
+      'Menghapus acara dari server kami dan menonaktifkan tautan undangan. Salinan yang sudah ada di setiap perangkat tetap ada.',
+    resetShared: 'Data juga akan hilang bagi semua orang yang berbagi acara ini.',
+    currencyLocked: 'Mata uang tidak dapat diubah saat berbagi.',
+    joinTitle: 'Acara bersama',
+    joinLead: 'Siapa pun yang memiliki tautan dapat melihat dan mengubah pengeluaran.',
+    join: 'Gabung',
+    missing: 'Berbagi telah berakhir atau tautan sudah kedaluwarsa.',
+    connectionError: 'Tidak dapat terhubung. Periksa koneksi Anda dan coba lagi.',
+    retry: 'Coba lagi',
+    linkField: 'Tempel tautan undangan',
+    openLink: 'Buka tautan',
+    metaTitle: 'Acara bersama | WARICA',
+  },
   share: {
     step: 'Hasil yang dibagikan',
     lead: 'Pengirim menghitungnya dengan WARICA. Kirim uangnya sendiri lewat aplikasi pembayaran atau transfer bank.',
@@ -323,7 +354,7 @@ export const id: Messages = {
     description:
       'Catat siapa yang membayar saat liburan atau makan malam, lalu lihat siapa berutang kepada siapa dan berapa. Gratis, tanpa pendaftaran dan iklan, untuk iPhone dan web.',
     intro:
-      'WARICA adalah aplikasi patungan gratis. Catat siapa yang membayar saat liburan atau jalan-jalan, dan aplikasi menghitung siapa berutang kepada siapa. Tanpa iklan, tanpa pendaftaran, dan isian Anda tetap di perangkat Anda.',
+      'WARICA adalah aplikasi patungan gratis. Catat siapa yang membayar saat liburan atau jalan-jalan, dan aplikasi menghitung siapa berutang kepada siapa. Tanpa iklan dan tanpa pendaftaran. Isian Anda tetap di perangkat ini sampai Anda mulai berbagi.',
     getApp: 'Dapatkan aplikasi iPhone (gratis)',
     tellFriends: 'Beri tahu teman',
     writeReview: 'Tulis ulasan',

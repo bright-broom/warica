@@ -25,8 +25,8 @@ export const hu: Content = {
         body: 'A maradékot az utolsó egységig szétosztja, és mindenkinek a részét ellenőrizheted.',
       },
       link: {
-        title: 'A barátaidnak nem kell az alkalmazás',
-        body: 'Küldd el az eredményt linkként. Aki megkapja, egyszerűen megnyitja a böngészőben.',
+        title: 'Rögzítsetek közösen, alkalmazás nélkül',
+        body: 'Küldj egy linket, és mindenki hozzáadhat kiadásokat a böngészőben. Csak az eredményt is megoszthatod.',
       },
       paid: {
         title: 'Kövesd, mi van kifizetve',
@@ -43,9 +43,9 @@ export const hu: Content = {
       payments: 'Rögzíts minden kiadást azonnal',
       send: 'Nézd meg az eredményt, és küldd el a barátaidnak',
     },
-    privacyTitle: 'A bevitt adatok az eszközödön maradnak',
+    privacyTitle: 'A te eszközödön, amíg meg nem osztod',
     privacyBody:
-      'A nevek és összegek soha nem kerülnek WARICA-szerverre. A megosztott link tartalma magában a linkben van, így csak azok látják, akiknek odaadod.',
+      'A neveket és összegeket nem küldjük WARICA-szerverre, amíg nem használod a „Közös rögzítés” funkciót. Ezeket az eseményeket titkosítva tároljuk, így nem tudjuk elolvasni őket, és az utolsó módosítás után 90 nappal törlődnek.',
     endTitle: 'Próbáld ki a következő számlánál',
   },
   support: {
@@ -59,7 +59,7 @@ export const hu: Content = {
       },
       friends: {
         q: 'Kell a barátaimnak az alkalmazás?',
-        a: 'Nem. Egy ember mindent rögzíthet. Küldd el az eredményt szövegként vagy linkként, amely bármelyik böngészőben megnyílik.',
+        a: 'Nem. Küldj egy linket a „Közös rögzítés” funkcióval, és a böngészőben hozzáadhatják a kiadásokat. Az is lehet, hogy egy ember rögzít mindent, és az eredményt szövegként vagy linkként küldi el.',
       },
       link: {
         q: 'Mit tartalmaz a megosztott link?',
@@ -67,7 +67,7 @@ export const hu: Content = {
       },
       data: {
         q: 'Hol vannak az adataim?',
-        a: 'Csak az eszközödön. Más eszközökkel nem szinkronizálódnak.',
+        a: 'Az eszközödön. Csak azok az események kerülnek titkosítva a szerverünkre is, amelyeknél a „Közös rögzítés” funkciót használod; ezeket a csatlakozott eszközökön egyeztetjük. A szerverről az utolsó módosítás után 90 nappal törlődnek, vagy amikor mindenkinél befejezed a megosztást.',
       },
       split: {
         q: 'Fizethet valaki többet, mint a többiek?',
@@ -93,16 +93,16 @@ export const hu: Content = {
   },
   privacy: {
     title: 'Adatvédelmi tájékoztató | WARICA',
-    lead: 'A WARICA fiók nélkül működik, és csak az eszközödre ment. Nem gyűjt személyes adatokat, és nem küldi őket szerverre.',
+    lead: 'A WARICA fiók nélkül működik. A bevitt adatokat az eszközöd tárolja. Csak azok az események kerülnek a szerverünkre, titkosított formában, amelyeknél a „Közös rögzítés” funkciót használod.',
     heading: 'Az adatok kezelése',
     sections: {
       collect: {
         title: '1. Gyűjtött adatok',
-        body: 'Az alkalmazáshoz nem kell fiók vagy bejelentkezés, és nem gyűjt személyes adatokat, például neveket, e-mail-címeket, helyadatokat, hirdetési azonosítókat vagy használati naplókat.',
+        body: 'Az alkalmazáshoz nem kell fiók vagy bejelentkezés, és nem gyűjt e-mail-címeket, helyadatokat, hirdetési azonosítókat vagy használati naplókat. A „Közös rögzítés” használatakor a 2. pontban leírt tartalmat titkosítva tároljuk. A titkosítási kulcs csak a meghívó linkben található, és soha nem jut el a szerverre, ezért a fejlesztő nem tudja elolvasni a tartalmat.',
       },
       storage: {
         title: '2. Hol vannak az adatok',
-        body: 'Az események és résztvevők neve, a kiadások és a PayPay fizetési kérések csak az eszközödön vannak tárolva. Soha nem kerülnek automatikusan a fejlesztőhöz vagy máshoz.',
+        body: 'Az események és résztvevők nevét, a kiadásokat és a PayPay-linkeket az eszközöd tárolja. Csak azoknál az eseményeknél, amelyeknél a „Közös rögzítés” funkciót használod, az esemény nevét, a résztvevők nevét, a pénznemet, a kiadásokat és a teljesített fizetéseket titkosítjuk, és a Cloudflare, Inc. szerverein tároljuk (a PayPay-linkeket nem). A meghívó link birtokában bárki megnézheti és szerkesztheti őket. Az IP-címedet, amely minden kapcsolatkor eljut a szerverre, csak a visszaélések megelőzésére használjuk, és a WARICA nem tárolja.',
       },
       external: {
         title: '3. Más szolgáltatások',
@@ -110,7 +110,7 @@ export const hu: Content = {
       },
       remove: {
         title: '4. Adatok törlése',
-        body: 'Az eszközön mentett összes adatot bármikor törölheted az alkalmazásban vagy az alkalmazás eltávolításával.',
+        body: 'Az eszközön mentett összes adatot bármikor törölheted az alkalmazásban vagy az alkalmazás eltávolításával. A szerveren tárolt tartalom azonnal törlődik, ha a „Befejezés mindenkinél” lehetőséget választod, egyébként az utolsó módosítás után 90 nappal. Az alkalmazás eltávolítása nem törli azonnal. A mások eszközeire már megérkezett példányok ott maradnak.',
       },
     },
   },

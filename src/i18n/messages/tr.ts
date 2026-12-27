@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const tr: Messages = {
@@ -87,7 +86,7 @@ export const tr: Messages = {
   },
   members: {
     title: 'Kişiler',
-    lead: 'Kimin ödediğini kaydedin, kimin kime ne kadar borçlu olduğunu görün. Üyelik yok. Girdikleriniz bu cihazda kalır.',
+    lead: 'Kimin ödediğini kaydedin, kimin kime ne kadar borçlu olduğunu görün. Üyelik yok. Paylaşmaya başlayana kadar girdikleriniz bu cihazda kalır.',
     eventName: 'Etkinlik adı',
     eventPlaceholder: 'örn. Kapadokya’da hafta sonu',
     suggestions: 'Önerilen etkinlik adları',
@@ -287,8 +286,39 @@ export const tr: Messages = {
     draftAction: 'Sil ve devam et',
     back: 'Geçerli etkinliğe dön',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Birlikte kaydedin',
+    lead: 'Bir bağlantı gönderin, başkaları da bu etkinliğe harcama ekleyebilsin. Uygulamaya veya hesaba ihtiyaçları yok.',
+    storing:
+      'Paylaştığınızda etkinlik adı, kişiler ve harcamalar şifrelenmiş olarak sunucumuzda saklanır. Bağlantıya sahip herkes bunları görebilir ve düzenleyebilir. Son değişiklikten 90 gün sonra silinir.',
+    start: 'Paylaşmaya başla',
+    active: 'Paylaşılıyor',
+    syncing: 'Değişiklikler denetleniyor',
+    synced: 'Güncel',
+    offline:
+      'Bağlantı yok. Girdikleriniz bu cihaza kaydedildi ve çevrimiçi olduğunuzda gönderilecek.',
+    failed: 'Bu etkinlik paylaşılamıyor. Çok fazla harcama var veya veriler okunamıyor.',
+    ended: 'Paylaşım sona erdi. Her şey bu cihazda duruyor.',
+    send: 'Davet bağlantısı gönder',
+    invitation: '“{event}” harcamalarını benimle kaydet',
+    leave: 'Bu cihazda paylaşımı durdur',
+    leaveDescription:
+      'Bu cihaz kendi kopyasına döner. Diğerleri paylaşmaya devam eder ama değişiklikleriniz artık onlara ulaşmaz.',
+    stop: 'Herkes için bitir',
+    stopDescription:
+      'Etkinliği sunucumuzdan siler ve davet bağlantısını kapatır. Cihazlara daha önce ulaşmış kopyalar kalır.',
+    resetShared: 'Bu etkinliği paylaşan herkesten de silinir.',
+    currencyLocked: 'Paylaşım sırasında para birimi değiştirilemez.',
+    joinTitle: 'Paylaşılan etkinlik',
+    joinLead: 'Bağlantıya sahip herkes harcamaları görebilir ve düzenleyebilir.',
+    join: 'Katıl',
+    missing: 'Paylaşım sona erdi veya bağlantının süresi doldu.',
+    connectionError: 'Bağlanılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+    retry: 'Tekrar dene',
+    linkField: 'Davet bağlantısını yapıştırın',
+    openLink: 'Bağlantıyı aç',
+    metaTitle: 'Paylaşılan etkinlik | WARICA',
+  },
   share: {
     step: 'Paylaşılan sonuçlar',
     lead: 'Gönderen bunu WARICA ile hesapladı. Parayı bir ödeme uygulaması veya banka havalesiyle kendiniz gönderirsiniz.',
@@ -325,7 +355,7 @@ export const tr: Messages = {
     description:
       'Gezide veya yemekte kimin ödediğini kaydedin, kimin kime ne kadar borçlu olduğunu görün. Ücretsiz, üyeliksiz ve reklamsız; iPhone ve web için.',
     intro:
-      'WARICA ücretsiz bir hesap bölüşme uygulamasıdır. Bir gezide veya dışarıda kimin ödediğini kaydedin, kimin kime borçlu olduğunu hesaplasın. Reklam yok, üyelik yok ve girdikleriniz cihazınızda kalır.',
+      'WARICA ücretsiz bir hesap bölüşme uygulamasıdır. Bir gezide veya dışarıda kimin ödediğini kaydedin, kimin kime borçlu olduğunu hesaplasın. Reklam yok, üyelik yok. Paylaşmaya başlayana kadar girdikleriniz bu cihazda kalır.',
     getApp: 'iPhone uygulamasını edinin (ücretsiz)',
     tellFriends: 'Arkadaşına öner',
     writeReview: 'Yorum yaz',

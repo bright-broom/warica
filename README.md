@@ -81,16 +81,16 @@ flowchart LR
 
 ## 設計の判断
 
-| 判断                                                             | 理由                                                                                                              | 実装                                                                                                                                                 |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| サーバーを持たず、データはブラウザに保存する                     | 割り勘のためにアカウントを作らせない。名前と金額を外に送らない                                                    | [`src/lib/persistence/storage.ts`](src/lib/persistence/storage.ts)（`localStorage`）                                                                 |
-| 静的に書き出して配信する                                         | サーバー処理がないので、HTML・JS・CSS だけで足りる。配信先を選ばず、Cloudflare Workers の静的アセットとして置ける | [`next.config.ts`](next.config.ts)（`output: 'export'`）、[`wrangler.jsonc`](wrangler.jsonc)                                                         |
-| 支払者・対象者は名前ではなく ID で持つ                           | 名前を変えても過去の支払いが壊れない。同名の登録は拒否する                                                        | [`src/lib/domain/types.ts`](src/lib/domain/types.ts)                                                                                                 |
-| 金額は入力中は文字列で持ち、確定時に10進の整数だけを金額にする   | `Number('1e3')` は 1000、`Number('0x10')` は 16 になる。入力した見た目と保存される金額を一致させる                | [`src/lib/domain/input.ts`](src/lib/domain/input.ts) の `parseYenAmount`                                                                             |
-| 保存の直前に保存領域を読み直す                                   | 別のタブで更新された内容を、古い画面で上書きしない                                                                | [`src/state/warikan-store.tsx`](src/state/warikan-store.tsx) の `persist`                                                                            |
-| 入力途中の下書きは `sessionStorage` に分ける                     | 画面を移動しても再読み込みしても入力が残る。登録済みの台帳と混ぜない                                              | [`src/state/payment-workspace.tsx`](src/state/payment-workspace.tsx)、[`src/lib/persistence/payment-draft.ts`](src/lib/persistence/payment-draft.ts) |
-| 消す・置き換える操作は保存に成功してから画面に反映する           | 保存に失敗したときに、画面だけ消えてデータが残る（またはその逆）状態を作らない                                    | `replaceEvent`（リセット・バックアップの読み込み）                                                                                                   |
-| スマホの操作は右側に寄せ、移動は画面下の「次へ・戻る」にまとめる | 片手で持ったときに親指が届く。上部の進み具合は見るためのもので、押す操作は持たない                                | [`src/components/layout/AppShell.tsx`](src/components/layout/AppShell.tsx)、E2E で右半分・44px以上を検査                                             |
+| 判断                                                             | 理由                                                                                                                    | 実装                                                                                                                                                 |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| データは端末に保存し、共有したイベントだけを暗号化して預かる     | 割り勘のためにアカウントを作らせない。預かった内容も、鍵がないサーバー側では読めない                                    | [`src/lib/persistence/storage.ts`](src/lib/persistence/storage.ts)、[`src/lib/together/`](src/lib/together)、[`worker/index.ts`](worker/index.ts)    |
+| 静的に書き出して配信する                                         | 画面にサーバー処理がないので、HTML・JS・CSS だけで足りる。配信先を選ばず、Cloudflare Workers の静的アセットとして置ける | [`next.config.ts`](next.config.ts)（`output: 'export'`）、[`wrangler.jsonc`](wrangler.jsonc)                                                         |
+| 支払者・対象者は名前ではなく ID で持つ                           | 名前を変えても過去の支払いが壊れない。同名の登録は拒否する                                                              | [`src/lib/domain/types.ts`](src/lib/domain/types.ts)                                                                                                 |
+| 金額は入力中は文字列で持ち、確定時に10進の整数だけを金額にする   | `Number('1e3')` は 1000、`Number('0x10')` は 16 になる。入力した見た目と保存される金額を一致させる                      | [`src/lib/domain/input.ts`](src/lib/domain/input.ts) の `parseYenAmount`                                                                             |
+| 保存の直前に保存領域を読み直す                                   | 別のタブで更新された内容を、古い画面で上書きしない                                                                      | [`src/state/warikan-store.tsx`](src/state/warikan-store.tsx) の `persist`                                                                            |
+| 入力途中の下書きは `sessionStorage` に分ける                     | 画面を移動しても再読み込みしても入力が残る。登録済みの台帳と混ぜない                                                    | [`src/state/payment-workspace.tsx`](src/state/payment-workspace.tsx)、[`src/lib/persistence/payment-draft.ts`](src/lib/persistence/payment-draft.ts) |
+| 消す・置き換える操作は保存に成功してから画面に反映する           | 保存に失敗したときに、画面だけ消えてデータが残る（またはその逆）状態を作らない                                          | `replaceEvent`（リセット・バックアップの読み込み）                                                                                                   |
+| スマホの操作は右側に寄せ、移動は画面下の「次へ・戻る」にまとめる | 片手で持ったときに親指が届く。上部の進み具合は見るためのもので、押す操作は持たない                                      | [`src/components/layout/AppShell.tsx`](src/components/layout/AppShell.tsx)、E2E で右半分・44px以上を検査                                             |
 
 ### 画面と状態のつながり
 
@@ -188,15 +188,15 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 
 ### Cloudflare
 
-`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトはありません。カスタムドメイン `warica.brightbroom.dpdns.org` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
+`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトは、「みんなで記録」の API（`/api/`）だけを動かします。カスタムドメイン `warica.brightbroom.dpdns.org` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
 
-| 使っている機能                   | Vercel（これまで）              | Cloudflare                                                                         |
-| -------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
-| ページの配信                     | Next.js の本番サーバー          | 静的 HTML（`html_handling: auto-trailing-slash` で `/payments` → `payments.html`） |
-| 存在しない URL                   | Next.js の 404                  | `out/404.html` を 404 で返す（`not_found_handling: 404-page`）                     |
-| セキュリティ用ヘッダー           | `next.config.ts` の `headers()` | `public/_headers`                                                                  |
-| ファビコン                       | ルートハンドラー `/brand-icon`  | ビルド前に作る `public/brand-icon.svg`                                             |
-| サーバー処理・環境変数・外部 API | なし                            | なし                                                                               |
+| 使っている機能         | Vercel（これまで）              | Cloudflare                                                                         |
+| ---------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
+| ページの配信           | Next.js の本番サーバー          | 静的 HTML（`html_handling: auto-trailing-slash` で `/payments` → `payments.html`） |
+| 存在しない URL         | Next.js の 404                  | `out/404.html` を 404 で返す（`not_found_handling: 404-page`）                     |
+| セキュリティ用ヘッダー | `next.config.ts` の `headers()` | `public/_headers`                                                                  |
+| ファビコン             | ルートハンドラー `/brand-icon`  | ビルド前に作る `public/brand-icon.svg`                                             |
+| サーバー処理           | なし                            | `/api/rooms/`（`worker/index.ts`、Durable Object）。環境変数と外部 API はなし      |
 
 Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.brightbroom.dpdns.org 。カスタムドメイン。https://warica.toshikiii7.workers.dev でも同じ内容）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
 
@@ -262,11 +262,13 @@ PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers
 
 - **共有リンク**：精算結果を URL の `#` 以降に入れたリンクをコピー（iOS アプリでは共有）します。受け取った人はアプリなしで見られます。入るのはイベント名・合計・人数・件数・送金だけで、サーバーには送りません。
 
+- **みんなで記録**：参加リンク（`/join#…`）を送ると、複数の端末から同じイベントに支払いを記録できます。内容は端末で暗号化してからサーバーに置き、鍵はリンクの中だけにあります。同時に編集した分は端末で合わせます。最後の変更から90日、または「全員の共有を終える」で消えます。リンクを知っている人は誰でも編集できます。
+
 - **PayPay の請求リンク**：受け取る人が PayPay（LINE のトークの「送る・受け取る」）で精算額の請求リンクを作り、送金の行に貼り付けます。送る人はその行のボタンからリンクを開きます。WARICA はリンクの形式（HTTPS と PayPay のドメイン）を確かめて開くだけで、リンクの発行・宛先や金額の照会・送金・送金完了の判定はしません。精算の内容が変わると、その行のリンクは外れます。作り方は [PayPay 公式ガイド](https://paypay.ne.jp/guide/receive/)を参照してください。
 
 ## 制約
 
-- 複数のイベントを保存し、切り替えて使えます（開いているもの以外で200件まで）。ログイン・共同編集・クラウド同期はありません。バックアップファイルに入るのは、開いているイベントだけです。
+- 複数のイベントを保存し、切り替えて使えます（開いているもの以外で200件まで）。ログインはありません。複数の端末で同じイベントを記録するには「みんなで記録」を使います。バックアップファイルに入るのは、開いているイベントだけです。
 - サイトデータを削除すると、ブラウザ内のバックアップも消えます。
 - 別タブの更新は検知しますが、厳密な同時書き込みの排他制御はしていません（[WAR-004](docs/BACKLOG.md#war-004)）。
 - 実機の iPhone・Android、PayPay アプリへの受け渡し、大量データ時の実機の応答速度は未確認です（[WAR-006〜008](docs/BACKLOG.md#war-006)）。

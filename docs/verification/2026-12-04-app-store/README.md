@@ -33,10 +33,10 @@ XcodeのSettings → Apple Accountsにアカウントがなく、Add Apple Accou
 
 SimulatorのSave Screenで端末マスクなしのPNGを保存し、画像を開いて確認した。実データや個人情報は含まない。
 
-| 画像 | 寸法 | 登録先・確認結果 |
-| --- | --- | --- |
+| 画像                               | 寸法      | 登録先・確認結果                                |
+| ---------------------------------- | --------- | ----------------------------------------------- |
 | [メンバー](iphone-6.3-members.png) | 1206×2622 | 必須のDynamic Island搭載iPhone・中型欄に1枚表示 |
-| [支払い](iphone-6.9-payments.png) | 1320×2868 | 任意のDynamic Island搭載iPhone・大型欄に1枚表示 |
+| [支払い](iphone-6.9-payments.png)  | 1320×2868 | 任意のDynamic Island搭載iPhone・大型欄に1枚表示 |
 
 現行UIの必須欄は6.1／6.3インチ。以前のガイドの「6.9／6.7インチ必須」と異なるため、申請時のUIを優先した。iPadはターゲットに含まれるが画像未登録。撮影はSimulatorであり実機確認の代替ではない。
 

@@ -25,8 +25,8 @@ export const es: Content = {
         body: 'Lo que sobra se reparte hasta el último céntimo, y puedes comprobar la parte de cada persona.',
       },
       link: {
-        title: 'Tus amigos no necesitan la app',
-        body: 'Envía los resultados con un enlace. Quien lo recibe solo tiene que abrirlo en el navegador.',
+        title: 'Anotad juntos, sin necesidad de la app',
+        body: 'Envía un enlace y todos podrán añadir gastos desde el navegador. También puedes compartir solo el resultado.',
       },
       paid: {
         title: 'Controla lo pagado',
@@ -43,9 +43,9 @@ export const es: Content = {
       payments: 'Registra cada gasto en el momento',
       send: 'Mira los resultados y envíaselos a tus amigos',
     },
-    privacyTitle: 'Tus datos se quedan en tu dispositivo',
+    privacyTitle: 'En tu dispositivo hasta que compartas',
     privacyBody:
-      'Los nombres y los importes nunca se envían a un servidor de WARICA. El contenido de un enlace compartido está dentro del propio enlace, así que solo pueden verlo las personas a quienes se lo das.',
+      'Los nombres y los importes no se envían a ningún servidor de WARICA hasta que usas «Anotar juntos». Esos eventos se guardan cifrados, así que no podemos leerlos, y se eliminan 90 días después del último cambio.',
     endTitle: 'Pruébalo con tu próxima cuenta',
   },
   support: {
@@ -59,7 +59,7 @@ export const es: Content = {
       },
       friends: {
         q: '¿Mis amigos necesitan la app?',
-        a: 'No. Una sola persona puede registrarlo todo. Envía los resultados como texto o con un enlace, que se abre en cualquier navegador.',
+        a: 'No. Envía un enlace de «Anotar juntos» y podrán añadir gastos desde el navegador. También puede anotarlo todo una sola persona y enviar el resultado como texto o enlace.',
       },
       link: {
         q: '¿Qué contiene un enlace compartido?',
@@ -67,7 +67,7 @@ export const es: Content = {
       },
       data: {
         q: '¿Dónde se guardan mis datos?',
-        a: 'Solo en tu dispositivo. No se sincronizan con otros dispositivos.',
+        a: 'En tu dispositivo. Solo los eventos en los que usas «Anotar juntos» se guardan también, cifrados, en nuestro servidor y se mantienen iguales en los dispositivos que se han unido. Se eliminan del servidor 90 días después del último cambio o cuando dejas de compartir para todos.',
       },
       split: {
         q: '¿Puede una persona pagar más que las demás?',
@@ -93,16 +93,16 @@ export const es: Content = {
   },
   privacy: {
     title: 'Política de privacidad | WARICA',
-    lead: 'WARICA funciona sin cuenta y guarda los datos solo en tu dispositivo. No recopila información personal ni la envía a un servidor.',
+    lead: 'WARICA funciona sin cuenta. Lo que escribes se guarda en tu dispositivo. Solo los eventos en los que usas «Anotar juntos» se guardan en nuestro servidor, de forma cifrada.',
     heading: 'Cómo se tratan los datos',
     sections: {
       collect: {
         title: '1. Datos que recopilamos',
-        body: 'La app no necesita cuenta ni inicio de sesión y no recopila datos personales, como nombres, correos electrónicos, ubicación, identificadores de publicidad o registros de uso.',
+        body: 'La app no necesita cuenta ni inicio de sesión y no recopila correos electrónicos, ubicación, identificadores publicitarios ni registros de uso. Cuando usas «Anotar juntos», guardamos de forma cifrada el contenido descrito en el punto 2. La clave de cifrado solo está en el enlace de invitación y nunca se envía al servidor, por lo que el desarrollador no puede leer el contenido.',
       },
       storage: {
         title: '2. Dónde se guardan los datos',
-        body: 'Los nombres de los eventos y de las personas, los gastos y los enlaces de cobro de PayPay se guardan solo en tu dispositivo. Nunca se envían automáticamente al desarrollador ni a nadie más.',
+        body: 'Los nombres de los eventos y de las personas, los gastos y los enlaces de solicitud de PayPay se guardan en tu dispositivo. Solo en los eventos en los que usas «Anotar juntos», el nombre del evento, los nombres de las personas, la moneda, los gastos y los pagos realizados se cifran y se guardan en servidores de Cloudflare, Inc. (los enlaces de PayPay no se incluyen). Cualquiera que tenga el enlace de invitación puede verlos y editarlos. Tu dirección IP, que llega al servidor con cada conexión, se usa solo para evitar abusos y WARICA no la guarda.',
       },
       external: {
         title: '3. Otros servicios',
@@ -110,7 +110,7 @@ export const es: Content = {
       },
       remove: {
         title: '4. Eliminar los datos',
-        body: 'Puedes eliminar en cualquier momento todo lo guardado en tu dispositivo borrándolo en la app o desinstalándola.',
+        body: 'Puedes eliminar en cualquier momento todo lo guardado en tu dispositivo borrándolo en la app o desinstalándola. El contenido guardado en el servidor se elimina de inmediato al elegir «Terminar para todos» o, si no, 90 días después del último cambio. Desinstalar la app no lo elimina al momento. Las copias que ya han llegado a otros dispositivos se quedan en ellos.',
       },
     },
   },

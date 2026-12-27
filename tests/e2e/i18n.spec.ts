@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { directionOf, locales, localizePath } from '../../src/i18n/locales';
 import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+import { toShared } from '../../src/lib/together/merge';
+import { deriveKeys, newSecret, seal } from '../../src/lib/together/room';
 import type { WarikanState } from '../../src/lib/domain/types';
 
 const state: WarikanState = {
@@ -22,6 +24,9 @@ const state: WarikanState = {
   lastUpdated: '2026-12-27T00:00:00.000Z',
 };
 const seed = [STORAGE_KEY, serializeState(state)] as const;
+const room = newSecret();
+/** 共有しているイベント。サーバーの代わりに、同じ内容を暗号化して返す */
+const shared = serializeState({ ...state, room });
 const others = locales.filter(({ code }) => code !== 'ja');
 /** 全言語はスマホ幅で確かめる。ほかの環境では、文が長い・字の形や向きが違う言語だけにして CI の時間を抑える */
 const samples = ['en', 'de', 'zh-Hant', 'ar', 'hi'];
@@ -31,18 +36,30 @@ for (const { code } of others) {
     page,
   }, { project }) => {
     test.skip(project.name !== 'mobile' && !samples.includes(code), 'Checked on mobile.');
-    await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+    await page.addInitScript(
+      ([key, raw, together]) =>
+        localStorage.setItem(key, location.pathname.endsWith('/events') ? together : raw),
+      [...seed, shared] as const,
+    );
+    const body = Buffer.from(await seal((await deriveKeys(room)).key, toShared(state)));
+    await page.route('**/api/rooms/*', (route) =>
+      route.fulfill({ body, headers: { 'Room-Revision': '1' } }),
+    );
     for (const path of [
       '/',
       '/payments',
       '/result',
       '/events',
+      `/join#${room}`,
       '/about',
       '/guide/keisha',
       '/support',
     ]) {
       await page.goto(localizePath(path, code));
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      if (path.startsWith('/join'))
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trip');
+      if (path === '/events') await expect(page.getByTestId('together-status')).toBeVisible();
       const html = page.locator('html');
       await expect(html).toHaveAttribute('lang', code);
       await expect(html).toHaveAttribute('dir', directionOf(code));

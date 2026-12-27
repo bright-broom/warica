@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const fi: Messages = {
@@ -87,7 +86,7 @@ export const fi: Messages = {
   },
   members: {
     title: 'Henkilöt',
-    lead: 'Kirjaa, kuka maksoi, ja näe, kuka on velkaa kenelle ja kuinka paljon. Ilman tiliä. Syöttämäsi tiedot pysyvät tällä laitteella.',
+    lead: 'Kirjaa, kuka maksoi, ja näe, kuka on velkaa kenelle ja kuinka paljon. Ilman tiliä. Syöttämäsi tiedot pysyvät tällä laitteella, kunnes aloitat jakamisen.',
     eventName: 'Tapahtuman nimi',
     eventPlaceholder: 'esim. Viikonloppu Tampereella',
     suggestions: 'Nimiehdotukset',
@@ -290,8 +289,39 @@ export const fi: Messages = {
     draftAction: 'Hylkää ja jatka',
     back: 'Takaisin nykyiseen tapahtumaan',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Kirjaa yhdessä',
+    lead: 'Lähetä linkki, niin muut voivat lisätä kuluja tähän tapahtumaan. He eivät tarvitse sovellusta eivätkä tiliä.',
+    storing:
+      'Jakaminen tallentaa tapahtuman nimen, henkilöt ja kulut salattuina palvelimellemme. Kuka tahansa linkin saanut voi katsoa ja muokata niitä. Ne poistetaan 90 päivän kuluttua viimeisestä muutoksesta.',
+    start: 'Aloita jakaminen',
+    active: 'Jaettu',
+    syncing: 'Tarkistetaan muutoksia',
+    synced: 'Ajan tasalla',
+    offline:
+      'Ei yhteyttä. Syöttämäsi tiedot on tallennettu tälle laitteelle, ja ne lähetetään, kun yhteys palaa.',
+    failed: 'Tapahtumaa ei voi jakaa. Siinä on liikaa kuluja tai tietoja ei voi lukea.',
+    ended: 'Jakaminen on päättynyt. Kaikki on edelleen tällä laitteella.',
+    send: 'Lähetä kutsulinkki',
+    invitation: 'Kirjaa kanssani tapahtuman ”{event}” kulut',
+    leave: 'Lopeta jakaminen tällä laitteella',
+    leaveDescription:
+      'Tämä laite palaa omaan kopioonsa. Muut jatkavat jakamista, mutta eivät enää saa muutoksiasi.',
+    stop: 'Lopeta kaikilta',
+    stopDescription:
+      'Poistaa tapahtuman palvelimeltamme ja poistaa kutsulinkin käytöstä. Laitteilla jo olevat kopiot säilyvät.',
+    resetShared: 'Ne katoavat myös kaikilta, joille tapahtuma on jaettu.',
+    currencyLocked: 'Valuuttaa ei voi vaihtaa jakamisen aikana.',
+    joinTitle: 'Jaettu tapahtuma',
+    joinLead: 'Kuka tahansa linkin saanut voi katsoa ja muokata kuluja.',
+    join: 'Liity',
+    missing: 'Jakaminen on päättynyt tai linkki on vanhentunut.',
+    connectionError: 'Yhteyttä ei saatu. Tarkista yhteys ja yritä uudelleen.',
+    retry: 'Yritä uudelleen',
+    linkField: 'Liitä kutsulinkki',
+    openLink: 'Avaa linkki',
+    metaTitle: 'Jaettu tapahtuma | WARICA',
+  },
   share: {
     step: 'Jaetut tulokset',
     lead: 'Lähettäjä laski tämän WARICAlla. Lähetätte rahat itse maksusovelluksella tai tilisiirtona.',
@@ -327,7 +357,7 @@ export const fi: Messages = {
     description:
       'Kirjaa, kuka maksoi matkalla tai illallisella, ja näe, kuka on velkaa kenelle ja kuinka paljon. Maksuton, ilman tiliä ja mainoksia, iPhonelle ja selaimeen.',
     intro:
-      'WARICA on maksuton sovellus kulujen jakamiseen. Kirjaa, kuka maksoi matkalla tai illanvietossa, niin se laskee, kuka on velkaa kenelle. Ei mainoksia, ei tiliä, ja syöttämäsi tiedot pysyvät laitteellasi.',
+      'WARICA on maksuton sovellus kulujen jakamiseen. Kirjaa, kuka maksoi matkalla tai illanvietossa, niin se laskee, kuka on velkaa kenelle. Ei mainoksia, ei tiliä. Syöttämäsi tiedot pysyvät tällä laitteella, kunnes aloitat jakamisen.',
     getApp: 'Hanki iPhone-sovellus (maksuton)',
     tellFriends: 'Kerro ystävälle',
     writeReview: 'Kirjoita arvostelu',

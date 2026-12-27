@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const ptBR: Messages = {
@@ -89,7 +88,7 @@ export const ptBR: Messages = {
   },
   members: {
     title: 'Pessoas',
-    lead: 'Registre quem pagou e veja quem deve quanto a quem. Sem cadastro. O que você digita fica neste aparelho.',
+    lead: 'Registre quem pagou e veja quem deve quanto a quem. Sem cadastro. O que você digita fica neste aparelho até você começar a compartilhar.',
     eventName: 'Nome do evento',
     eventPlaceholder: 'ex.: Fim de semana em Paraty',
     suggestions: 'Nomes de evento sugeridos',
@@ -291,8 +290,40 @@ export const ptBR: Messages = {
     draftAction: 'Descartar e continuar',
     back: 'Voltar para o evento atual',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Registrar juntos',
+    lead: 'Envie um link para que outras pessoas adicionem despesas a este evento. Elas não precisam do app nem de cadastro.',
+    storing:
+      'Ao compartilhar, o nome do evento, as pessoas e as despesas são salvos de forma criptografada em nosso servidor. Qualquer pessoa com o link pode ver e editar. Tudo é excluído 90 dias após a última alteração.',
+    start: 'Começar a compartilhar',
+    active: 'Compartilhado',
+    syncing: 'Verificando alterações',
+    synced: 'Atualizado',
+    offline:
+      'Sem conexão. O que você digita fica salvo neste aparelho e será enviado quando a conexão voltar.',
+    failed:
+      'Não é possível compartilhar este evento. Há despesas demais ou os dados não podem ser lidos.',
+    ended: 'O compartilhamento terminou. Tudo continua neste aparelho.',
+    send: 'Enviar link de convite',
+    invitation: 'Registre comigo as despesas de “{event}”',
+    leave: 'Parar de compartilhar neste aparelho',
+    leaveDescription:
+      'Este aparelho volta a ter sua própria cópia. Os outros continuam compartilhando, mas não receberão mais suas alterações.',
+    stop: 'Encerrar para todos',
+    stopDescription:
+      'Exclui o evento do nosso servidor e desativa o link de convite. As cópias que já estão em cada aparelho são mantidas.',
+    resetShared: 'Elas também vão sumir para todos que compartilham este evento.',
+    currencyLocked: 'Não é possível mudar a moeda durante o compartilhamento.',
+    joinTitle: 'Evento compartilhado',
+    joinLead: 'Qualquer pessoa com o link pode ver e editar as despesas.',
+    join: 'Participar',
+    missing: 'O compartilhamento terminou ou o link expirou.',
+    connectionError: 'Não foi possível conectar. Verifique a conexão e tente de novo.',
+    retry: 'Tentar de novo',
+    linkField: 'Cole um link de convite',
+    openLink: 'Abrir link',
+    metaTitle: 'Evento compartilhado | WARICA',
+  },
   share: {
     step: 'Resultados compartilhados',
     lead: 'Quem enviou fez o cálculo com o WARICA. Cada pessoa envia o dinheiro por um app de pagamento ou transferência.',
@@ -328,7 +359,7 @@ export const ptBR: Messages = {
     description:
       'Registre quem pagou na viagem ou no jantar e veja quem deve quanto a quem. Grátis, sem cadastro e sem anúncios, para iPhone e web.',
     intro:
-      'O WARICA é um app grátis para dividir despesas. Registre quem pagou em uma viagem ou saída, e ele calcula quem deve a quem. Sem anúncios, sem cadastro, e o que você digita fica no seu aparelho.',
+      'O WARICA é um app grátis para dividir despesas. Registre quem pagou em uma viagem ou saída, e ele calcula quem deve a quem. Sem anúncios e sem cadastro. O que você digita fica neste aparelho até você começar a compartilhar.',
     getApp: 'Baixar o app para iPhone (grátis)',
     tellFriends: 'Contar a um amigo',
     writeReview: 'Escrever uma avaliação',

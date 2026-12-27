@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const zhHans: Messages = {
@@ -83,7 +82,7 @@ export const zhHans: Messages = {
   },
   members: {
     title: '成员',
-    lead: '记录谁垫付了钱，就能知道谁该付给谁、付多少。无需注册，输入内容只保存在本设备上。',
+    lead: '记录谁垫付了钱，就能知道谁该付给谁、付多少。无需注册。在你开始共享之前，输入内容只保存在本设备上。',
     eventName: '活动名称',
     eventPlaceholder: '例如：成都之旅',
     suggestions: '活动名称建议',
@@ -279,8 +278,36 @@ export const zhHans: Messages = {
     draftAction: '放弃并继续',
     back: '返回当前活动',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: '一起记录',
+    lead: '发送链接后，收到的人也能在这个活动中添加支出。对方无需安装应用，也无需注册。',
+    storing:
+      '开始共享后，活动名称、成员和支出会加密保存到服务器。知道链接的任何人都能查看和编辑。最后一次修改后满 90 天即删除。',
+    start: '开始共享',
+    active: '共享中',
+    syncing: '正在检查更新',
+    synced: '已是最新',
+    offline: '无法连接。输入内容已保存在本设备上，联网后会自动发送。',
+    failed: '无法共享此活动。支出过多，或数据无法读取。',
+    ended: '共享已结束。内容仍保留在本设备上。',
+    send: '发送邀请链接',
+    invitation: '一起记录“{event}”的支出吧',
+    leave: '在本设备上停止共享',
+    leaveDescription: '本设备将恢复为单独的记录。其他人会继续共享，但不会再收到你在这里的修改。',
+    stop: '结束所有人的共享',
+    stopDescription: '将从服务器删除内容，邀请链接也会失效。各设备上已收到的内容会保留。',
+    resetShared: '共享此活动的其他人的记录也会被清除。',
+    currencyLocked: '共享期间无法更改货币。',
+    joinTitle: '共享的活动',
+    joinLead: '知道链接的任何人都能查看和编辑支出。',
+    join: '加入',
+    missing: '共享已结束，或链接已过期。',
+    connectionError: '无法连接。请检查网络后重试。',
+    retry: '重试',
+    linkField: '粘贴邀请链接',
+    openLink: '打开链接',
+    metaTitle: '共享的活动 | WARICA',
+  },
   share: {
     step: '分享的结算结果',
     lead: '这是发送者用 WARICA 计算的结果。请各自通过支付应用或银行转账付款。',
@@ -314,7 +341,7 @@ export const zhHans: Messages = {
     description:
       '记录旅行或聚餐时谁付了钱，就能知道谁该付给谁、付多少。免费分账，无需注册，没有广告，支持 iPhone 和浏览器。',
     intro:
-      'WARICA 是一款免费的分账应用。记录旅行或聚会中谁付了钱，它就会算出谁该付给谁。没有广告，无需注册，输入内容只保存在你的设备上。',
+      'WARICA 是一款免费的分账应用。记录旅行或聚会中谁付了钱，它就会算出谁该付给谁。没有广告，无需注册。在你开始共享之前，输入内容只保存在本设备上。',
     getApp: '获取 iPhone 应用（免费）',
     tellFriends: '推荐给朋友',
     writeReview: '撰写评论',

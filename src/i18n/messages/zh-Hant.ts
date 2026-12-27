@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const zhHant: Messages = {
@@ -83,7 +82,7 @@ export const zhHant: Messages = {
   },
   members: {
     title: '成員',
-    lead: '記錄誰墊付了錢，就能知道誰該付給誰、付多少。不需註冊，輸入內容只儲存在本裝置上。',
+    lead: '記錄誰墊付了錢，就能知道誰該付給誰、付多少。不需註冊。在你開始共用之前，輸入內容只儲存在本裝置上。',
     eventName: '活動名稱',
     eventPlaceholder: '例如：台南之旅',
     suggestions: '活動名稱建議',
@@ -279,8 +278,36 @@ export const zhHant: Messages = {
     draftAction: '放棄並繼續',
     back: '返回目前活動',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: '一起記錄',
+    lead: '傳送連結後，收到的人也能在這個活動中新增支出。對方不需安裝 App，也不需註冊。',
+    storing:
+      '開始共用後，活動名稱、成員和支出會加密儲存到伺服器。知道連結的任何人都能查看和編輯。最後一次修改後滿 90 天即刪除。',
+    start: '開始共用',
+    active: '共用中',
+    syncing: '正在檢查更新',
+    synced: '已是最新',
+    offline: '無法連線。輸入內容已儲存在本裝置上，連線後會自動傳送。',
+    failed: '無法共用此活動。支出過多，或資料無法讀取。',
+    ended: '共用已結束。內容仍保留在本裝置上。',
+    send: '傳送邀請連結',
+    invitation: '一起記錄「{event}」的支出吧',
+    leave: '在本裝置上停止共用',
+    leaveDescription: '本裝置會恢復為單獨的記錄。其他人會繼續共用，但不會再收到你在這裡的修改。',
+    stop: '結束所有人的共用',
+    stopDescription: '會從伺服器刪除內容，邀請連結也會失效。各裝置上已收到的內容會保留。',
+    resetShared: '共用此活動的其他人的記錄也會被清除。',
+    currencyLocked: '共用期間無法變更貨幣。',
+    joinTitle: '共用的活動',
+    joinLead: '知道連結的任何人都能查看和編輯支出。',
+    join: '加入',
+    missing: '共用已結束，或連結已過期。',
+    connectionError: '無法連線。請檢查網路後再試一次。',
+    retry: '再試一次',
+    linkField: '貼上邀請連結',
+    openLink: '開啟連結',
+    metaTitle: '共用的活動 | WARICA',
+  },
   share: {
     step: '分享的結算結果',
     lead: '這是傳送者用 WARICA 計算的結果。請各自透過支付 App 或銀行轉帳付款。',
@@ -314,7 +341,7 @@ export const zhHant: Messages = {
     description:
       '記錄旅行或聚餐時誰付了錢，就能知道誰該付給誰、付多少。免費分帳，不需註冊，沒有廣告，支援 iPhone 和瀏覽器。',
     intro:
-      'WARICA 是一款免費的分帳 App。記錄旅行或聚會中誰付了錢，它就會算出誰該付給誰。沒有廣告，不需註冊，輸入內容只儲存在你的裝置上。',
+      'WARICA 是一款免費的分帳 App。記錄旅行或聚會中誰付了錢，它就會算出誰該付給誰。沒有廣告，不需註冊。在你開始共用之前，輸入內容只儲存在本裝置上。',
     getApp: '取得 iPhone App（免費）',
     tellFriends: '推薦給朋友',
     writeReview: '撰寫評論',

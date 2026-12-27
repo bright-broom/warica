@@ -25,8 +25,8 @@ export const nl: Content = {
         body: 'Wat overblijft wordt tot op de laatste cent verdeeld, en je kunt ieders deel controleren.',
       },
       link: {
-        title: 'Vrienden hebben de app niet nodig',
-        body: 'Stuur de resultaten als link. Wie hem ontvangt, opent hem gewoon in een browser.',
+        title: 'Samen noteren, zonder de app',
+        body: 'Stuur een link en iedereen kan in de browser uitgaven toevoegen. Je kunt ook alleen het resultaat delen.',
       },
       paid: {
         title: 'Houd bij wat betaald is',
@@ -43,9 +43,9 @@ export const nl: Content = {
       payments: 'Noteer elke uitgave meteen',
       send: 'Bekijk de resultaten en stuur ze naar je vrienden',
     },
-    privacyTitle: 'Je invoer blijft op je apparaat',
+    privacyTitle: 'Op je apparaat totdat je deelt',
     privacyBody:
-      'Namen en bedragen worden nooit naar een WARICA-server gestuurd. De inhoud van een deellink zit in de link zelf, dus alleen mensen aan wie je hem geeft kunnen die zien.',
+      'Namen en bedragen gaan pas naar een server van WARICA als je ‘Samen noteren’ gebruikt. Die evenementen worden versleuteld opgeslagen, zodat wij ze niet kunnen lezen, en 90 dagen na de laatste wijziging verwijderd.',
     endTitle: 'Probeer het bij je volgende rekening',
   },
   support: {
@@ -59,7 +59,7 @@ export const nl: Content = {
       },
       friends: {
         q: 'Hebben mijn vrienden de app nodig?',
-        a: 'Nee. Eén persoon kan alles noteren. Stuur de resultaten als tekst of als deellink, die in elke browser opent.',
+        a: 'Nee. Stuur een link via ‘Samen noteren’, dan kunnen ze in de browser uitgaven toevoegen. Eén persoon kan ook alles noteren en het resultaat als tekst of link sturen.',
       },
       link: {
         q: 'Wat staat er in een deellink?',
@@ -67,7 +67,7 @@ export const nl: Content = {
       },
       data: {
         q: 'Waar staan mijn gegevens?',
-        a: 'Alleen op je apparaat. Ze worden niet gesynchroniseerd met andere apparaten.',
+        a: 'Op je apparaat. Alleen evenementen waarvoor je ‘Samen noteren’ gebruikt, worden versleuteld ook op onze server opgeslagen en op de deelnemende apparaten gelijk gehouden. Ze worden 90 dagen na de laatste wijziging van de server verwijderd, of zodra je het delen voor iedereen beëindigt.',
       },
       split: {
         q: 'Kan iemand meer betalen dan de anderen?',
@@ -93,16 +93,16 @@ export const nl: Content = {
   },
   privacy: {
     title: 'Privacybeleid | WARICA',
-    lead: 'WARICA werkt zonder account en slaat alleen op je apparaat op. De app verzamelt geen persoonlijke informatie en stuurt die niet naar een server.',
+    lead: 'WARICA werkt zonder account. Je invoer wordt op je apparaat opgeslagen. Alleen evenementen waarvoor je ‘Samen noteren’ gebruikt, worden versleuteld op onze server opgeslagen.',
     heading: 'Hoe we met gegevens omgaan',
     sections: {
       collect: {
         title: '1. Gegevens die we verzamelen',
-        body: 'De app heeft geen account of aanmelding nodig en verzamelt geen persoonsgegevens, zoals namen, e-mailadressen, locatie, advertentie-ID’s of gebruikslogboeken.',
+        body: 'De app heeft geen account of aanmelding nodig en verzamelt geen e-mailadressen, locatie, advertentie-ID’s of gebruikslogboeken. Als je ‘Samen noteren’ gebruikt, slaan we de inhoud die in punt 2 staat versleuteld op. De sleutel zit alleen in de uitnodigingslink en wordt nooit naar de server gestuurd, dus de ontwikkelaar kan de inhoud niet lezen.',
       },
       storage: {
         title: '2. Waar gegevens staan',
-        body: 'Namen van evenementen en personen, uitgaven en PayPay-betaalverzoeken worden alleen op je apparaat opgeslagen. Ze worden nooit automatisch naar de ontwikkelaar of iemand anders gestuurd.',
+        body: 'Namen van evenementen en personen, uitgaven en PayPay-verzoeklinks worden op je apparaat opgeslagen. Alleen bij evenementen waarvoor je ‘Samen noteren’ gebruikt, worden de naam van het evenement, de namen van personen, de valuta, de uitgaven en de betaalde bedragen versleuteld en opgeslagen op servers van Cloudflare, Inc. (PayPay-links horen daar niet bij). Iedereen met de uitnodigingslink kan ze bekijken en bewerken. Je IP-adres, dat bij elke verbinding de server bereikt, wordt alleen gebruikt om misbruik te voorkomen en wordt niet door WARICA bewaard.',
       },
       external: {
         title: '3. Andere diensten',
@@ -110,7 +110,7 @@ export const nl: Content = {
       },
       remove: {
         title: '4. Gegevens verwijderen',
-        body: 'Je kunt alles wat op je apparaat is opgeslagen op elk moment verwijderen door het in de app te wissen of de app te verwijderen.',
+        body: 'Je kunt alles wat op je apparaat is opgeslagen op elk moment verwijderen door het in de app te wissen of de app te verwijderen. Inhoud op de server wordt direct verwijderd als je ‘Delen voor iedereen beëindigen’ kiest, en anders 90 dagen na de laatste wijziging. De app verwijderen wist die inhoud niet meteen. Kopieën die al op apparaten van anderen staan, blijven daar.',
       },
     },
   },

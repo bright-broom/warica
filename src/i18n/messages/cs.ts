@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const cs: Messages = {
@@ -91,7 +90,7 @@ export const cs: Messages = {
   },
   members: {
     title: 'Osoby',
-    lead: 'Zapisujte, kdo platil, a uvidíte, kdo komu kolik dluží. Bez registrace. Vaše záznamy zůstávají v tomto zařízení.',
+    lead: 'Zapisujte, kdo platil, a uvidíte, kdo komu kolik dluží. Bez registrace. Vaše záznamy zůstávají v tomto zařízení, dokud nezačnete sdílet.',
     eventName: 'Název události',
     eventPlaceholder: 'např. Víkend v Brně',
     suggestions: 'Návrhy názvů',
@@ -292,8 +291,39 @@ export const cs: Messages = {
     draftAction: 'Zahodit a pokračovat',
     back: 'Zpět na aktuální událost',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Zapisovat společně',
+    lead: 'Pošlete odkaz a ostatní budou moci do této události přidávat výdaje. Nepotřebují aplikaci ani účet.',
+    storing:
+      'Při sdílení se název události, osoby a výdaje uloží zašifrovaně na náš server. Kdokoli s odkazem je může zobrazit a upravit. Smažou se 90 dní po poslední změně.',
+    start: 'Začít sdílet',
+    active: 'Sdíleno',
+    syncing: 'Zjišťují se změny',
+    synced: 'Aktuální',
+    offline:
+      'Bez připojení. Vaše záznamy jsou uložené v tomto zařízení a odešlou se, až budete online.',
+    failed: 'Tuto událost nelze sdílet. Má příliš mnoho výdajů nebo data nelze přečíst.',
+    ended: 'Sdílení skončilo. Vše zůstává v tomto zařízení.',
+    send: 'Poslat odkaz s pozvánkou',
+    invitation: 'Zapisujte se mnou výdaje k události „{event}“',
+    leave: 'Přestat sdílet v tomto zařízení',
+    leaveDescription:
+      'Toto zařízení se vrátí k vlastní kopii. Ostatní budou sdílet dál, ale vaše změny už nedostanou.',
+    stop: 'Ukončit pro všechny',
+    stopDescription:
+      'Smaže událost z našeho serveru a zneplatní odkaz s pozvánkou. Kopie, které už v zařízeních jsou, zůstanou.',
+    resetShared: 'Zmizí i všem, kdo tuto událost sdílejí.',
+    currencyLocked: 'Během sdílení nelze změnit měnu.',
+    joinTitle: 'Sdílená událost',
+    joinLead: 'Kdokoli s odkazem může výdaje zobrazit a upravit.',
+    join: 'Připojit se',
+    missing: 'Sdílení skončilo nebo platnost odkazu vypršela.',
+    connectionError: 'Připojení se nezdařilo. Zkontrolujte připojení a zkuste to znovu.',
+    retry: 'Zkusit znovu',
+    linkField: 'Vložte odkaz s pozvánkou',
+    openLink: 'Otevřít odkaz',
+    metaTitle: 'Sdílená událost | WARICA',
+  },
   share: {
     step: 'Sdílené výsledky',
     lead: 'Odesílatel to spočítal v aplikaci WARICA. Peníze si pošlete sami platební aplikací nebo převodem.',
@@ -331,7 +361,7 @@ export const cs: Messages = {
     description:
       'Zapište, kdo platil na výletě nebo u večeře, a uvidíte, kdo komu kolik dluží. Zdarma, bez registrace a reklam, pro iPhone i web.',
     intro:
-      'WARICA je bezplatná aplikace na dělení výdajů. Zapište, kdo platil na výletě nebo při večeru venku, a ona spočítá, kdo komu dluží. Bez reklam, bez registrace a vaše záznamy zůstávají ve vašem zařízení.',
+      'WARICA je bezplatná aplikace na dělení výdajů. Zapište, kdo platil na výletě nebo při večeru venku, a ona spočítá, kdo komu dluží. Bez reklam a bez registrace. Vaše záznamy zůstávají v tomto zařízení, dokud nezačnete sdílet.',
     getApp: 'Stáhnout aplikaci pro iPhone (zdarma)',
     tellFriends: 'Říct o ní kamarádům',
     writeReview: 'Napsat recenzi',

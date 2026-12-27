@@ -1,4 +1,3 @@
-import { en } from './en';
 import type { Messages } from '../types';
 
 export const hr: Messages = {
@@ -89,7 +88,7 @@ export const hr: Messages = {
   },
   members: {
     title: 'Osobe',
-    lead: 'Zabilježite tko je platio i pogledajte tko kome koliko duguje. Bez registracije. Vaši unosi ostaju na ovom uređaju.',
+    lead: 'Zabilježite tko je platio i pogledajte tko kome koliko duguje. Bez registracije. Vaši unosi ostaju na ovom uređaju dok ne počnete dijeliti.',
     eventName: 'Naziv događaja',
     eventPlaceholder: 'npr. Vikend u Splitu',
     suggestions: 'Prijedlozi naziva',
@@ -291,8 +290,40 @@ export const hr: Messages = {
     draftAction: 'Odbaci i nastavi',
     back: 'Natrag na trenutačni događaj',
   },
-  // 訳す前の仮の英語。公開までに置き換える
-  together: en.together,
+  together: {
+    title: 'Bilježite zajedno',
+    lead: 'Pošaljite poveznicu kako bi drugi mogli dodavati troškove u ovaj događaj. Ne trebaju im ni aplikacija ni račun.',
+    storing:
+      'Dijeljenjem se naziv događaja, osobe i troškovi šifrirano spremaju na naš poslužitelj. Svatko s poveznicom može ih vidjeti i uređivati. Brišu se 90 dana nakon zadnje promjene.',
+    start: 'Počni dijeliti',
+    active: 'Dijeli se',
+    syncing: 'Provjera promjena',
+    synced: 'Ažurno',
+    offline:
+      'Nema veze. Vaši su unosi spremljeni na ovom uređaju i poslat će se kad ponovno budete na mreži.',
+    failed:
+      'Ovaj se događaj ne može dijeliti. Ima previše troškova ili se podaci ne mogu pročitati.',
+    ended: 'Dijeljenje je završeno. Sve ostaje na ovom uređaju.',
+    send: 'Pošalji poveznicu s pozivnicom',
+    invitation: 'Bilježite sa mnom troškove za „{event}”',
+    leave: 'Prestani dijeliti na ovom uređaju',
+    leaveDescription:
+      'Uređaj se vraća na vlastitu kopiju. Drugi i dalje dijele, ali više neće primati vaše promjene.',
+    stop: 'Završi za sve',
+    stopDescription:
+      'Briše događaj s našeg poslužitelja i isključuje poveznicu s pozivnicom. Kopije koje su već na uređajima ostaju.',
+    resetShared: 'Nestat će i svima koji dijele ovaj događaj.',
+    currencyLocked: 'Tijekom dijeljenja ne možete promijeniti valutu.',
+    joinTitle: 'Dijeljeni događaj',
+    joinLead: 'Svatko s poveznicom može vidjeti i uređivati troškove.',
+    join: 'Pridruži se',
+    missing: 'Dijeljenje je završeno ili je poveznica istekla.',
+    connectionError: 'Povezivanje nije uspjelo. Provjerite vezu i pokušajte ponovno.',
+    retry: 'Pokušaj ponovno',
+    linkField: 'Zalijepite poveznicu s pozivnicom',
+    openLink: 'Otvori poveznicu',
+    metaTitle: 'Dijeljeni događaj | WARICA',
+  },
   share: {
     step: 'Podijeljeni rezultati',
     lead: 'Pošiljatelj je ovo izračunao u aplikaciji WARICA. Novac šaljete sami aplikacijom za plaćanje ili bankovnim prijenosom.',
@@ -330,7 +361,7 @@ export const hr: Messages = {
     description:
       'Zabilježite tko je platio na putovanju ili večeri i pogledajte tko kome koliko duguje. Besplatno, bez registracije i oglasa, za iPhone i web.',
     intro:
-      'WARICA je besplatna aplikacija za podjelu troškova. Zabilježite tko je platio na putovanju ili izlasku, a ona računa tko kome duguje. Bez oglasa, bez registracije, a vaši unosi ostaju na vašem uređaju.',
+      'WARICA je besplatna aplikacija za podjelu troškova. Zabilježite tko je platio na putovanju ili izlasku, a ona računa tko kome duguje. Bez oglasa i bez registracije. Vaši unosi ostaju na ovom uređaju dok ne počnete dijeliti.',
     getApp: 'Preuzmi aplikaciju za iPhone (besplatno)',
     tellFriends: 'Preporuči prijatelju',
     writeReview: 'Napiši recenziju',

@@ -25,8 +25,8 @@ export const cs: Content = {
         body: 'Zbytek se rozdělí do posledního haléře a podíl každé osoby si můžete zkontrolovat.',
       },
       link: {
-        title: 'Přátelé aplikaci nepotřebují',
-        body: 'Pošlete výsledky jako odkaz. Příjemci ho jen otevřou v prohlížeči.',
+        title: 'Zapisujte společně, bez aplikace',
+        body: 'Pošlete odkaz a všichni mohou přidávat výdaje v prohlížeči. Můžete také sdílet jen výsledek.',
       },
       paid: {
         title: 'Přehled o zaplaceném',
@@ -43,9 +43,9 @@ export const cs: Content = {
       payments: 'Zapisujte každý výdaj hned',
       send: 'Podívejte se na výsledky a pošlete je přátelům',
     },
-    privacyTitle: 'Vaše záznamy zůstávají ve vašem zařízení',
+    privacyTitle: 'Ve vašem zařízení, dokud nesdílíte',
     privacyBody:
-      'Jména a částky se nikdy neposílají na server WARICA. Obsah sdíleného odkazu je přímo v odkazu, takže ho vidí jen ti, komu ho dáte.',
+      'Jména a částky se neposílají na server WARICA, dokud nepoužijete funkci „Zapisovat společně“. Tyto události se ukládají zašifrované, takže je nemůžeme číst, a mažou se 90 dní po poslední změně.',
     endTitle: 'Vyzkoušejte to u příštího účtu',
   },
   support: {
@@ -59,7 +59,7 @@ export const cs: Content = {
       },
       friends: {
         q: 'Potřebují aplikaci i moji přátelé?',
-        a: 'Ne. Vše může zapisovat jedna osoba. Výsledky pošlete jako text nebo odkaz, který se otevře v každém prohlížeči.',
+        a: 'Ne. Pošlete odkaz z funkce „Zapisovat společně“ a budou moci přidávat výdaje v prohlížeči. Vše může také zapsat jeden člověk a výsledek poslat jako text nebo odkaz.',
       },
       link: {
         q: 'Co obsahuje sdílený odkaz?',
@@ -67,7 +67,7 @@ export const cs: Content = {
       },
       data: {
         q: 'Kde jsou moje data?',
-        a: 'Jen ve vašem zařízení. S jinými zařízeními se nesynchronizují.',
+        a: 'Ve vašem zařízení. Pouze události, u kterých použijete funkci „Zapisovat společně“, se zašifrovaně ukládají i na náš server a udržují se stejné v připojených zařízeních. Ze serveru se smažou 90 dní po poslední změně nebo když ukončíte sdílení pro všechny.',
       },
       split: {
         q: 'Může jedna osoba zaplatit víc než ostatní?',
@@ -93,16 +93,16 @@ export const cs: Content = {
   },
   privacy: {
     title: 'Zásady ochrany soukromí | WARICA',
-    lead: 'WARICA funguje bez účtu a ukládá jen do vašeho zařízení. Neshromažďuje osobní údaje ani je neposílá na server.',
+    lead: 'WARICA funguje bez účtu. Vaše záznamy se ukládají ve vašem zařízení. Pouze události, u kterých použijete funkci „Zapisovat společně“, se ukládají na náš server, a to zašifrovaně.',
     heading: 'Jak se s daty zachází',
     sections: {
       collect: {
         title: '1. Shromažďovaná data',
-        body: 'Aplikace nevyžaduje účet ani přihlášení a neshromažďuje osobní údaje, jako jsou jména, e-mailové adresy, poloha, reklamní identifikátory nebo záznamy o používání.',
+        body: 'Aplikace nevyžaduje účet ani přihlášení a neshromažďuje e-mailové adresy, polohu, reklamní identifikátory ani záznamy o používání. Když použijete funkci „Zapisovat společně“, ukládáme obsah popsaný v bodě 2 v zašifrované podobě. Šifrovací klíč je pouze v odkazu s pozvánkou a nikdy se neposílá na server, takže vývojář nemůže obsah číst.',
       },
       storage: {
         title: '2. Kde jsou data uložena',
-        body: 'Názvy událostí, jména osob, výdaje a odkazy s žádostí o platbu PayPay se ukládají jen ve vašem zařízení. Nikdy se automaticky neposílají vývojáři ani nikomu jinému.',
+        body: 'Názvy událostí, jména osob, výdaje a odkazy PayPay se ukládají ve vašem zařízení. Pouze u událostí, u kterých použijete funkci „Zapisovat společně“, se název události, jména osob, měna, výdaje a provedené platby zašifrují a uloží na servery společnosti Cloudflare, Inc. (odkazy PayPay součástí nejsou). Kdokoli s odkazem s pozvánkou je může zobrazit a upravit. Vaše IP adresa, která se na server dostane při každém spojení, slouží pouze k prevenci zneužití a WARICA ji neukládá.',
       },
       external: {
         title: '3. Další služby',
@@ -110,7 +110,7 @@ export const cs: Content = {
       },
       remove: {
         title: '4. Mazání dat',
-        body: 'Vše uložené v zařízení můžete kdykoli smazat vymazáním v aplikaci nebo jejím odinstalováním.',
+        body: 'Vše uložené v zařízení můžete kdykoli smazat vymazáním v aplikaci nebo jejím odinstalováním. Obsah uložený na serveru se smaže ihned, když zvolíte „Ukončit pro všechny“, jinak 90 dní po poslední změně. Odinstalování aplikace jej okamžitě nesmaže. Kopie, které už dorazily do zařízení ostatních, v nich zůstanou.',
       },
     },
   },
