@@ -306,6 +306,8 @@ export const hr: Messages = {
     ended: 'Dijeljenje je završeno. Sve ostaje na ovom uređaju.',
     send: 'Pošalji poveznicu s pozivnicom',
     invitation: 'Bilježite sa mnom troškove za „{event}”',
+    code: 'QR kôd pozivnice',
+    codeHint: 'Skenirajte ga kamerom drugog telefona da biste otvorili pozivnicu.',
     leave: 'Prestani dijeliti na ovom uređaju',
     leaveDescription:
       'Uređaj se vraća na vlastitu kopiju. Drugi i dalje dijele, ali više neće primati vaše promjene.',

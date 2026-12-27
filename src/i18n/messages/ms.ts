@@ -305,6 +305,8 @@ export const ms: Messages = {
     ended: 'Perkongsian telah tamat. Semuanya masih ada pada peranti ini.',
     send: 'Hantar pautan jemputan',
     invitation: 'Rekod perbelanjaan “{event}” bersama saya',
+    code: 'Kod QR jemputan',
+    codeHint: 'Imbas dengan kamera telefon lain untuk membuka jemputan.',
     leave: 'Berhenti berkongsi pada peranti ini',
     leaveDescription:
       'Peranti ini kembali kepada salinannya sendiri. Orang lain terus berkongsi, tetapi tidak lagi menerima perubahan anda.',

@@ -310,6 +310,8 @@ export const de: Messages = {
     ended: 'Das Teilen wurde beendet. Alles ist weiterhin auf diesem Gerät.',
     send: 'Einladungslink senden',
     invitation: 'Erfasse mit mir die Ausgaben für „{event}“',
+    code: 'Einladungs-QR-Code',
+    codeHint: 'Mit der Kamera eines anderen Handys scannen, um die Einladung zu öffnen.',
     leave: 'Teilen auf diesem Gerät beenden',
     leaveDescription:
       'Dieses Gerät hat dann wieder seine eigene Kopie. Die anderen teilen weiter, erhalten deine Änderungen aber nicht mehr.',

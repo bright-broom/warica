@@ -304,6 +304,8 @@ export const fi: Messages = {
     ended: 'Jakaminen on päättynyt. Kaikki on edelleen tällä laitteella.',
     send: 'Lähetä kutsulinkki',
     invitation: 'Kirjaa kanssani tapahtuman ”{event}” kulut',
+    code: 'Kutsun QR-koodi',
+    codeHint: 'Avaa kutsu skannaamalla koodi toisen puhelimen kameralla.',
     leave: 'Lopeta jakaminen tällä laitteella',
     leaveDescription:
       'Tämä laite palaa omaan kopioonsa. Muut jatkavat jakamista, mutta eivät enää saa muutoksiasi.',

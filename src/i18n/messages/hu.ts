@@ -305,6 +305,8 @@ export const hu: Messages = {
     ended: 'A megosztás véget ért. Minden megmaradt ezen az eszközön.',
     send: 'Meghívó link küldése',
     invitation: 'Rögzítsd velem a(z) „{event}” kiadásait',
+    code: 'Meghívó QR-kód',
+    codeHint: 'Olvasd be egy másik telefon kamerájával a meghívó megnyitásához.',
     leave: 'Megosztás leállítása ezen az eszközön',
     leaveDescription:
       'Az eszköz visszatér a saját példányához. A többiek tovább osztoznak, de a módosításaidat már nem kapják meg.',

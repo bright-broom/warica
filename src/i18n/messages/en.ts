@@ -296,6 +296,8 @@ export const en: Messages = {
     ended: 'Sharing has ended. Everything is still on this device.',
     send: 'Send invite link',
     invitation: 'Record the expenses for “{event}” with me',
+    code: 'Invite QR code',
+    codeHint: 'Scan it with another phone’s camera to open the invite.',
     leave: 'Stop sharing on this device',
     leaveDescription:
       'This device goes back to its own copy. Others keep sharing, but your changes no longer reach them.',

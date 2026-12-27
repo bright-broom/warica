@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Check, Link2, LogOut, Unlink, Users } from 'lucide-react';
+import { Check, Link2, LogOut, QrCode as QrCodeIcon, Unlink, Users } from 'lucide-react';
 import { ActionButton } from '@/components/actions';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import {
@@ -13,6 +13,7 @@ import {
   TextInput,
   cx,
 } from '@/components/ui';
+import { QrCode } from '@/components/ui/qr-code';
 import { routes } from '@/config/navigation';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
@@ -32,6 +33,8 @@ export function TogetherPanel() {
   const [error, setError] = useState<Problem | null>(null);
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
+  /** QR コードを出しているイベント。別のイベントに切り替えたら閉じる */
+  const [codeFor, setCodeFor] = useState<string | null>(null);
   const link = (secret: string) => `${origin()}${href(routes.join)}#${secret}`;
 
   async function send(secret: string) {
@@ -86,6 +89,13 @@ export function TogetherPanel() {
           </p>
           <ActionRow>
             <ActionButton
+              icon={QrCodeIcon}
+              aria-expanded={codeFor === room}
+              onClick={() => setCodeFor(codeFor === room ? null : room)}
+            >
+              {m.code}
+            </ActionButton>
+            <ActionButton
               icon={copied ? Check : Link2}
               variant="primary"
               onClick={() => void send(room)}
@@ -93,6 +103,12 @@ export function TogetherPanel() {
               {m.send}
             </ActionButton>
           </ActionRow>
+          {codeFor === room && (
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <QrCode value={link(room)} label={m.code} />
+              <p className="text-center text-sm leading-6">{m.codeHint}</p>
+            </div>
+          )}
           <p role="status" className={copied ? 'mt-2 text-sm leading-6' : 'sr-only'}>
             {copied && messages.result.copied}
           </p>

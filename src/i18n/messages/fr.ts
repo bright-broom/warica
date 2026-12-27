@@ -309,6 +309,8 @@ export const fr: Messages = {
     ended: 'Le partage est terminé. Tout reste sur cet appareil.',
     send: 'Envoyer le lien d’invitation',
     invitation: 'Notez avec moi les dépenses de « {event} »',
+    code: 'QR code d’invitation',
+    codeHint: 'Scannez-le avec l’appareil photo d’un autre téléphone pour ouvrir l’invitation.',
     leave: 'Arrêter le partage sur cet appareil',
     leaveDescription:
       'Cet appareil retrouve sa propre copie. Les autres continuent de partager, mais ne recevront plus vos modifications.',

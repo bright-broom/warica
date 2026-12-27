@@ -306,6 +306,8 @@ export const ptPT: Messages = {
     ended: 'A partilha terminou. Tudo continua neste dispositivo.',
     send: 'Enviar convite',
     invitation: 'Registe comigo as despesas de “{event}”',
+    code: 'Código QR do convite',
+    codeHint: 'Leia-o com a câmara de outro telemóvel para abrir o convite.',
     leave: 'Parar de partilhar neste dispositivo',
     leaveDescription:
       'Este dispositivo volta a ter a sua própria cópia. Os outros continuam a partilhar, mas deixam de receber as suas alterações.',

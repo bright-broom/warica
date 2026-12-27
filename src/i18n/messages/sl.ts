@@ -308,6 +308,8 @@ export const sl: Messages = {
     ended: 'Deljenje je končano. Vse ostaja v tej napravi.',
     send: 'Pošlji povezavo z vabilom',
     invitation: 'Beležite z mano stroške za »{event}«',
+    code: 'Koda QR z vabilom',
+    codeHint: 'Skenirajte jo s kamero drugega telefona, da odprete vabilo.',
     leave: 'Nehaj deliti v tej napravi',
     leaveDescription:
       'Naprava se vrne k svoji kopiji. Drugi delijo naprej, vendar ne bodo več prejemali vaših sprememb.',

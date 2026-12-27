@@ -309,6 +309,8 @@ export const ro: Messages = {
     ended: 'Distribuirea s-a încheiat. Totul rămâne pe acest dispozitiv.',
     send: 'Trimite linkul de invitație',
     invitation: 'Notează cu mine cheltuielile pentru „{event}”',
+    code: 'Cod QR de invitație',
+    codeHint: 'Scanează-l cu camera altui telefon pentru a deschide invitația.',
     leave: 'Oprește pe acest dispozitiv',
     leaveDescription:
       'Dispozitivul revine la propria copie. Ceilalți continuă să distribuie, dar nu vor mai primi modificările tale.',

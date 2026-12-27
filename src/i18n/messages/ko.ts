@@ -295,6 +295,8 @@ export const ko: Messages = {
     ended: '공유가 끝났어요. 내용은 이 기기에 남아 있어요.',
     send: '초대 링크 보내기',
     invitation: '‘{event}’ 지출을 함께 기록해요',
+    code: '초대 QR 코드',
+    codeHint: '다른 휴대폰의 카메라로 스캔하면 초대 화면이 열려요.',
     leave: '이 기기에서 공유 중단',
     leaveDescription:
       '이 기기만의 기록으로 돌아가요. 다른 사람들의 공유는 계속되지만, 여기서 바꾼 내용은 더 이상 전달되지 않아요.',

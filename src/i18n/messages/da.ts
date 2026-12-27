@@ -305,6 +305,8 @@ export const da: Messages = {
     ended: 'Delingen er afsluttet. Alt ligger stadig på denne enhed.',
     send: 'Send invitationslink',
     invitation: 'Registrer udgifterne til “{event}” sammen med mig',
+    code: 'QR-kode til invitation',
+    codeHint: 'Scan den med kameraet på en anden telefon for at åbne invitationen.',
     leave: 'Stop deling på denne enhed',
     leaveDescription:
       'Enheden går tilbage til sin egen kopi. De andre deler fortsat, men får ikke længere dine ændringer.',

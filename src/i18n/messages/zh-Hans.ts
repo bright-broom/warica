@@ -292,6 +292,8 @@ export const zhHans: Messages = {
     ended: '共享已结束。内容仍保留在本设备上。',
     send: '发送邀请链接',
     invitation: '一起记录“{event}”的支出吧',
+    code: '邀请二维码',
+    codeHint: '用另一部手机的相机扫描，即可打开邀请。',
     leave: '在本设备上停止共享',
     leaveDescription: '本设备将恢复为单独的记录。其他人会继续共享，但不会再收到你在这里的修改。',
     stop: '结束所有人的共享',

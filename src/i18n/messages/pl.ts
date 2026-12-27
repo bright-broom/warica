@@ -307,6 +307,8 @@ export const pl: Messages = {
     ended: 'Udostępnianie zakończone. Wszystko pozostaje na tym urządzeniu.',
     send: 'Wyślij link z zaproszeniem',
     invitation: 'Zapisuj ze mną wydatki: „{event}”',
+    code: 'Kod QR zaproszenia',
+    codeHint: 'Zeskanuj go aparatem innego telefonu, aby otworzyć zaproszenie.',
     leave: 'Przestań udostępniać na tym urządzeniu',
     leaveDescription:
       'To urządzenie wróci do własnej kopii. Inni nadal będą udostępniać wydarzenie, ale nie otrzymają już Twoich zmian.',

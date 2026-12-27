@@ -292,6 +292,8 @@ export const zhHant: Messages = {
     ended: '共用已結束。內容仍保留在本裝置上。',
     send: '傳送邀請連結',
     invitation: '一起記錄「{event}」的支出吧',
+    code: '邀請 QR Code',
+    codeHint: '用另一支手機的相機掃描，即可開啟邀請。',
     leave: '在本裝置上停止共用',
     leaveDescription: '本裝置會恢復為單獨的記錄。其他人會繼續共用，但不會再收到你在這裡的修改。',
     stop: '結束所有人的共用',

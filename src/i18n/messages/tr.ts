@@ -301,6 +301,8 @@ export const tr: Messages = {
     ended: 'Paylaşım sona erdi. Her şey bu cihazda duruyor.',
     send: 'Davet bağlantısı gönder',
     invitation: '“{event}” harcamalarını benimle kaydet',
+    code: 'Davet QR kodu',
+    codeHint: 'Daveti açmak için başka bir telefonun kamerasıyla tarayın.',
     leave: 'Bu cihazda paylaşımı durdur',
     leaveDescription:
       'Bu cihaz kendi kopyasına döner. Diğerleri paylaşmaya devam eder ama değişiklikleriniz artık onlara ulaşmaz.',
