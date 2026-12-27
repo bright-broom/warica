@@ -78,6 +78,16 @@ const released: readonly Locale[] = [
   'da',
   'nb',
   'fi',
+  'pl',
+  'cs',
+  'sk',
+  'sl',
+  'hr',
+  'hu',
+  'ro',
+  'ca',
+  'el',
+  'tr',
 ];
 export const locales = allLocales.filter(({ code }) => released.includes(code));
 

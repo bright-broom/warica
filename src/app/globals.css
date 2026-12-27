@@ -35,12 +35,34 @@
   --ring: var(--brand-main);
   --radius: 0.625rem;
   --app-font:
-    var(--font-numerals), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
-    'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+    var(--font-numerals), var(--font-letters), var(--font-letters-extended), system-ui, sans-serif;
   --app-control-radius: 0.875rem;
   --app-panel-radius: 1.25rem;
   --app-canvas: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-sub));
   --app-paper: color-mix(in srgb, var(--brand-sub) 15%, white);
+}
+
+/* 漢字の形と、つづりの途中で書体が変わらないことを優先し、言語ごとに書体を選ぶ */
+:root:lang(ja) {
+  --app-font:
+    var(--font-numerals), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+}
+:root:lang(zh-Hans) {
+  --app-font:
+    var(--font-numerals), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+:root:lang(zh-Hant) {
+  --app-font:
+    var(--font-numerals), 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+:root:lang(ko) {
+  --app-font:
+    var(--font-numerals), 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui,
+    sans-serif;
+}
+:root:lang(vi) {
+  --app-font: system-ui, sans-serif;
 }
 
 /* 3色の役割だけを Tailwind に渡す。標準のカラーパレットは使わない。 */

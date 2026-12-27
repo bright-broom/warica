@@ -22,6 +22,26 @@ const numerals = localFont({
   declarations: [{ prop: 'unicode-range', value: 'U+0020-007E, U+00A5' }],
 });
 
+// 「é」「ł」の1文字だけが別の書体にならないよう、欧文の言語では同じ書体の残りの文字も使う（globals.css で選ぶ）
+const letters = localFont({
+  src: '../design/fonts/red-hat-display-latin.woff2',
+  weight: '300 900',
+  variable: '--font-letters',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+00A0-00FF, U+2013-2026, U+20AC' }],
+});
+const extendedLetters = localFont({
+  src: '../design/fonts/red-hat-display-latin-ext.woff2',
+  weight: '300 900',
+  variable: '--font-letters-extended',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0100-024F' }],
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -84,7 +104,7 @@ export async function RootDocument({
     <html
       lang={locale}
       dir={directionOf(locale)}
-      className={numerals.variable}
+      className={`${numerals.variable} ${letters.variable} ${extendedLetters.variable}`}
       style={themeVariables}
     >
       <body>

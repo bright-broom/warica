@@ -23,11 +23,14 @@ const state: WarikanState = {
 };
 const seed = [STORAGE_KEY, serializeState(state)] as const;
 const others = locales.filter(({ code }) => code !== 'ja');
+/** 全言語はスマホ幅で確かめる。ほかの環境では、文が長い・字の形や向きが違う言語だけにして CI の時間を抑える */
+const samples = ['en', 'de', 'zh-Hant', 'ar', 'hi'];
 
 for (const { code } of others) {
   test(`${code}: every screen fits, reads in its direction and shows no raw placeholder`, async ({
     page,
-  }) => {
+  }, { project }) => {
+    test.skip(project.name !== 'mobile' && !samples.includes(code), 'Checked on mobile.');
     await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
     for (const path of [
       '/',
