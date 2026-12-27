@@ -104,6 +104,24 @@ test('ending the share removes it from the server and leaves local copies', asyn
   await expect(b.getByText('この共有は終了したか、期限が切れています。')).toBeVisible();
 });
 
+test('a device notices the end even if its live connection was refused', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  let refused = 0;
+  // 接続が開く直前に共有が終わった場合と同じく、少し後に切れる
+  await b.routeWebSocket(/\/live$/, async (socket) => {
+    refused++;
+    await expect(a.getByRole('button', { name: '共有を始める' })).toBeVisible();
+    await socket.close();
+  });
+  await join(b, hash);
+  await expect.poll(() => refused).toBeGreaterThan(0);
+  await a.getByRole('button', { name: '全員の共有を終える' }).click();
+  await a.getByRole('alertdialog').getByRole('button', { name: '全員の共有を終える' }).click();
+  await b.getByRole('link', { name: 'イベント一覧' }).click();
+  await expect(b.getByText('共有は終了しました')).toBeVisible({ timeout: 10_000 });
+});
+
 test('leaving only affects this device, and the link opens the same event again', async ({
   browser,
 }) => {

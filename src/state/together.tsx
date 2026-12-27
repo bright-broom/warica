@@ -48,6 +48,7 @@ function useSync() {
     let keys: RoomKeys | undefined;
     let socket: WebSocket | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let due = 0;
     let running = false;
     let again = false;
     let failures = 0;
@@ -145,10 +146,12 @@ function useSync() {
       else if (document.visibilityState === 'visible')
         schedule(result === 'offline' ? wait() : POLL, false);
     }
-    /** sooner が false のときは、先に決まっている予定を優先する */
-    function schedule(delay: number, sooner = true) {
-      if (!active || (timer && !sooner)) return;
+    /** replace が false のときは、先に決まっている予定のほうが早ければ変えない */
+    function schedule(delay: number, replace = true) {
+      const at = Date.now() + delay;
+      if (!active || (timer && !replace && due <= at)) return;
       clearTimeout(timer);
+      due = at;
       timer = setTimeout(() => void run(room!), delay);
     }
     request.current = schedule;
