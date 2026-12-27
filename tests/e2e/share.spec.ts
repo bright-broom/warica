@@ -79,3 +79,27 @@ test('articles and support are in the static HTML, with a link to the App Store'
     expect(report.violations).toEqual([]);
   }
 });
+
+for (const [device, userAgent, primary] of [
+  [
+    'iPhone',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Version/26.0 Safari/604.1',
+    'iPhoneアプリを入手',
+  ],
+  [
+    'Android',
+    'Mozilla/5.0 (Linux; Android 16) Chrome/143.0 Mobile Safari/537.36',
+    'ブラウザで使ってみる',
+  ],
+] as const)
+  test(`the shared page leads ${device} readers to the version they can use`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(`/share#${hash}`);
+    const main = page.getByRole('main');
+    await expect(main.locator('a[data-variant="default"]')).toHaveCount(1);
+    await expect(main.locator('a[data-variant="default"]')).toContainText(primary);
+    await context.close();
+  });

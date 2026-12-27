@@ -8,6 +8,7 @@ import { AppStoreLink } from '@/components/site/AppStoreLink';
 import { ActionRow, EmptyState, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { routes } from '@/config/navigation';
 import { decodeSharedResult, type SharedResult } from '@/lib/domain/share-link';
+import { isAppleMobileBrowser } from '@/lib/platform';
 import type { Result } from '@/lib/domain/types';
 
 /** 共有リンクを受け取った人が見る画面。この端末に保存している割り勘には触れない。 */
@@ -15,7 +16,9 @@ export default function SharePage() {
   const { messages, t, money, href, explain } = useI18n();
   const m = messages.share;
   const [result, setResult] = useState<Result<SharedResult> | null>(null);
+  const [appFirst, setAppFirst] = useState(false);
   useEffect(() => {
+    setAppFirst(isAppleMobileBrowser());
     const read = () => setResult(decodeSharedResult(window.location.hash.slice(1)));
     read();
     window.addEventListener('hashchange', read);
@@ -78,8 +81,14 @@ export default function SharePage() {
       <Panel>
         <SectionHeader title={m.nextTitle} description={m.nextDescription} />
         <ActionRow>
-          <AppStoreLink />
-          <ActionLink href={href(routes.members)} icon={ArrowRight} trailingIcon variant="primary">
+          {/* iPhone と iPad ではアプリを、ほかの端末ではブラウザ版を目立たせる */}
+          <AppStoreLink primary={appFirst} />
+          <ActionLink
+            href={href(routes.members)}
+            icon={ArrowRight}
+            trailingIcon
+            variant={appFirst ? 'secondary' : 'primary'}
+          >
             {m.tryWeb}
           </ActionLink>
         </ActionRow>
