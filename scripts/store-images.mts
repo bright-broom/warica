@@ -1,66 +1,101 @@
 /*
  * App Store のスクリーンショットと Web の OGP 画像を、実際の画面から作る。
  *   pnpm build && pnpm start（別のターミナル）
- *   pnpm images:store
- * ストア用は artifacts/store/（Git 管理外）、OGP は public/og.png に出す。
+ *   pnpm images:store          … 全言語
+ *   pnpm images:store ja en    … 言語を選ぶ
+ *   pnpm images:store --og-only … OGP だけ
+ * ストア用は artifacts/store/<言語>/（Git 管理外）、OGP は public/og.png に出す。
+ * 見出しと画面の文は、すべて src/i18n の訳を使う。
  * iOS と同じ書体になるよう、ストア用は macOS で実行する。
  */
 import { mkdir, readFile } from 'node:fs/promises';
 import { webkit, type Browser, type Page } from '@playwright/test';
+import { guideExample } from '../src/content/guides';
 import { palette } from '../src/design/theme';
+import type { Content } from '../src/i18n/content/types';
+import { loadMessages, loadPage } from '../src/i18n';
+import { directionOf, isLocale, locales, localizePath, type Locale } from '../src/i18n/locales';
+import { defaultCurrency, fractionDigits } from '../src/lib/domain/currency';
 import { encodeSharedResult, toSharedResult } from '../src/lib/domain/share-link';
 import { serializeState, STORAGE_KEY } from '../src/lib/persistence/storage';
-import { trip as event } from '../tests/fixtures';
+import type { WarikanState } from '../src/lib/domain/types';
 
 const base = 'http://127.0.0.1:3100';
 const out = 'artifacts/store';
 
-type Shot = { name: string; caption: string; open: (page: Page) => Promise<void>; web?: boolean };
+type Scene = {
+  locale: Locale;
+  content: Content;
+  messages: Awaited<ReturnType<typeof loadMessages>>;
+  event: WarikanState;
+};
+type Shot = {
+  name: string;
+  caption: (scene: Scene) => string;
+  open: (page: Page, scene: Scene) => Promise<void>;
+  web?: boolean;
+};
+const at = (scene: Scene, path: string) => base + localizePath(path, scene.locale);
+async function fillExpense(page: Page, scene: Scene) {
+  const { payments: labels } = scene.messages;
+  const { amount, memo } = scene.event.payments[2];
+  const currency = scene.event.currency ?? defaultCurrency;
+  await page.goto(at(scene, '/payments'));
+  await page
+    .getByLabel(labels.amount, { exact: true })
+    .fill((amount / 10 ** fractionDigits(currency)).toFixed(fractionDigits(currency)));
+  await page.getByLabel(labels.memo).fill(memo);
+  await page.getByLabel(labels.memo).blur();
+}
 const shots: Shot[] = [
   {
     name: '1-result',
-    caption: '誰が誰に、いくら送る？<br>記録するだけで分かる',
-    open: async (page) => {
-      await page.goto(`${base}/result`);
-      await page.getByTestId('transfer-list').waitFor();
-      await page.locator('#main').evaluate((main) => main.scrollTo({ top: 240 }));
+    caption: ({ content }) => content.about.above,
+    open: async (page, scene) => {
+      await page.goto(at(scene, '/result'));
+      const list = page.getByTestId('transfer-list');
+      await list.waitFor();
+      await list.evaluate((element) => {
+        const main = document.querySelector('#main');
+        const above = element.previousElementSibling;
+        if (main && above)
+          main.scrollTop +=
+            above.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+      });
     },
   },
   {
     name: '2-payments',
-    caption: '立て替えたら<br>その場で1件ずつ記録',
-    open: async (page) => {
-      await page.goto(`${base}/payments`);
-      await page.getByLabel('金額', { exact: true }).fill('9600');
-      await page.getByLabel('何の支払い？').fill('夕食のお酒');
-      await page.getByLabel('何の支払い？').blur();
+    caption: ({ content }) => content.about.steps.payments,
+    open: async (page, scene) => {
+      await fillExpense(page, scene);
     },
   },
   {
-    name: '3-participants',
-    caption: '飲まない人は<br>その会計だけ外せる',
-    open: async (page) => {
-      await page.goto(`${base}/payments`);
-      await page.getByLabel('金額', { exact: true }).fill('9600');
-      await page.getByLabel('何の支払い？').fill('夕食のお酒');
-      await page.getByRole('checkbox', { name: 'ゆい', exact: true }).uncheck();
+    name: '3-split',
+    caption: ({ content }) => content.about.features.fair.title,
+    open: async (page, scene) => {
+      await fillExpense(page, scene);
+      await page
+        .getByRole('checkbox', { name: scene.event.members[3].name, exact: true })
+        .uncheck();
       await page.locator('#main').evaluate((main) => main.scrollTo({ top: 330 }));
     },
   },
   {
     name: '4-share',
-    caption: '結果はリンクで送れる<br>友だちはアプリ不要',
+    caption: ({ content }) => content.about.features.link.title,
     web: true,
-    open: async (page) => {
-      await page.goto(`${base}/share#${encodeSharedResult(toSharedResult(event))}`);
+    open: async (page, scene) => {
+      await page.goto(`${at(scene, '/share')}#${encodeSharedResult(toSharedResult(scene.event))}`);
       await page.getByTestId('shared-transfers').waitFor();
     },
   },
   {
     name: '5-members',
-    caption: 'ログインなし、広告なし<br>データは端末の中だけ',
-    open: async (page) => {
-      await page.goto(base);
+    caption: ({ content }) => content.about.privacyTitle,
+    open: async (page, scene) => {
+      await page.goto(at(scene, '/'));
       await page.getByTestId('member-list').waitFor();
     },
   },
@@ -69,6 +104,7 @@ const shots: Shot[] = [
 async function capture(
   browser: Browser,
   shot: Shot,
+  scene: Scene,
   viewport: { width: number; height: number },
   scale: number,
 ) {
@@ -77,7 +113,7 @@ async function capture(
     deviceScaleFactor: scale,
     isMobile: true,
     hasTouch: true,
-    locale: 'ja-JP',
+    locale: scene.locale,
   });
   await context.addInitScript(
     ([key, raw, native]) => {
@@ -86,20 +122,24 @@ async function capture(
       if (native)
         Object.assign(window, { webkit: { messageHandlers: { bridge: { postMessage() {} } } } });
     },
-    [STORAGE_KEY, serializeState(event), shot.web ? '' : '1'] as const,
+    [STORAGE_KEY, serializeState(scene.event), shot.web ? '' : '1'] as const,
   );
   const page = await context.newPage();
-  await shot.open(page);
+  await shot.open(page, scene);
   await page.waitForTimeout(400);
   const image = await page.screenshot();
   await context.close();
   return `data:image/png;base64,${image.toString('base64')}`;
 }
 
-const font = `'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',sans-serif`;
+const font = (locale: Locale) =>
+  ({ 'zh-Hans': `'PingFang SC',`, 'zh-Hant': `'PingFang TC',`, ko: `'Apple SD Gothic Neo',` })[
+    locale as string
+  ] ?? (locale === 'ja' ? `'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',` : `'Avenir Next',`);
 
 async function compose(
   browser: Browser,
+  locale: Locale,
   html: string,
   viewport: { width: number; height: number },
   scale: number,
@@ -107,10 +147,20 @@ async function compose(
 ) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: scale });
   await page.setContent(
-    `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{font-family:${font};color:${palette.main};overflow:hidden}</style>${html}`,
+    `<!doctype html><html lang="${locale}" dir="${directionOf(locale)}"><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{font-family:${font(locale)}sans-serif;color:${palette.main};overflow:hidden}</style>${html}`,
   );
+  // 見出しが長い言語は、2行に収まるまで字を小さくする
+  await page.evaluate(() => {
+    const title = document.querySelector('h1');
+    for (let size = 80; title && size > 12; size -= 1) {
+      const style = getComputedStyle(title);
+      const lines = title.scrollHeight / parseFloat(style.lineHeight);
+      if (lines < 2.5 && title.scrollWidth <= title.clientWidth) break;
+      title.style.fontSize = `${parseFloat(style.fontSize) - 1}px`;
+    }
+  });
   await page.waitForTimeout(150);
-  await page.screenshot({ path });
+  await page.screenshot({ path, ...(path.endsWith('.jpg') ? { type: 'jpeg', quality: 90 } : {}) });
   await page.close();
 }
 
@@ -148,19 +198,27 @@ const devices = [
 ];
 
 const browser = await webkit.launch();
-if (!process.argv.includes('--og-only')) {
-  await mkdir(out, { recursive: true });
+async function sceneFor(locale: Locale): Promise<Scene> {
+  const [{ content }, messages] = await Promise.all([loadPage(locale), loadMessages(locale)]);
+  return { locale, content, messages, event: guideExample('ryokou', locale, content) };
+}
+const requested = process.argv.slice(2).filter(isLocale);
+const targets = requested.length ? requested : locales.map(({ code }) => code);
+for (const locale of process.argv.includes('--og-only') ? [] : targets) {
+  const scene = await sceneFor(locale);
+  await mkdir(`${out}/${locale}`, { recursive: true });
   for (const device of devices) {
     for (const [index, shot] of shots.slice(0, device.shots).entries()) {
-      const image = await capture(browser, shot, device.screen, 3);
+      const image = await capture(browser, shot, scene, device.screen, 3);
       const phone = device.w < 600;
       const strip = phone ? 34 : 0;
       const background = index % 2 ? palette.sub : palette.accent;
       await compose(
         browser,
+        locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;letter-spacing:-.01em">${shot.caption}</h1>
-          <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center">${shot.caption(scene)}</h1>
+          <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
               <img src="${image}" style="display:block;width:100%">
@@ -169,15 +227,22 @@ if (!process.argv.includes('--og-only')) {
         </div>`,
         { width: device.w, height: device.h },
         device.scale,
-        `${out}/${device.id}-${shot.name}.png`,
+        `${out}/${locale}/${device.id}-${shot.name}.jpg`,
       );
     }
   }
 }
 const icon = `data:image/svg+xml;base64,${(await readFile('public/brand-icon.svg')).toString('base64')}`;
-const preview = await capture(browser, shots[3], { width: 402, height: 640 }, 2);
+const preview = await capture(
+  browser,
+  shots[3],
+  await sceneFor('ja'),
+  { width: 402, height: 640 },
+  2,
+);
 await compose(
   browser,
+  'ja',
   `<div style="width:1200px;height:630px;background:${palette.accent};display:flex;align-items:center;gap:56px;padding:0 0 0 76px;overflow:hidden">
     <div style="flex:1">
       <div style="display:flex;align-items:center;gap:18px"><img src="${icon}" style="width:64px;border:2px solid ${palette.main};border-radius:16px"><span style="font-size:42px;font-weight:700">WARICA</span></div>
