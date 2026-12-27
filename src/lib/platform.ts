@@ -132,3 +132,9 @@ export async function exportJsonBackup(
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 }
+
+/** App Store を開ける端末のブラウザか。iPad は Mac と名乗るので、タッチの有無で見分ける */
+export function isAppleMobileBrowser(): boolean {
+  const { userAgent, maxTouchPoints } = navigator;
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+}

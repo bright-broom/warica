@@ -7,10 +7,10 @@ import type { Locale } from '../locales';
  */
 export const storeText: Record<Locale, { name: string; subtitle: string; keywords: string }> = {
   ja: {
-    name: 'WARICA - 割り勘・立て替え精算',
-    subtitle: '旅行・飲み会・グループの会計をかんたん計算',
+    name: '割り勘 WARICA - 立て替え・旅行の精算',
+    subtitle: '飲み会・カップルの会計を登録なしでかんたん計算',
     keywords:
-      'わりかん,ワリカン,割勘,建て替え,幹事,旅費,送金,シェア,友達,カップル,同棲,合宿,サークル,BBQ,女子会,お金,支払い,メモ,ランチ,ドライブ',
+      'わりかん,ワリカン,割勘,建て替え,たてかえ,傾斜,幹事,旅費,送金,ルームシェア,同棲,夫婦,友達,合宿,サークル,BBQ,女子会,支払い,メモ,ランチ,ドライブ',
   },
   en: {
     name: 'WARICA: Split Bills',
