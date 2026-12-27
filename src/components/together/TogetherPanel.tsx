@@ -84,7 +84,11 @@ export function TogetherPanel() {
       {error && <Notice alert>{explain(error)}</Notice>}
       {room ? (
         <>
-          <p role="status" data-testid="together-status" className="text-sm leading-6">
+          <p
+            role="status"
+            data-testid="together-status"
+            className={cx('text-sm leading-6', error && 'mt-4')}
+          >
             {status === 'off' ? m.syncing : m[status]}
           </p>
           <ActionRow>
@@ -148,7 +152,7 @@ export function TogetherPanel() {
       ) : (
         <>
           {ended && <Notice>{m.ended}</Notice>}
-          <p className={cx('text-xs leading-5 text-muted-foreground', ended && 'mt-4')}>
+          <p className={cx('text-xs leading-5 text-muted-foreground', (error || ended) && 'mt-4')}>
             {m.storing}
           </p>
           <ActionRow>

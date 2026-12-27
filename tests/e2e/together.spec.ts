@@ -181,6 +181,19 @@ test('the server sees no readable content and refuses strangers', async ({ brows
   expect((await request.get('/api/other')).status()).toBe(404);
 });
 
+test('a failed start explains itself without touching the text below', async ({ page }) => {
+  await page.route('**/api/rooms/*', (route) => route.abort());
+  await page.goto('/');
+  await page.getByRole('button', { name: '共有を始める' }).click();
+  const alert = page.getByRole('main').getByRole('alert');
+  await expect(alert).toContainText('つながりませんでした');
+  const [above, below] = [
+    await alert.boundingBox(),
+    await page.getByText('共有すると、イベント名').boundingBox(),
+  ];
+  expect(below!.y - (above!.y + above!.height)).toBeGreaterThanOrEqual(12);
+});
+
 test('sharing screens are readable and accessible', async ({ page, browser }) => {
   const a = await device(browser);
   const hash = await share(a);
