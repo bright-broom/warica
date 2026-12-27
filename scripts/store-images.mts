@@ -10,11 +10,10 @@ import { webkit, type Browser, type Page } from '@playwright/test';
 import { palette } from '../src/design/theme';
 import { encodeSharedResult, toSharedResult } from '../src/lib/domain/share-link';
 import { serializeState, STORAGE_KEY } from '../src/lib/persistence/storage';
-import { guides } from '../src/content/guides';
+import { trip as event } from '../tests/fixtures';
 
 const base = 'http://127.0.0.1:3100';
 const out = 'artifacts/store';
-const event = guides[0].example;
 
 type Shot = { name: string; caption: string; open: (page: Page) => Promise<void>; web?: boolean };
 const shots: Shot[] = [

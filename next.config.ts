@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   ...(process.env.CAPACITOR_BUILD === '1' ? { trailingSlash: true } : {}),
   poweredByHeader: false,
+  // 言語ごとに html を分けるため、共通の枠がない。404 のページだけは自分で枠を持つ
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;
