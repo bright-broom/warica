@@ -252,7 +252,9 @@ test('clipboard success, deletion cancellation and stale-tab protection', async 
   await page.getByRole('link', { name: '精算結果を見る' }).click();
   await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
   await expect(
-    page.getByRole('status').filter({ hasText: 'コピーしました。LINEなどに貼り付けて送れます。' }),
+    page
+      .getByRole('status')
+      .filter({ hasText: 'コピーしました。メッセージアプリなどに貼り付けて送れます。' }),
   ).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     '週末の京都旅行｜精算結果\n合計 ¥3,000 / 3人 / 1件\n\nはる → あおい：¥1,000\nりく → あおい：¥1,000\n\nWARICA（無料の割り勘アプリ）で計算\nhttps://warica.brightbroom.dpdns.org',
@@ -513,7 +515,7 @@ test('shadcn controls support keyboard selection, help, tooltips and safe confir
   await help.click();
   await expect(help).toHaveAttribute('aria-expanded', 'true');
   await expect(
-    page.getByText('端数は対象者の登録順に1円ずつ配分。金額は1〜1,000,000円の整数。'),
+    page.getByText('割り切れない端数は、対象者の登録順に最小の単位ずつ配分します。'),
   ).toBeVisible();
   await help.click();
   await expect(help).toHaveAttribute('aria-expanded', 'false');

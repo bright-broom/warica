@@ -1,0 +1,122 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { directionOf, locales, localizePath } from '../../src/i18n/locales';
+import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+import type { WarikanState } from '../../src/lib/domain/types';
+
+const state: WarikanState = {
+  eventName: 'Trip',
+  members: ['Alexandra', 'Benedikt', 'Christopher'].map((name) => ({ id: name, name })),
+  payments: [
+    {
+      id: 'p',
+      payerId: 'Alexandra',
+      amount: 123456,
+      memo: 'Hotel',
+      participantIds: ['Alexandra', 'Benedikt', 'Christopher'],
+      split: { type: 'ratio', values: [2, 1, 1] },
+      createdAt: '2026-12-27T00:00:00.000Z',
+    },
+  ],
+  currency: 'EUR',
+  lastUpdated: '2026-12-27T00:00:00.000Z',
+};
+const seed = [STORAGE_KEY, serializeState(state)] as const;
+const others = locales.filter(({ code }) => code !== 'ja');
+
+for (const { code } of others) {
+  test(`${code}: every screen fits, reads in its direction and shows no raw placeholder`, async ({
+    page,
+  }) => {
+    await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+    for (const path of [
+      '/',
+      '/payments',
+      '/result',
+      '/events',
+      '/about',
+      '/guide/keisha',
+      '/support',
+    ]) {
+      await page.goto(localizePath(path, code));
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const html = page.locator('html');
+      await expect(html).toHaveAttribute('lang', code);
+      await expect(html).toHaveAttribute('dir', directionOf(code));
+      const main = page.getByRole('main');
+      const text = await main.innerText();
+      expect(text, path).not.toMatch(/\{\w+\}|undefined|NaN/);
+      // 日本語が残っていないか。言語の名前の一覧（選択欄）は除く
+      if (!code.startsWith('zh'))
+        expect(text.replace('日本語', ''), path).not.toMatch(/[ぁ-んァ-ヶ]/);
+      const overflow = await main.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return [
+          ...element.querySelectorAll<HTMLElement>('button, a, p, h1, h2, h3, li, input, select'),
+        ]
+          .filter((item) => {
+            const { left, right, width } = item.getBoundingClientRect();
+            const hidden = item.closest('.sr-only, [aria-hidden="true"]');
+            return !hidden && width > 0 && (left < box.left - 1 || right > box.right + 1);
+          })
+          .map((item) => item.innerText?.slice(0, 40));
+      });
+      expect(overflow, `${code} ${path}`).toEqual([]);
+    }
+  });
+}
+
+test('right-to-left screens are accessible', async ({ page }) => {
+  test.skip(!locales.some(({ code }) => code === 'ar'), 'Arabic is not released yet.');
+  await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+  for (const path of ['/ar/payments', '/ar/result']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(report.violations).toEqual([]);
+  }
+});
+
+test.describe('a first visit from the United States', () => {
+  test.use({ locale: 'en-US' });
+  test('offers English, starts in dollars and accepts cents', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page).toHaveURL(/\/en$/);
+    await expect(page.getByLabel('Currency')).toHaveValue('USD');
+    await expect(page.getByLabel('Event name', { exact: true })).toHaveValue('Dinner together');
+    await page.getByRole('link', { name: 'Record expenses' }).click();
+    await page.getByLabel('Amount', { exact: true }).fill('10.01');
+    await page.getByRole('button', { name: 'Add this expense' }).click();
+    await page.getByRole('link', { name: 'See who owes whom' }).click();
+    await expect(page).toHaveURL(/\/en\/result$/);
+    await expect(page.getByTestId('transfer-list')).toContainText('$5.00');
+    await expect(page.getByRole('button', { name: /PayPay/ })).toHaveCount(0);
+  });
+});
+
+test('the language can be changed without losing the saved event', async ({ page }) => {
+  await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+  await page.goto('/');
+  await page.getByLabel('言語').selectOption('en');
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByTestId('member-list')).toContainText('Alexandra');
+});
+
+test('every script and style of each page loads, with names Cloudflare serves as they are', async ({
+  page,
+}) => {
+  const broken: string[] = [];
+  page.on('response', (response) => {
+    const url = response.url();
+    if (/[()[\]]|%28|%5B/i.test(new URL(url).pathname) || response.status() >= 300)
+      broken.push(`${response.status()} ${url}`);
+  });
+  page.on('requestfailed', (request) => {
+    if (request.failure()?.errorText !== 'net::ERR_ABORTED') broken.push(request.url());
+  });
+  for (const path of ['/', '/en', '/about', '/en/guide/ryokou'])
+    await page.goto(path, { waitUntil: 'networkidle' });
+  expect(broken).toEqual([]);
+});

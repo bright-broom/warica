@@ -1,6 +1,8 @@
 import type { Result, WarikanState } from './types';
 import { MAX_MEMBERS, MAX_PAYMENTS } from './validation';
-import { calculateMemberBalances, calculateSettlements } from './calculations';
+import { failure } from '@/i18n/error';
+import { settlementPlan, totalAmount } from './calculations';
+import { defaultCurrency, isCurrency, maxAmount, type Currency } from './currency';
 
 /*
  * 精算結果を URL の # 以降に入れる。# 以降はサーバーに送られないので、
@@ -9,6 +11,7 @@ import { calculateMemberBalances, calculateSettlements } from './calculations';
  */
 export interface SharedResult {
   readonly eventName: string;
+  readonly currency: Currency;
   readonly total: number;
   readonly memberCount: number;
   readonly paymentCount: number;
@@ -21,16 +24,15 @@ export interface SharedResult {
 
 /** メッセージアプリで途中で切れにくい長さ。超えるときは文章のコピーだけを案内する。 */
 const MAX_HASH_LENGTH = 1800;
-const MAX_TOTAL = MAX_PAYMENTS * 1_000_000;
 
 export function toSharedResult(state: WarikanState): SharedResult {
-  const settlements = calculateSettlements(calculateMemberBalances(state.members, state.payments));
   return {
     eventName: state.eventName,
-    total: state.payments.reduce((sum, payment) => sum + payment.amount, 0),
+    currency: state.currency ?? defaultCurrency,
+    total: totalAmount(state.payments),
     memberCount: state.members.length,
     paymentCount: state.payments.length,
-    transfers: settlements.map(({ from, to, amount }) => ({ from, to, amount })),
+    transfers: settlementPlan(state).pending.map(({ from, to, amount }) => ({ from, to, amount })),
   };
 }
 
@@ -49,6 +51,8 @@ export function encodeSharedResult(result: SharedResult): string | null {
       names.indexOf(to),
       amount,
     ]),
+    // 円は、これまでのリンクと同じ形のままにする
+    ...(result.currency === defaultCurrency ? [] : [result.currency]),
   ]);
   const binary = Array.from(new TextEncoder().encode(json), (byte) =>
     String.fromCharCode(byte),
@@ -64,20 +68,20 @@ const text = (value: unknown, max: number): value is string =>
 
 /** リンクは誰でも書き換えられるので、すべての値を確かめてから表示する。 */
 export function decodeSharedResult(hash: string): Result<SharedResult> {
-  const invalid = {
-    ok: false,
-    error: 'リンクの内容を読み取れません。途中で切れていないか確認してください。',
-  } as const;
+  const invalid = failure('errors.linkUnreadable');
   if (!hash || hash.length > MAX_HASH_LENGTH) return invalid;
   try {
     const binary = atob(hash.replaceAll('-', '+').replaceAll('_', '/'));
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const value: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-    if (!Array.isArray(value) || value.length !== 7 || value[0] !== 1) return invalid;
-    const [, eventName, total, memberCount, paymentCount, names, flat] = value as unknown[];
+    if (!Array.isArray(value) || ![7, 8].includes(value.length) || value[0] !== 1) return invalid;
+    const [, eventName, total, memberCount, paymentCount, names, flat, code = defaultCurrency] =
+      value as unknown[];
+    if (!isCurrency(code)) return invalid;
+    const maxTotal = MAX_PAYMENTS * maxAmount(code);
     if (
       !text(eventName, 50) ||
-      !integer(total, 1, MAX_TOTAL) ||
+      !integer(total, 1, maxTotal) ||
       !integer(memberCount, 2, MAX_MEMBERS) ||
       !integer(paymentCount, 1, MAX_PAYMENTS) ||
       !Array.isArray(names) ||
@@ -95,12 +99,15 @@ export function decodeSharedResult(hash: string): Result<SharedResult> {
         !integer(from, 0, names.length - 1) ||
         !integer(to, 0, names.length - 1) ||
         from === to ||
-        !integer(amount, 1, total)
+        !integer(amount, 1, maxTotal)
       )
         return invalid;
       transfers.push({ from: names[from] as string, to: names[to] as string, amount });
     }
-    return { ok: true, data: { eventName, total, memberCount, paymentCount, transfers } };
+    return {
+      ok: true,
+      data: { eventName, currency: code, total, memberCount, paymentCount, transfers },
+    };
   } catch {
     return invalid;
   }
