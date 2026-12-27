@@ -301,11 +301,11 @@
 
 **多言語（App Store の50地域分）と通貨 — P1**
 
-状態：対応中（土台と26言語まで完了）。追加：2026-12-27。分類：機能（所有者の依頼）。
+状態：対応中（土台と35言語まで完了）。追加：2026-12-27。分類：機能（所有者の依頼）。
 
 - 対象：App Store Connect の50のローカリゼーションを、45の翻訳でまかなう（対応表は `src/i18n/locales.ts` の `allLocales`）。
 - 言語を足す手順：`src/i18n/messages/<code>.ts` と `src/i18n/content/<code>.ts` を訳し、`released` に加える。項目の不足・{name} の欠けは単体テスト、はみ出し・文字の向き・日本語の残りは `tests/e2e/i18n.spec.ts` が確かめる。
-- 残り：19言語の翻訳、`Info.plist` の `CFBundleLocalizations`、ストアの文と画像、実機確認。
+- 残り：10言語（ヒンディー語などインド・バングラデシュの言語）の翻訳、`Info.plist` の `CFBundleLocalizations`、ストアの文と画像、実機確認。
 - 訳は機械的に作るため、母語の人による確認は未実施と記録する。
 
 ### WAR-021
