@@ -41,16 +41,19 @@ async function fillExpense(page: Page, scene: Scene) {
   const { amount, memo } = scene.event.payments[2];
   const currency = scene.event.currency ?? defaultCurrency;
   await page.goto(at(scene, '/payments'));
-  await page
-    .getByLabel(labels.amount, { exact: true })
-    .fill((amount / 10 ** fractionDigits(currency)).toFixed(fractionDigits(currency)));
+  await page.getByLabel(labels.amount, { exact: true }).fill(
+    new Intl.NumberFormat(scene.locale, {
+      minimumFractionDigits: fractionDigits(currency),
+      useGrouping: false,
+    }).format(amount / 10 ** fractionDigits(currency)),
+  );
   await page.getByLabel(labels.memo).fill(memo);
   await page.getByLabel(labels.memo).blur();
 }
 const shots: Shot[] = [
   {
     name: '1-result',
-    caption: ({ content }) => content.about.above,
+    caption: ({ content }) => content.about.heading,
     open: async (page, scene) => {
       await page.goto(at(scene, '/result'));
       const list = page.getByTestId('transfer-list');
@@ -152,11 +155,13 @@ async function compose(
   // 見出しが長い言語は、2行に収まるまで字を小さくする
   await page.evaluate(() => {
     const title = document.querySelector('h1');
-    for (let size = 80; title && size > 12; size -= 1) {
-      const style = getComputedStyle(title);
-      const lines = title.scrollHeight / parseFloat(style.lineHeight);
-      if (lines < 2.5 && title.scrollWidth <= title.clientWidth) break;
-      title.style.fontSize = `${parseFloat(style.fontSize) - 1}px`;
+    const text = title?.firstElementChild;
+    if (!title || !text) return;
+    for (let size = parseFloat(getComputedStyle(title).fontSize); size > 12; size -= 1) {
+      title.style.fontSize = `${size}px`;
+      const twoLines = parseFloat(getComputedStyle(title).lineHeight) * 2.5;
+      if (text.getBoundingClientRect().height < twoLines && title.scrollWidth <= title.clientWidth)
+        break;
     }
   });
   await page.waitForTimeout(150);
@@ -217,7 +222,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         browser,
         locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center">${shot.caption(scene)}</h1>
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${shot.caption(scene)}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}

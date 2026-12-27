@@ -3,6 +3,7 @@ import { useI18n } from '@/i18n/context';
 import { ArrowRight } from 'lucide-react';
 import { Avatar } from '@/components/ui';
 import type { Currency } from '@/lib/domain/currency';
+import { characters } from '@/lib/characters';
 
 type Person = { name: string; index: number };
 
@@ -40,7 +41,7 @@ export function TransferFlow({
 function Party({ person, label }: { person: Person; label: string }) {
   const [before, after = ''] = label.split('{name}');
   // 名前の端の1文字と助詞をつなげ、「へ」だけが次の行に落ちないようにする
-  const chars = Array.from(person.name);
+  const chars = characters(person.name);
   const first = before && chars.length > 1 ? chars.shift()! : '';
   const last = chars.pop() ?? '';
   return (
