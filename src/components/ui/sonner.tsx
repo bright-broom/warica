@@ -7,14 +7,16 @@ import {
   OctagonXIcon,
   TriangleAlertIcon,
 } from 'lucide-react';
+import { useI18n } from '@/i18n/context';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const { messages } = useI18n();
   return (
     <Sonner
       theme="light"
       position="top-center"
-      containerAriaLabel="通知"
+      containerAriaLabel={messages.common.notifications}
       duration={3000}
       // 続けて追加しても通知が重なってヘッダーを覆わないよう、1件ずつ出す
       visibleToasts={1}

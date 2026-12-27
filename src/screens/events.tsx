@@ -1,4 +1,6 @@
 'use client';
+import { useI18n } from '@/i18n/context';
+import type { Notice as Problem } from '@/i18n/error';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -15,27 +17,31 @@ import {
   Panel,
   SectionHeader,
 } from '@/components/ui';
-import { navigation, routes } from '@/config/navigation';
-import { yen } from '@/lib/domain/calculations';
+import { canOpen, routes } from '@/config/navigation';
+import { totalAmount } from '@/lib/domain/calculations';
+import { defaultCurrency } from '@/lib/domain/currency';
 import type { Result, WarikanState } from '@/lib/domain/types';
 import { readArchive, toArchivedEvent, type ArchivedEvent } from '@/lib/persistence/event-archive';
 import { triggerHaptic } from '@/lib/platform';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
 import { useWarikanStore } from '@/state/warikan-store';
 
-const nameOf = (state: WarikanState | null) =>
-  state ? state.eventName.trim() || '名称未設定' : '読み込めないイベント';
-const summary = (state: WarikanState) =>
-  `${state.members.length}人・支払い${state.payments.length}件・${yen(
-    state.payments.reduce((sum, payment) => sum + payment.amount, 0),
-  )}`;
-
 export default function EventsPage() {
+  const { messages, t, money, href, explain, date } = useI18n();
+  const m = messages.events;
+  const nameOf = (state: WarikanState | null) =>
+    state ? state.eventName.trim() || messages.common.untitledEvent : m.unreadable;
+  const summary = (state: WarikanState) =>
+    t(m.summary, {
+      members: t(messages.common.people, { count: state.members.length }),
+      payments: t(messages.common.items, { count: state.payments.length }),
+      total: money(totalAmount(state.payments), state.currency ?? defaultCurrency),
+    });
   const store = useWarikanStore();
   const workspace = usePaymentWorkspace();
   const confirm = useConfirmation();
   const router = useRouter();
-  const [error, setError] = useState('');
+  const [error, setError] = useState<Problem | null>(null);
   const { state, archiveRevision } = store;
   const archive = useMemo(() => {
     const result = readArchive();
@@ -49,52 +55,49 @@ export default function EventsPage() {
     return (
       !workspace.hasDraft ||
       confirm({
-        title: '入力中の支払いがあります',
-        description:
-          'まだ追加・保存していない支払いの入力は消えます。登録済みの支払いは、いまのイベントと一緒に一覧に残ります。',
-        action: '入力を消して続ける',
+        title: m.draftTitle,
+        description: m.draftDescription,
+        action: m.draftAction,
         icon: CalendarDays,
       })
     );
   }
   function finish(result: Result<void>, message: string) {
-    setError(result.ok ? '' : result.error);
+    setError(result.ok ? null : result.error);
     if (!result.ok) return;
     void triggerHaptic('success');
     toast.success(message);
-    const settled = navigation(store.getCurrentState()).find((step) => step.href === routes.result);
-    router.push(settled?.ready ? routes.result : routes.members);
+    const settled = canOpen(store.getCurrentState(), routes.result);
+    router.push(href(settled ? routes.result : routes.members));
   }
   async function start(keepMembers: boolean) {
-    if (await leaveDraft()) finish(store.startEvent(keepMembers), '新しいイベントを始めました');
+    if (await leaveDraft()) finish(store.startEvent(keepMembers), m.started);
   }
   async function open(event: ArchivedEvent) {
     if (await leaveDraft())
-      finish(store.openEvent(event.id), `「${nameOf(event.state)}」を開きました`);
+      finish(store.openEvent(event.id), t(m.opened, { name: nameOf(event.state) }));
   }
   async function remove(event: ArchivedEvent) {
     if (
       !(await confirm({
-        title: 'イベントを削除',
-        description: `「${nameOf(event.state)}」のメンバー・支払い・精算結果を消します。元に戻せません。`,
-        action: '削除する',
+        title: m.removeTitle,
+        description: t(m.removeDescription, { name: nameOf(event.state) }),
+        action: messages.common.delete,
         icon: Trash2,
       }))
     )
       return;
     const result = store.deleteEvent(event.id);
-    setError(result.ok ? '' : result.error);
-    if (result.ok) toast.success('イベントを削除しました');
+    setError(result.ok ? null : result.error);
+    if (result.ok) toast.success(m.removed);
   }
 
   return (
     <>
-      <PageHeader title="イベント">
-        旅行や飲み会ごとに分けて記録します。別のイベントに切り替えても、いまの内容は一覧に残ります。
-      </PageHeader>
-      {error && <Notice alert>{error}</Notice>}
+      <PageHeader title={m.title}>{m.lead}</PageHeader>
+      {error && <Notice alert>{explain(error)}</Notice>}
       <Panel tone="accent">
-        <h2 className="text-sm font-semibold">いま開いているイベント</h2>
+        <h2 className="text-sm font-semibold">{m.current}</h2>
         <div className="mt-1 flex items-start justify-between gap-4">
           <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">
             {nameOf(state)}
@@ -104,13 +107,10 @@ export default function EventsPage() {
         <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
       </Panel>
       <Panel>
-        <SectionHeader
-          title="新しいイベントを始める"
-          description="同じ顔ぶれなら、メンバーの名前を入れ直さずに始められます。"
-        />
+        <SectionHeader title={m.startTitle} description={m.startDescription} />
         <ActionRow>
           <ActionButton icon={UserPlus} onClick={() => void start(false)}>
-            メンバーも新しくする
+            {m.startFresh}
           </ActionButton>
           <ActionButton
             icon={Users}
@@ -118,16 +118,16 @@ export default function EventsPage() {
             disabled={!state.members.length}
             onClick={() => void start(true)}
           >
-            同じメンバーで始める
+            {m.startSame}
           </ActionButton>
         </ActionRow>
       </Panel>
       {archive.error !== undefined ? (
-        <Notice alert>{archive.error}</Notice>
+        <Notice alert>{explain(archive.error)}</Notice>
       ) : (
         <Panel>
-          <SectionHeader title="保存したイベント">
-            <Badge>{archive.events.length}件</Badge>
+          <SectionHeader title={m.saved}>
+            <Badge>{t(messages.common.items, { count: archive.events.length })}</Badge>
           </SectionHeader>
           {archive.events.length ? (
             <ul data-testid="event-list" className="divide-y divide-border">
@@ -136,38 +136,36 @@ export default function EventsPage() {
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold wrap-anywhere">{nameOf(event.state)}</p>
                     <p className="text-sm leading-6 text-muted-foreground tabular-nums">
-                      {event.state
-                        ? summary(event.state)
-                        : '内容を確認できません。データは消していません。'}
+                      {event.state ? summary(event.state) : m.unreadableReason}
                       <br />
-                      {new Date(event.savedAt).toLocaleDateString('ja-JP')}に保存
+                      {t(m.savedAt, { date: date(event.savedAt) })}
                     </p>
                   </div>
                   {event.state && (
                     <IconAction
                       icon={FolderOpen}
-                      label={`${nameOf(event.state)}を開く`}
+                      label={t(m.open, { name: nameOf(event.state) })}
                       onClick={() => void open(event)}
                     />
                   )}
                   <IconAction
                     icon={Trash2}
-                    label={`${nameOf(event.state)}を削除`}
+                    label={t(m.remove, { name: nameOf(event.state) })}
                     onClick={() => void remove(event)}
                   />
                 </li>
               ))}
             </ul>
           ) : (
-            <EmptyState icon={CalendarDays} title="まだありません" headingLevel={3}>
-              新しいイベントを始めると、いまのイベントがここに残ります。
+            <EmptyState icon={CalendarDays} title={m.empty} headingLevel={3}>
+              {m.emptyReason}
             </EmptyState>
           )}
         </Panel>
       )}
       <ActionRow>
-        <ActionLink href={routes.members} icon={ArrowLeft} variant="ghost">
-          いまのイベントに戻る
+        <ActionLink href={href(routes.members)} icon={ArrowLeft} variant="ghost">
+          {m.back}
         </ActionLink>
       </ActionRow>
     </>

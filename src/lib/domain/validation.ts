@@ -1,47 +1,85 @@
-import type { Member, PaymentInput, Result } from './types';
+import { failure } from '@/i18n/error';
+import { validSplit } from './calculations';
+import { defaultCurrency, maxAmount, type Currency } from './currency';
+import type { Member, PaidTransfer, PaymentInput, Result } from './types';
 
-const MAX_AMOUNT = 1_000_000;
 export const MAX_MEMBERS = 100;
 export const MAX_PAYMENTS = 10_000;
 
 export function validateMemberName(name: string, members: readonly Member[]): Result<string> {
   const value = name.trim();
-  if (!value || value.length > 20)
-    return { ok: false, error: '名前は1〜20文字で入力してください。' };
+  if (!value || value.length > 20) return failure('errors.nameLength');
   if (members.some((m) => m.name.toLocaleLowerCase() === value.toLocaleLowerCase())) {
-    return { ok: false, error: '同じ名前が登録されています。区別できる名前にしてください。' };
+    return failure('errors.nameDuplicate');
   }
   return { ok: true, data: value };
 }
 
-export function validateAmount(amount: number): boolean {
-  return Number.isSafeInteger(amount) && amount >= 1 && amount <= MAX_AMOUNT;
+export function validateAmount(amount: number, currency: Currency = defaultCurrency): boolean {
+  return Number.isSafeInteger(amount) && amount >= 1 && amount <= maxAmount(currency);
 }
 
 export function validatePayment(
   input: PaymentInput,
   members: readonly Member[],
+  currency: Currency = defaultCurrency,
 ): Result<PaymentInput> {
   const ids = new Set(members.map((m) => m.id));
-  if (!ids.has(input.payerId)) return { ok: false, error: '支払った人を選択してください。' };
-  if (!validateAmount(input.amount))
-    return { ok: false, error: '金額は1〜1,000,000円の整数で入力してください。' };
+  if (!ids.has(input.payerId)) return failure('errors.payerRequired');
+  if (!validateAmount(input.amount, currency))
+    return failure('errors.amountRange', {
+      min: { amount: 1, currency },
+      max: { amount: maxAmount(currency), currency },
+    });
   const participantIds = new Set(input.participantIds);
   if (
     !participantIds.size ||
     participantIds.size !== input.participantIds.length ||
     input.participantIds.some((id) => !ids.has(id))
   ) {
-    return { ok: false, error: '割り勘に含める人を1人以上選択してください。' };
+    return failure('errors.participantsRequired');
   }
-  if (input.memo.length > 100) return { ok: false, error: '内容は100文字以内で入力してください。' };
+  if (input.memo.length > 100) return failure('errors.memoLength');
+  if (input.split && !validSplit(input.split, input.amount, input.participantIds.length))
+    return failure('errors.splitInvalid');
+  const ordered = members.filter((m) => participantIds.has(m.id)).map((m) => m.id);
+  const { split, ...rest } = input;
   // Member registration order makes the allocation of spare yen deterministic.
   return {
     ok: true,
     data: {
-      ...input,
+      ...rest,
       memo: input.memo.trim(),
-      participantIds: members.filter((m) => participantIds.has(m.id)).map((m) => m.id),
+      participantIds: ordered,
+      ...(split
+        ? {
+            split: {
+              type: split.type,
+              values: ordered.map((id) => split.values[input.participantIds.indexOf(id)]),
+            },
+          }
+        : {}),
     },
   };
+}
+
+const MAX_PAID_TRANSFERS = 1_000;
+export function validPaidTransfers(
+  transfers: readonly PaidTransfer[],
+  members: readonly Member[],
+  limit: number,
+): boolean {
+  const ids = new Set(members.map((member) => member.id));
+  return (
+    transfers.length <= MAX_PAID_TRANSFERS &&
+    transfers.every(
+      ({ fromId, toId, amount }) =>
+        ids.has(fromId) &&
+        ids.has(toId) &&
+        fromId !== toId &&
+        Number.isSafeInteger(amount) &&
+        amount >= 1 &&
+        amount <= limit,
+    )
+  );
 }

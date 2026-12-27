@@ -1,7 +1,18 @@
 'use client';
+import { useI18n } from '@/i18n/context';
+import type { Notice as Problem } from '@/i18n/error';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, CalendarPlus, Check, Copy, Link2, Share2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  CalendarPlus,
+  Check,
+  Copy,
+  Link2,
+  PartyPopper,
+  Share2,
+  Undo2,
+} from 'lucide-react';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import {
   ActionRow,
@@ -20,26 +31,32 @@ import {
 } from '@/components/ui';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { PayPayTransfer } from '@/components/result/PayPayTransfer';
+import { paypayAvailable } from '@/lib/domain/paypay';
 import { PaymentHistory } from '@/components/payments/PaymentHistory';
 import { routes } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { settlementKey } from '@/lib/domain/paypay';
 import type { MemberBalance, Settlement } from '@/lib/domain/types';
-import { settlementText, yen } from '@/lib/domain/calculations';
-import { site, withCredit } from '@/config/site';
+import { site } from '@/config/site';
+import { settlementText } from '@/lib/share-text';
 import { encodeSharedResult, toSharedResult } from '@/lib/domain/share-link';
-import { isNativeApp, requestReviewOnce, shareNativeText, triggerHaptic } from '@/lib/platform';
+import { isNativeApp, requestReview, shareNativeText, triggerHaptic } from '@/lib/platform';
 import { scrollToContent } from '@/lib/scroll';
 
 export default function ResultPage() {
-  const { state, balances, settlements, total } = useWarikanStore();
+  const i18n = useI18n();
+  const { messages, t, money, href, explain } = i18n;
+  const m = messages.result;
+  const { state, balances, settlements, paid, total, currency, markPaid, undoPaid } =
+    useWarikanStore();
+  const [error, setError] = useState<Problem | null>(null);
   const [message, setMessage] = useState('');
   const [showText, setShowText] = useState(false);
   const [shareText, setShareText] = useState('');
   const [copiedText, setCopiedText] = useState('');
-  const text = withCredit(settlementText(state));
+  const text = settlementText(state, i18n);
   const shareHash = encodeSharedResult(toSharedResult(state));
-  const shareUrl = shareHash && `${site.origin}/share#${shareHash}`;
+  const shareUrl = shareHash && `${site.origin}${href('/share')}#${shareHash}`;
   const native = isNativeApp();
   const order = (id: string) => state.members.findIndex((member) => member.id === id);
   const largest = Math.max(1, ...balances.map((balance) => Math.abs(balance.balance)));
@@ -47,14 +64,19 @@ export default function ResultPage() {
     const link = state.paypayLinks?.find(
       (item) => settlementKey(item) === settlementKey(settlement),
     );
-    return `${state.eventName}\n${settlement.from} → ${settlement.to}：${yen(settlement.amount)}${link ? `\n${link.url}` : ''}`;
+    return `${state.eventName}\n${t(messages.text.transfer, { from: settlement.from, to: settlement.to, amount: money(settlement.amount, currency) })}${link ? `\n${link.url}` : ''}`;
   }
   async function copy(value = text) {
-    if (await shareNativeText({ title: `${state.eventName || '割り勘'}｜精算結果`, text: value })) {
+    if (
+      await shareNativeText({
+        title: t(messages.text.heading, { event: state.eventName || messages.common.defaultEvent }),
+        text: value,
+      })
+    ) {
       void triggerHaptic('light');
       setShowText(false);
-      setMessage('共有しました。');
-      void requestReviewOnce();
+      setMessage(m.shared);
+      void requestReview();
       return;
     }
     try {
@@ -62,76 +84,76 @@ export default function ResultPage() {
       void triggerHaptic('light');
       setCopiedText(value);
       setShowText(false);
-      setMessage('コピーしました。LINEなどに貼り付けて送れます。');
+      setMessage(m.copied);
     } catch {
       setShareText(value);
       setShowText(true);
-      setMessage('コピーできませんでした。下のテキストを選択してコピーしてください。');
+      setMessage(m.copyFailed);
       // 行ごとのコピーから出したときも、代わりの文章が見える位置まで動かす
       requestAnimationFrame(() => scrollToContent(document.getElementById('share-text'), 'smooth'));
     }
   }
   return (
     <>
-      <PageHeader title="精算結果">
-        この通りに送金すると、全員の負担がそろいます。送金はPayPayや振込などで各自が行います。
-      </PageHeader>
+      <PageHeader title={m.title}>{m.lead}</PageHeader>
+      {error && <Notice alert>{explain(error)}</Notice>}
       {state.payments.some((p) => p.needsReview) && (
         <Notice>
-          以前のバージョンの記録は、対象者を全員として仮に計算しています。
-          <Link className="underline underline-offset-4" href={routes.payments}>
-            支払いの画面で対象者を確認
+          {m.legacyNotice}{' '}
+          <Link className="underline underline-offset-4" href={href(routes.payments)}>
+            {m.legacyAction}
           </Link>
-          してください。
         </Notice>
       )}
-      <Panel tone="accent" aria-label="精算の概要">
+      <Panel tone="accent" aria-label={m.summary}>
         <div className="flex items-start justify-between gap-4">
           <p className="min-w-0 font-bold wrap-anywhere">{state.eventName}</p>
           <AvatarStack names={state.members.map((member) => member.name)} />
         </div>
         <dl className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
-          <div className="mr-auto">
-            <dt className="text-sm font-semibold">立て替え合計</dt>
+          <div className="me-auto">
+            <dt className="text-sm font-semibold">{messages.shell.total}</dt>
             <dd className="text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
-              {yen(total)}
+              {money(total, currency)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold">メンバー</dt>
-            <dd className="text-lg font-bold tabular-nums">{state.members.length}人</dd>
+            <dt className="text-xs font-semibold">{m.members}</dt>
+            <dd className="text-lg font-bold tabular-nums">
+              {t(messages.common.people, { count: state.members.length })}
+            </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold">支払い</dt>
-            <dd className="text-lg font-bold tabular-nums">{state.payments.length}件</dd>
+            <dt className="text-xs font-semibold">{m.payments}</dt>
+            <dd className="text-lg font-bold tabular-nums">
+              {t(messages.common.items, { count: state.payments.length })}
+            </dd>
           </div>
         </dl>
       </Panel>
       <div className="split-columns space-y-4 sm:space-y-5">
         <Panel>
-          <SectionHeader title="送金" description="左の人が右の人に送ります。">
-            <Badge>{settlements.length}件</Badge>
+          <SectionHeader title={m.transfers} description={m.transfersDescription}>
+            <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
           </SectionHeader>
           <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="min-w-0 text-xs leading-5 text-muted-foreground">
-              LINEなどで、この結果を全員に送れます。
-            </p>
+            <p className="min-w-0 text-xs leading-5 text-muted-foreground">{m.shareHint}</p>
             <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row">
               {shareUrl && !state.payments.some((p) => p.needsReview) && (
                 <ActionButton
                   icon={copiedText === shareUrl ? Check : Link2}
                   onClick={() => void copy(shareUrl)}
                 >
-                  共有リンク
+                  {m.shareLink}
                 </ActionButton>
               )}
               <ActionButton
                 icon={copiedText === text ? Check : native ? Share2 : Copy}
                 variant="primary"
-                aria-label={native ? '精算結果を共有' : '送金一覧を一括コピー'}
+                aria-label={native ? m.shareLabel : m.copyAllLabel}
                 onClick={() => void copy()}
               >
-                {native ? '結果を共有' : '一括コピー'}
+                {native ? m.share : m.copyAll}
               </ActionButton>
             </div>
           </div>
@@ -141,7 +163,7 @@ export default function ResultPage() {
           </p>
           {showText && (
             <div className="mb-5">
-              <Field id="share-text" label="共有用テキスト">
+              <Field id="share-text" label={m.shareText}>
                 <TextArea
                   id="share-text"
                   value={shareText}
@@ -162,29 +184,71 @@ export default function ResultPage() {
                     from={{ name: settlement.from, index: order(settlement.fromId) }}
                     to={{ name: settlement.to, index: order(settlement.toId) }}
                     amount={settlement.amount}
+                    currency={currency}
                   />
-                  <PayPayTransfer settlement={settlement}>
+                  <TransferActions settlement={settlement}>
                     <IconAction
-                      label={`${settlement.from}から${settlement.to}への送金をコピー`}
+                      label={t(m.copyTransfer, { from: settlement.from, to: settlement.to })}
                       icon={copiedText === transferText(settlement) ? Check : Copy}
                       onClick={() => void copy(transferText(settlement))}
                     />
-                  </PayPayTransfer>
+                    <ActionButton
+                      icon={Check}
+                      className="h-11 px-3 text-sm"
+                      disabled={state.payments.some((p) => p.needsReview)}
+                      aria-label={t(m.markPaid, { from: settlement.from, to: settlement.to })}
+                      onClick={() => {
+                        const result = markPaid(settlement);
+                        setError(result.ok ? null : result.error);
+                        if (!result.ok) return;
+                        void triggerHaptic('success');
+                        // 精算が終わったところで、評価をお願いする
+                        if (result.data.finished) void requestReview();
+                      }}
+                    >
+                      {m.markPaidShort}
+                    </ActionButton>
+                  </TransferActions>
                 </li>
               ))}
             </ol>
           ) : (
-            <EmptyState icon={Check} title="精算不要" headingLevel={3}>
-              全員の支払った額と負担額が一致しています。送金はいりません。
+            <EmptyState
+              icon={paid.length ? PartyPopper : Check}
+              title={paid.length ? m.allPaid : m.nothing}
+              headingLevel={3}
+            >
+              {paid.length ? m.allPaidReason : m.nothingReason}
             </EmptyState>
+          )}
+          {!!paid.length && (
+            <section aria-label={m.paidTitle} className="mt-5 border-t border-border pt-4">
+              <h3 className="mb-1 text-sm font-semibold">{m.paidTitle}</h3>
+              <ul data-testid="paid-list" className="divide-y divide-border">
+                {paid.map((item, index) => (
+                  <li key={index} className="flex items-center gap-2 py-1">
+                    <Check className="size-4 shrink-0" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 text-sm wrap-anywhere text-muted-foreground tabular-nums">
+                      {t(messages.text.transfer, {
+                        from: item.from,
+                        to: item.to,
+                        amount: money(item.amount, currency),
+                      })}
+                    </span>
+                    <IconAction
+                      label={t(m.undoPaid, { from: item.from, to: item.to })}
+                      icon={Undo2}
+                      onClick={() => undoPaid(index)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </Panel>
         <div className="min-w-0 space-y-4 sm:space-y-5">
           <Panel>
-            <SectionHeader
-              title="一人ずつの内訳"
-              description="支払った額と負担額の差を、受け取る・送る金額で表します。"
-            />
+            <SectionHeader title={m.breakdown} description={m.breakdownDescription} />
             <div className="divide-y divide-border">
               {balances.map((balance) => (
                 <BalanceRow
@@ -195,19 +259,17 @@ export default function ResultPage() {
                 />
               ))}
             </div>
-            <Help label="精算について">
-              各支払いを対象者だけで均等に分け、割り切れない1円は対象者の登録順に配分します。受け取る額・送る額の大きい人から順に相殺するため、送金は最大で人数−1件です。
-            </Help>
+            <Help label={m.about}>{m.aboutBody}</Help>
           </Panel>
           <PaymentHistory />
         </div>
       </div>
       <ActionRow>
-        <ActionLink href={routes.payments} icon={ArrowLeft}>
-          支払いを追加・編集する
+        <ActionLink href={href(routes.payments)} icon={ArrowLeft}>
+          {m.editPayments}
         </ActionLink>
-        <ActionLink href={routes.events} icon={CalendarPlus}>
-          次のイベントを始める
+        <ActionLink href={href(routes.events)} icon={CalendarPlus}>
+          {m.nextEvent}
         </ActionLink>
       </ActionRow>
     </>
@@ -227,7 +289,10 @@ function BalanceRow({
   index: number;
   largest: number;
 }) {
-  const status = balance.balance > 0 ? '受け取る' : balance.balance < 0 ? '送る' : '精算不要';
+  const { messages, money } = useI18n();
+  const { currency } = useWarikanStore();
+  const m = messages.result;
+  const status = balance.balance > 0 ? m.receives : balance.balance < 0 ? m.sends : m.even;
   const width = `${(Math.abs(balance.balance) / largest) * 50}%`;
   return (
     <div
@@ -239,12 +304,12 @@ function BalanceRow({
         <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 tabular-nums">
           <dt className="min-w-0 font-bold wrap-anywhere">
             {balance.memberName}
-            <span className="ml-2 text-xs font-normal whitespace-nowrap text-muted-foreground">
+            <span className="ms-2 text-xs font-normal whitespace-nowrap text-muted-foreground">
               {status}
             </span>
           </dt>
           <dd className="text-lg font-extrabold tracking-tight">
-            {balance.balance === 0 ? '—' : yen(Math.abs(balance.balance))}
+            {balance.balance === 0 ? '—' : money(Math.abs(balance.balance), currency)}
           </dd>
         </dl>
         <div
@@ -254,23 +319,39 @@ function BalanceRow({
           <span
             className={cx(
               'absolute inset-y-0',
-              balance.balance > 0 ? 'left-1/2 accent-surface' : 'right-1/2 bg-main',
+              balance.balance > 0 ? 'start-1/2 accent-surface' : 'end-1/2 bg-main',
             )}
             style={{ width }}
           />
-          <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-paper" />
+          <span className="absolute inset-y-0 start-1/2 -ms-px w-0.5 bg-paper" />
         </div>
         <dl className="flex flex-wrap gap-x-4 text-xs leading-5 text-muted-foreground tabular-nums">
           <div className="flex gap-1.5">
-            <dt>支払った額</dt>
-            <dd>{yen(balance.paid)}</dd>
+            <dt>{m.paid}</dt>
+            <dd>{money(balance.paid, currency)}</dd>
           </div>
           <div className="flex gap-1.5">
-            <dt>負担額</dt>
-            <dd>{yen(balance.share)}</dd>
+            <dt>{m.owed}</dt>
+            <dd>{money(balance.share, currency)}</dd>
           </div>
         </dl>
       </div>
     </div>
+  );
+}
+
+/** 1件の送金への操作。PayPay の請求リンクは、円のイベントだけに出す */
+function TransferActions({
+  settlement,
+  children,
+}: {
+  settlement: Settlement;
+  children: React.ReactNode;
+}) {
+  const { state } = useWarikanStore();
+  return paypayAvailable(state) ? (
+    <PayPayTransfer settlement={settlement}>{children}</PayPayTransfer>
+  ) : (
+    <div className="flex flex-wrap items-center justify-end gap-1">{children}</div>
   );
 }

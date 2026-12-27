@@ -1,5 +1,9 @@
 'use client';
-import { useRef, useState, type FormEvent } from 'react';
+import { useI18n } from '@/i18n/context';
+import type { Notice as Problem } from '@/i18n/error';
+import { NativeSelectOption } from '@/components/ui/native-select';
+import { currencies, isCurrency } from '@/lib/domain/currency';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, House, Pencil, Plane, Plus, Utensils, X } from 'lucide-react';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
@@ -12,6 +16,7 @@ import {
   PageHeader,
   Panel,
   SectionHeader,
+  SelectInput,
   TextInput,
 } from '@/components/ui';
 import { Label } from '@/components/ui/label';
@@ -19,26 +24,35 @@ import { navigation, routes } from '@/config/navigation';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 import type { Result } from '@/lib/domain/types';
 
-const EVENT_CHOICES = [
-  { label: '週末の旅行', short: '旅行', icon: Plane },
-  { label: 'みんなでごはん', short: 'ごはん', icon: Utensils },
-  { label: 'ホームパーティー', short: 'パーティ', icon: House },
-];
-
 /** IME の変換確定の Enter で送信しない */
 const composing = (e: React.KeyboardEvent) => e.nativeEvent.isComposing || e.keyCode === 229;
 
 export default function MembersPage() {
-  const { state, setEventName, addMember, editMember, removeMember } = useWarikanStore();
+  const i18n = useI18n();
+  const { t, href, explain, locale } = i18n;
+  const m = i18n.messages.members;
+  const { state, currency, setCurrency, setEventName, addMember, editMember, removeMember } =
+    useWarikanStore();
+  const eventChoices = [
+    { label: m.trip, short: m.tripShort, icon: Plane },
+    { label: m.meal, short: m.mealShort, icon: Utensils },
+    { label: m.party, short: m.partyShort, icon: House },
+  ];
+  const currencyNames = useMemo(
+    () => new Intl.DisplayNames(locale, { type: 'currency', fallback: 'code' }),
+    [locale],
+  );
   const [name, setName] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
-  const [error, setError] = useState('');
-  const payments = navigation(state).find((step) => step.href === routes.payments)!;
+  const [error, setError] = useState<Problem | null>(null);
+  const payments = navigation(state, i18n.messages.steps).find(
+    (step) => step.href === routes.payments,
+  )!;
   // 保存容量の超過などは画面上部の共通の案内に出るので、ここでは重ねて出さない
   const show = (result: Result<void>) =>
-    setError(result.ok || isSharedStorageError(result.error) ? '' : result.error);
+    setError(result.ok || isSharedStorageError(result.error) ? null : result.error);
 
   function add(event: FormEvent) {
     event.preventDefault();
@@ -57,47 +71,69 @@ export default function MembersPage() {
   }
   return (
     <>
-      <PageHeader title="メンバー">
-        立て替えを記録すると、誰が誰にいくら送ればよいかが分かります。ログイン不要。入力はこの端末の中だけに保存します。
-      </PageHeader>
+      <PageHeader title={m.title}>{m.lead}</PageHeader>
       <Panel>
-        <Field id="event-name" label="イベント名">
+        <Field id="event-name" label={m.eventName}>
           <TextInput
             id="event-name"
             className="text-lg font-semibold"
             value={state.eventName}
             onChange={(e) => show(setEventName(e.target.value))}
-            placeholder="例：京都旅行"
+            placeholder={m.eventPlaceholder}
             maxLength={50}
             autoComplete="off"
           />
         </Field>
         <div className="mt-3">
           <ChoiceChips
-            label="イベント名の候補"
-            hint="候補から選ぶ"
+            label={m.suggestions}
+            hint={m.pick}
             value={state.eventName}
             onValueChange={(value) => show(setEventName(value))}
-            choices={EVENT_CHOICES}
+            choices={eventChoices}
           />
+        </div>
+        <div className="mt-5">
+          <Field id="currency" label={m.currency}>
+            <SelectInput
+              id="currency"
+              value={currency}
+              disabled={!!state.payments.length}
+              aria-describedby={state.payments.length ? 'currency-hint' : undefined}
+              onChange={(e) => {
+                if (isCurrency(e.target.value)) show(setCurrency(e.target.value));
+              }}
+            >
+              {currencies.map((code) => (
+                <NativeSelectOption key={code} value={code}>
+                  {`${code} — ${currencyNames.of(code) ?? code}`}
+                </NativeSelectOption>
+              ))}
+            </SelectInput>
+          </Field>
+          {!!state.payments.length && (
+            <p id="currency-hint" className="mt-2 text-xs text-muted-foreground">
+              {m.currencyLocked}
+            </p>
+          )}
         </div>
       </Panel>
       <Panel>
-        <SectionHeader title="メンバー" description="割り勘する人を2人以上登録します。">
-          <Badge>{state.members.length}人</Badge>
+        <SectionHeader title={m.title} description={m.description}>
+          <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>
         </SectionHeader>
         <form className="flex items-end gap-2" onSubmit={add}>
           <div className="min-w-0 flex-1">
-            <Field id="member-name" label="メンバーの名前">
+            <Field id="member-name" label={m.name}>
               <TextInput
                 id="member-name"
                 ref={nameRef}
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
-                  setError('');
+                  setError(null);
                 }}
-                placeholder="例：あおい"
+                placeholder={m.namePlaceholder}
                 maxLength={20}
                 autoComplete="off"
                 onKeyDown={(e) => {
@@ -107,12 +143,12 @@ export default function MembersPage() {
             </Field>
           </div>
           <ActionButton type="submit" icon={Plus} disabled={!name.trim()}>
-            追加
+            {m.add}
           </ActionButton>
         </form>
         {error && (
           <div className="mt-3">
-            <Notice alert>{error}</Notice>
+            <Notice alert>{explain(error)}</Notice>
           </div>
         )}
         {state.members.length ? (
@@ -122,7 +158,7 @@ export default function MembersPage() {
                 {editId === member.id ? (
                   <div className="flex min-w-0 flex-1 items-center gap-1">
                     <Label htmlFor="edit-member" className="sr-only">
-                      新しい名前
+                      {m.newName}
                     </Label>
                     <TextInput
                       id="edit-member"
@@ -139,31 +175,31 @@ export default function MembersPage() {
                       }}
                     />
                     <IconAction
-                      label="名前を保存"
+                      label={m.saveName}
                       icon={Check}
                       variant="primary"
                       onClick={saveEdit}
                     />
-                    <IconAction label="編集をキャンセル" icon={X} onClick={() => setEditId(null)} />
+                    <IconAction label={m.cancelEdit} icon={X} onClick={() => setEditId(null)} />
                   </div>
                 ) : (
                   <>
                     <Avatar name={member.name} index={index} />
-                    <span className="ml-1 min-w-0 flex-1 font-semibold wrap-anywhere">
+                    <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
                       {member.name}
                     </span>
                     <IconAction
                       icon={Pencil}
-                      label={`${member.name}の名前を編集`}
+                      label={t(m.editName, { name: member.name })}
                       onClick={() => {
                         setEditId(member.id);
                         setEditName(member.name);
-                        setError('');
+                        setError(null);
                       }}
                     />
                     <IconAction
                       icon={X}
-                      label={`${member.name}を削除`}
+                      label={t(m.remove, { name: member.name })}
                       onClick={() => show(removeMember(member.id))}
                     />
                   </>
@@ -172,22 +208,22 @@ export default function MembersPage() {
             ))}
           </ul>
         ) : (
-          <p className="mt-5 text-sm text-muted-foreground">まだメンバーがいません。</p>
+          <p className="mt-5 text-sm text-muted-foreground">{m.empty}</p>
         )}
       </Panel>
       {!payments.ready && (
-        <p className="px-1 text-right text-sm text-muted-foreground" role="status">
+        <p className="px-1 text-end text-sm text-muted-foreground" role="status">
           {payments.blockedReason}
         </p>
       )}
       <ActionRow>
         {payments.ready ? (
-          <ActionLink href={routes.payments} icon={ArrowRight} trailingIcon variant="primary">
-            支払いを記録する
+          <ActionLink href={href(routes.payments)} icon={ArrowRight} trailingIcon variant="primary">
+            {i18n.messages.steps.addPayments}
           </ActionLink>
         ) : (
           <ActionButton icon={ArrowRight} trailingIcon variant="primary" disabled>
-            支払いを記録する
+            {i18n.messages.steps.addPayments}
           </ActionButton>
         )}
       </ActionRow>

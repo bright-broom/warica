@@ -1,6 +1,20 @@
 'use client';
+import { useI18n } from '@/i18n/context';
+import type { Notice as Problem } from '@/i18n/error';
+import { currencySymbol } from '@/lib/domain/currency';
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
-import { BedDouble, Check, Coffee, Plus, TrainFront, Utensils, X } from 'lucide-react';
+import {
+  Banknote,
+  BedDouble,
+  Check,
+  Coffee,
+  Equal,
+  Plus,
+  Scale,
+  TrainFront,
+  Utensils,
+  X,
+} from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { FieldSet, FieldLegend } from '@/components/ui/field';
@@ -19,26 +33,37 @@ import {
 } from '@/components/ui';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
-import { calculatePaymentSplit, yen } from '@/lib/domain/calculations';
+import { calculateShares, resolveAmounts } from '@/lib/domain/calculations';
+import { maxAmount } from '@/lib/domain/currency';
+import type { Split } from '@/lib/domain/types';
 import { validateAmount } from '@/lib/domain/validation';
-import { MAX_AMOUNT_INPUT_LENGTH, normalizeYenInput, parseYenAmount } from '@/lib/domain/input';
+import { MAX_AMOUNT_INPUT_LENGTH, normalizeAmountInput, parseAmount } from '@/lib/domain/input';
+import { fractionDigits } from '@/lib/domain/currency';
 
-const MEMO_CHOICES = [
-  { label: '食事', short: '食事', icon: Utensils },
-  { label: '宿泊', short: '宿泊', icon: BedDouble },
-  { label: '交通', short: '交通', icon: TrainFront },
-  { label: 'カフェ', short: 'カフェ', icon: Coffee },
-];
-
+const MAX_RATIO = 100;
 export function PaymentEditor({
   onDone,
 }: {
   onDone: (result: { amount: number; edited: boolean }) => void;
 }) {
+  const { messages, t, money, explain, locale } = useI18n();
+  const m = messages.payments;
   const {
     state: { members },
+    currency,
     savePayment,
   } = useWarikanStore();
+  const memoChoices = [
+    { label: m.food, short: m.food, icon: Utensils },
+    { label: m.stay, short: m.stay, icon: BedDouble },
+    { label: m.transport, short: m.transport, icon: TrainFront },
+    { label: m.cafe, short: m.cafe, icon: Coffee },
+  ];
+  const splitChoices = [
+    { label: m.splitEqual, short: m.splitEqualShort, icon: Equal },
+    { label: m.splitRatio, short: m.splitRatioShort, icon: Scale },
+    { label: m.splitAmount, short: m.splitAmountShort, icon: Banknote },
+  ];
   const workspace = usePaymentWorkspace();
   const { draft, editingId, updateDraft } = workspace;
   const { amount, memo } = draft;
@@ -61,81 +86,121 @@ export function PaymentEditor({
     amountRef.current?.focus({ preventScroll: true });
     amountRef.current?.select();
   }, [editingId]);
-  const [error, setError] = useState('');
-  const parsed = parseYenAmount(amount);
-  const valid = parsed !== null && validateAmount(parsed);
+  const [error, setError] = useState<Problem | null>(null);
+  const parsed = parseAmount(amount, currency);
+  const valid = parsed !== null && validateAmount(parsed, currency);
+  const limits = {
+    min: { amount: 1, currency },
+    max: { amount: maxAmount(currency), currency },
+  };
+  const amountError = amount.trim() && !valid ? t(m.amountInvalid, limits) : '';
+  const { split, problem: splitProblem } = readSplit();
   const shares =
-    valid && !missingParticipants ? calculatePaymentSplit(parsed, selected.length) : [];
-  const amountError = amount.trim() && !valid ? '1〜1,000,000円の整数で入力してください' : '';
+    valid && !missingParticipants && !splitProblem
+      ? calculateShares({
+          amount: parsed,
+          participantIds: selected.map((member) => member.id),
+          split,
+        })
+      : [];
+  const least = Math.min(...shares);
+  const most = Math.max(...shares);
+
+  /** 割り方の入力を読む。足りない・多いときは、直し方が分かる文を返す */
+  function readSplit(): { split?: Split; problem?: string } {
+    if (!draft.split) return {};
+    const { type, inputs } = draft.split;
+    const texts = selected.map((member) => (inputs[member.id] ?? '').trim());
+    if (type === 'ratio') {
+      const values = texts.map((text) => parseAmount(text || '1', 'JPY') ?? 0);
+      return values.every((value) => value >= 1 && value <= MAX_RATIO)
+        ? { split: { type, values } }
+        : { problem: m.needRatio };
+    }
+    const values = texts.map((text) => (text ? parseAmount(text, currency) : null));
+    if (texts.some((text, i) => text && values[i] === null))
+      return { problem: t(m.amountInvalid, { ...limits, min: { amount: 0, currency } }) };
+    if (!valid) return {};
+    const result = resolveAmounts(parsed, values);
+    if (result.ok) return { split: { type, values: result.values } };
+    return {
+      problem: t(result.difference > 0 ? m.splitShort : m.splitOver, {
+        amount: { amount: Math.abs(result.difference), currency },
+      }),
+    };
+  }
   const blocker = !amount.trim()
-    ? '金額を入力してください'
+    ? m.needAmount
     : amountError
       ? ''
       : !payerId
-        ? '支払った人を選んでください'
+        ? m.needPayer
         : !selected.length
-          ? '割り勘に含める人を選んでください'
+          ? m.needParticipants
           : missingParticipants
-            ? '対象者の変更を確認してください'
-            : '';
+            ? m.needConfirm
+            : (splitProblem ?? '');
+
+  const symbol = currencySymbol(currency, locale);
+  const inputMode = fractionDigits(currency) ? 'decimal' : 'numeric';
 
   function submit(event: FormEvent) {
     event.preventDefault();
     if (parsed === null) return;
     const result = savePayment(
-      { payerId, amount: parsed, memo, participantIds: participants },
+      {
+        payerId,
+        amount: parsed,
+        memo,
+        participantIds: selected.map((member) => member.id),
+        ...(split ? { split } : {}),
+      },
       editingId,
     );
     if (result.ok) {
       workspace.complete();
-      setError('');
+      setError(null);
       onDone({ amount: parsed, edited: !!editingId });
       amountRef.current?.focus();
-    } else setError(isSharedStorageError(result.error) ? '' : result.error);
+    } else setError(isSharedStorageError(result.error) ? null : result.error);
   }
   return (
     <Panel id="payment-editor" className="scroll-mt-6" data-editing={editingId ? 'yes' : 'no'}>
       <SectionHeader
-        title={editingId ? '支払いを編集' : '支払いを追加'}
-        description={
-          editingId
-            ? '内容を直して「変更を保存する」を押すと、精算結果に反映されます。'
-            : '続けて追加すると、支払った人と対象者を引き継ぎます。'
-        }
+        title={editingId ? m.editTitle : m.addTitle}
+        description={editingId ? m.editDescription : m.addDescription}
       >
         {editingId && (
           <IconAction
-            label="編集をキャンセル"
+            label={m.cancelEdit}
             icon={X}
             onClick={() => {
               workspace.cancelEditing();
-              setError('');
+              setError(null);
             }}
           />
         )}
       </SectionHeader>
       <form onSubmit={submit} className="space-y-5" noValidate>
-        {(payerMissing || missingParticipants) && (
-          <Notice alert>
-            削除されたメンバーが選ばれています。支払った人と対象者を選び直してください。
-          </Notice>
-        )}
+        {(payerMissing || missingParticipants) && <Notice alert>{m.removedMembers}</Notice>}
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="amount" label="金額">
+          <Field id="amount" label={m.amount}>
             <div className="relative">
               <span
-                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-xl text-muted-foreground"
+                className="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-xl text-muted-foreground"
                 aria-hidden="true"
               >
-                ¥
+                {symbol}
               </span>
               <TextInput
                 ref={amountRef}
                 id="amount"
                 variant="amount"
                 type="text"
-                inputMode="numeric"
+                inputMode={inputMode}
                 enterKeyHint="next"
+                dir="ltr"
+                style={{ paddingInlineStart: `${1.5 + Array.from(symbol).length}rem` }}
                 autoComplete="off"
                 maxLength={MAX_AMOUNT_INPUT_LENGTH}
                 onKeyDown={(event) => {
@@ -149,7 +214,7 @@ export function PaymentEditor({
                   }
                 }}
                 value={amount}
-                onChange={(e) => updateDraft({ amount: normalizeYenInput(e.target.value) })}
+                onChange={(e) => updateDraft({ amount: normalizeAmountInput(e.target.value) })}
                 placeholder="0"
                 aria-invalid={!!amountError}
                 aria-describedby="amount-hint"
@@ -161,10 +226,10 @@ export function PaymentEditor({
                 amountError ? 'text-sm font-medium text-main' : 'text-xs text-muted-foreground'
               }
             >
-              {amountError || '1〜1,000,000円。「12,800」の貼り付けも使えます'}
+              {amountError || t(m.amountHint, limits)}
             </p>
           </Field>
-          <Field id="payer" label="支払った人">
+          <Field id="payer" label={m.payer}>
             <SelectInput
               id="payer"
               className="h-16 text-lg font-semibold"
@@ -173,7 +238,7 @@ export function PaymentEditor({
             >
               {payerMissing && (
                 <NativeSelectOption value="" disabled>
-                  支払った人を選択
+                  {m.choosePayer}
                 </NativeSelectOption>
               )}
               {members.map((member) => (
@@ -185,35 +250,35 @@ export function PaymentEditor({
           </Field>
         </div>
         <div className="space-y-3">
-          <Field id="memo" label="何の支払い？" hint="任意">
+          <Field id="memo" label={m.memo} hint={messages.common.optional}>
             <TextInput
               id="memo"
               value={memo}
               onChange={(e) => updateDraft({ memo: e.target.value })}
               maxLength={100}
-              placeholder="例：1日目の夕食"
+              placeholder={m.memoPlaceholder}
             />
           </Field>
           <div>
             <ChoiceChips
-              label="支払い内容の候補"
-              hint="候補から選ぶ"
+              label={m.memoSuggestions}
+              hint={messages.members.pick}
               value={memo}
               onValueChange={(memo) => updateDraft({ memo })}
-              choices={MEMO_CHOICES}
+              choices={memoChoices}
             />
           </div>
         </div>
         <FieldSet className="block min-w-0 gap-0">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <FieldLegend className="mb-0 text-sm font-semibold">
-              割り勘に含める人
-              <span className="ml-2 text-xs font-normal text-muted-foreground tabular-nums">
-                {selected.length} / {members.length}人
+              {m.participants}
+              <span className="ms-2 text-xs font-normal text-muted-foreground tabular-nums">
+                {t(m.selectedCount, { selected: selected.length, total: members.length })}
               </span>
             </FieldLegend>
             <ActionButton
-              className="ml-auto h-11 px-3 text-sm"
+              className="ms-auto h-11 px-3 text-sm"
               variant="ghost"
               onClick={() =>
                 updateDraft({
@@ -221,7 +286,7 @@ export function PaymentEditor({
                 })
               }
             >
-              {allSelected ? '全員の選択を解除' : '全員を選択'}
+              {allSelected ? m.clearAll : m.selectAll}
             </ActionButton>
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2">
@@ -229,7 +294,7 @@ export function PaymentEditor({
               <Label
                 key={member.id}
                 htmlFor={`participant-${member.id}`}
-                className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 rounded-control pr-0 pl-2.5 text-sm font-semibold has-data-[state=checked]:accent-faint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
+                className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 rounded-control ps-2.5 pe-0 text-sm font-semibold has-data-[state=checked]:accent-faint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
               >
                 <Checkbox
                   id={`participant-${member.id}`}
@@ -257,27 +322,94 @@ export function PaymentEditor({
                 disabled={!selected.length}
                 onClick={() => {
                   updateDraft({ participantIds: selected.map((member) => member.id) });
-                  setError('');
+                  setError(null);
                 }}
               >
-                対象者の変更を確認
+                {m.confirmParticipants}
               </ActionButton>
             </div>
           )}
         </FieldSet>
-        {error && <Notice alert>{error}</Notice>}
+        <div className="space-y-3">
+          <p className="hidden text-sm font-semibold sm:block">{m.split}</p>
+          <ChoiceChips
+            label={m.split}
+            hint={m.split}
+            value={
+              draft.split
+                ? draft.split.type === 'ratio'
+                  ? m.splitRatio
+                  : m.splitAmount
+                : m.splitEqual
+            }
+            onValueChange={(value) =>
+              updateDraft({
+                split:
+                  value === m.splitEqual
+                    ? undefined
+                    : { type: value === m.splitRatio ? 'ratio' : 'amount', inputs: {} },
+              })
+            }
+            choices={splitChoices}
+          />
+          {draft.split && (
+            <div className="rounded-control bg-muted p-3">
+              <p className="mb-2 text-xs leading-5 text-muted-foreground">
+                {draft.split.type === 'ratio' ? m.ratioHint : m.amountSplitHint}
+              </p>
+              <ul className="space-y-2">
+                {selected.map((member, i) => (
+                  <li key={member.id} className="flex items-center gap-3">
+                    <span className="min-w-0 flex-1 text-sm font-semibold wrap-anywhere">
+                      {member.name}
+                      {!!shares.length && (
+                        <span className="block text-xs font-normal text-muted-foreground tabular-nums">
+                          {money(shares[i], currency)}
+                        </span>
+                      )}
+                    </span>
+                    <TextInput
+                      className="w-28 shrink-0 text-end tabular-nums"
+                      dir="ltr"
+                      inputMode={draft.split!.type === 'ratio' ? 'numeric' : inputMode}
+                      autoComplete="off"
+                      maxLength={MAX_AMOUNT_INPUT_LENGTH}
+                      aria-label={t(draft.split!.type === 'ratio' ? m.ratioOf : m.shareOf, {
+                        name: member.name,
+                      })}
+                      placeholder={draft.split!.type === 'ratio' ? '1' : ''}
+                      value={draft.split!.inputs[member.id] ?? ''}
+                      onChange={(e) =>
+                        updateDraft({
+                          split: {
+                            ...draft.split!,
+                            inputs: {
+                              ...draft.split!.inputs,
+                              [member.id]: normalizeAmountInput(e.target.value),
+                            },
+                          },
+                        })
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        {error && <Notice alert>{explain(error)}</Notice>}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <div className="min-w-0" aria-live="polite">
-            <span className="block text-xs text-muted-foreground">1人あたり</span>
+            <span className="block text-xs text-muted-foreground">{m.each}</span>
             <strong className="block text-2xl font-extrabold tracking-tight tabular-nums wrap-anywhere">
               {shares.length
-                ? shares[0] === shares[shares.length - 1]
-                  ? yen(shares[0])
-                  : `${yen(shares[shares.length - 1])}〜${yen(shares[0])}`
+                ? least === most
+                  ? money(least, currency)
+                  : t(m.range, { min: money(least, currency), max: money(most, currency) })
                 : '—'}
             </strong>
           </div>
-          <div className="ml-auto flex flex-col items-end gap-1">
+          <div className="ms-auto flex flex-col items-end gap-1">
             <ActionButton
               type="submit"
               icon={editingId ? Check : Plus}
@@ -285,7 +417,7 @@ export function PaymentEditor({
               disabled={!!blocker || !valid}
               aria-describedby={blocker ? 'payment-blocker' : undefined}
             >
-              {editingId ? '変更を保存する' : 'この支払いを追加する'}
+              {editingId ? m.save : m.add}
             </ActionButton>
             {blocker && (
               <p id="payment-blocker" className="text-xs text-muted-foreground">
@@ -295,9 +427,7 @@ export function PaymentEditor({
           </div>
         </div>
       </form>
-      <Help label="計算ルール">
-        端数は対象者の登録順に1円ずつ配分。金額は1〜1,000,000円の整数。
-      </Help>
+      <Help label={m.rules}>{m.rulesBody}</Help>
     </Panel>
   );
 }

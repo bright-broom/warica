@@ -1,3 +1,4 @@
+import { failure } from '@/i18n/error';
 import type { Member, Result } from '../domain/types';
 
 export const DRAFT_KEY = 'warica-payment-draft-v1';
@@ -6,6 +7,8 @@ export type PaymentDraft = {
   amount: string;
   memo: string;
   participantIds: readonly string[] | null;
+  /** 均等以外の割り方と、1人ずつの入力（読み取る前の文字のまま） */
+  split?: { readonly type: 'ratio' | 'amount'; readonly inputs: Readonly<Record<string, string>> };
 };
 export type DraftWorkspace = {
   draft: PaymentDraft;
@@ -28,6 +31,18 @@ export function captureDraftSelection(
   };
 }
 
+function isDraftSplit(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const { type, inputs } = value as Record<string, unknown>;
+  return (
+    (type === 'ratio' || type === 'amount') &&
+    !!inputs &&
+    typeof inputs === 'object' &&
+    Object.values(inputs).every((input) => typeof input === 'string' && input.length <= 100)
+  );
+}
+
 function isDraft(value: unknown): value is PaymentDraft {
   if (!value || typeof value !== 'object') return false;
   const draft = value as Record<string, unknown>;
@@ -38,6 +53,7 @@ function isDraft(value: unknown): value is PaymentDraft {
     draft.amount.length <= 10000 &&
     typeof draft.memo === 'string' &&
     draft.memo.length <= 100 &&
+    isDraftSplit(draft.split) &&
     (draft.participantIds === null ||
       (Array.isArray(draft.participantIds) &&
         draft.participantIds.length <= 100 &&
@@ -83,7 +99,7 @@ export function readDraft(
       },
     };
   } catch {
-    return { ok: false, error: '下書きを読み込めません。保存領域の内容は保持しています。' };
+    return failure('errors.draftUnreadable');
   }
 }
 
