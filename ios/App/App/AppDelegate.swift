@@ -48,3 +48,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 }
+
+/// 言語ごとのページ（/en/ など）を、そのページ自身の HTML で開く。
+/// Capacitor の標準は、拡張子のないパスをすべて先頭の index.html（日本語）で返す。
+struct PageRouter: Router {
+    var basePath: String = ""
+
+    func route(for path: String) -> String {
+        guard URL(fileURLWithPath: path).pathExtension.isEmpty else { return basePath + path }
+        let page = URL(fileURLWithPath: basePath + path).appendingPathComponent("index.html").path
+        return FileManager.default.fileExists(atPath: page) ? page : basePath + "/index.html"
+    }
+}
+
+class WaricaViewController: CAPBridgeViewController {
+    override func router() -> Router {
+        PageRouter()
+    }
+}

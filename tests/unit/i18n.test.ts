@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -91,4 +92,15 @@ test('money uses whole minor units and stays within safe integers', () => {
   assert.equal(fractionDigits('KWD'), 3);
   for (const currency of currencies)
     assert.ok(Number.isSafeInteger(maxAmount(currency) * 10_000), currency);
+});
+
+test('the iOS app declares every released language', () => {
+  // ここにない言語の iPhone では、iOS が端末の言語をアプリに伝えない
+  const plist = readFileSync('ios/App/App/Info.plist', 'utf8');
+  const [, list = ''] =
+    plist.match(/CFBundleLocalizations<\/key>\s*<array>([\s\S]*?)<\/array>/) ?? [];
+  assert.deepEqual(
+    [...list.matchAll(/<string>(.+?)<\/string>/g)].map(([, code]) => code),
+    locales.map(({ code }) => code),
+  );
 });

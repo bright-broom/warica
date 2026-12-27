@@ -61,8 +61,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     const preferred = preferredLocale();
     if (preferred === locale) return;
     // アプリは端末の言語で始める。Web は URL の言語を優先し、切り替えの案内だけを出す
-    if (isNativeApp()) openInLanguage(preferred, pathname, false);
-    else if (!savedLocale()) setSuggested(preferred);
+    if (isNativeApp()) {
+      // その言語の URL を開いても別の言語が出たときは、開き直しを繰り返さない
+      if (splitLocale(window.location.pathname).locale !== preferred)
+        openInLanguage(preferred, pathname, false);
+    } else if (!savedLocale()) setSuggested(preferred);
     // 起動したときに一度だけ確かめる
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
