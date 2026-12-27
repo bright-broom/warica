@@ -41,6 +41,13 @@ xcodebuild -exportArchive -archivePath ~/Desktop/WARICA.xcarchive \
 
 以下のメタデータは元の案。実際の保存では「最小限の送金回数」の保証を外し、オフライン対応は記録・精算計算に限定して説明した。PayPayや外部共有には通信や対応アプリが必要で、WARICA自体は送金しないことを明記した。
 
+## 1.4 からの手順（多言語）
+
+- 文：`pnpm metadata:store` → `artifacts/store/metadata.json`（49地域分。日本語は App Store Connect の文を使う）
+- 画像：`pnpm build && pnpm start` のうえで `pnpm images:store`（macOS）→ `artifacts/store/<言語>/`
+- `cap sync ios` は `LANG=en_US.UTF-8` を付けて動かす（付けないと CocoaPods が止まる）
+- 起動する言語は、Simulator で `xcrun simctl launch <端末> app.warica.ios -AppleLanguages "(ar)"` のように確かめる
+
 ## 1.1 のメタデータ（2026-12-25）
 
 App Store の検索は名前・サブタイトル・キーワードを合わせて使うため、同じ語を重ねない。他社の商標はキーワードに入れない。

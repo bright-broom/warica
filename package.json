@@ -1,6 +1,6 @@
 {
   "name": "warica",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -21,6 +21,7 @@
     "generate:icons": "tsx scripts/generate-brand-icon.mts",
     "check:unused": "knip",
     "images:store": "tsx scripts/store-images.mts",
+    "metadata:store": "tsx scripts/store-metadata.mts",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "deploy:production": "pnpm build && wrangler deploy"
   },

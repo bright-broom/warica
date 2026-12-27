@@ -34,33 +34,33 @@
   --input: color-mix(in srgb, var(--brand-main) 32%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
-  --app-font:
-    var(--font-numerals), var(--font-letters), var(--font-letters-extended), system-ui, sans-serif;
+  --app-font: var(--font-numerals), var(--font-letters), var(--font-letters-extended), sans-serif;
   --app-control-radius: 0.875rem;
   --app-panel-radius: 1.25rem;
   --app-canvas: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-sub));
   --app-paper: color-mix(in srgb, var(--brand-sub) 15%, white);
 }
 
+/*
+ * system-ui は使わない。iOS 26 の Simulator で、アラビア文字やインド系の文字が「?」の箱になった。
+ */
 /* 漢字の形と、つづりの途中で書体が変わらないことを優先し、言語ごとに書体を選ぶ */
 :root:lang(ja) {
   --app-font:
     var(--font-numerals), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
-    'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+    'Yu Gothic UI', 'Meiryo', sans-serif;
 }
 :root:lang(zh-Hans) {
-  --app-font:
-    var(--font-numerals), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --app-font: var(--font-numerals), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
 }
 :root:lang(zh-Hant) {
-  --app-font:
-    var(--font-numerals), 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --app-font: var(--font-numerals), 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 }
 :root:lang(ko) {
   --app-font:
-    var(--font-numerals), 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui,
-    sans-serif;
+    var(--font-numerals), 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
+/* 1文字の中に2つの記号が付く字を、同じ書体でそろえる */
 :root:lang(vi) {
   --app-font: system-ui, sans-serif;
 }
