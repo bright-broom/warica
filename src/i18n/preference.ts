@@ -18,7 +18,9 @@ export function openInLanguage(locale: Locale, path: string, remember = true): v
   } catch {
     /* 覚えられなくても、いまの表示は切り替える */
   }
-  window.location.assign(localizePath(splitLocale(path).path, locale) + window.location.hash);
+  const url = new URL(window.location.href);
+  url.pathname = localizePath(splitLocale(path).path, locale);
+  window.location.assign(url);
 }
 
 /** 選んだ言語、なければ端末の言語 */

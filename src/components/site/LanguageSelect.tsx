@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import { Field, SelectInput } from '@/components/ui';
 import { NativeSelectOption } from '@/components/ui/native-select';
 import { useI18n } from '@/i18n/context';
-import { isLocale, locales } from '@/i18n/locales';
+import { locales } from '@/i18n/locales';
 import { openInLanguage } from '@/i18n/preference';
 
 export function LanguageSelect() {
@@ -16,7 +16,9 @@ export function LanguageSelect() {
           id="language"
           value={locale}
           onChange={(event) => {
-            if (isLocale(event.target.value)) openInLanguage(event.target.value, path);
+            // 入力欄の文字ではなく、一覧にある値を URL に使う
+            const next = locales.find(({ code }) => code === event.target.value);
+            if (next) openInLanguage(next.code, path);
           }}
         >
           {locales.map(({ code, name }) => (
