@@ -25,8 +25,8 @@ export const pl: Content = {
         body: 'Reszta jest rozdzielana co do ostatniego grosza, a udział każdej osoby można sprawdzić.',
       },
       link: {
-        title: 'Znajomi nie potrzebują aplikacji',
-        body: 'Wyślij wyniki jako link. Odbiorcy po prostu otworzą go w przeglądarce.',
+        title: 'Zapisujcie razem, bez aplikacji',
+        body: 'Wyślij link, a wszyscy będą mogli dodawać wydatki w przeglądarce. Możesz też udostępnić sam wynik.',
       },
       paid: {
         title: 'Kontroluj, co zapłacono',
@@ -43,9 +43,9 @@ export const pl: Content = {
       payments: 'Zapisuj każdy wydatek na bieżąco',
       send: 'Zobacz wyniki i wyślij je znajomym',
     },
-    privacyTitle: 'Twoje wpisy pozostają na Twoim urządzeniu',
+    privacyTitle: 'Na Twoim urządzeniu, dopóki nie udostępnisz',
     privacyBody:
-      'Imiona i kwoty nigdy nie są wysyłane na serwer WARICA. Zawartość udostępnionego linku znajduje się w samym linku, więc widzą ją tylko osoby, którym go dasz.',
+      'Imiona i kwoty nie są wysyłane na serwer WARICA, dopóki nie użyjesz funkcji „Zapisujcie razem”. Takie wydarzenia są przechowywane w postaci zaszyfrowanej, więc nie możemy ich odczytać, i usuwane 90 dni po ostatniej zmianie.',
     endTitle: 'Wypróbuj przy następnym rachunku',
   },
   support: {
@@ -59,7 +59,7 @@ export const pl: Content = {
       },
       friends: {
         q: 'Czy moi znajomi potrzebują aplikacji?',
-        a: 'Nie. Jedna osoba może zapisywać wszystko. Wyślij wyniki jako tekst lub link, który otwiera się w każdej przeglądarce.',
+        a: 'Nie. Wyślij link z funkcji „Zapisujcie razem”, a będą mogli dodawać wydatki w przeglądarce. Jedna osoba może też zapisać wszystko i wysłać wynik jako tekst lub link.',
       },
       link: {
         q: 'Co zawiera udostępniony link?',
@@ -67,7 +67,7 @@ export const pl: Content = {
       },
       data: {
         q: 'Gdzie są przechowywane moje dane?',
-        a: 'Tylko na Twoim urządzeniu. Nie są synchronizowane z innymi urządzeniami.',
+        a: 'Na Twoim urządzeniu. Tylko wydarzenia, w których używasz funkcji „Zapisujcie razem”, są też zapisywane w postaci zaszyfrowanej na naszym serwerze i uzgadniane między urządzeniami, które dołączyły. Są usuwane z serwera 90 dni po ostatniej zmianie albo gdy zakończysz udostępnianie dla wszystkich.',
       },
       split: {
         q: 'Czy jedna osoba może zapłacić więcej niż inne?',
@@ -93,16 +93,16 @@ export const pl: Content = {
   },
   privacy: {
     title: 'Polityka prywatności | WARICA',
-    lead: 'WARICA działa bez konta i zapisuje dane tylko na Twoim urządzeniu. Nie zbiera danych osobowych ani nie wysyła ich na serwer.',
+    lead: 'WARICA działa bez konta. Twoje wpisy są zapisywane na Twoim urządzeniu. Tylko wydarzenia, w których używasz funkcji „Zapisujcie razem”, są zapisywane na naszym serwerze w postaci zaszyfrowanej.',
     heading: 'Jak traktowane są dane',
     sections: {
       collect: {
         title: '1. Zbierane dane',
-        body: 'Aplikacja nie wymaga konta ani logowania i nie zbiera danych osobowych, takich jak imiona, adresy e-mail, lokalizacja, identyfikatory reklamowe czy dzienniki użycia.',
+        body: 'Aplikacja nie wymaga konta ani logowania i nie zbiera adresów e-mail, lokalizacji, identyfikatorów reklamowych ani dzienników użycia. Gdy używasz funkcji „Zapisujcie razem”, przechowujemy treści opisane w punkcie 2 w postaci zaszyfrowanej. Klucz szyfrowania znajduje się tylko w linku z zaproszeniem i nigdy nie jest wysyłany na serwer, więc twórca aplikacji nie może odczytać treści.',
       },
       storage: {
         title: '2. Gdzie są przechowywane dane',
-        body: 'Nazwy wydarzeń, imiona osób, wydatki i linki z prośbą o płatność PayPay są zapisywane tylko na Twoim urządzeniu. Nigdy nie są automatycznie wysyłane do twórcy ani nikogo innego.',
+        body: 'Nazwy wydarzeń, imiona osób, wydatki i linki PayPay są zapisywane na Twoim urządzeniu. Tylko w przypadku wydarzeń, w których używasz funkcji „Zapisujcie razem”, nazwa wydarzenia, imiona osób, waluta, wydatki i wykonane płatności są szyfrowane i zapisywane na serwerach firmy Cloudflare, Inc. (bez linków PayPay). Każdy, kto ma link z zaproszeniem, może je przeglądać i edytować. Twój adres IP, który trafia na serwer przy każdym połączeniu, służy wyłącznie do zapobiegania nadużyciom i nie jest przechowywany przez WARICA.',
       },
       external: {
         title: '3. Inne usługi',
@@ -110,7 +110,7 @@ export const pl: Content = {
       },
       remove: {
         title: '4. Usuwanie danych',
-        body: 'W każdej chwili możesz usunąć wszystko, co zapisano na urządzeniu, czyszcząc dane w aplikacji lub odinstalowując ją.',
+        body: 'W każdej chwili możesz usunąć wszystko, co zapisano na urządzeniu, czyszcząc dane w aplikacji lub odinstalowując ją. Treści zapisane na serwerze są usuwane od razu po wybraniu „Zakończ dla wszystkich”, a w przeciwnym razie 90 dni po ostatniej zmianie. Odinstalowanie aplikacji nie usuwa ich natychmiast. Kopie, które dotarły już na urządzenia innych osób, tam pozostają.',
       },
     },
   },

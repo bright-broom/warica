@@ -25,8 +25,8 @@ export const ptBR: Content = {
         body: 'O que sobra é distribuído até o último centavo, e você pode conferir a parte de cada pessoa.',
       },
       link: {
-        title: 'Os amigos não precisam do app',
-        body: 'Envie os resultados por link. Quem recebe só precisa abrir no navegador.',
+        title: 'Registrem juntos, sem precisar do app',
+        body: 'Envie um link e todos podem adicionar despesas pelo navegador. Você também pode compartilhar só o resultado.',
       },
       paid: {
         title: 'Controle o que foi pago',
@@ -43,9 +43,9 @@ export const ptBR: Content = {
       payments: 'Registre cada despesa na hora',
       send: 'Veja os resultados e envie aos amigos',
     },
-    privacyTitle: 'O que você digita fica no seu aparelho',
+    privacyTitle: 'No seu aparelho até você compartilhar',
     privacyBody:
-      'Os nomes e os valores nunca são enviados a um servidor do WARICA. O conteúdo de um link compartilhado fica dentro do próprio link, então só quem o recebe de você pode ver.',
+      'Nomes e valores não são enviados a um servidor do WARICA até você usar “Registrar juntos”. Esses eventos são salvos criptografados, então não conseguimos lê-los, e são excluídos 90 dias após a última alteração.',
     endTitle: 'Experimente na próxima conta',
   },
   support: {
@@ -59,7 +59,7 @@ export const ptBR: Content = {
       },
       friends: {
         q: 'Meus amigos precisam do app?',
-        a: 'Não. Uma só pessoa pode registrar tudo. Envie os resultados como texto ou por link, que abre em qualquer navegador.',
+        a: 'Não. Envie um link de “Registrar juntos” e eles poderão adicionar despesas pelo navegador. Uma pessoa também pode registrar tudo e enviar o resultado como texto ou link.',
       },
       link: {
         q: 'O que um link compartilhado contém?',
@@ -67,7 +67,7 @@ export const ptBR: Content = {
       },
       data: {
         q: 'Onde ficam meus dados?',
-        a: 'Só no seu aparelho. Eles não são sincronizados com outros aparelhos.',
+        a: 'No seu aparelho. Só os eventos em que você usa “Registrar juntos” também são salvos, criptografados, em nosso servidor e mantidos iguais nos aparelhos que entraram. Eles são excluídos do servidor 90 dias após a última alteração ou quando você encerra o compartilhamento para todos.',
       },
       split: {
         q: 'Uma pessoa pode pagar mais que as outras?',
@@ -93,16 +93,16 @@ export const ptBR: Content = {
   },
   privacy: {
     title: 'Política de privacidade | WARICA',
-    lead: 'O WARICA funciona sem conta e salva só no seu aparelho. Ele não coleta informações pessoais nem as envia a um servidor.',
+    lead: 'O WARICA funciona sem conta. O que você digita é salvo no seu aparelho. Só os eventos em que você usa “Registrar juntos” são salvos em nosso servidor, de forma criptografada.',
     heading: 'Como os dados são tratados',
     sections: {
       collect: {
         title: '1. Dados que coletamos',
-        body: 'O app não precisa de conta nem login e não coleta dados pessoais, como nomes, e-mails, localização, identificadores de publicidade ou registros de uso.',
+        body: 'O app não precisa de conta nem de login e não coleta endereços de e-mail, localização, identificadores de publicidade ou registros de uso. Quando você usa “Registrar juntos”, salvamos de forma criptografada o conteúdo descrito no item 2. A chave de criptografia existe apenas no link de convite e nunca é enviada ao servidor, por isso o desenvolvedor não consegue ler o conteúdo.',
       },
       storage: {
         title: '2. Onde os dados ficam',
-        body: 'Os nomes dos eventos e das pessoas, as despesas e os links de cobrança do PayPay são salvos só no seu aparelho. Eles nunca são enviados automaticamente ao desenvolvedor nem a mais ninguém.',
+        body: 'Nomes de eventos e de pessoas, despesas e links de cobrança do PayPay são salvos no seu aparelho. Só nos eventos em que você usa “Registrar juntos”, o nome do evento, os nomes das pessoas, a moeda, as despesas e os pagamentos feitos são criptografados e salvos em servidores da Cloudflare, Inc. (os links do PayPay não são incluídos). Qualquer pessoa com o link de convite pode ver e editar. Seu endereço IP, que chega ao servidor a cada conexão, é usado apenas para evitar abusos e não é armazenado pelo WARICA.',
       },
       external: {
         title: '3. Outros serviços',
@@ -110,7 +110,7 @@ export const ptBR: Content = {
       },
       remove: {
         title: '4. Exclusão dos dados',
-        body: 'Você pode excluir tudo o que está salvo no aparelho a qualquer momento, limpando no app ou desinstalando-o.',
+        body: 'Você pode excluir tudo o que está salvo no aparelho a qualquer momento, limpando no app ou desinstalando-o. O conteúdo salvo no servidor é excluído na hora quando você escolhe “Encerrar para todos” ou, caso contrário, 90 dias após a última alteração. Desinstalar o app não o exclui imediatamente. As cópias que já chegaram a outros aparelhos continuam neles.',
       },
     },
   },

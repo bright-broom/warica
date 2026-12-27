@@ -25,8 +25,8 @@ export const id: Content = {
         body: 'Sisa dibagi sampai satuan terakhir, dan Anda dapat memeriksa bagian setiap orang.',
       },
       link: {
-        title: 'Teman tidak perlu aplikasi',
-        body: 'Kirim hasilnya sebagai tautan. Penerima cukup membukanya di browser.',
+        title: 'Catat bersama, tanpa aplikasi',
+        body: 'Kirim tautan dan semua orang bisa menambahkan pengeluaran di browser. Anda juga bisa membagikan hasilnya saja.',
       },
       paid: {
         title: 'Pantau yang sudah lunas',
@@ -43,9 +43,9 @@ export const id: Content = {
       payments: 'Catat setiap pengeluaran saat terjadi',
       send: 'Lihat hasilnya dan kirim ke teman',
     },
-    privacyTitle: 'Isian Anda tetap di perangkat Anda',
+    privacyTitle: 'Di perangkat Anda sampai dibagikan',
     privacyBody:
-      'Nama dan jumlah tidak pernah dikirim ke server WARICA. Isi tautan berbagi ada di dalam tautan itu sendiri, jadi hanya orang yang Anda beri yang dapat melihatnya.',
+      'Nama dan jumlah uang tidak dikirim ke server WARICA sampai Anda memakai “Catat bersama”. Acara tersebut disimpan terenkripsi sehingga kami tidak dapat membacanya, dan dihapus 90 hari setelah perubahan terakhir.',
     endTitle: 'Coba untuk tagihan berikutnya',
   },
   support: {
@@ -59,7 +59,7 @@ export const id: Content = {
       },
       friends: {
         q: 'Apakah teman saya perlu aplikasinya?',
-        a: 'Tidak. Satu orang dapat mencatat semuanya. Kirim hasilnya sebagai teks atau tautan yang bisa dibuka di browser apa pun.',
+        a: 'Tidak. Kirim tautan dari “Catat bersama” dan mereka bisa menambahkan pengeluaran di browser. Satu orang juga bisa mencatat semuanya lalu mengirim hasilnya sebagai teks atau tautan.',
       },
       link: {
         q: 'Apa isi tautan berbagi?',
@@ -67,7 +67,7 @@ export const id: Content = {
       },
       data: {
         q: 'Di mana data saya disimpan?',
-        a: 'Hanya di perangkat Anda. Data tidak disinkronkan dengan perangkat lain.',
+        a: 'Di perangkat Anda. Hanya acara yang memakai “Catat bersama” yang juga disimpan terenkripsi di server kami dan dijaga tetap sama di perangkat yang bergabung. Data dihapus dari server 90 hari setelah perubahan terakhir atau saat Anda mengakhiri berbagi untuk semua.',
       },
       split: {
         q: 'Bisakah satu orang membayar lebih dari yang lain?',
@@ -93,16 +93,16 @@ export const id: Content = {
   },
   privacy: {
     title: 'Kebijakan privasi | WARICA',
-    lead: 'WARICA berfungsi tanpa akun dan hanya menyimpan di perangkat Anda. Aplikasi tidak mengumpulkan informasi pribadi atau mengirimkannya ke server.',
+    lead: 'WARICA berfungsi tanpa akun. Isian Anda disimpan di perangkat Anda. Hanya acara yang memakai “Catat bersama” yang disimpan di server kami, dalam bentuk terenkripsi.',
     heading: 'Cara data ditangani',
     sections: {
       collect: {
         title: '1. Data yang kami kumpulkan',
-        body: 'Aplikasi tidak memerlukan akun atau proses masuk dan tidak mengumpulkan data pribadi seperti nama, alamat email, lokasi, pengenal iklan, atau log penggunaan.',
+        body: 'Aplikasi tidak memerlukan akun atau login dan tidak mengumpulkan alamat email, lokasi, pengenal iklan, atau log penggunaan. Saat Anda memakai “Catat bersama”, kami menyimpan konten yang dijelaskan di poin 2 dalam bentuk terenkripsi. Kunci enkripsi hanya ada di tautan undangan dan tidak pernah dikirim ke server, sehingga pengembang tidak dapat membaca kontennya.',
       },
       storage: {
         title: '2. Tempat data disimpan',
-        body: 'Nama acara, nama orang, pengeluaran, dan tautan permintaan PayPay hanya disimpan di perangkat Anda. Data tidak pernah dikirim otomatis ke pengembang atau siapa pun.',
+        body: 'Nama acara dan anggota, pengeluaran, serta tautan PayPay disimpan di perangkat Anda. Hanya untuk acara yang memakai “Catat bersama”, nama acara, nama anggota, mata uang, pengeluaran, dan pembayaran yang sudah selesai dienkripsi dan disimpan di server Cloudflare, Inc. (tautan PayPay tidak termasuk). Siapa pun yang memiliki tautan undangan dapat melihat dan mengubahnya. Alamat IP Anda, yang sampai ke server pada setiap koneksi, hanya digunakan untuk mencegah penyalahgunaan dan tidak disimpan oleh WARICA.',
       },
       external: {
         title: '3. Layanan lain',
@@ -110,7 +110,7 @@ export const id: Content = {
       },
       remove: {
         title: '4. Menghapus data',
-        body: 'Anda dapat menghapus semua yang tersimpan di perangkat kapan saja dengan mengosongkannya di aplikasi atau mencopot aplikasi.',
+        body: 'Anda dapat menghapus semua yang tersimpan di perangkat kapan saja dengan mengosongkannya di aplikasi atau mencopot aplikasi. Konten di server langsung dihapus saat Anda memilih “Akhiri untuk semua”, atau jika tidak, 90 hari setelah perubahan terakhir. Mencopot aplikasi tidak langsung menghapusnya. Salinan yang sudah sampai di perangkat orang lain tetap ada di sana.',
       },
     },
   },

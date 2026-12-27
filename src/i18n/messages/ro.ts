@@ -90,7 +90,7 @@ export const ro: Messages = {
   },
   members: {
     title: 'Persoane',
-    lead: 'Notează cine a plătit și vezi cine cui datorează și cât. Fără cont. Ce introduci rămâne pe acest dispozitiv.',
+    lead: 'Notează cine a plătit și vezi cine cui datorează și cât. Fără cont. Ce introduci rămâne pe acest dispozitiv până începi să distribui.',
     eventName: 'Numele evenimentului',
     eventPlaceholder: 'ex.: Weekend la Brașov',
     suggestions: 'Nume sugerate',
@@ -293,6 +293,40 @@ export const ro: Messages = {
     draftAction: 'Abandonează și continuă',
     back: 'Înapoi la evenimentul curent',
   },
+  together: {
+    title: 'Notați împreună',
+    lead: 'Trimite un link pentru ca alții să adauge cheltuieli la acest eveniment. Nu au nevoie de aplicație sau de cont.',
+    storing:
+      'La distribuire, numele evenimentului, persoanele și cheltuielile sunt salvate criptat pe serverul nostru. Oricine are linkul le poate vedea și edita. Se șterg la 90 de zile după ultima modificare.',
+    start: 'Începe distribuirea',
+    active: 'Distribuit',
+    syncing: 'Se caută modificări',
+    synced: 'La zi',
+    offline:
+      'Fără conexiune. Ce introduci este salvat pe acest dispozitiv și se va trimite când revine conexiunea.',
+    failed:
+      'Evenimentul nu poate fi distribuit. Are prea multe cheltuieli sau datele nu pot fi citite.',
+    ended: 'Distribuirea s-a încheiat. Totul rămâne pe acest dispozitiv.',
+    send: 'Trimite linkul de invitație',
+    invitation: 'Notează cu mine cheltuielile pentru „{event}”',
+    leave: 'Oprește pe acest dispozitiv',
+    leaveDescription:
+      'Dispozitivul revine la propria copie. Ceilalți continuă să distribuie, dar nu vor mai primi modificările tale.',
+    stop: 'Încheie pentru toți',
+    stopDescription:
+      'Șterge evenimentul de pe serverul nostru și dezactivează linkul de invitație. Copiile aflate deja pe dispozitive rămân.',
+    resetShared: 'Vor dispărea și pentru toți cei cărora le-a fost distribuit evenimentul.',
+    currencyLocked: 'Nu poți schimba moneda în timpul distribuirii.',
+    joinTitle: 'Eveniment distribuit',
+    joinLead: 'Oricine are linkul poate vedea și edita cheltuielile.',
+    join: 'Participă',
+    missing: 'Distribuirea s-a încheiat sau linkul a expirat.',
+    connectionError: 'Conectarea nu a reușit. Verifică conexiunea și încearcă din nou.',
+    retry: 'Încearcă din nou',
+    linkField: 'Lipește un link de invitație',
+    openLink: 'Deschide linkul',
+    metaTitle: 'Eveniment distribuit | WARICA',
+  },
   share: {
     step: 'Rezultate distribuite',
     lead: 'Expeditorul a calculat cu WARICA. Banii îi trimiteți chiar voi, printr-o aplicație de plăți sau transfer bancar.',
@@ -330,7 +364,7 @@ export const ro: Messages = {
     description:
       'Notează cine a plătit în excursie sau la cină și vezi cine cui datorează și cât. Gratuit, fără cont și fără reclame, pentru iPhone și web.',
     intro:
-      'WARICA este o aplicație gratuită de împărțit cheltuieli. Notezi cine a plătit într-o excursie sau la o ieșire, iar ea calculează cine cui datorează. Fără reclame, fără cont, iar ce introduci rămâne pe dispozitivul tău.',
+      'WARICA este o aplicație gratuită de împărțit cheltuieli. Notezi cine a plătit într-o excursie sau la o ieșire, iar ea calculează cine cui datorează. Fără reclame și fără cont. Ce introduci rămâne pe acest dispozitiv până începi să distribui.',
     getApp: 'Descarcă aplicația pentru iPhone (gratuit)',
     tellFriends: 'Spune-i unui prieten',
     writeReview: 'Scrie o recenzie',

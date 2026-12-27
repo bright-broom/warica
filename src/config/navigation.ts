@@ -7,6 +7,7 @@ export const routes = {
   payments: '/payments',
   result: '/result',
   events: '/events',
+  join: '/join',
 } as const;
 
 /** iOS アプリ用の書き出しは URL の末尾に / が付く。画面の判定では外してそろえる。 */

@@ -88,7 +88,7 @@ export const ca: Messages = {
   },
   members: {
     title: 'Persones',
-    lead: 'Registra qui ha pagat i mira qui deu a qui i quant. Sense registre. El que escrius es queda en aquest dispositiu.',
+    lead: 'Registra qui ha pagat i mira qui deu a qui i quant. Sense registre. El que escrius es queda en aquest dispositiu fins que comencis a compartir.',
     eventName: 'Nom de l’esdeveniment',
     eventPlaceholder: 'p. ex., Cap de setmana a Girona',
     suggestions: 'Noms suggerits',
@@ -292,6 +292,40 @@ export const ca: Messages = {
     draftAction: 'Descarta i continua',
     back: 'Torna a l’esdeveniment actual',
   },
+  together: {
+    title: 'Anotar junts',
+    lead: 'Envia un enllaç perquè altres persones afegeixin despeses a aquest esdeveniment. No necessiten l’app ni cap compte.',
+    storing:
+      'En compartir, el nom de l’esdeveniment, les persones i les despeses es desen xifrats al nostre servidor. Qualsevol persona amb l’enllaç els pot veure i editar. S’eliminen 90 dies després de l’últim canvi.',
+    start: 'Comença a compartir',
+    active: 'Compartit',
+    syncing: 'S’estan cercant canvis',
+    synced: 'Al dia',
+    offline:
+      'Sense connexió. El que escrius es desa en aquest dispositiu i s’enviarà quan torni la connexió.',
+    failed:
+      'No es pot compartir aquest esdeveniment. Té massa despeses o no es poden llegir les dades.',
+    ended: 'S’ha deixat de compartir. Tot continua en aquest dispositiu.',
+    send: 'Envia l’enllaç d’invitació',
+    invitation: 'Anota amb mi les despeses de «{event}»',
+    leave: 'Deixa de compartir en aquest dispositiu',
+    leaveDescription:
+      'Aquest dispositiu torna a tenir la seva còpia. Els altres continuen compartint, però ja no rebran els teus canvis.',
+    stop: 'Acaba per a tothom',
+    stopDescription:
+      'Elimina l’esdeveniment del nostre servidor i desactiva l’enllaç d’invitació. Les còpies que ja són a cada dispositiu es conserven.',
+    resetShared: 'També desapareixeran per a tothom que comparteix aquest esdeveniment.',
+    currencyLocked: 'No pots canviar la moneda mentre comparteixes.',
+    joinTitle: 'Esdeveniment compartit',
+    joinLead: 'Qualsevol persona amb l’enllaç pot veure i editar les despeses.',
+    join: 'Uneix-m’hi',
+    missing: 'S’ha deixat de compartir o l’enllaç ha caducat.',
+    connectionError: 'No s’ha pogut connectar. Comprova la connexió i torna-ho a provar.',
+    retry: 'Torna-ho a provar',
+    linkField: 'Enganxa un enllaç d’invitació',
+    openLink: 'Obre l’enllaç',
+    metaTitle: 'Esdeveniment compartit | WARICA',
+  },
   share: {
     step: 'Resultats compartits',
     lead: 'Qui t’ho ha enviat ha fet el càlcul amb WARICA. Cadascú envia els diners amb una app de pagaments o per transferència.',
@@ -327,7 +361,7 @@ export const ca: Messages = {
     description:
       'Registra qui ha pagat en un viatge o un sopar i mira qui deu a qui i quant. Gratis, sense registre ni anuncis, per a l’iPhone i el web.',
     intro:
-      'WARICA és una app gratuïta per dividir despeses. Registra qui ha pagat en un viatge o una sortida i calcula qui deu a qui. Sense anuncis, sense registre, i el que escrius es queda al teu dispositiu.',
+      'WARICA és una app gratuïta per dividir despeses. Registra qui ha pagat en un viatge o una sortida i calcula qui deu a qui. Sense anuncis i sense registre. El que escrius es queda en aquest dispositiu fins que comencis a compartir.',
     getApp: 'Baixa l’app per a l’iPhone (gratis)',
     tellFriends: 'Explica-ho a un amic',
     writeReview: 'Escriu una ressenya',

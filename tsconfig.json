@@ -25,5 +25,5 @@
     "noUnusedParameters": true
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.mts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "artifacts", "ios", "out"]
+  "exclude": ["node_modules", "artifacts", "ios", "out", "worker"]
 }

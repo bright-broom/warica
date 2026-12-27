@@ -25,8 +25,8 @@ export const ca: Content = {
         body: 'El que sobra es reparteix fins a l’últim cèntim, i pots comprovar la part de cada persona.',
       },
       link: {
-        title: 'Els amics no necessiten l’app',
-        body: 'Envia els resultats amb un enllaç. Qui el rep només l’ha d’obrir al navegador.',
+        title: 'Anoteu junts, sense l’app',
+        body: 'Envia un enllaç i tothom podrà afegir despeses des del navegador. També pots compartir només el resultat.',
       },
       paid: {
         title: 'Controla el que s’ha pagat',
@@ -43,9 +43,9 @@ export const ca: Content = {
       payments: 'Registra cada despesa al moment',
       send: 'Mira els resultats i envia’ls als amics',
     },
-    privacyTitle: 'El que escrius es queda al teu dispositiu',
+    privacyTitle: 'Al teu dispositiu fins que comparteixis',
     privacyBody:
-      'Els noms i els imports no s’envien mai a un servidor de WARICA. El contingut d’un enllaç compartit és dins del mateix enllaç, així que només el veuen les persones a qui el dones.',
+      'Els noms i els imports no s’envien a cap servidor de WARICA fins que fas servir «Anotar junts». Aquests esdeveniments es desen xifrats, de manera que no els podem llegir, i s’eliminen 90 dies després de l’últim canvi.',
     endTitle: 'Prova-la amb el pròxim compte',
   },
   support: {
@@ -59,7 +59,7 @@ export const ca: Content = {
       },
       friends: {
         q: 'Els meus amics necessiten l’app?',
-        a: 'No. Una sola persona ho pot registrar tot. Envia els resultats com a text o amb un enllaç, que s’obre en qualsevol navegador.',
+        a: 'No. Envia un enllaç de «Anotar junts» i podran afegir despeses des del navegador. També ho pot anotar tot una sola persona i enviar el resultat com a text o enllaç.',
       },
       link: {
         q: 'Què conté un enllaç compartit?',
@@ -67,7 +67,7 @@ export const ca: Content = {
       },
       data: {
         q: 'On es desen les meves dades?',
-        a: 'Només al teu dispositiu. No se sincronitzen amb altres dispositius.',
+        a: 'Al teu dispositiu. Només els esdeveniments en què fas servir «Anotar junts» es desen també, xifrats, al nostre servidor i es mantenen iguals als dispositius que s’hi han unit. S’eliminen del servidor 90 dies després de l’últim canvi o quan deixes de compartir per a tothom.',
       },
       split: {
         q: 'Pot una persona pagar més que les altres?',
@@ -93,16 +93,16 @@ export const ca: Content = {
   },
   privacy: {
     title: 'Política de privadesa | WARICA',
-    lead: 'WARICA funciona sense compte i només desa al teu dispositiu. No recull informació personal ni l’envia a un servidor.',
+    lead: 'WARICA funciona sense compte. El que escrius es desa al teu dispositiu. Només els esdeveniments en què fas servir «Anotar junts» es desen al nostre servidor, de forma xifrada.',
     heading: 'Com es tracten les dades',
     sections: {
       collect: {
         title: '1. Dades que recollim',
-        body: 'L’app no necessita compte ni inici de sessió i no recull dades personals, com noms, adreces electròniques, ubicació, identificadors de publicitat o registres d’ús.',
+        body: 'L’app no necessita compte ni inici de sessió i no recull adreces electròniques, ubicació, identificadors publicitaris ni registres d’ús. Quan fas servir «Anotar junts», desem de forma xifrada el contingut descrit al punt 2. La clau de xifratge només és a l’enllaç d’invitació i no s’envia mai al servidor, per la qual cosa el desenvolupador no pot llegir el contingut.',
       },
       storage: {
         title: '2. On es desen les dades',
-        body: 'Els noms dels esdeveniments i de les persones, les despeses i els enllaços de cobrament de PayPay es desen només al teu dispositiu. No s’envien mai automàticament al desenvolupador ni a ningú més.',
+        body: 'Els noms dels esdeveniments i de les persones, les despeses i els enllaços de PayPay es desen al teu dispositiu. Només en els esdeveniments en què fas servir «Anotar junts», el nom de l’esdeveniment, els noms de les persones, la moneda, les despeses i els pagaments fets es xifren i es desen en servidors de Cloudflare, Inc. (els enllaços de PayPay no s’hi inclouen). Qualsevol persona amb l’enllaç d’invitació els pot veure i editar. La teva adreça IP, que arriba al servidor en cada connexió, només s’utilitza per evitar abusos i WARICA no la desa.',
       },
       external: {
         title: '3. Altres serveis',
@@ -110,7 +110,7 @@ export const ca: Content = {
       },
       remove: {
         title: '4. Eliminar les dades',
-        body: 'Pots eliminar en qualsevol moment tot el que hi ha desat al dispositiu esborrant-ho a l’app o desinstal·lant-la.',
+        body: 'Pots eliminar en qualsevol moment tot el que hi ha desat al dispositiu esborrant-ho a l’app o desinstal·lant-la. El contingut desat al servidor s’elimina immediatament quan tries «Acaba per a tothom» o, si no, 90 dies després de l’últim canvi. Desinstal·lar l’app no l’elimina a l’instant. Les còpies que ja han arribat a altres dispositius s’hi queden.',
       },
     },
   },

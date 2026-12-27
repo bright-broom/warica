@@ -25,8 +25,8 @@ export const vi: Content = {
         body: 'Phần lẻ được chia đến đơn vị cuối cùng, và bạn có thể kiểm tra phần của từng người.',
       },
       link: {
-        title: 'Bạn bè không cần ứng dụng',
-        body: 'Gửi kết quả bằng liên kết. Người nhận chỉ cần mở trên trình duyệt.',
+        title: 'Cùng ghi lại, không cần ứng dụng',
+        body: 'Gửi liên kết và mọi người có thể thêm khoản chi trong trình duyệt. Bạn cũng có thể chỉ chia sẻ kết quả.',
       },
       paid: {
         title: 'Theo dõi khoản đã trả',
@@ -43,9 +43,9 @@ export const vi: Content = {
       payments: 'Ghi từng khoản chi ngay khi trả',
       send: 'Xem kết quả và gửi cho bạn bè',
     },
-    privacyTitle: 'Nội dung bạn nhập chỉ nằm trên thiết bị của bạn',
+    privacyTitle: 'Trên thiết bị của bạn cho đến khi chia sẻ',
     privacyBody:
-      'Tên và số tiền không bao giờ được gửi đến máy chủ của WARICA. Nội dung của liên kết chia sẻ nằm ngay trong liên kết, nên chỉ những người bạn đưa liên kết mới xem được.',
+      'Tên và số tiền không được gửi đến máy chủ WARICA cho đến khi bạn dùng “Cùng ghi lại”. Những sự kiện đó được lưu ở dạng mã hóa nên chúng tôi không đọc được, và bị xóa sau 90 ngày kể từ lần thay đổi cuối.',
     endTitle: 'Hãy thử với hóa đơn tiếp theo',
   },
   support: {
@@ -59,7 +59,7 @@ export const vi: Content = {
       },
       friends: {
         q: 'Bạn bè tôi có cần ứng dụng không?',
-        a: 'Không. Một người có thể ghi tất cả. Hãy gửi kết quả dưới dạng văn bản hoặc liên kết, mở được trên mọi trình duyệt.',
+        a: 'Không. Gửi liên kết từ “Cùng ghi lại” và họ có thể thêm khoản chi trong trình duyệt. Một người cũng có thể ghi lại tất cả rồi gửi kết quả dưới dạng văn bản hoặc liên kết.',
       },
       link: {
         q: 'Liên kết chia sẻ chứa những gì?',
@@ -67,7 +67,7 @@ export const vi: Content = {
       },
       data: {
         q: 'Dữ liệu của tôi được lưu ở đâu?',
-        a: 'Chỉ trên thiết bị của bạn. Dữ liệu không đồng bộ với thiết bị khác.',
+        a: 'Trên thiết bị của bạn. Chỉ những sự kiện bạn dùng “Cùng ghi lại” mới được mã hóa và lưu thêm trên máy chủ của chúng tôi, đồng thời được giữ giống nhau trên các thiết bị tham gia. Dữ liệu bị xóa khỏi máy chủ sau 90 ngày kể từ lần thay đổi cuối, hoặc khi bạn kết thúc chia sẻ cho mọi người.',
       },
       split: {
         q: 'Một người có thể trả nhiều hơn người khác không?',
@@ -93,16 +93,16 @@ export const vi: Content = {
   },
   privacy: {
     title: 'Chính sách quyền riêng tư | WARICA',
-    lead: 'WARICA hoạt động không cần tài khoản và chỉ lưu trên thiết bị của bạn. Ứng dụng không thu thập thông tin cá nhân hay gửi đến máy chủ.',
+    lead: 'WARICA hoạt động mà không cần tài khoản. Nội dung bạn nhập được lưu trên thiết bị của bạn. Chỉ những sự kiện bạn dùng “Cùng ghi lại” mới được lưu trên máy chủ của chúng tôi, ở dạng mã hóa.',
     heading: 'Cách xử lý dữ liệu',
     sections: {
       collect: {
         title: '1. Dữ liệu chúng tôi thu thập',
-        body: 'Ứng dụng không cần tài khoản hay đăng nhập và không thu thập dữ liệu cá nhân như tên, địa chỉ email, vị trí, mã định danh quảng cáo hay nhật ký sử dụng.',
+        body: 'Ứng dụng không cần tài khoản hay đăng nhập và không thu thập địa chỉ email, vị trí, mã định danh quảng cáo hay nhật ký sử dụng. Khi bạn dùng “Cùng ghi lại”, chúng tôi lưu nội dung nêu ở mục 2 dưới dạng mã hóa. Khóa mã hóa chỉ có trong liên kết mời và không bao giờ được gửi đến máy chủ, vì vậy nhà phát triển không thể đọc nội dung.',
       },
       storage: {
         title: '2. Nơi lưu dữ liệu',
-        body: 'Tên sự kiện, tên thành viên, khoản chi và liên kết yêu cầu PayPay chỉ được lưu trên thiết bị của bạn. Chúng không bao giờ được tự động gửi cho nhà phát triển hay bất kỳ ai khác.',
+        body: 'Tên sự kiện, tên thành viên, khoản chi và liên kết PayPay được lưu trên thiết bị của bạn. Chỉ với những sự kiện bạn dùng “Cùng ghi lại”, tên sự kiện, tên thành viên, loại tiền, khoản chi và các khoản đã trả mới được mã hóa và lưu trên máy chủ của Cloudflare, Inc. (không gồm liên kết PayPay). Bất kỳ ai có liên kết mời đều xem và sửa được. Địa chỉ IP của bạn, được gửi đến máy chủ trong mỗi lần kết nối, chỉ dùng để ngăn lạm dụng và không được WARICA lưu lại.',
       },
       external: {
         title: '3. Dịch vụ khác',
@@ -110,7 +110,7 @@ export const vi: Content = {
       },
       remove: {
         title: '4. Xóa dữ liệu',
-        body: 'Bạn có thể xóa mọi thứ đã lưu trên thiết bị bất cứ lúc nào bằng cách xóa trong ứng dụng hoặc gỡ ứng dụng.',
+        body: 'Bạn có thể xóa mọi thứ đã lưu trên thiết bị bất cứ lúc nào bằng cách xóa trong ứng dụng hoặc gỡ ứng dụng. Nội dung trên máy chủ bị xóa ngay khi bạn chọn “Kết thúc cho mọi người”, nếu không thì sau 90 ngày kể từ lần thay đổi cuối. Gỡ ứng dụng không xóa ngay nội dung này. Các bản đã đến thiết bị của người khác vẫn còn ở đó.',
       },
     },
   },

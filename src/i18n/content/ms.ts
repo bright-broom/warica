@@ -25,8 +25,8 @@ export const ms: Content = {
         body: 'Baki diagihkan hingga ke sen terakhir, dan anda boleh menyemak bahagian setiap orang.',
       },
       link: {
-        title: 'Rakan tidak perlukan apl',
-        body: 'Hantar keputusan sebagai pautan. Penerima hanya perlu membukanya dalam pelayar.',
+        title: 'Rekod bersama, tanpa apl',
+        body: 'Hantar pautan dan semua orang boleh menambah perbelanjaan dalam pelayar. Anda juga boleh berkongsi hasilnya sahaja.',
       },
       paid: {
         title: 'Jejaki yang telah dibayar',
@@ -43,9 +43,9 @@ export const ms: Content = {
       payments: 'Rekod setiap perbelanjaan sebaik sahaja dibayar',
       send: 'Lihat keputusan dan hantar kepada rakan',
     },
-    privacyTitle: 'Isian anda kekal pada peranti anda',
+    privacyTitle: 'Pada peranti anda sehingga dikongsi',
     privacyBody:
-      'Nama dan amaun tidak pernah dihantar ke pelayan WARICA. Kandungan pautan kongsi berada dalam pautan itu sendiri, jadi hanya orang yang anda beri boleh melihatnya.',
+      'Nama dan jumlah wang tidak dihantar ke pelayan WARICA sehingga anda menggunakan “Rekod bersama”. Acara tersebut disimpan dalam bentuk disulitkan, jadi kami tidak dapat membacanya, dan dipadamkan 90 hari selepas perubahan terakhir.',
     endTitle: 'Cuba dengan bil anda yang seterusnya',
   },
   support: {
@@ -59,7 +59,7 @@ export const ms: Content = {
       },
       friends: {
         q: 'Adakah rakan saya memerlukan apl ini?',
-        a: 'Tidak. Seorang boleh merekod semuanya. Hantar keputusan sebagai teks atau pautan yang boleh dibuka dalam mana-mana pelayar.',
+        a: 'Tidak. Hantar pautan daripada “Rekod bersama” dan mereka boleh menambah perbelanjaan dalam pelayar. Seorang juga boleh merekod semuanya dan menghantar hasilnya sebagai teks atau pautan.',
       },
       link: {
         q: 'Apakah kandungan pautan kongsi?',
@@ -67,7 +67,7 @@ export const ms: Content = {
       },
       data: {
         q: 'Di manakah data saya disimpan?',
-        a: 'Pada peranti anda sahaja. Data tidak disegerakkan dengan peranti lain.',
+        a: 'Pada peranti anda. Hanya acara yang menggunakan “Rekod bersama” turut disimpan dalam bentuk disulitkan dalam pelayan kami dan dikekalkan sama pada peranti yang menyertainya. Data dipadamkan daripada pelayan 90 hari selepas perubahan terakhir atau apabila anda menamatkan perkongsian untuk semua.',
       },
       split: {
         q: 'Bolehkah seorang membayar lebih daripada yang lain?',
@@ -93,16 +93,16 @@ export const ms: Content = {
   },
   privacy: {
     title: 'Dasar privasi | WARICA',
-    lead: 'WARICA berfungsi tanpa akaun dan menyimpan pada peranti anda sahaja. Apl tidak mengumpul maklumat peribadi atau menghantarnya ke pelayan.',
+    lead: 'WARICA berfungsi tanpa akaun. Isian anda disimpan pada peranti anda. Hanya acara yang menggunakan “Rekod bersama” disimpan dalam pelayan kami, dalam bentuk disulitkan.',
     heading: 'Cara data dikendalikan',
     sections: {
       collect: {
         title: '1. Data yang kami kumpul',
-        body: 'Apl tidak memerlukan akaun atau log masuk dan tidak mengumpul data peribadi seperti nama, alamat e-mel, lokasi, pengecam iklan atau log penggunaan.',
+        body: 'Apl tidak memerlukan akaun atau log masuk dan tidak mengumpul alamat e-mel, lokasi, pengecam iklan atau log penggunaan. Apabila anda menggunakan “Rekod bersama”, kami menyimpan kandungan yang diterangkan dalam perkara 2 dalam bentuk disulitkan. Kunci penyulitan hanya ada dalam pautan jemputan dan tidak pernah dihantar ke pelayan, jadi pembangun tidak dapat membaca kandungannya.',
       },
       storage: {
         title: '2. Tempat data disimpan',
-        body: 'Nama acara, nama orang, perbelanjaan dan pautan permintaan PayPay disimpan pada peranti anda sahaja. Data tidak pernah dihantar secara automatik kepada pembangun atau sesiapa pun.',
+        body: 'Nama acara dan ahli, perbelanjaan serta pautan PayPay disimpan pada peranti anda. Hanya bagi acara yang menggunakan “Rekod bersama”, nama acara, nama ahli, mata wang, perbelanjaan dan bayaran yang telah selesai disulitkan dan disimpan dalam pelayan Cloudflare, Inc. (pautan PayPay tidak termasuk). Sesiapa yang mempunyai pautan jemputan boleh melihat dan mengubahnya. Alamat IP anda, yang sampai ke pelayan pada setiap sambungan, hanya digunakan untuk mencegah penyalahgunaan dan tidak disimpan oleh WARICA.',
       },
       external: {
         title: '3. Perkhidmatan lain',
@@ -110,7 +110,7 @@ export const ms: Content = {
       },
       remove: {
         title: '4. Memadam data',
-        body: 'Anda boleh memadam semua yang disimpan pada peranti pada bila-bila masa dengan mengosongkannya dalam apl atau menyahpasang apl.',
+        body: 'Anda boleh memadam semua yang disimpan pada peranti pada bila-bila masa dengan mengosongkannya dalam apl atau menyahpasang apl. Kandungan dalam pelayan dipadamkan serta-merta apabila anda memilih “Tamatkan untuk semua”, jika tidak, 90 hari selepas perubahan terakhir. Menyahpasang apl tidak memadamnya serta-merta. Salinan yang sudah sampai ke peranti orang lain kekal di situ.',
       },
     },
   },

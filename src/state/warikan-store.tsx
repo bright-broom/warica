@@ -52,10 +52,20 @@ import {
   writeArchive,
   type ArchiveEntry,
 } from '@/lib/persistence/event-archive';
+import { forgetBase, writeBase, type Base } from '@/lib/together/base';
+import { mergeShared, sameShared, toShared, type SharedEvent } from '@/lib/together/merge';
 import { isNativeApp, mirrorToNative, readMirrorFromNative } from '@/lib/platform';
 
 /** 画面上部の共通の保存エラーとして表示済みのエラーか（各画面で重ねて出さない） */
 export const isSharedStorageError = (error: Notice) => error.key === 'errors.capacity';
+
+function readRaw(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 
 function useStore() {
   const { locale, messages } = useI18n();
@@ -84,6 +94,8 @@ function useStore() {
       rawRef.current = result.data.raw;
       const first = result.data.raw === null && !result.data.recovered;
       const loaded = first ? sampleEvent() : result.data.state;
+      // 1つ前の内容に戻ったときは、消えた分を「自分が消した」と取り違えないようにする
+      if (result.data.recovered && loaded.room) forgetBase(loaded.room);
       stateRef.current = loaded;
       setState(loaded);
       setStorageError(null);
@@ -135,7 +147,9 @@ function useStore() {
     function check() {
       try {
         // Read the current value: queued storage events may describe an older write.
-        if (storage.getItem(STORAGE_KEY) !== rawRef.current) {
+        const raw = storage.getItem(STORAGE_KEY);
+        if (raw !== rawRef.current) {
+          if (adoptShared(raw)) return;
           setStorageConflict(true);
           setStorageError(notice('errors.conflict'));
         }
@@ -154,6 +168,26 @@ function useStore() {
       window.removeEventListener('focus', check);
     };
   }, [isLoaded, loadBlocked]);
+
+  /** 共有中のイベントは、同じブラウザの別のタブが受け取った変更も、そのまま取り入れる */
+  function adoptShared(raw: string | null): boolean {
+    const { room } = stateRef.current;
+    if (!room || raw === null) return false;
+    const latest = parseState(raw);
+    if (!latest.ok) return false;
+    // 別のタブが共有を終えただけで、内容が同じときも含む
+    if (
+      latest.data.room !== room &&
+      (latest.data.room || !sameShared(latest.data, stateRef.current))
+    )
+      return false;
+    rawRef.current = raw;
+    stateRef.current = latest.data;
+    setState(latest.data);
+    setStorageError(null);
+    setStorageConflict(false);
+    return true;
+  }
 
   function persist(next: WarikanState, expectedRaw = rawRef.current): boolean {
     const result = saveToStorage(next, expectedRaw);
@@ -184,6 +218,13 @@ function useStore() {
       setStorageConflict(false);
       return { ok: false, error };
     }
+    const before = stateRef.current;
+    const raw = updated.room ? readRaw() : rawRef.current;
+    if (raw !== rawRef.current && adoptShared(raw))
+      Object.assign(
+        updated,
+        mergeShared(toShared(before), toShared(updated), toShared(stateRef.current)),
+      );
     // One provider owns the state across routes. Synchronous saving also covers immediate reloads.
     stateRef.current = updated;
     setState(updated);
@@ -354,7 +395,7 @@ function useStore() {
     },
     setCurrency(currency: Currency): Result<void> {
       const current = stateRef.current;
-      if (current.payments.length) return failure('errors.currencyLocked');
+      if (current.payments.length || current.room) return failure('errors.currencyLocked');
       return commit({ ...current, currency });
     },
     /** 送金済みにする。残りの送金がなくなったかを返す */
@@ -369,7 +410,10 @@ function useStore() {
       const { fromId, toId, amount } = settlement;
       const saved = commit({
         ...current,
-        paidTransfers: [...(current.paidTransfers ?? []), { fromId, toId, amount }],
+        paidTransfers: [
+          ...(current.paidTransfers ?? []),
+          { id: crypto.randomUUID(), fromId, toId, amount },
+        ],
       });
       return saved.ok ? { ok: true, data: { finished: pending.length === 1 } } : saved;
     },
@@ -389,6 +433,48 @@ function useStore() {
         paypayLinks: [],
         paidTransfers: [],
       });
+    },
+    /** 共有を始める前に、送金済みの印を端末どうしで見分けられるようにする */
+    prepareSharing(): Result<SharedEvent> {
+      const current = stateRef.current;
+      const prepared = commit({
+        ...current,
+        paidTransfers: (current.paidTransfers ?? []).map((item) => ({
+          ...item,
+          id: item.id ?? crypto.randomUUID(),
+        })),
+      });
+      return prepared.ok ? { ok: true, data: toShared(stateRef.current) } : prepared;
+    },
+    /** いまのイベントを、共有しているイベントとして扱い始める */
+    beginSharing: (room: string): Result<void> => commit({ ...stateRef.current, room }),
+    /** 共有をやめて、この端末だけの記録に戻す。内容は残す */
+    endSharing(): Result<void> {
+      const { room, ...rest } = stateRef.current;
+      if (room) forgetBase(room);
+      return commit(rest);
+    },
+    /** ほかの人の変更を取り入れる。入力中の下書きには触れない */
+    applyShared(room: string, event: SharedEvent): boolean {
+      const current = stateRef.current;
+      if (current.room !== room) return false;
+      if (sameShared(current, event)) return true;
+      return commit({ ...current, ...toShared(event) }).ok && rawRef.current === readRaw();
+    },
+    /** 共有リンクのイベントを開く。前に開いたことがあれば、その記録の続きにする */
+    openShared(room: string, { revision, event }: Base): Result<void> {
+      if (stateRef.current.room === room) return { ok: true, data: undefined };
+      const archive = readArchive();
+      if (!archive.ok) return archive;
+      const known = archive.data.find((entry) => toArchivedEvent(entry).state?.room === room);
+      if (known) return switchEvent(toArchivedEvent(known).state!, known.id);
+      const opened = switchEvent({
+        ...toShared(event),
+        room,
+        lastUpdated: new Date().toISOString(),
+      });
+      if (opened.ok) writeBase(room, { revision, event });
+      return opened;
     },
     startEvent: (keepMembers: boolean) => switchEvent(nextEvent(stateRef.current, keepMembers)),
     openEvent(id: string): Result<void> {
@@ -453,8 +539,9 @@ function useStore() {
           return failure('errors.storageUnavailable');
         }
       }
+      // 古い内容で、共有しているほかの人の記録を上書きしない。読み込んだものは端末だけの記録にする
       return replaceEvent(
-        result.data,
+        { ...result.data, room: undefined },
         expectedRaw,
         loadBlocked ? notice('notices.recoveredFromFile') : null,
       );

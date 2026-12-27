@@ -25,8 +25,8 @@ export const tr: Content = {
         body: 'Artan kısım son kuruşa kadar dağıtılır ve herkesin payını kontrol edebilirsiniz.',
       },
       link: {
-        title: 'Arkadaşlarınızın uygulamaya ihtiyacı yok',
-        body: 'Sonuçları bağlantı olarak gönderin. Alanlar bağlantıyı tarayıcıda açar, yeter.',
+        title: 'Uygulama olmadan birlikte kaydedin',
+        body: 'Bir bağlantı gönderin, herkes tarayıcıdan harcama eklesin. Yalnızca sonucu da paylaşabilirsiniz.',
       },
       paid: {
         title: 'Ödenenleri takip edin',
@@ -43,9 +43,9 @@ export const tr: Content = {
       payments: 'Her harcamayı anında kaydedin',
       send: 'Sonuçlara bakın ve arkadaşlarınıza gönderin',
     },
-    privacyTitle: 'Girdikleriniz cihazınızda kalır',
+    privacyTitle: 'Paylaşana kadar yalnızca cihazınızda',
     privacyBody:
-      'Adlar ve tutarlar hiçbir zaman bir WARICA sunucusuna gönderilmez. Paylaşım bağlantısının içeriği bağlantının kendisindedir, bu yüzden yalnızca verdiğiniz kişiler görebilir.',
+      '“Birlikte kaydedin” özelliğini kullanana kadar adlar ve tutarlar WARICA sunucusuna gönderilmez. Bu etkinlikler şifreli saklanır, bu yüzden onları okuyamayız; son değişiklikten 90 gün sonra silinir.',
     endTitle: 'Bir sonraki hesapta deneyin',
   },
   support: {
@@ -59,7 +59,7 @@ export const tr: Content = {
       },
       friends: {
         q: 'Arkadaşlarımın uygulamaya ihtiyacı var mı?',
-        a: 'Hayır. Bir kişi her şeyi kaydedebilir. Sonuçları metin olarak veya her tarayıcıda açılan bir bağlantıyla gönderin.',
+        a: 'Hayır. “Birlikte kaydedin” ile bir bağlantı gönderin, tarayıcıdan harcama ekleyebilirler. İsterseniz her şeyi bir kişi kaydedip sonucu metin veya bağlantı olarak gönderebilir.',
       },
       link: {
         q: 'Paylaşım bağlantısında ne var?',
@@ -67,7 +67,7 @@ export const tr: Content = {
       },
       data: {
         q: 'Verilerim nerede tutuluyor?',
-        a: 'Yalnızca cihazınızda. Diğer cihazlarla eşitlenmez.',
+        a: 'Cihazınızda. Yalnızca “Birlikte kaydedin” özelliğini kullandığınız etkinlikler şifrelenerek sunucumuzda da saklanır ve katılan cihazlarda aynı tutulur. Son değişiklikten 90 gün sonra veya paylaşımı herkes için bitirdiğinizde sunucudan silinir.',
       },
       split: {
         q: 'Bir kişi diğerlerinden fazla ödeyebilir mi?',
@@ -93,16 +93,16 @@ export const tr: Content = {
   },
   privacy: {
     title: 'Gizlilik politikası | WARICA',
-    lead: 'WARICA hesap olmadan çalışır ve yalnızca cihazınıza kaydeder. Kişisel bilgi toplamaz ve bir sunucuya göndermez.',
+    lead: 'WARICA hesap olmadan çalışır. Girdikleriniz cihazınızda saklanır. Yalnızca “Birlikte kaydedin” özelliğini kullandığınız etkinlikler şifrelenmiş olarak sunucumuzda saklanır.',
     heading: 'Veriler nasıl ele alınır',
     sections: {
       collect: {
         title: '1. Topladığımız veriler',
-        body: 'Uygulama hesap veya oturum açma gerektirmez; ad, e-posta adresi, konum, reklam tanımlayıcısı veya kullanım kaydı gibi kişisel verileri toplamaz.',
+        body: 'Uygulama hesap veya oturum açma gerektirmez; e-posta adresi, konum, reklam kimliği veya kullanım kaydı toplamaz. “Birlikte kaydedin” özelliğini kullandığınızda 2. maddede açıklanan içeriği şifrelenmiş olarak saklarız. Şifreleme anahtarı yalnızca davet bağlantısında bulunur ve sunucuya hiçbir zaman gönderilmez; bu nedenle geliştirici içeriği okuyamaz.',
       },
       storage: {
         title: '2. Verilerin tutulduğu yer',
-        body: 'Etkinlik adları, kişi adları, harcamalar ve PayPay istek bağlantıları yalnızca cihazınıza kaydedilir. Geliştiriciye veya başkasına hiçbir zaman otomatik gönderilmez.',
+        body: 'Etkinlik ve kişi adları, harcamalar ve PayPay bağlantıları cihazınızda saklanır. Yalnızca “Birlikte kaydedin” özelliğini kullandığınız etkinliklerde etkinlik adı, kişi adları, para birimi, harcamalar ve yapılan ödemeler şifrelenir ve Cloudflare, Inc. sunucularında saklanır (PayPay bağlantıları dahil değildir). Davet bağlantısına sahip herkes bunları görebilir ve düzenleyebilir. Her bağlantıda sunucuya ulaşan IP adresiniz yalnızca kötüye kullanımı önlemek için kullanılır ve WARICA tarafından saklanmaz.',
       },
       external: {
         title: '3. Diğer hizmetler',
@@ -110,7 +110,7 @@ export const tr: Content = {
       },
       remove: {
         title: '4. Verileri silme',
-        body: 'Cihazınızda kayıtlı her şeyi istediğiniz zaman uygulamada temizleyerek veya uygulamayı kaldırarak silebilirsiniz.',
+        body: 'Cihazınızda kayıtlı her şeyi istediğiniz zaman uygulamada temizleyerek veya uygulamayı kaldırarak silebilirsiniz. Sunucudaki içerik “Herkes için bitir” seçeneğini kullandığınızda hemen, aksi halde son değişiklikten 90 gün sonra silinir. Uygulamayı kaldırmak onu hemen silmez. Başkalarının cihazlarına daha önce ulaşmış kopyalar orada kalır.',
       },
     },
   },

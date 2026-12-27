@@ -88,7 +88,7 @@ export const nl: Messages = {
   },
   members: {
     title: 'Personen',
-    lead: 'Noteer wie heeft betaald en zie wie hoeveel aan wie moet betalen. Zonder account. Je invoer blijft op dit apparaat.',
+    lead: 'Noteer wie heeft betaald en zie wie hoeveel aan wie moet betalen. Zonder account. Je invoer blijft op dit apparaat totdat je begint met delen.',
     eventName: 'Naam van het evenement',
     eventPlaceholder: 'bijv. Weekend in Maastricht',
     suggestions: 'Voorgestelde namen',
@@ -290,6 +290,40 @@ export const nl: Messages = {
     draftAction: 'Weggooien en doorgaan',
     back: 'Terug naar het huidige evenement',
   },
+  together: {
+    title: 'Samen noteren',
+    lead: 'Stuur een link zodat anderen uitgaven aan dit evenement kunnen toevoegen. Ze hebben de app en een account niet nodig.',
+    storing:
+      'Bij het delen worden de naam van het evenement, de personen en de uitgaven versleuteld op onze server opgeslagen. Iedereen met de link kan ze bekijken en bewerken. Ze worden 90 dagen na de laatste wijziging verwijderd.',
+    start: 'Beginnen met delen',
+    active: 'Gedeeld',
+    syncing: 'Wijzigingen controleren',
+    synced: 'Bijgewerkt',
+    offline:
+      'Geen verbinding. Je invoer is op dit apparaat opgeslagen en wordt verstuurd zodra je online bent.',
+    failed:
+      'Dit evenement kan niet worden gedeeld. Er zijn te veel uitgaven of de gegevens zijn onleesbaar.',
+    ended: 'Het delen is beëindigd. Alles staat nog op dit apparaat.',
+    send: 'Uitnodigingslink sturen',
+    invitation: 'Noteer samen met mij de uitgaven voor ‘{event}’',
+    leave: 'Stoppen op dit apparaat',
+    leaveDescription:
+      'Dit apparaat krijgt weer een eigen kopie. Anderen blijven delen, maar ontvangen je wijzigingen niet meer.',
+    stop: 'Delen voor iedereen beëindigen',
+    stopDescription:
+      'Verwijdert het evenement van onze server en schakelt de uitnodigingslink uit. Kopieën die al op apparaten staan, blijven bewaard.',
+    resetShared: 'Ze verdwijnen ook bij iedereen met wie dit evenement wordt gedeeld.',
+    currencyLocked: 'Tijdens het delen kun je de valuta niet wijzigen.',
+    joinTitle: 'Gedeeld evenement',
+    joinLead: 'Iedereen met de link kan de uitgaven bekijken en bewerken.',
+    join: 'Deelnemen',
+    missing: 'Het delen is beëindigd of de link is verlopen.',
+    connectionError: 'Verbinden is niet gelukt. Controleer je verbinding en probeer het opnieuw.',
+    retry: 'Opnieuw proberen',
+    linkField: 'Plak een uitnodigingslink',
+    openLink: 'Link openen',
+    metaTitle: 'Gedeeld evenement | WARICA',
+  },
   share: {
     step: 'Gedeelde resultaten',
     lead: 'De afzender heeft dit met WARICA berekend. Jullie sturen het geld zelf met een betaalapp of overboeking.',
@@ -326,7 +360,7 @@ export const nl: Messages = {
     description:
       'Noteer wie heeft betaald op reis of tijdens een etentje en zie wie hoeveel aan wie moet betalen. Gratis, zonder account en zonder advertenties, voor iPhone en web.',
     intro:
-      'WARICA is een gratis app om kosten te delen. Noteer wie heeft betaald op reis of tijdens een avond uit, en de app berekent wie aan wie moet betalen. Geen advertenties, geen account, en je invoer blijft op je apparaat.',
+      'WARICA is een gratis app om kosten te delen. Noteer wie heeft betaald op reis of tijdens een avond uit, en de app berekent wie aan wie moet betalen. Geen advertenties, geen account. Je invoer blijft op dit apparaat totdat je begint met delen.',
     getApp: 'Download de iPhone-app (gratis)',
     tellFriends: 'Vertel het een vriend',
     writeReview: 'Schrijf een recensie',

@@ -88,7 +88,7 @@ export const fr: Messages = {
   },
   members: {
     title: 'Personnes',
-    lead: 'Notez qui a payé et voyez qui doit combien à qui. Sans inscription. Vos saisies restent sur cet appareil.',
+    lead: 'Notez qui a payé et voyez qui doit combien à qui. Sans inscription. Vos saisies restent sur cet appareil jusqu’à ce que vous commenciez à partager.',
     eventName: 'Nom de l’événement',
     eventPlaceholder: 'ex. : Week-end à Lyon',
     suggestions: 'Noms d’événement suggérés',
@@ -293,6 +293,40 @@ export const fr: Messages = {
     draftAction: 'Abandonner et continuer',
     back: 'Retour à l’événement actuel',
   },
+  together: {
+    title: 'Noter ensemble',
+    lead: 'Envoyez un lien pour que d’autres ajoutent des dépenses à cet événement. Ils n’ont besoin ni de l’application ni d’un compte.',
+    storing:
+      'Le partage enregistre le nom de l’événement, les personnes et les dépenses sous forme chiffrée sur notre serveur. Toute personne ayant le lien peut les voir et les modifier. Ils sont supprimés 90 jours après la dernière modification.',
+    start: 'Commencer le partage',
+    active: 'Partagé',
+    syncing: 'Recherche de modifications',
+    synced: 'À jour',
+    offline:
+      'Pas de connexion. Vos saisies sont enregistrées sur cet appareil et seront envoyées dès le retour de la connexion.',
+    failed:
+      'Impossible de partager cet événement. Il contient trop de dépenses ou les données sont illisibles.',
+    ended: 'Le partage est terminé. Tout reste sur cet appareil.',
+    send: 'Envoyer le lien d’invitation',
+    invitation: 'Notez avec moi les dépenses de « {event} »',
+    leave: 'Arrêter le partage sur cet appareil',
+    leaveDescription:
+      'Cet appareil retrouve sa propre copie. Les autres continuent de partager, mais ne recevront plus vos modifications.',
+    stop: 'Mettre fin au partage pour tous',
+    stopDescription:
+      'Supprime l’événement de notre serveur et désactive le lien d’invitation. Les copies déjà présentes sur chaque appareil sont conservées.',
+    resetShared: 'Elles disparaîtront aussi chez toutes les personnes qui partagent cet événement.',
+    currencyLocked: 'La devise ne peut pas être modifiée pendant le partage.',
+    joinTitle: 'Événement partagé',
+    joinLead: 'Toute personne ayant le lien peut voir et modifier les dépenses.',
+    join: 'Rejoindre',
+    missing: 'Le partage est terminé ou le lien a expiré.',
+    connectionError: 'Connexion impossible. Vérifiez votre connexion et réessayez.',
+    retry: 'Réessayer',
+    linkField: 'Coller un lien d’invitation',
+    openLink: 'Ouvrir le lien',
+    metaTitle: 'Événement partagé | WARICA',
+  },
   share: {
     step: 'Résultats partagés',
     lead: 'L’expéditeur a fait ce calcul avec WARICA. Chacun envoie l’argent avec une application de paiement ou par virement.',
@@ -330,7 +364,7 @@ export const fr: Messages = {
     description:
       'Notez qui a payé lors d’un voyage ou d’un dîner et voyez qui doit combien à qui. Partage de frais gratuit, sans inscription ni publicité, sur iPhone et sur le web.',
     intro:
-      'WARICA est une application gratuite de partage de frais. Notez qui a payé lors d’un voyage ou d’une sortie, et elle calcule qui doit à qui. Sans publicité, sans inscription, et vos saisies restent sur votre appareil.',
+      'WARICA est une application gratuite de partage de frais. Notez qui a payé lors d’un voyage ou d’une sortie, et elle calcule qui doit à qui. Sans publicité ni inscription. Vos saisies restent sur cet appareil jusqu’à ce que vous commenciez à partager.',
     getApp: 'Obtenir l’application iPhone (gratuite)',
     tellFriends: 'En parler à un ami',
     writeReview: 'Rédiger un avis',

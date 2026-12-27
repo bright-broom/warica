@@ -90,7 +90,7 @@ export const pl: Messages = {
   },
   members: {
     title: 'Osoby',
-    lead: 'Zapisuj, kto płacił, i sprawdzaj, kto komu ile jest winien. Bez rejestracji. Twoje wpisy pozostają na tym urządzeniu.',
+    lead: 'Zapisuj, kto płacił, i sprawdzaj, kto komu ile jest winien. Bez rejestracji. Twoje wpisy pozostają na tym urządzeniu, dopóki nie zaczniesz udostępniać.',
     eventName: 'Nazwa wydarzenia',
     eventPlaceholder: 'np. Weekend w Krakowie',
     suggestions: 'Proponowane nazwy',
@@ -291,6 +291,40 @@ export const pl: Messages = {
     draftAction: 'Odrzuć i kontynuuj',
     back: 'Wróć do bieżącego wydarzenia',
   },
+  together: {
+    title: 'Zapisujcie razem',
+    lead: 'Wyślij link, aby inni mogli dodawać wydatki do tego wydarzenia. Nie potrzebują aplikacji ani konta.',
+    storing:
+      'Po udostępnieniu nazwa wydarzenia, osoby i wydatki są zapisywane w postaci zaszyfrowanej na naszym serwerze. Każdy, kto ma link, może je przeglądać i edytować. Zostaną usunięte 90 dni po ostatniej zmianie.',
+    start: 'Zacznij udostępniać',
+    active: 'Udostępniane',
+    syncing: 'Sprawdzanie zmian',
+    synced: 'Aktualne',
+    offline:
+      'Brak połączenia. Wpisy są zapisane na tym urządzeniu i zostaną wysłane po powrocie połączenia.',
+    failed:
+      'Nie można udostępnić tego wydarzenia. Ma zbyt wiele wydatków lub danych nie da się odczytać.',
+    ended: 'Udostępnianie zakończone. Wszystko pozostaje na tym urządzeniu.',
+    send: 'Wyślij link z zaproszeniem',
+    invitation: 'Zapisuj ze mną wydatki: „{event}”',
+    leave: 'Przestań udostępniać na tym urządzeniu',
+    leaveDescription:
+      'To urządzenie wróci do własnej kopii. Inni nadal będą udostępniać wydarzenie, ale nie otrzymają już Twoich zmian.',
+    stop: 'Zakończ dla wszystkich',
+    stopDescription:
+      'Usuwa wydarzenie z naszego serwera i wyłącza link z zaproszeniem. Kopie, które są już na urządzeniach, pozostaną.',
+    resetShared: 'Znikną też u wszystkich, którym udostępniono to wydarzenie.',
+    currencyLocked: 'Podczas udostępniania nie można zmienić waluty.',
+    joinTitle: 'Udostępnione wydarzenie',
+    joinLead: 'Każdy, kto ma link, może przeglądać i edytować wydatki.',
+    join: 'Dołącz',
+    missing: 'Udostępnianie zakończono lub link wygasł.',
+    connectionError: 'Nie udało się połączyć. Sprawdź połączenie i spróbuj ponownie.',
+    retry: 'Spróbuj ponownie',
+    linkField: 'Wklej link z zaproszeniem',
+    openLink: 'Otwórz link',
+    metaTitle: 'Udostępnione wydarzenie | WARICA',
+  },
   share: {
     step: 'Udostępnione wyniki',
     lead: 'Nadawca obliczył to w aplikacji WARICA. Pieniądze wysyłacie sami przez aplikację płatniczą lub przelewem.',
@@ -329,7 +363,7 @@ export const pl: Messages = {
     description:
       'Zapisz, kto płacił na wyjeździe lub kolacji, i zobacz, kto komu ile jest winien. Za darmo, bez rejestracji i reklam, na iPhone’a i w przeglądarce.',
     intro:
-      'WARICA to darmowa aplikacja do dzielenia wydatków. Zapisz, kto płacił na wyjeździe lub wieczornym wyjściu, a ona obliczy, kto komu jest winien. Bez reklam, bez rejestracji, a Twoje wpisy pozostają na Twoim urządzeniu.',
+      'WARICA to darmowa aplikacja do dzielenia wydatków. Zapisz, kto płacił na wyjeździe lub wieczornym wyjściu, a ona obliczy, kto komu jest winien. Bez reklam i bez rejestracji. Twoje wpisy pozostają na tym urządzeniu, dopóki nie zaczniesz udostępniać.',
     getApp: 'Pobierz aplikację na iPhone’a (za darmo)',
     tellFriends: 'Poleć znajomym',
     writeReview: 'Napisz recenzję',

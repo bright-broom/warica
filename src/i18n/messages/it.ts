@@ -86,7 +86,7 @@ export const it: Messages = {
   },
   members: {
     title: 'Persone',
-    lead: 'Registra chi ha pagato e vedi chi deve quanto a chi. Senza registrazione. Ciò che inserisci resta su questo dispositivo.',
+    lead: 'Registra chi ha pagato e vedi chi deve quanto a chi. Senza registrazione. Ciò che inserisci resta su questo dispositivo finché non inizi a condividere.',
     eventName: 'Nome dell’evento',
     eventPlaceholder: 'es. Weekend a Firenze',
     suggestions: 'Nomi evento suggeriti',
@@ -289,6 +289,39 @@ export const it: Messages = {
     draftAction: 'Scarta e continua',
     back: 'Torna all’evento attuale',
   },
+  together: {
+    title: 'Registrare insieme',
+    lead: 'Invia un link per permettere ad altri di aggiungere spese a questo evento. Non servono l’app né un account.',
+    storing:
+      'Condividendo, il nome dell’evento, le persone e le spese vengono salvati in forma cifrata sul nostro server. Chiunque abbia il link può vederli e modificarli. Vengono eliminati 90 giorni dopo l’ultima modifica.',
+    start: 'Inizia a condividere',
+    active: 'Condiviso',
+    syncing: 'Controllo delle modifiche',
+    synced: 'Aggiornato',
+    offline:
+      'Nessuna connessione. Ciò che inserisci è salvato su questo dispositivo e verrà inviato quando torni online.',
+    failed: 'Impossibile condividere questo evento. Ha troppe spese o i dati non sono leggibili.',
+    ended: 'La condivisione è terminata. Tutto resta su questo dispositivo.',
+    send: 'Invia link di invito',
+    invitation: 'Registra con me le spese di “{event}”',
+    leave: 'Interrompi su questo dispositivo',
+    leaveDescription:
+      'Questo dispositivo torna ad avere una copia propria. Gli altri continuano a condividere, ma non riceveranno più le tue modifiche.',
+    stop: 'Termina per tutti',
+    stopDescription:
+      'Elimina l’evento dal nostro server e disattiva il link di invito. Le copie già presenti su ogni dispositivo restano.',
+    resetShared: 'Spariranno anche per tutte le persone che condividono questo evento.',
+    currencyLocked: 'Non puoi cambiare valuta durante la condivisione.',
+    joinTitle: 'Evento condiviso',
+    joinLead: 'Chiunque abbia il link può vedere e modificare le spese.',
+    join: 'Partecipa',
+    missing: 'La condivisione è terminata o il link è scaduto.',
+    connectionError: 'Connessione non riuscita. Controlla la rete e riprova.',
+    retry: 'Riprova',
+    linkField: 'Incolla un link di invito',
+    openLink: 'Apri link',
+    metaTitle: 'Evento condiviso | WARICA',
+  },
   share: {
     step: 'Risultati condivisi',
     lead: 'Chi te li ha inviati ha fatto il calcolo con WARICA. Ognuno invia il denaro con un’app di pagamento o un bonifico.',
@@ -325,7 +358,7 @@ export const it: Messages = {
     description:
       'Registra chi ha pagato in viaggio o a cena e vedi chi deve quanto a chi. Gratis, senza registrazione né pubblicità, per iPhone e web.',
     intro:
-      'WARICA è un’app gratuita per dividere le spese. Registra chi ha pagato in viaggio o durante una serata e calcola chi deve a chi. Niente pubblicità, niente registrazione, e ciò che inserisci resta sul tuo dispositivo.',
+      'WARICA è un’app gratuita per dividere le spese. Registra chi ha pagato in viaggio o durante una serata e calcola chi deve a chi. Niente pubblicità e niente registrazione. Ciò che inserisci resta su questo dispositivo finché non inizi a condividere.',
     getApp: 'Scarica l’app per iPhone (gratis)',
     tellFriends: 'Consiglia a un amico',
     writeReview: 'Scrivi una recensione',

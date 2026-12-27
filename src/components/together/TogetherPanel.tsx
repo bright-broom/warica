@@ -1,0 +1,140 @@
+'use client';
+import { useState } from 'react';
+import { Check, Link2, LogOut, Unlink, Users } from 'lucide-react';
+import { ActionButton } from '@/components/actions';
+import { useConfirmation } from '@/components/layout/ApplicationUI';
+import { ActionRow, Badge, Field, Notice, Panel, SectionHeader, TextInput } from '@/components/ui';
+import { routes } from '@/config/navigation';
+import { useI18n } from '@/i18n/context';
+import type { Notice as Problem } from '@/i18n/error';
+import { origin } from '@/lib/together/room';
+import { shareNativeText, triggerHaptic } from '@/lib/platform';
+import { useTogether } from '@/state/together';
+import { useWarikanStore } from '@/state/warikan-store';
+
+/** いま開いているイベントを、ほかの人と一緒に記録する */
+export function TogetherPanel() {
+  const { messages, t, href, explain } = useI18n();
+  const m = messages.together;
+  const { state, isLoaded, loadBlocked } = useWarikanStore();
+  const { room, status, ended, start, leave, stop } = useTogether();
+  const confirm = useConfirmation();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Problem | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
+  const link = (secret: string) => `${origin()}${href(routes.join)}#${secret}`;
+
+  async function send(secret: string) {
+    const title = t(m.invitation, { event: state.eventName || messages.common.defaultEvent });
+    const text = `${title}\n${link(secret)}`;
+    if (await shareNativeText({ title, text })) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setManual(false);
+      void triggerHaptic('light');
+    } catch {
+      setManual(true);
+    }
+  }
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    await action();
+    setBusy(false);
+  }
+  const begin = () =>
+    run(async () => {
+      const result = await start();
+      setCopied(false);
+      if (result.ok) void triggerHaptic('success');
+      else setError(result.error);
+    });
+  async function end(everyone: boolean) {
+    const accepted = await confirm({
+      title: everyone ? m.stop : m.leave,
+      description: everyone ? m.stopDescription : m.leaveDescription,
+      action: everyone ? m.stop : m.leave,
+      icon: everyone ? Unlink : LogOut,
+    });
+    if (!accepted) return;
+    await run(async () => {
+      const result = everyone ? await stop() : leave();
+      if (!result.ok) setError(result.error);
+    });
+  }
+  return (
+    <Panel>
+      <SectionHeader title={m.title} description={m.lead}>
+        {room && <Badge>{m.active}</Badge>}
+      </SectionHeader>
+      {error && <Notice alert>{explain(error)}</Notice>}
+      {room ? (
+        <>
+          <p role="status" data-testid="together-status" className="text-sm leading-6">
+            {status === 'off' ? m.syncing : m[status]}
+          </p>
+          <ActionRow>
+            <ActionButton
+              icon={copied ? Check : Link2}
+              variant="primary"
+              onClick={() => void send(room)}
+            >
+              {m.send}
+            </ActionButton>
+          </ActionRow>
+          <p role="status" className={copied ? 'mt-2 text-sm leading-6' : 'sr-only'}>
+            {copied && messages.result.copied}
+          </p>
+          {manual && (
+            <div className="mt-3">
+              <Field id="together-link" label={messages.result.copyFailed}>
+                <TextInput
+                  id="together-link"
+                  value={link(room)}
+                  readOnly
+                  dir="ltr"
+                  onFocus={(event) => event.target.select()}
+                />
+              </Field>
+            </div>
+          )}
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">{m.storing}</p>
+          <div className="mt-2 flex flex-wrap justify-end gap-1">
+            <ActionButton
+              variant="ghost"
+              className="px-3 text-sm"
+              disabled={busy}
+              onClick={() => void end(false)}
+            >
+              {m.leave}
+            </ActionButton>
+            <ActionButton
+              variant="ghost"
+              className="px-3 text-sm"
+              disabled={busy}
+              onClick={() => void end(true)}
+            >
+              {m.stop}
+            </ActionButton>
+          </div>
+        </>
+      ) : (
+        <>
+          {ended && <Notice>{m.ended}</Notice>}
+          <p className="text-xs leading-5 text-muted-foreground">{m.storing}</p>
+          <ActionRow>
+            <ActionButton
+              icon={Users}
+              disabled={busy || !isLoaded || loadBlocked}
+              onClick={() => void begin()}
+            >
+              {m.start}
+            </ActionButton>
+          </ActionRow>
+        </>
+      )}
+    </Panel>
+  );
+}

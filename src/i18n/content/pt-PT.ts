@@ -25,8 +25,8 @@ export const ptPT: Content = {
         body: 'O que resta é distribuído até ao último cêntimo, e pode verificar a parte de cada pessoa.',
       },
       link: {
-        title: 'Os amigos não precisam da aplicação',
-        body: 'Envie os resultados por link. Quem recebe só precisa de o abrir no navegador.',
+        title: 'Registem em conjunto, sem a aplicação',
+        body: 'Envie uma ligação e todos podem adicionar despesas no navegador. Também pode partilhar só o resultado.',
       },
       paid: {
         title: 'Controle o que foi pago',
@@ -43,9 +43,9 @@ export const ptPT: Content = {
       payments: 'Registe cada despesa no momento',
       send: 'Veja os resultados e envie aos amigos',
     },
-    privacyTitle: 'O que introduz fica no seu dispositivo',
+    privacyTitle: 'No seu dispositivo até partilhar',
     privacyBody:
-      'Os nomes e os valores nunca são enviados a um servidor do WARICA. O conteúdo de um link partilhado fica dentro do próprio link, por isso só quem o recebe de si o pode ver.',
+      'Os nomes e os valores não são enviados para um servidor do WARICA até usar “Registar em conjunto”. Esses eventos são guardados cifrados, por isso não os conseguimos ler, e são eliminados 90 dias após a última alteração.',
     endTitle: 'Experimente na próxima conta',
   },
   support: {
@@ -59,7 +59,7 @@ export const ptPT: Content = {
       },
       friends: {
         q: 'Os meus amigos precisam da aplicação?',
-        a: 'Não. Uma só pessoa pode registar tudo. Envie os resultados como texto ou por link, que abre em qualquer navegador.',
+        a: 'Não. Envie um convite de “Registar em conjunto” e poderão adicionar despesas no navegador. Também pode ser uma só pessoa a registar tudo e a enviar o resultado como texto ou ligação.',
       },
       link: {
         q: 'O que contém um link partilhado?',
@@ -67,7 +67,7 @@ export const ptPT: Content = {
       },
       data: {
         q: 'Onde ficam os meus dados?',
-        a: 'Só no seu dispositivo. Não são sincronizados com outros dispositivos.',
+        a: 'No seu dispositivo. Só os eventos em que usa “Registar em conjunto” são também guardados, cifrados, no nosso servidor e mantidos iguais nos dispositivos que aderiram. São eliminados do servidor 90 dias após a última alteração ou quando termina a partilha para todos.',
       },
       split: {
         q: 'Uma pessoa pode pagar mais do que as outras?',
@@ -93,16 +93,16 @@ export const ptPT: Content = {
   },
   privacy: {
     title: 'Política de privacidade | WARICA',
-    lead: 'O WARICA funciona sem conta e guarda os dados só no seu dispositivo. A aplicação não recolhe informações pessoais nem as envia a um servidor.',
+    lead: 'O WARICA funciona sem conta. O que introduz é guardado no seu dispositivo. Só os eventos em que usa “Registar em conjunto” são guardados no nosso servidor, de forma cifrada.',
     heading: 'Como os dados são tratados',
     sections: {
       collect: {
         title: '1. Dados que recolhemos',
-        body: 'A aplicação não precisa de conta nem início de sessão e não recolhe dados pessoais, como nomes, e-mails, localização, identificadores de publicidade ou registos de uso.',
+        body: 'A aplicação não precisa de conta nem de início de sessão e não recolhe endereços de e-mail, localização, identificadores de publicidade ou registos de utilização. Quando usa “Registar em conjunto”, guardamos de forma cifrada o conteúdo descrito no ponto 2. A chave de cifragem existe apenas na ligação do convite e nunca é enviada para o servidor, por isso o programador não consegue ler o conteúdo.',
       },
       storage: {
         title: '2. Onde os dados ficam',
-        body: 'Os nomes dos eventos e das pessoas, as despesas e os links de cobrança do PayPay são guardados só no seu dispositivo. Nunca são enviados automaticamente ao programador nem a mais ninguém.',
+        body: 'Os nomes dos eventos e das pessoas, as despesas e as ligações de pedido PayPay são guardados no seu dispositivo. Só nos eventos em que usa “Registar em conjunto”, o nome do evento, os nomes das pessoas, a moeda, as despesas e os pagamentos efetuados são cifrados e guardados em servidores da Cloudflare, Inc. (as ligações PayPay não são incluídas). Qualquer pessoa com o convite pode ver e editar. O seu endereço IP, que chega ao servidor em cada comunicação, é usado apenas para evitar abusos e não é guardado pelo WARICA.',
       },
       external: {
         title: '3. Outros serviços',
@@ -110,7 +110,7 @@ export const ptPT: Content = {
       },
       remove: {
         title: '4. Eliminação dos dados',
-        body: 'Pode eliminar tudo o que está guardado no dispositivo a qualquer momento, limpando na aplicação ou desinstalando-a.',
+        body: 'Pode eliminar tudo o que está guardado no dispositivo a qualquer momento, limpando na aplicação ou desinstalando-a. O conteúdo guardado no servidor é eliminado de imediato quando escolhe “Terminar para todos” ou, caso contrário, 90 dias após a última alteração. Desinstalar a aplicação não o elimina de imediato. As cópias que já chegaram a outros dispositivos permanecem neles.',
       },
     },
   },

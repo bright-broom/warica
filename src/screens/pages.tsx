@@ -7,6 +7,7 @@ import { AboutScreen } from './about';
 import { pageMetadata } from './document';
 import EventsPage from './events';
 import { GuideScreen } from './guide';
+import JoinPage from './join';
 import MembersPage from './members';
 import PaymentsPage from './payments';
 import { PrivacyScreen } from './privacy';
@@ -63,6 +64,15 @@ export const share = definePage(
     description: messages.share.metaDescription,
     ogTitle: messages.share.ogTitle,
     ogDescription: messages.share.ogDescription,
+    index: false,
+  }),
+);
+export const join = definePage(
+  '/join',
+  () => <JoinPage />,
+  ({ i18n: { messages } }) => ({
+    title: messages.together.metaTitle,
+    description: messages.together.joinLead,
     index: false,
   }),
 );

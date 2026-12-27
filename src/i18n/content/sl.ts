@@ -25,8 +25,8 @@ export const sl: Content = {
         body: 'Preostanek se razdeli do zadnjega centa, delež vsake osebe pa lahko preverite.',
       },
       link: {
-        title: 'Prijatelji ne potrebujejo aplikacije',
-        body: 'Rezultate pošljite kot povezavo. Prejemniki jo preprosto odprejo v brskalniku.',
+        title: 'Beležite skupaj, brez aplikacije',
+        body: 'Pošljite povezavo in vsi lahko dodajajo stroške v brskalniku. Delite lahko tudi samo rezultat.',
       },
       paid: {
         title: 'Pregled nad plačanim',
@@ -43,9 +43,9 @@ export const sl: Content = {
       payments: 'Vsak strošek zabeležite sproti',
       send: 'Oglejte si rezultate in jih pošljite prijateljem',
     },
-    privacyTitle: 'Vaši vnosi ostanejo v vaši napravi',
+    privacyTitle: 'V vaši napravi, dokler ne delite',
     privacyBody:
-      'Imena in zneski se nikoli ne pošljejo na strežnik WARICA. Vsebina deljene povezave je v sami povezavi, zato jo vidijo samo tisti, ki jim jo daste.',
+      'Imena in zneski se ne pošljejo v strežnik WARICA, dokler ne uporabite možnosti »Beležite skupaj«. Ti dogodki so shranjeni šifrirano, zato jih ne moremo brati, in se izbrišejo 90 dni po zadnji spremembi.',
     endTitle: 'Preizkusite pri naslednjem računu',
   },
   support: {
@@ -59,7 +59,7 @@ export const sl: Content = {
       },
       friends: {
         q: 'Ali moji prijatelji potrebujejo aplikacijo?',
-        a: 'Ne. Vse lahko beleži ena oseba. Rezultate pošljite kot besedilo ali povezavo, ki se odpre v vsakem brskalniku.',
+        a: 'Ne. Pošljite povezavo z možnostjo »Beležite skupaj« in stroške bodo lahko dodajali v brskalniku. Vse lahko zabeleži tudi ena oseba in rezultat pošlje kot besedilo ali povezavo.',
       },
       link: {
         q: 'Kaj vsebuje deljena povezava?',
@@ -67,7 +67,7 @@ export const sl: Content = {
       },
       data: {
         q: 'Kje so moji podatki?',
-        a: 'Samo v vaši napravi. Z drugimi napravami se ne sinhronizirajo.',
+        a: 'V vaši napravi. Samo dogodki, pri katerih uporabite možnost »Beležite skupaj«, se šifrirano shranijo tudi v naš strežnik in ostajajo enaki v pridruženih napravah. Iz strežnika se izbrišejo 90 dni po zadnji spremembi ali ko končate deljenje za vse.',
       },
       split: {
         q: 'Ali lahko ena oseba plača več kot druge?',
@@ -93,16 +93,16 @@ export const sl: Content = {
   },
   privacy: {
     title: 'Pravilnik o zasebnosti | WARICA',
-    lead: 'WARICA deluje brez računa in shranjuje samo v vašo napravo. Ne zbira osebnih podatkov in jih ne pošilja na strežnik.',
+    lead: 'WARICA deluje brez računa. Vaši vnosi se shranijo v vaši napravi. Samo dogodki, pri katerih uporabite možnost »Beležite skupaj«, se shranijo v naš strežnik, in sicer šifrirano.',
     heading: 'Kako ravnamo s podatki',
     sections: {
       collect: {
         title: '1. Podatki, ki jih zbiramo',
-        body: 'Aplikacija ne zahteva računa ali prijave in ne zbira osebnih podatkov, kot so imena, e-poštni naslovi, lokacija, oglaševalski identifikatorji ali dnevniki uporabe.',
+        body: 'Aplikacija ne potrebuje računa ali prijave in ne zbira e-poštnih naslovov, lokacije, oglaševalskih identifikatorjev ali dnevnikov uporabe. Ko uporabite možnost »Beležite skupaj«, vsebino, opisano v 2. točki, shranimo šifrirano. Šifrirni ključ je samo v povezavi z vabilom in se nikoli ne pošlje v strežnik, zato razvijalec vsebine ne more brati.',
       },
       storage: {
         title: '2. Kje so podatki shranjeni',
-        body: 'Imena dogodkov in oseb, stroški in povezave z zahtevki PayPay so shranjeni samo v vaši napravi. Nikoli se samodejno ne pošljejo razvijalcu ali komu drugemu.',
+        body: 'Imena dogodkov in oseb, stroški in povezave PayPay se shranijo v vaši napravi. Samo pri dogodkih, pri katerih uporabite možnost »Beležite skupaj«, se ime dogodka, imena oseb, valuta, stroški in opravljena plačila šifrirajo in shranijo v strežnikih podjetja Cloudflare, Inc. (povezave PayPay niso vključene). Vsak, ki ima povezavo z vabilom, jih lahko vidi in ureja. Vaš naslov IP, ki ob vsaki povezavi doseže strežnik, se uporablja samo za preprečevanje zlorab in ga WARICA ne shranjuje.',
       },
       external: {
         title: '3. Druge storitve',
@@ -110,7 +110,7 @@ export const sl: Content = {
       },
       remove: {
         title: '4. Brisanje podatkov',
-        body: 'Vse, kar je shranjeno v napravi, lahko kadar koli izbrišete tako, da počistite podatke v aplikaciji ali aplikacijo odstranite.',
+        body: 'Vse, kar je shranjeno v napravi, lahko kadar koli izbrišete tako, da počistite podatke v aplikaciji ali aplikacijo odstranite. Vsebina v strežniku se izbriše takoj, ko izberete »Končaj za vse«, sicer pa 90 dni po zadnji spremembi. Odstranitev aplikacije je ne izbriše takoj. Kopije, ki so že prispele v naprave drugih, tam ostanejo.',
       },
     },
   },

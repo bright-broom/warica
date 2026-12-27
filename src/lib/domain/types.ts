@@ -17,6 +17,8 @@ export interface Split {
 
 /** 済んだ送金。後から支払いが変わっても、送った事実として計算に残す */
 export interface PaidTransfer {
+  /** 共有しているときに、別々の端末で付けた印を見分ける */
+  readonly id?: string;
   readonly fromId: MemberId;
   readonly toId: MemberId;
   readonly amount: number;
@@ -46,6 +48,8 @@ export interface WarikanState {
   readonly currency?: Currency;
   readonly paidTransfers?: readonly PaidTransfer[];
   readonly paypayLinks?: readonly PayPayRequestLink[];
+  /** 「みんなで記録」の合言葉。ないときは、この端末だけの記録 */
+  readonly room?: string;
 }
 
 export interface MemberBalance {

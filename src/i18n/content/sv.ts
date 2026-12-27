@@ -25,8 +25,8 @@ export const sv: Content = {
         body: 'Det som blir över fördelas in i minsta öre, och du kan kontrollera varje persons del.',
       },
       link: {
-        title: 'Vännerna behöver inte appen',
-        body: 'Skicka resultaten som en länk. Den som får den öppnar den bara i webbläsaren.',
+        title: 'Registrera tillsammans, utan appen',
+        body: 'Skicka en länk så kan alla lägga till utgifter i webbläsaren. Du kan också dela bara resultatet.',
       },
       paid: {
         title: 'Koll på vad som är betalt',
@@ -43,9 +43,9 @@ export const sv: Content = {
       payments: 'Registrera varje utgift direkt',
       send: 'Se resultaten och skicka dem till vännerna',
     },
-    privacyTitle: 'Det du skriver stannar på din enhet',
+    privacyTitle: 'På din enhet tills du delar',
     privacyBody:
-      'Namn och belopp skickas aldrig till någon WARICA-server. Innehållet i en delningslänk finns i själva länken, så bara de du ger den till kan se det.',
+      'Namn och belopp skickas inte till någon WARICA-server förrän du använder ”Registrera tillsammans”. De evenemangen sparas krypterade, så vi kan inte läsa dem, och raderas 90 dagar efter den senaste ändringen.',
     endTitle: 'Prova vid nästa nota',
   },
   support: {
@@ -59,7 +59,7 @@ export const sv: Content = {
       },
       friends: {
         q: 'Behöver mina vänner appen?',
-        a: 'Nej. En person kan registrera allt. Skicka resultaten som text eller som en delningslänk, som går att öppna i alla webbläsare.',
+        a: 'Nej. Skicka en länk från ”Registrera tillsammans” så kan de lägga till utgifter i webbläsaren. En person kan också registrera allt och skicka resultatet som text eller länk.',
       },
       link: {
         q: 'Vad innehåller en delningslänk?',
@@ -67,7 +67,7 @@ export const sv: Content = {
       },
       data: {
         q: 'Var finns mina uppgifter?',
-        a: 'Bara på din enhet. De synkas inte med andra enheter.',
+        a: 'På din enhet. Endast evenemang där du använder ”Registrera tillsammans” sparas också krypterat på vår server och hålls lika på de enheter som har gått med. De raderas från servern 90 dagar efter den senaste ändringen eller när du avslutar delningen för alla.',
       },
       split: {
         q: 'Kan en person betala mer än de andra?',
@@ -93,16 +93,16 @@ export const sv: Content = {
   },
   privacy: {
     title: 'Integritetspolicy | WARICA',
-    lead: 'WARICA fungerar utan konto och sparar bara på din enhet. Appen samlar inte in personlig information och skickar den inte till någon server.',
+    lead: 'WARICA fungerar utan konto. Det du skriver sparas på din enhet. Endast evenemang där du använder ”Registrera tillsammans” sparas på vår server, i krypterad form.',
     heading: 'Så hanteras uppgifter',
     sections: {
       collect: {
         title: '1. Uppgifter vi samlar in',
-        body: 'Appen kräver inget konto och ingen inloggning och samlar inte in personuppgifter som namn, e-postadresser, plats, reklamidentifierare eller användningsloggar.',
+        body: 'Appen kräver varken konto eller inloggning och samlar inte in e-postadresser, plats, annons-id:n eller användningsloggar. När du använder ”Registrera tillsammans” sparar vi innehållet som beskrivs i punkt 2 i krypterad form. Krypteringsnyckeln finns bara i inbjudningslänken och skickas aldrig till servern, så utvecklaren kan inte läsa innehållet.',
       },
       storage: {
         title: '2. Var uppgifterna finns',
-        body: 'Namn på evenemang och personer, utgifter och PayPay-betalningsbegäranden sparas bara på din enhet. De skickas aldrig automatiskt till utvecklaren eller någon annan.',
+        body: 'Namn på evenemang och personer, utgifter och PayPay-länkar sparas på din enhet. Endast för evenemang där du använder ”Registrera tillsammans” krypteras evenemangets namn, personernas namn, valuta, utgifter och genomförda betalningar och sparas på servrar som drivs av Cloudflare, Inc. (PayPay-länkar ingår inte). Alla som har inbjudningslänken kan se och ändra dem. Din IP-adress, som når servern vid varje anslutning, används bara för att förhindra missbruk och sparas inte av WARICA.',
       },
       external: {
         title: '3. Andra tjänster',
@@ -110,7 +110,7 @@ export const sv: Content = {
       },
       remove: {
         title: '4. Ta bort uppgifter',
-        body: 'Du kan när som helst ta bort allt som sparats på enheten genom att rensa det i appen eller avinstallera appen.',
+        body: 'Du kan när som helst ta bort allt som sparats på enheten genom att rensa det i appen eller avinstallera appen. Innehåll på servern raderas direkt när du väljer ”Avsluta för alla”, annars 90 dagar efter den senaste ändringen. Det raderas inte direkt om du avinstallerar appen. Kopior som redan nått andras enheter finns kvar där.',
       },
     },
   },

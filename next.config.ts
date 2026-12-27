@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 /*
- * 静的に書き出す（out/）。WARICA はサーバー処理を持たず、データはすべてブラウザ内に保存するため、
+ * 静的に書き出す（out/）。画面はサーバー処理を持たず、データはブラウザ内に保存するため、
  * HTML・JS・CSS だけで動く。配信は Cloudflare Workers の静的アセット（wrangler.jsonc）。
  * セキュリティ用のヘッダーは配信側（public/_headers）で付ける。
  */

@@ -25,8 +25,8 @@ export const fr: Content = {
         body: 'Le reste est réparti jusqu’au dernier centime, et vous pouvez vérifier la part de chacun.',
       },
       link: {
-        title: 'Vos amis n’ont pas besoin de l’application',
-        body: 'Envoyez les résultats sous forme de lien. Ceux qui le reçoivent l’ouvrent simplement dans un navigateur.',
+        title: 'Notez ensemble, sans installer l’application',
+        body: 'Envoyez un lien et chacun peut ajouter des dépenses dans son navigateur. Vous pouvez aussi partager seulement le résultat.',
       },
       paid: {
         title: 'Suivez ce qui est payé',
@@ -43,9 +43,9 @@ export const fr: Content = {
       payments: 'Enregistrez chaque dépense sur le moment',
       send: 'Consultez les résultats et envoyez-les à vos amis',
     },
-    privacyTitle: 'Vos saisies restent sur votre appareil',
+    privacyTitle: 'Sur votre appareil tant que vous ne partagez pas',
     privacyBody:
-      'Les noms et les montants ne sont jamais envoyés à un serveur WARICA. Le contenu d’un lien de partage se trouve dans le lien lui-même : seules les personnes à qui vous le donnez peuvent le voir.',
+      'Les noms et les montants ne sont pas envoyés à un serveur de WARICA tant que vous n’utilisez pas « Noter ensemble ». Ces événements sont enregistrés chiffrés : nous ne pouvons pas les lire. Ils sont supprimés 90 jours après la dernière modification.',
     endTitle: 'Essayez-la pour votre prochaine addition',
   },
   support: {
@@ -59,7 +59,7 @@ export const fr: Content = {
       },
       friends: {
         q: 'Mes amis ont-ils besoin de l’application ?',
-        a: 'Non. Une seule personne peut tout enregistrer. Envoyez les résultats sous forme de texte ou de lien, qui s’ouvre dans n’importe quel navigateur.',
+        a: 'Non. Envoyez un lien « Noter ensemble » et ils pourront ajouter des dépenses dans leur navigateur. Une seule personne peut aussi tout noter, puis envoyer le résultat sous forme de texte ou de lien.',
       },
       link: {
         q: 'Que contient un lien de partage ?',
@@ -67,7 +67,7 @@ export const fr: Content = {
       },
       data: {
         q: 'Où sont conservées mes données ?',
-        a: 'Uniquement sur votre appareil. Elles ne sont pas synchronisées avec d’autres appareils.',
+        a: 'Sur votre appareil. Seuls les événements pour lesquels vous utilisez « Noter ensemble » sont aussi enregistrés, chiffrés, sur notre serveur et tenus à jour sur les appareils qui les ont rejoints. Ils sont supprimés du serveur 90 jours après la dernière modification, ou lorsque vous mettez fin au partage pour tous.',
       },
       split: {
         q: 'Une personne peut-elle payer plus que les autres ?',
@@ -93,16 +93,16 @@ export const fr: Content = {
   },
   privacy: {
     title: 'Politique de confidentialité | WARICA',
-    lead: 'WARICA fonctionne sans compte et enregistre uniquement sur votre appareil. L’application ne collecte aucune donnée personnelle et n’en envoie aucune à un serveur.',
+    lead: 'WARICA fonctionne sans compte. Vos saisies sont enregistrées sur votre appareil. Seuls les événements pour lesquels vous utilisez « Noter ensemble » sont enregistrés sur notre serveur, sous forme chiffrée.',
     heading: 'Traitement des données',
     sections: {
       collect: {
         title: '1. Données collectées',
-        body: 'L’application ne demande ni compte ni connexion et ne collecte aucune donnée personnelle, comme les noms, adresses e-mail, position, identifiants publicitaires ou journaux d’utilisation.',
+        body: 'L’application ne demande ni compte ni connexion et ne collecte pas d’adresses e-mail, de position, d’identifiants publicitaires ni de journaux d’utilisation. Lorsque vous utilisez « Noter ensemble », nous enregistrons sous forme chiffrée le contenu décrit au point 2. La clé de chiffrement se trouve uniquement dans le lien d’invitation et n’est jamais envoyée au serveur : le développeur ne peut donc pas lire le contenu.',
       },
       storage: {
         title: '2. Emplacement des données',
-        body: 'Les noms d’événements et de personnes, les dépenses et les liens de demande PayPay sont enregistrés uniquement sur votre appareil. Ils ne sont jamais envoyés automatiquement au développeur ni à qui que ce soit.',
+        body: 'Les noms d’événements et de personnes, les dépenses et les liens de demande PayPay sont enregistrés sur votre appareil. Uniquement pour les événements où vous utilisez « Noter ensemble », le nom de l’événement, les noms des personnes, la devise, les dépenses et les virements effectués sont chiffrés et enregistrés sur des serveurs de Cloudflare, Inc. (les liens PayPay n’en font pas partie). Toute personne ayant le lien d’invitation peut les voir et les modifier. Votre adresse IP, transmise au serveur à chaque connexion, sert uniquement à prévenir les abus et n’est pas conservée par WARICA.',
       },
       external: {
         title: '3. Autres services',
@@ -110,7 +110,7 @@ export const fr: Content = {
       },
       remove: {
         title: '4. Suppression des données',
-        body: 'Vous pouvez supprimer à tout moment tout ce qui est enregistré sur votre appareil en l’effaçant dans l’application ou en désinstallant celle-ci.',
+        body: 'Vous pouvez supprimer à tout moment tout ce qui est enregistré sur votre appareil en l’effaçant dans l’application ou en désinstallant celle-ci. Le contenu enregistré sur le serveur est supprimé immédiatement si vous choisissez « Mettre fin au partage pour tous », sinon 90 jours après la dernière modification. Désinstaller l’application ne le supprime pas tout de suite. Les copies déjà arrivées sur d’autres appareils y restent.',
       },
     },
   },

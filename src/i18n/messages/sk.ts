@@ -90,7 +90,7 @@ export const sk: Messages = {
   },
   members: {
     title: 'Osoby',
-    lead: 'Zapisujte, kto platil, a uvidíte, kto komu koľko dlhuje. Bez registrácie. Vaše záznamy zostávajú v tomto zariadení.',
+    lead: 'Zapisujte, kto platil, a uvidíte, kto komu koľko dlhuje. Bez registrácie. Vaše záznamy zostávajú v tomto zariadení, kým nezačnete zdieľať.',
     eventName: 'Názov udalosti',
     eventPlaceholder: 'napr. Víkend v Tatrách',
     suggestions: 'Návrhy názvov',
@@ -291,6 +291,39 @@ export const sk: Messages = {
     draftAction: 'Zahodiť a pokračovať',
     back: 'Späť na aktuálnu udalosť',
   },
+  together: {
+    title: 'Zapisovať spoločne',
+    lead: 'Pošlite odkaz a ostatní budú môcť do tejto udalosti pridávať výdavky. Nepotrebujú aplikáciu ani účet.',
+    storing:
+      'Pri zdieľaní sa názov udalosti, osoby a výdavky uložia zašifrovane na náš server. Ktokoľvek s odkazom ich môže zobraziť a upraviť. Zmažú sa 90 dní po poslednej zmene.',
+    start: 'Začať zdieľať',
+    active: 'Zdieľané',
+    syncing: 'Zisťujú sa zmeny',
+    synced: 'Aktuálne',
+    offline:
+      'Bez pripojenia. Vaše záznamy sú uložené v tomto zariadení a odošlú sa, keď budete online.',
+    failed: 'Túto udalosť nemožno zdieľať. Má príliš veľa výdavkov alebo sa údaje nedajú prečítať.',
+    ended: 'Zdieľanie sa skončilo. Všetko zostáva v tomto zariadení.',
+    send: 'Poslať odkaz s pozvánkou',
+    invitation: 'Zapisujte so mnou výdavky k udalosti „{event}“',
+    leave: 'Prestať zdieľať v tomto zariadení',
+    leaveDescription:
+      'Toto zariadenie sa vráti k vlastnej kópii. Ostatní budú zdieľať ďalej, ale vaše zmeny už nedostanú.',
+    stop: 'Ukončiť pre všetkých',
+    stopDescription:
+      'Zmaže udalosť z nášho servera a zneplatní odkaz s pozvánkou. Kópie, ktoré už v zariadeniach sú, zostanú.',
+    resetShared: 'Zmiznú aj všetkým, ktorí túto udalosť zdieľajú.',
+    currencyLocked: 'Počas zdieľania nemožno zmeniť menu.',
+    joinTitle: 'Zdieľaná udalosť',
+    joinLead: 'Ktokoľvek s odkazom môže výdavky zobraziť a upraviť.',
+    join: 'Pripojiť sa',
+    missing: 'Zdieľanie sa skončilo alebo platnosť odkazu vypršala.',
+    connectionError: 'Pripojenie zlyhalo. Skontrolujte pripojenie a skúste to znova.',
+    retry: 'Skúsiť znova',
+    linkField: 'Vložte odkaz s pozvánkou',
+    openLink: 'Otvoriť odkaz',
+    metaTitle: 'Zdieľaná udalosť | WARICA',
+  },
   share: {
     step: 'Zdieľané výsledky',
     lead: 'Odosielateľ to vypočítal v aplikácii WARICA. Peniaze si pošlite sami platobnou aplikáciou alebo prevodom.',
@@ -329,7 +362,7 @@ export const sk: Messages = {
     description:
       'Zapíšte, kto platil na výlete alebo pri večeri, a uvidíte, kto komu koľko dlhuje. Zadarmo, bez registrácie a reklám, pre iPhone aj web.',
     intro:
-      'WARICA je bezplatná aplikácia na delenie výdavkov. Zapíšte, kto platil na výlete alebo počas večera vonku, a ona vypočíta, kto komu dlhuje. Bez reklám, bez registrácie a vaše záznamy zostávajú vo vašom zariadení.',
+      'WARICA je bezplatná aplikácia na delenie výdavkov. Zapíšte, kto platil na výlete alebo počas večera vonku, a ona vypočíta, kto komu dlhuje. Bez reklám a bez registrácie. Vaše záznamy zostávajú v tomto zariadení, kým nezačnete zdieľať.',
     getApp: 'Stiahnuť aplikáciu pre iPhone (zadarmo)',
     tellFriends: 'Povedať o nej priateľom',
     writeReview: 'Napísať recenziu',

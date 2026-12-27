@@ -25,8 +25,8 @@ export const hr: Content = {
         body: 'Ostatak se raspoređuje do posljednjeg centa, a udio svake osobe možete provjeriti.',
       },
       link: {
-        title: 'Prijateljima ne treba aplikacija',
-        body: 'Pošaljite rezultate kao poveznicu. Primatelji je samo otvore u pregledniku.',
+        title: 'Bilježite zajedno, bez aplikacije',
+        body: 'Pošaljite poveznicu i svi mogu dodavati troškove u pregledniku. Možete podijeliti i samo rezultat.',
       },
       paid: {
         title: 'Pratite što je plaćeno',
@@ -43,9 +43,9 @@ export const hr: Content = {
       payments: 'Zabilježite svaki trošak odmah',
       send: 'Pogledajte rezultate i pošaljite ih prijateljima',
     },
-    privacyTitle: 'Vaši unosi ostaju na vašem uređaju',
+    privacyTitle: 'Na vašem uređaju dok ne podijelite',
     privacyBody:
-      'Imena i iznosi nikad se ne šalju na poslužitelj WARICA. Sadržaj podijeljene poveznice nalazi se u samoj poveznici, pa ga vide samo oni kojima je date.',
+      'Imena i iznosi ne šalju se na poslužitelj WARICA dok ne upotrijebite „Bilježite zajedno”. Ti se događaji spremaju šifrirano, pa ih ne možemo čitati, i brišu 90 dana nakon zadnje promjene.',
     endTitle: 'Isprobajte uz sljedeći račun',
   },
   support: {
@@ -59,7 +59,7 @@ export const hr: Content = {
       },
       friends: {
         q: 'Trebaju li moji prijatelji aplikaciju?',
-        a: 'Ne. Jedna osoba može sve zabilježiti. Pošaljite rezultate kao tekst ili poveznicu koja se otvara u svakom pregledniku.',
+        a: 'Ne. Pošaljite poveznicu putem opcije „Bilježite zajedno” i moći će dodavati troškove u pregledniku. Sve može zabilježiti i jedna osoba te rezultat poslati kao tekst ili poveznicu.',
       },
       link: {
         q: 'Što sadrži podijeljena poveznica?',
@@ -67,7 +67,7 @@ export const hr: Content = {
       },
       data: {
         q: 'Gdje su moji podaci?',
-        a: 'Samo na vašem uređaju. Ne sinkroniziraju se s drugim uređajima.',
+        a: 'Na vašem uređaju. Samo se događaji za koje upotrijebite „Bilježite zajedno” šifrirano spremaju i na naš poslužitelj te ostaju jednaki na pridruženim uređajima. S poslužitelja se brišu 90 dana nakon zadnje promjene ili kad završite dijeljenje za sve.',
       },
       split: {
         q: 'Može li jedna osoba platiti više od ostalih?',
@@ -93,16 +93,16 @@ export const hr: Content = {
   },
   privacy: {
     title: 'Pravila o privatnosti | WARICA',
-    lead: 'WARICA radi bez računa i sprema samo na vaš uređaj. Ne prikuplja osobne podatke i ne šalje ih na poslužitelj.',
+    lead: 'WARICA radi bez računa. Vaši se unosi spremaju na vašem uređaju. Samo se događaji za koje upotrijebite „Bilježite zajedno” spremaju na naš poslužitelj, i to šifrirano.',
     heading: 'Kako se postupa s podacima',
     sections: {
       collect: {
         title: '1. Podaci koje prikupljamo',
-        body: 'Aplikacija ne traži račun ni prijavu i ne prikuplja osobne podatke kao što su imena, adrese e-pošte, lokacija, oglasni identifikatori ili zapisi o korištenju.',
+        body: 'Aplikacija ne traži račun ni prijavu i ne prikuplja adrese e-pošte, lokaciju, oglasne identifikatore ni zapise o korištenju. Kad upotrijebite „Bilježite zajedno”, sadržaj opisan u 2. točki spremamo šifrirano. Ključ za šifriranje nalazi se samo u poveznici s pozivnicom i nikad se ne šalje na poslužitelj, pa razvojni programer ne može čitati sadržaj.',
       },
       storage: {
         title: '2. Gdje se podaci čuvaju',
-        body: 'Nazivi događaja, imena osoba, troškovi i poveznice sa zahtjevima PayPay spremaju se samo na vašem uređaju. Nikad se automatski ne šalju razvojnom programeru ni bilo kome drugom.',
+        body: 'Nazivi događaja, imena osoba, troškovi i PayPay poveznice spremaju se na vašem uređaju. Samo za događaje za koje upotrijebite „Bilježite zajedno” naziv događaja, imena osoba, valuta, troškovi i izvršena plaćanja šifriraju se i spremaju na poslužitelje tvrtke Cloudflare, Inc. (PayPay poveznice nisu uključene). Svatko s poveznicom s pozivnicom može ih vidjeti i uređivati. Vaša IP adresa, koja pri svakom povezivanju stiže do poslužitelja, služi samo za sprječavanje zlouporabe i WARICA je ne sprema.',
       },
       external: {
         title: '3. Druge usluge',
@@ -110,7 +110,7 @@ export const hr: Content = {
       },
       remove: {
         title: '4. Brisanje podataka',
-        body: 'Sve što je spremljeno na uređaju možete izbrisati u bilo kojem trenutku čišćenjem u aplikaciji ili njezinim uklanjanjem.',
+        body: 'Sve što je spremljeno na uređaju možete izbrisati u bilo kojem trenutku čišćenjem u aplikaciji ili njezinim uklanjanjem. Sadržaj na poslužitelju briše se odmah kad odaberete „Završi za sve”, a inače 90 dana nakon zadnje promjene. Uklanjanje aplikacije ne briše ga odmah. Kopije koje su već stigle na uređaje drugih ostaju ondje.',
       },
     },
   },

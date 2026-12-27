@@ -87,7 +87,7 @@ export const ms: Messages = {
   },
   members: {
     title: 'Ahli',
-    lead: 'Rekod siapa yang membayar dan lihat siapa berhutang dengan siapa serta berapa. Tanpa pendaftaran. Isian anda kekal pada peranti ini.',
+    lead: 'Rekod siapa yang membayar dan lihat siapa berhutang dengan siapa serta berapa. Tanpa pendaftaran. Isian anda kekal pada peranti ini sehingga anda mula berkongsi.',
     eventName: 'Nama acara',
     eventPlaceholder: 'cth. Hujung minggu di Melaka',
     suggestions: 'Cadangan nama acara',
@@ -289,6 +289,40 @@ export const ms: Messages = {
     draftAction: 'Buang dan teruskan',
     back: 'Kembali ke acara semasa',
   },
+  together: {
+    title: 'Rekod bersama',
+    lead: 'Hantar pautan supaya orang lain boleh menambah perbelanjaan dalam acara ini. Mereka tidak memerlukan apl atau akaun.',
+    storing:
+      'Apabila dikongsi, nama acara, ahli dan perbelanjaan disimpan dalam pelayan kami dalam bentuk disulitkan. Sesiapa yang mempunyai pautan boleh melihat dan mengubahnya. Data dipadamkan 90 hari selepas perubahan terakhir.',
+    start: 'Mula berkongsi',
+    active: 'Dikongsi',
+    syncing: 'Menyemak perubahan',
+    synced: 'Terkini',
+    offline:
+      'Tiada sambungan. Isian anda disimpan pada peranti ini dan akan dihantar apabila anda dalam talian.',
+    failed:
+      'Acara ini tidak boleh dikongsi. Perbelanjaan terlalu banyak atau data tidak dapat dibaca.',
+    ended: 'Perkongsian telah tamat. Semuanya masih ada pada peranti ini.',
+    send: 'Hantar pautan jemputan',
+    invitation: 'Rekod perbelanjaan “{event}” bersama saya',
+    leave: 'Berhenti berkongsi pada peranti ini',
+    leaveDescription:
+      'Peranti ini kembali kepada salinannya sendiri. Orang lain terus berkongsi, tetapi tidak lagi menerima perubahan anda.',
+    stop: 'Tamatkan untuk semua',
+    stopDescription:
+      'Memadam acara daripada pelayan kami dan mematikan pautan jemputan. Salinan yang sudah ada pada setiap peranti kekal.',
+    resetShared: 'Data juga akan hilang bagi semua orang yang berkongsi acara ini.',
+    currencyLocked: 'Mata wang tidak boleh diubah semasa berkongsi.',
+    joinTitle: 'Acara yang dikongsi',
+    joinLead: 'Sesiapa yang mempunyai pautan boleh melihat dan mengubah perbelanjaan.',
+    join: 'Sertai',
+    missing: 'Perkongsian telah tamat atau pautan telah luput.',
+    connectionError: 'Tidak dapat menyambung. Semak sambungan anda dan cuba lagi.',
+    retry: 'Cuba lagi',
+    linkField: 'Tampal pautan jemputan',
+    openLink: 'Buka pautan',
+    metaTitle: 'Acara yang dikongsi | WARICA',
+  },
   share: {
     step: 'Keputusan yang dikongsi',
     lead: 'Pengirim mengiranya dengan WARICA. Hantar wang sendiri melalui apl pembayaran atau pindahan bank.',
@@ -324,7 +358,7 @@ export const ms: Messages = {
     description:
       'Rekod siapa yang membayar semasa percutian atau makan malam dan lihat siapa berhutang dengan siapa serta berapa. Percuma, tanpa pendaftaran atau iklan, untuk iPhone dan web.',
     intro:
-      'WARICA ialah apl kongsi bil percuma. Rekod siapa yang membayar semasa percutian atau keluar bersama, dan apl mengira siapa berhutang dengan siapa. Tanpa iklan, tanpa pendaftaran, dan isian anda kekal pada peranti anda.',
+      'WARICA ialah apl kongsi bil percuma. Rekod siapa yang membayar semasa percutian atau keluar bersama, dan apl mengira siapa berhutang dengan siapa. Tanpa iklan dan tanpa pendaftaran. Isian anda kekal pada peranti ini sehingga anda mula berkongsi.',
     getApp: 'Dapatkan apl iPhone (percuma)',
     tellFriends: 'Beritahu rakan',
     writeReview: 'Tulis ulasan',

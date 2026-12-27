@@ -87,7 +87,7 @@ export const hu: Messages = {
   },
   members: {
     title: 'Résztvevők',
-    lead: 'Rögzítsd, ki fizetett, és nézd meg, ki kinek mennyivel tartozik. Regisztráció nélkül. A bevitt adatok ezen az eszközön maradnak.',
+    lead: 'Rögzítsd, ki fizetett, és nézd meg, ki kinek mennyivel tartozik. Regisztráció nélkül. A bevitt adatok ezen az eszközön maradnak, amíg el nem indítod a megosztást.',
     eventName: 'Az esemény neve',
     eventPlaceholder: 'pl. Hétvége a Balatonon',
     suggestions: 'Javasolt eseménynevek',
@@ -290,6 +290,39 @@ export const hu: Messages = {
     draftAction: 'Elvetés és folytatás',
     back: 'Vissza a jelenlegi eseményhez',
   },
+  together: {
+    title: 'Közös rögzítés',
+    lead: 'Küldj egy linket, és mások is hozzáadhatnak kiadásokat ehhez az eseményhez. Nincs szükségük sem az alkalmazásra, sem fiókra.',
+    storing:
+      'Megosztáskor az esemény neve, a résztvevők és a kiadások titkosítva kerülnek a szerverünkre. A link birtokában bárki megnézheti és szerkesztheti őket. Az utolsó módosítás után 90 nappal törlődnek.',
+    start: 'Megosztás indítása',
+    active: 'Megosztva',
+    syncing: 'Változások keresése',
+    synced: 'Naprakész',
+    offline:
+      'Nincs kapcsolat. A bevitt adatokat ezen az eszközön mentettük, és elküldjük, amint újra online vagy.',
+    failed: 'Ez az esemény nem osztható meg. Túl sok a kiadás, vagy az adatok nem olvashatók.',
+    ended: 'A megosztás véget ért. Minden megmaradt ezen az eszközön.',
+    send: 'Meghívó link küldése',
+    invitation: 'Rögzítsd velem a(z) „{event}” kiadásait',
+    leave: 'Megosztás leállítása ezen az eszközön',
+    leaveDescription:
+      'Az eszköz visszatér a saját példányához. A többiek tovább osztoznak, de a módosításaidat már nem kapják meg.',
+    stop: 'Befejezés mindenkinél',
+    stopDescription:
+      'Törli az eseményt a szerverünkről, és érvényteleníti a meghívó linket. Az eszközökön már meglévő példányok megmaradnak.',
+    resetShared: 'Azoknál is eltűnnek, akikkel az eseményt megosztottad.',
+    currencyLocked: 'Megosztás közben a pénznem nem módosítható.',
+    joinTitle: 'Megosztott esemény',
+    joinLead: 'A link birtokában bárki megnézheti és szerkesztheti a kiadásokat.',
+    join: 'Csatlakozás',
+    missing: 'A megosztás véget ért, vagy a link lejárt.',
+    connectionError: 'Nem sikerült csatlakozni. Ellenőrizd a kapcsolatot, és próbáld újra.',
+    retry: 'Próbáld újra',
+    linkField: 'Illeszd be a meghívó linket',
+    openLink: 'Link megnyitása',
+    metaTitle: 'Megosztott esemény | WARICA',
+  },
   share: {
     step: 'Megosztott eredmény',
     lead: 'A küldő ezt a WARICA alkalmazással számolta ki. A pénzt magatok külditek el fizetési alkalmazással vagy banki átutalással.',
@@ -326,7 +359,7 @@ export const hu: Messages = {
     description:
       'Rögzítsd, ki fizetett az utazáson vagy a vacsoránál, és nézd meg, ki kinek mennyivel tartozik. Ingyenes, regisztráció és reklámok nélkül, iPhone-ra és böngészőbe.',
     intro:
-      'A WARICA ingyenes költségmegosztó alkalmazás. Rögzítsd, ki fizetett egy utazáson vagy esti programon, és kiszámolja, ki kinek tartozik. Nincs reklám, nincs regisztráció, a bevitt adatok pedig az eszközödön maradnak.',
+      'A WARICA ingyenes költségmegosztó alkalmazás. Rögzítsd, ki fizetett egy utazáson vagy esti programon, és kiszámolja, ki kinek tartozik. Nincs reklám, nincs regisztráció. A bevitt adatok ezen az eszközön maradnak, amíg el nem indítod a megosztást.',
     getApp: 'Az iPhone-alkalmazás letöltése (ingyenes)',
     tellFriends: 'Ajánld egy barátodnak',
     writeReview: 'Értékelés írása',

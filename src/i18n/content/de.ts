@@ -25,8 +25,8 @@ export const de: Content = {
         body: 'Restbeträge werden bis auf den letzten Cent verteilt, und du kannst den Anteil jeder Person prüfen.',
       },
       link: {
-        title: 'Freunde brauchen die App nicht',
-        body: 'Sende die Ergebnisse als Link. Wer ihn erhält, öffnet ihn einfach im Browser.',
+        title: 'Gemeinsam erfassen, ganz ohne App',
+        body: 'Schick einen Link, und alle können im Browser Ausgaben hinzufügen. Du kannst auch nur das Ergebnis teilen.',
       },
       paid: {
         title: 'Bezahltes im Blick',
@@ -43,9 +43,9 @@ export const de: Content = {
       payments: 'Erfasse jede Ausgabe gleich nach dem Bezahlen',
       send: 'Sieh dir die Ergebnisse an und sende sie deinen Freunden',
     },
-    privacyTitle: 'Deine Eingaben bleiben auf deinem Gerät',
+    privacyTitle: 'Auf deinem Gerät, bis du teilst',
     privacyBody:
-      'Namen und Beträge werden nie an einen WARICA-Server gesendet. Der Inhalt eines geteilten Links steckt im Link selbst, daher sehen ihn nur die Personen, denen du ihn gibst.',
+      'Namen und Beträge werden erst an einen WARICA-Server gesendet, wenn du „Gemeinsam erfassen“ startest. Diese Events werden verschlüsselt gespeichert, sodass wir sie nicht lesen können, und 90 Tage nach der letzten Änderung gelöscht.',
     endTitle: 'Probiere es bei der nächsten Rechnung aus',
   },
   support: {
@@ -59,7 +59,7 @@ export const de: Content = {
       },
       friends: {
         q: 'Brauchen meine Freunde die App?',
-        a: 'Nein. Eine Person kann alles erfassen. Sende die Ergebnisse als Text oder als Link, der sich in jedem Browser öffnen lässt.',
+        a: 'Nein. Schick einen Link über „Gemeinsam erfassen“, dann können sie im Browser Ausgaben hinzufügen. Es kann auch eine Person alles erfassen und das Ergebnis als Text oder Link senden.',
       },
       link: {
         q: 'Was enthält ein geteilter Link?',
@@ -67,7 +67,7 @@ export const de: Content = {
       },
       data: {
         q: 'Wo werden meine Daten gespeichert?',
-        a: 'Nur auf deinem Gerät. Sie werden nicht mit anderen Geräten synchronisiert.',
+        a: 'Auf deinem Gerät. Nur Events, für die du „Gemeinsam erfassen“ gestartet hast, werden verschlüsselt auch auf unserem Server gespeichert und auf den beigetretenen Geräten abgeglichen. Sie werden 90 Tage nach der letzten Änderung vom Server gelöscht oder sobald du das Teilen für alle beendest.',
       },
       split: {
         q: 'Kann eine Person mehr zahlen als die anderen?',
@@ -93,16 +93,16 @@ export const de: Content = {
   },
   privacy: {
     title: 'Datenschutzerklärung | WARICA',
-    lead: 'WARICA funktioniert ohne Konto und speichert nur auf deinem Gerät. Die App erhebt keine personenbezogenen Daten und sendet keine an einen Server.',
+    lead: 'WARICA funktioniert ohne Konto. Deine Eingaben werden auf deinem Gerät gespeichert. Nur Events, für die du „Gemeinsam erfassen“ startest, werden verschlüsselt auf unserem Server gespeichert.',
     heading: 'Umgang mit Daten',
     sections: {
       collect: {
         title: '1. Daten, die wir erheben',
-        body: 'Die App braucht kein Konto und keine Anmeldung und erhebt keine personenbezogenen Daten wie Namen, E-Mail-Adressen, Standort, Werbe-IDs oder Nutzungsprotokolle.',
+        body: 'Die App braucht weder Konto noch Anmeldung und erfasst keine E-Mail-Adressen, Standorte, Werbe-IDs oder Nutzungsprotokolle. Wenn du „Gemeinsam erfassen“ nutzt, speichern wir die in Punkt 2 beschriebenen Inhalte verschlüsselt. Der Schlüssel befindet sich nur im Einladungslink und wird nie an den Server gesendet, daher kann der Entwickler die Inhalte nicht lesen.',
       },
       storage: {
         title: '2. Wo Daten gespeichert werden',
-        body: 'Eventnamen, Namen von Personen, Ausgaben und PayPay-Anforderungslinks werden nur auf deinem Gerät gespeichert. Sie werden nie automatisch an den Entwickler oder andere gesendet.',
+        body: 'Eventnamen, Namen der Personen, Ausgaben und PayPay-Anforderungslinks werden auf deinem Gerät gespeichert. Nur bei Events, für die du „Gemeinsam erfassen“ startest, werden Eventname, Namen der Personen, Währung, Ausgaben und erledigte Zahlungen verschlüsselt und auf Servern von Cloudflare, Inc. gespeichert (PayPay-Links sind nicht enthalten). Alle mit dem Einladungslink können sie ansehen und bearbeiten. Deine IP-Adresse, die bei jeder Verbindung an den Server übermittelt wird, dient nur der Abwehr von Missbrauch und wird von WARICA nicht gespeichert.',
       },
       external: {
         title: '3. Andere Dienste',
@@ -110,7 +110,7 @@ export const de: Content = {
       },
       remove: {
         title: '4. Daten löschen',
-        body: 'Du kannst alles auf deinem Gerät Gespeicherte jederzeit löschen, indem du es in der App leerst oder die App deinstallierst.',
+        body: 'Du kannst alles auf deinem Gerät Gespeicherte jederzeit löschen, indem du es in der App leerst oder die App deinstallierst. Auf dem Server gespeicherte Inhalte werden sofort gelöscht, wenn du „Teilen für alle beenden“ wählst, sonst 90 Tage nach der letzten Änderung. Das Deinstallieren der App löscht sie nicht sofort. Kopien, die bereits auf anderen Geräten sind, bleiben dort.',
       },
     },
   },

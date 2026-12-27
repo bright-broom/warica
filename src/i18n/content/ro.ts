@@ -25,8 +25,8 @@ export const ro: Content = {
         body: 'Restul se împarte până la ultimul ban și poți verifica partea fiecăruia.',
       },
       link: {
-        title: 'Prietenii nu au nevoie de aplicație',
-        body: 'Trimite rezultatele printr-un link. Cine îl primește îl deschide direct în browser.',
+        title: 'Notați împreună, fără aplicație',
+        body: 'Trimite un link și toți pot adăuga cheltuieli în browser. Poți distribui și doar rezultatul.',
       },
       paid: {
         title: 'Ții evidența plăților',
@@ -43,9 +43,9 @@ export const ro: Content = {
       payments: 'Înregistrează fiecare cheltuială pe loc',
       send: 'Vezi rezultatele și trimite-le prietenilor',
     },
-    privacyTitle: 'Ce introduci rămâne pe dispozitivul tău',
+    privacyTitle: 'Pe dispozitivul tău până distribui',
     privacyBody:
-      'Numele și sumele nu se trimit niciodată la un server WARICA. Conținutul unui link distribuit se află chiar în link, așa că îl văd doar cei cărora li-l dai.',
+      'Numele și sumele nu sunt trimise către un server WARICA până nu folosești „Notați împreună”. Acele evenimente sunt salvate criptat, deci nu le putem citi, și se șterg la 90 de zile după ultima modificare.',
     endTitle: 'Încearcă la următoarea notă',
   },
   support: {
@@ -59,7 +59,7 @@ export const ro: Content = {
       },
       friends: {
         q: 'Prietenii mei au nevoie de aplicație?',
-        a: 'Nu. O singură persoană poate înregistra tot. Trimite rezultatele ca text sau printr-un link, care se deschide în orice browser.',
+        a: 'Nu. Trimite un link prin „Notați împreună” și vor putea adăuga cheltuieli în browser. O singură persoană poate și să noteze tot, apoi să trimită rezultatul ca text sau link.',
       },
       link: {
         q: 'Ce conține un link distribuit?',
@@ -67,7 +67,7 @@ export const ro: Content = {
       },
       data: {
         q: 'Unde se păstrează datele mele?',
-        a: 'Doar pe dispozitivul tău. Nu se sincronizează cu alte dispozitive.',
+        a: 'Pe dispozitivul tău. Doar evenimentele pentru care folosești „Notați împreună” sunt salvate criptat și pe serverul nostru și păstrate la fel pe dispozitivele participante. Se șterg de pe server la 90 de zile după ultima modificare sau când închei distribuirea pentru toți.',
       },
       split: {
         q: 'Poate o persoană să plătească mai mult decât celelalte?',
@@ -93,16 +93,16 @@ export const ro: Content = {
   },
   privacy: {
     title: 'Politica de confidențialitate | WARICA',
-    lead: 'WARICA funcționează fără cont și salvează doar pe dispozitivul tău. Nu colectează informații personale și nu le trimite la un server.',
+    lead: 'WARICA funcționează fără cont. Ce introduci este salvat pe dispozitivul tău. Doar evenimentele pentru care folosești „Notați împreună” sunt salvate pe serverul nostru, în formă criptată.',
     heading: 'Cum sunt tratate datele',
     sections: {
       collect: {
         title: '1. Date colectate',
-        body: 'Aplicația nu cere cont sau autentificare și nu colectează date personale, precum nume, adrese de e-mail, locație, identificatori publicitari sau jurnale de utilizare.',
+        body: 'Aplicația nu cere cont sau autentificare și nu colectează adrese de e-mail, locația, identificatori de publicitate sau jurnale de utilizare. Când folosești „Notați împreună”, salvăm în formă criptată conținutul descris la punctul 2. Cheia de criptare se află doar în linkul de invitație și nu este trimisă niciodată către server, așa că dezvoltatorul nu poate citi conținutul.',
       },
       storage: {
         title: '2. Unde se păstrează datele',
-        body: 'Numele evenimentelor și ale persoanelor, cheltuielile și linkurile de solicitare PayPay se salvează doar pe dispozitivul tău. Nu se trimit niciodată automat dezvoltatorului sau altcuiva.',
+        body: 'Numele evenimentelor și ale persoanelor, cheltuielile și linkurile PayPay sunt salvate pe dispozitivul tău. Doar pentru evenimentele la care folosești „Notați împreună”, numele evenimentului, numele persoanelor, moneda, cheltuielile și plățile efectuate sunt criptate și salvate pe servere ale Cloudflare, Inc. (linkurile PayPay nu sunt incluse). Oricine are linkul de invitație le poate vedea și edita. Adresa ta IP, care ajunge la server la fiecare conectare, este folosită doar pentru prevenirea abuzurilor și nu este păstrată de WARICA.',
       },
       external: {
         title: '3. Alte servicii',
@@ -110,7 +110,7 @@ export const ro: Content = {
       },
       remove: {
         title: '4. Ștergerea datelor',
-        body: 'Poți șterge oricând tot ce este salvat pe dispozitiv, golind datele în aplicație sau dezinstalând-o.',
+        body: 'Poți șterge oricând tot ce este salvat pe dispozitiv, golind datele în aplicație sau dezinstalând-o. Conținutul salvat pe server se șterge imediat când alegi „Încheie pentru toți” sau, în caz contrar, la 90 de zile după ultima modificare. Dezinstalarea aplicației nu îl șterge imediat. Copiile ajunse deja pe dispozitivele altora rămân acolo.',
       },
     },
   },

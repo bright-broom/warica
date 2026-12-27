@@ -3,5 +3,6 @@
   // FlatCompat.extends('next/...') resolves this package by ESLint's naming convention.
   // 言語のファイルは、src/i18n/index.ts が言語の名前から読み込む
   "entry": ["src/i18n/{messages,content}/*.ts", "scripts/*.{ts,mts,mjs}"],
-  "ignoreDependencies": ["eslint-config-next"],
+  // cloudflare:workers は、Workers の実行環境が持つ部品
+  "ignoreDependencies": ["eslint-config-next", "cloudflare"],
 }

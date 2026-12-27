@@ -88,7 +88,7 @@ export const ptPT: Messages = {
   },
   members: {
     title: 'Pessoas',
-    lead: 'Registe quem pagou e veja quem deve quanto a quem. Sem registo. O que introduz fica neste dispositivo.',
+    lead: 'Registe quem pagou e veja quem deve quanto a quem. Sem registo. O que introduz fica neste dispositivo até começar a partilhar.',
     eventName: 'Nome do evento',
     eventPlaceholder: 'ex.: Fim de semana no Porto',
     suggestions: 'Nomes de evento sugeridos',
@@ -290,6 +290,40 @@ export const ptPT: Messages = {
     draftAction: 'Descartar e continuar',
     back: 'Voltar a o evento atual',
   },
+  together: {
+    title: 'Registar em conjunto',
+    lead: 'Envie uma ligação para que outras pessoas adicionem despesas a este evento. Não precisam da aplicação nem de registo.',
+    storing:
+      'Ao partilhar, o nome do evento, as pessoas e as despesas são guardados de forma cifrada no nosso servidor. Qualquer pessoa com a ligação pode ver e editar. Tudo é eliminado 90 dias após a última alteração.',
+    start: 'Começar a partilhar',
+    active: 'Partilhado',
+    syncing: 'A verificar alterações',
+    synced: 'Atualizado',
+    offline:
+      'Sem ligação à Internet. O que introduz fica guardado neste dispositivo e será enviado quando a ligação voltar.',
+    failed:
+      'Não é possível partilhar este evento. Tem demasiadas despesas ou os dados não podem ser lidos.',
+    ended: 'A partilha terminou. Tudo continua neste dispositivo.',
+    send: 'Enviar convite',
+    invitation: 'Registe comigo as despesas de “{event}”',
+    leave: 'Parar de partilhar neste dispositivo',
+    leaveDescription:
+      'Este dispositivo volta a ter a sua própria cópia. Os outros continuam a partilhar, mas deixam de receber as suas alterações.',
+    stop: 'Terminar para todos',
+    stopDescription:
+      'Elimina o evento do nosso servidor e desativa o convite. As cópias que já estão em cada dispositivo mantêm-se.',
+    resetShared: 'Também vão desaparecer para todos os que partilham este evento.',
+    currencyLocked: 'Não pode mudar a moeda durante a partilha.',
+    joinTitle: 'Evento partilhado',
+    joinLead: 'Qualquer pessoa com a ligação pode ver e editar as despesas.',
+    join: 'Participar',
+    missing: 'A partilha terminou ou o convite expirou.',
+    connectionError: 'Não foi possível ligar. Verifique a ligação à Internet e tente novamente.',
+    retry: 'Tentar novamente',
+    linkField: 'Cole a ligação do convite',
+    openLink: 'Abrir ligação',
+    metaTitle: 'Evento partilhado | WARICA',
+  },
   share: {
     step: 'Resultados partilhados',
     lead: 'Quem enviou fez o cálculo com o WARICA. Cada pessoa envia o dinheiro através de uma aplicação de pagamento ou transferência.',
@@ -326,7 +360,7 @@ export const ptPT: Messages = {
     description:
       'Registe quem pagou na viagem ou no jantar e veja quem deve quanto a quem. Grátis, sem registo e sem anúncios, para iPhone e web.',
     intro:
-      'O WARICA é uma aplicação gratuita para dividir despesas. Registe quem pagou numa viagem ou saída, e ele calcula quem deve a quem. Sem anúncios, sem registo, e o que introduz fica no seu dispositivo.',
+      'O WARICA é uma aplicação gratuita para dividir despesas. Registe quem pagou numa viagem ou saída, e ele calcula quem deve a quem. Sem anúncios e sem registo. O que introduz fica neste dispositivo até começar a partilhar.',
     getApp: 'Transferir a app para iPhone (grátis)',
     tellFriends: 'Contar a um amigo',
     writeReview: 'Escrever uma crítica',

@@ -84,7 +84,7 @@ export const vi: Messages = {
   },
   members: {
     title: 'Thành viên',
-    lead: 'Ghi lại ai đã trả tiền và xem ai nợ ai bao nhiêu. Không cần đăng ký. Nội dung bạn nhập chỉ nằm trên thiết bị này.',
+    lead: 'Ghi lại ai đã trả tiền và xem ai nợ ai bao nhiêu. Không cần đăng ký. Nội dung bạn nhập chỉ nằm trên thiết bị này cho đến khi bạn bắt đầu chia sẻ.',
     eventName: 'Tên sự kiện',
     eventPlaceholder: 'VD: Cuối tuần ở Đà Lạt',
     suggestions: 'Gợi ý tên sự kiện',
@@ -285,6 +285,39 @@ export const vi: Messages = {
     draftAction: 'Bỏ và tiếp tục',
     back: 'Quay lại sự kiện hiện tại',
   },
+  together: {
+    title: 'Cùng ghi lại',
+    lead: 'Gửi liên kết để người khác cũng thêm được khoản chi vào sự kiện này. Họ không cần ứng dụng hay tài khoản.',
+    storing:
+      'Khi chia sẻ, tên sự kiện, thành viên và khoản chi được mã hóa và lưu trên máy chủ của chúng tôi. Bất kỳ ai có liên kết đều xem và sửa được. Dữ liệu bị xóa sau 90 ngày kể từ lần thay đổi cuối.',
+    start: 'Bắt đầu chia sẻ',
+    active: 'Đang chia sẻ',
+    syncing: 'Đang kiểm tra thay đổi',
+    synced: 'Đã cập nhật',
+    offline:
+      'Không có kết nối. Nội dung bạn nhập đã được lưu trên thiết bị này và sẽ được gửi khi có mạng.',
+    failed: 'Không thể chia sẻ sự kiện này. Có quá nhiều khoản chi hoặc không đọc được dữ liệu.',
+    ended: 'Đã kết thúc chia sẻ. Mọi thứ vẫn còn trên thiết bị này.',
+    send: 'Gửi liên kết mời',
+    invitation: 'Cùng mình ghi lại các khoản chi của “{event}” nhé',
+    leave: 'Ngừng chia sẻ trên thiết bị này',
+    leaveDescription:
+      'Thiết bị này quay về bản riêng của mình. Những người khác vẫn tiếp tục chia sẻ nhưng sẽ không nhận được thay đổi của bạn nữa.',
+    stop: 'Kết thúc cho mọi người',
+    stopDescription:
+      'Xóa sự kiện khỏi máy chủ của chúng tôi và tắt liên kết mời. Các bản đã có trên từng thiết bị vẫn còn.',
+    resetShared: 'Chúng cũng sẽ biến mất với tất cả những người đang chia sẻ sự kiện này.',
+    currencyLocked: 'Không thể đổi loại tiền trong khi chia sẻ.',
+    joinTitle: 'Sự kiện được chia sẻ',
+    joinLead: 'Bất kỳ ai có liên kết đều xem và sửa được các khoản chi.',
+    join: 'Tham gia',
+    missing: 'Đã kết thúc chia sẻ hoặc liên kết đã hết hạn.',
+    connectionError: 'Không kết nối được. Hãy kiểm tra mạng và thử lại.',
+    retry: 'Thử lại',
+    linkField: 'Dán liên kết mời',
+    openLink: 'Mở liên kết',
+    metaTitle: 'Sự kiện được chia sẻ | WARICA',
+  },
   share: {
     step: 'Kết quả được chia sẻ',
     lead: 'Người gửi đã tính bằng WARICA. Các bạn tự gửi tiền bằng ứng dụng thanh toán hoặc chuyển khoản.',
@@ -319,7 +352,7 @@ export const vi: Messages = {
     description:
       'Ghi lại ai đã trả trong chuyến đi hay bữa tối và xem ai nợ ai bao nhiêu. Miễn phí, không đăng ký, không quảng cáo, cho iPhone và web.',
     intro:
-      'WARICA là ứng dụng chia tiền miễn phí. Ghi lại ai đã trả trong chuyến đi hoặc buổi đi chơi, ứng dụng sẽ tính ai nợ ai. Không quảng cáo, không đăng ký, và nội dung bạn nhập chỉ nằm trên thiết bị của bạn.',
+      'WARICA là ứng dụng chia tiền miễn phí. Ghi lại ai đã trả trong chuyến đi hoặc buổi đi chơi, ứng dụng sẽ tính ai nợ ai. Không quảng cáo, không đăng ký. Nội dung bạn nhập chỉ nằm trên thiết bị này cho đến khi bạn bắt đầu chia sẻ.',
     getApp: 'Tải ứng dụng iPhone (miễn phí)',
     tellFriends: 'Giới thiệu cho bạn bè',
     writeReview: 'Viết đánh giá',

@@ -88,7 +88,7 @@ export const de: Messages = {
   },
   members: {
     title: 'Personen',
-    lead: 'Erfasse, wer bezahlt hat, und sieh, wer wem wie viel schuldet. Ohne Anmeldung. Deine Eingaben bleiben auf diesem Gerät.',
+    lead: 'Erfasse, wer bezahlt hat, und sieh, wer wem wie viel schuldet. Ohne Anmeldung. Deine Eingaben bleiben auf diesem Gerät, bis du mit dem Teilen beginnst.',
     eventName: 'Eventname',
     eventPlaceholder: 'z. B. Wochenende in Hamburg',
     suggestions: 'Vorgeschlagene Eventnamen',
@@ -294,6 +294,40 @@ export const de: Messages = {
     draftAction: 'Verwerfen und fortfahren',
     back: 'Zurück zum aktuellen Event',
   },
+  together: {
+    title: 'Gemeinsam erfassen',
+    lead: 'Schick einen Link, damit andere Ausgaben zu diesem Event hinzufügen können. Sie brauchen weder die App noch ein Konto.',
+    storing:
+      'Beim Teilen werden Eventname, Personen und Ausgaben verschlüsselt auf unserem Server gespeichert. Alle mit dem Link können sie ansehen und bearbeiten. Sie werden 90 Tage nach der letzten Änderung gelöscht.',
+    start: 'Teilen starten',
+    active: 'Geteilt',
+    syncing: 'Änderungen werden geprüft',
+    synced: 'Auf dem neuesten Stand',
+    offline:
+      'Keine Verbindung. Deine Eingaben sind auf diesem Gerät gespeichert und werden gesendet, sobald du online bist.',
+    failed:
+      'Dieses Event kann nicht geteilt werden. Es hat zu viele Ausgaben oder die Daten sind nicht lesbar.',
+    ended: 'Das Teilen wurde beendet. Alles ist weiterhin auf diesem Gerät.',
+    send: 'Einladungslink senden',
+    invitation: 'Erfasse mit mir die Ausgaben für „{event}“',
+    leave: 'Teilen auf diesem Gerät beenden',
+    leaveDescription:
+      'Dieses Gerät hat dann wieder seine eigene Kopie. Die anderen teilen weiter, erhalten deine Änderungen aber nicht mehr.',
+    stop: 'Teilen für alle beenden',
+    stopDescription:
+      'Löscht das Event von unserem Server und macht den Einladungslink ungültig. Bereits vorhandene Kopien auf den Geräten bleiben erhalten.',
+    resetShared: 'Sie verschwinden auch bei allen, die dieses Event teilen.',
+    currencyLocked: 'Während des Teilens lässt sich die Währung nicht ändern.',
+    joinTitle: 'Geteiltes Event',
+    joinLead: 'Alle mit dem Link können die Ausgaben ansehen und bearbeiten.',
+    join: 'Beitreten',
+    missing: 'Das Teilen wurde beendet oder der Link ist abgelaufen.',
+    connectionError: 'Keine Verbindung möglich. Prüfe deine Verbindung und versuche es erneut.',
+    retry: 'Erneut versuchen',
+    linkField: 'Einladungslink einfügen',
+    openLink: 'Link öffnen',
+    metaTitle: 'Geteiltes Event | WARICA',
+  },
   share: {
     step: 'Geteilte Ergebnisse',
     lead: 'Die absendende Person hat das mit WARICA berechnet. Das Geld sendet ihr selbst per Bezahl-App oder Überweisung.',
@@ -331,7 +365,7 @@ export const de: Messages = {
     description:
       'Erfasse, wer auf der Reise oder beim Essen bezahlt hat, und sieh, wer wem wie viel schuldet. Kostenlos, ohne Anmeldung und ohne Werbung, für iPhone und Web.',
     intro:
-      'WARICA ist eine kostenlose App zum Teilen von Kosten. Erfasse, wer auf einer Reise oder beim Ausgehen bezahlt hat, und sie berechnet, wer wem etwas schuldet. Keine Werbung, keine Anmeldung, und deine Eingaben bleiben auf deinem Gerät.',
+      'WARICA ist eine kostenlose App zum Teilen von Kosten. Erfasse, wer auf einer Reise oder beim Ausgehen bezahlt hat, und sie berechnet, wer wem etwas schuldet. Keine Werbung, keine Anmeldung. Deine Eingaben bleiben auf diesem Gerät, bis du mit dem Teilen beginnst.',
     getApp: 'iPhone-App laden (kostenlos)',
     tellFriends: 'Weiterempfehlen',
     writeReview: 'Rezension schreiben',
