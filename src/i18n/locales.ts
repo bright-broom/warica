@@ -2,7 +2,7 @@
  * 対応する言語。App Store Connect で登録できる50のローカリゼーションを、すべてどれかに割り当てる。
  * code は URL・html の lang・Intl に、appStore はストアの登録に使う。
  */
-export const locales = [
+export const allLocales = [
   { code: 'ja', name: '日本語', appStore: ['ja'] },
   { code: 'en', name: 'English', appStore: ['en-US', 'en-GB', 'en-AU', 'en-CA'] },
   { code: 'zh-Hans', name: '简体中文', appStore: ['zh-Hans'] },
@@ -55,9 +55,20 @@ export const locales = [
   dir?: 'rtl';
 }[];
 
-export type Locale = (typeof locales)[number]['code'];
+export type Locale = (typeof allLocales)[number]['code'];
+
+/**
+ * 翻訳がそろい、公開している言語。ここに入れるまで、URL・言語の選択・検索向けの指定・アプリの
+ * どこにも出ない。messages と content の両方を訳してから加える（tests/unit/i18n.test.ts で確かめる）。
+ */
+const released: readonly Locale[] = ['ja', 'en'];
+export const locales = allLocales.filter(({ code }) => released.includes(code));
+
 /** これまでの URL（/、/payments など）で表示する言語。ほかの言語は /en/ のように先頭に付ける */
 export const defaultLocale: Locale = 'ja';
+
+/** 端末の Intl が知らない言語は、端末の既定ではなく英語の書式にする */
+export const intlLocales = (locale: string): string[] => [locale, 'en'];
 
 export const isLocale = (value: string): value is Locale =>
   locales.some(({ code }) => code === value);
@@ -78,6 +89,26 @@ export function localizePath(path: string, locale: Locale): string {
   return path === '/' ? `/${locale}` : `/${locale}${path}`;
 }
 
+/** 言語の指定を、この表の code に直す。文字や地域で分かれる言語と、古い書き方をそろえる */
+function codeFor(tag: Intl.Locale): string {
+  const { script, region } = tag.maximize();
+  switch (tag.language) {
+    case 'zh':
+      return script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+    case 'pt':
+      return region === 'BR' ? 'pt-BR' : 'pt-PT';
+    case 'no':
+    case 'nn':
+      return 'nb';
+    case 'iw':
+      return 'he';
+    case 'in':
+      return 'id';
+    default:
+      return tag.language;
+  }
+}
+
 /** 端末の言語の並び（navigator.languages）から、対応している言語を選ぶ。なければ英語 */
 export function matchLocale(preferred: readonly string[]): Locale {
   for (const tag of preferred) {
@@ -87,16 +118,8 @@ export function matchLocale(preferred: readonly string[]): Locale {
     } catch {
       continue;
     }
-    const { language } = parsed;
-    if (language === 'zh') {
-      const script = parsed.script ?? parsed.maximize().script;
-      return script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
-    }
-    if (language === 'pt') return parsed.maximize().region === 'BR' ? 'pt-BR' : 'pt-PT';
-    if (language === 'no' || language === 'nn') return 'nb';
-    if (language === 'iw') return 'he';
-    if (language === 'in') return 'id';
-    if (isLocale(language)) return language;
+    const code = codeFor(parsed);
+    if (isLocale(code)) return code;
   }
   return 'en';
 }

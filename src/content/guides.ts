@@ -50,7 +50,7 @@ const SCALE: Partial<Record<Currency, number>> = {
   NOK: 10,
   DKK: 10,
 };
-export const exampleCurrency = (locale: Locale): Currency => guessCurrency([], locale);
+const exampleCurrency = (locale: Locale): Currency => guessCurrency([], locale);
 
 /** 送金額は手で書かず、アプリと同じ計算から出す */
 export function guideExample(slug: GuideSlug, locale: Locale, content: Content): WarikanState {

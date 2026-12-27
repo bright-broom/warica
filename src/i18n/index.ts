@@ -9,11 +9,11 @@ import type { Messages } from './types';
  */
 export const loadMessages = async (locale: Locale): Promise<Messages> =>
   (await import(`./messages/${locale}.ts`))[exportName(locale)];
-export const loadContent = async (locale: Locale): Promise<Content> =>
+const loadContent = async (locale: Locale): Promise<Content> =>
   (await import(`./content/${locale}.ts`))[exportName(locale)];
 
 /** zh-Hant → zhHant */
-export const exportName = (locale: Locale): string => locale.replace('-', '');
+const exportName = (locale: Locale): string => locale.replace('-', '');
 
 export async function loadPage(locale: Locale) {
   const [messages, content] = await Promise.all([loadMessages(locale), loadContent(locale)]);

@@ -2,7 +2,7 @@
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { NativeSelectOption } from '@/components/ui/native-select';
-import { currencies, isCurrency } from '@/lib/domain/currency';
+import { currencies, currencyNames, isCurrency } from '@/lib/domain/currency';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, House, Pencil, Plane, Plus, Utensils, X } from 'lucide-react';
 import { ChoiceChips } from '@/components/ChoiceChips';
@@ -38,10 +38,7 @@ export default function MembersPage() {
     { label: m.meal, short: m.mealShort, icon: Utensils },
     { label: m.party, short: m.partyShort, icon: House },
   ];
-  const currencyNames = useMemo(
-    () => new Intl.DisplayNames(locale, { type: 'currency', fallback: 'code' }),
-    [locale],
-  );
+  const nameOfCurrency = useMemo(() => currencyNames(locale), [locale]);
   const [name, setName] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
   const [editId, setEditId] = useState<string | null>(null);
@@ -106,7 +103,7 @@ export default function MembersPage() {
             >
               {currencies.map((code) => (
                 <NativeSelectOption key={code} value={code}>
-                  {`${code} — ${currencyNames.of(code) ?? code}`}
+                  {`${code} — ${nameOfCurrency(code)}`}
                 </NativeSelectOption>
               ))}
             </SelectInput>

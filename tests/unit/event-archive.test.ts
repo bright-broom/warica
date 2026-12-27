@@ -12,7 +12,7 @@ import {
   writeArchive,
 } from '../../src/lib/persistence/event-archive';
 import { emptyState, initialState } from '../../src/lib/domain/types';
-import { guides } from '../../src/content/guides';
+import { examples, trip } from '../fixtures';
 
 const memory = (failing = false) => {
   const data = new Map<string, string>();
@@ -27,18 +27,18 @@ const memory = (failing = false) => {
 
 test('events survive a save and keep their order and full content', () => {
   const storage = memory();
-  const entries = guides.map((guide) => toEntry(guide.example));
+  const entries = examples.map((example) => toEntry(example));
   assert.ok(writeArchive(entries, storage).ok);
   const result = readArchive(storage);
   assert.ok(result.ok);
   assert.deepEqual(
     result.data.map((entry) => toArchivedEvent(entry).state),
-    guides.map((guide) => guide.example),
+    examples,
   );
 });
 
 test('one damaged event is reported without losing the others', () => {
-  const good = toEntry(guides[0].example);
+  const good = toEntry(trip);
   const result = parseArchive(
     JSON.stringify({ version: 1, events: [{ ...good, id: 'x', raw: good.raw + '!' }, good] }),
   );
@@ -57,7 +57,7 @@ test('an unknown list format, a full list and a failed write are errors', () => 
     '{"version":1,"events":[1]}',
   ])
     assert.equal(parseArchive(raw).ok, false);
-  const entry = toEntry(guides[0].example);
+  const entry = toEntry(trip);
   const many = Array.from({ length: MAX_ARCHIVED_EVENTS + 1 }, (_, i) => ({
     ...entry,
     id: `${i}`,
@@ -69,7 +69,7 @@ test('an unknown list format, a full list and a failed write are errors', () => 
 });
 
 test('only events with something to lose are kept', () => {
-  const event = guides[0].example;
+  const event = trip;
   const archived = [toArchivedEvent(toEntry(event))];
   assert.equal(worthKeeping(event, []), true);
   assert.equal(worthKeeping(initialState(), []), false);

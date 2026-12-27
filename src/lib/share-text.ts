@@ -25,6 +25,6 @@ export function settlementText(state: WarikanState, { messages, t, money, href }
     ...(state.payments.some((payment) => payment.needsReview) ? ['', text.legacy] : []),
     '',
     text.credit,
-    site.origin + href('/'),
+    site.origin + href('/').replace(/^\/$/, ''),
   ].join('\n');
 }

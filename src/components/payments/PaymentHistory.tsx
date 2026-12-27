@@ -219,12 +219,14 @@ export function PaymentHistory({
             </span>
             <IconAction
               label={m.newer}
+              className="rtl:-scale-x-100"
               icon={ChevronLeft}
               disabled={currentPage === 0}
               onClick={() => changePage(currentPage - 1)}
             />
             <IconAction
               label={m.older}
+              className="rtl:-scale-x-100"
               icon={ChevronRight}
               disabled={currentPage === lastPage}
               onClick={() => changePage(currentPage + 1)}

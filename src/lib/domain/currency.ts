@@ -1,3 +1,5 @@
+import { intlLocales } from '@/i18n/locales';
+
 /** 選べる通貨。先頭ほどよく使うものを置き、画面では言語ごとの名前で表示する */
 export const currencies = [
   'JPY',
@@ -102,7 +104,7 @@ export const maxAmount = (currency: Currency): number =>
 export function formatMoney(amount: number, currency: Currency, locale: string): string {
   // 円は、これまでと同じ半角の ¥ で表示する
   if (currency === 'JPY' && locale === 'ja') return `¥${amount.toLocaleString('ja-JP')}`;
-  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(
+  return new Intl.NumberFormat(intlLocales(locale), { style: 'currency', currency }).format(
     amount / 10 ** fractionDigits(currency),
   );
 }
@@ -111,7 +113,7 @@ export function formatMoney(amount: number, currency: Currency, locale: string):
 export const currencySymbol = (currency: Currency, locale: string): string =>
   currency === 'JPY' && locale === 'ja'
     ? '¥'
-    : (new Intl.NumberFormat(locale, {
+    : (new Intl.NumberFormat(intlLocales(locale), {
         style: 'currency',
         currency,
         currencyDisplay: 'narrowSymbol',
@@ -205,4 +207,18 @@ export function guessCurrency(preferred: readonly string[], locale: string): Cur
     }
   }
   return 'USD';
+}
+
+/** 通貨の名前。端末がその言語の名前を持たないと、端末の言語の名前が返ることがあるため、英語に置き換える */
+export function currencyNames(locale: string): (currency: Currency) => string {
+  const names = (tags?: string[]) =>
+    new Intl.DisplayNames(tags, { type: 'currency', fallback: 'code' });
+  const [own, device, english] = [names(intlLocales(locale)), names(), names(['en'])];
+  const sameLanguage = device.resolvedOptions().locale.split('-')[0] === locale.split('-')[0];
+  return (currency) => {
+    const name = own.of(currency);
+    return (
+      (!sameLanguage && name === device.of(currency) ? english.of(currency) : name) ?? currency
+    );
+  };
 }

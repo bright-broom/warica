@@ -1,6 +1,7 @@
 'use client';
 import { useI18n } from '@/i18n/context';
-import { splitLocale } from '@/i18n/locales';
+import { locales, splitLocale, type Locale } from '@/i18n/locales';
+import { openInLanguage, preferredLocale, savedLocale } from '@/i18n/preference';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { usePathname, useRouter } from 'next/navigation';
@@ -13,6 +14,7 @@ import {
   Check,
   CalendarDays,
   FileWarning,
+  Languages,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
@@ -30,14 +32,15 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { canOpen, navigation, normalizePath, routes, type Step } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
-import { exportJsonBackup, initNativePlatform, triggerHaptic } from '@/lib/platform';
+import { exportJsonBackup, initNativePlatform, isNativeApp, triggerHaptic } from '@/lib/platform';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
-  const { messages, t, money, href, explain } = useI18n();
+  const { messages, t, money, href, explain, locale } = useI18n();
   const m = messages.shell;
-  const { path } = splitLocale(normalizePath(usePathname())),
-    router = useRouter();
+  const pathname = normalizePath(usePathname());
+  const { path } = splitLocale(pathname);
+  const router = useRouter();
   const store = useWarikanStore();
   const confirm = useConfirmation();
   const workspace = usePaymentWorkspace();
@@ -52,6 +55,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isDocument = !current && path !== routes.events;
   useEffect(() => {
     void initNativePlatform();
+  }, []);
+  const [suggested, setSuggested] = useState<Locale | null>(null);
+  useEffect(() => {
+    const preferred = preferredLocale();
+    if (preferred === locale) return;
+    // アプリは端末の言語で始める。Web は URL の言語を優先し、切り替えの案内だけを出す
+    if (isNativeApp()) openInLanguage(preferred, pathname, false);
+    else if (!savedLocale()) setSuggested(preferred);
+    // 起動したときに一度だけ確かめる
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
@@ -237,88 +250,102 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </header>
       {current && <Progress steps={steps} path={path} />}
-      <div className="grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
-        <aside className="hidden text-sub lg:sticky lg:top-8 lg:block lg:min-w-0">
-          <div className="rounded-panel bg-main p-3">
-            <dl
-              aria-label={m.eventSummary}
-              className="flex flex-wrap gap-x-4 gap-y-3 px-3 pt-3 pb-5 text-sm"
-            >
-              <div className="w-full">
-                <dt className="sr-only">{m.event}</dt>
-                <dd className="text-base leading-6 font-bold wrap-anywhere">
-                  {state.eventName || m.noEventName}
-                </dd>
-              </div>
-              <div className="w-full">
-                <dt className="text-xs text-sub/80">{m.total}</dt>
-                <dd className="text-3xl leading-tight font-extrabold tracking-tight text-accent tabular-nums wrap-anywhere">
-                  {money(total, currency)}
-                </dd>
-              </div>
-              <div className="flex gap-1.5 text-xs tabular-nums">
-                <dt className="text-sub/80">{messages.steps.members}</dt>
-                <dd className="font-semibold">
-                  {t(messages.common.people, { count: state.members.length })}
-                </dd>
-              </div>
-              <div className="flex gap-1.5 text-xs tabular-nums">
-                <dt className="text-sub/80">{messages.steps.payments}</dt>
-                <dd className="font-semibold">
-                  {t(messages.common.items, { count: state.payments.length })}
-                </dd>
-              </div>
-            </dl>
-            <nav data-ui="navigation" aria-label={messages.steps.label}>
-              <ol className="grid gap-1">
-                {steps.map((step, index) => {
-                  const active = path === step.href;
-                  const content = (
-                    <>
-                      <StepNumber index={index} active={active} />
-                      <span>{step.label}</span>
-                    </>
-                  );
-                  const style = cx(
-                    'flex h-12 w-full items-center gap-3 rounded-control px-3 text-sm font-bold',
-                    active && 'accent-surface text-main',
-                  );
-                  return (
-                    <li key={step.href}>
-                      {step.ready && usable ? (
-                        <Link
-                          href={href(step.href)}
-                          className={cx(
-                            style,
-                            'focus-visible:outline-accent',
-                            !active && 'hover:bg-sub/10',
-                          )}
-                          aria-current={active ? 'step' : undefined}
-                        >
-                          {content}
-                        </Link>
-                      ) : (
-                        <span
-                          className={cx(style, !active && 'cursor-not-allowed text-sub/70')}
-                          aria-disabled="true"
-                          title={step.blockedTitle}
-                        >
-                          {content}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-            </nav>
-          </div>
-        </aside>
+      <div
+        className={cx(
+          'grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:gap-10',
+          !isDocument && 'lg:grid-cols-[16rem_minmax(0,1fr)]',
+        )}
+      >
+        {!isDocument && (
+          <aside className="hidden text-sub lg:sticky lg:top-8 lg:block lg:min-w-0">
+            <div className="rounded-panel bg-main p-3">
+              <dl
+                aria-label={m.eventSummary}
+                className="flex flex-wrap gap-x-4 gap-y-3 px-3 pt-3 pb-5 text-sm"
+              >
+                <div className="w-full">
+                  <dt className="sr-only">{m.event}</dt>
+                  <dd className="text-base leading-6 font-bold wrap-anywhere">
+                    {state.eventName || m.noEventName}
+                  </dd>
+                </div>
+                <div className="w-full">
+                  <dt className="text-xs text-sub/80">{m.total}</dt>
+                  <dd className="text-3xl leading-tight font-extrabold tracking-tight text-accent tabular-nums wrap-anywhere">
+                    {money(total, currency)}
+                  </dd>
+                </div>
+                <div className="flex gap-1.5 text-xs tabular-nums">
+                  <dt className="text-sub/80">{messages.steps.members}</dt>
+                  <dd className="font-semibold">
+                    {t(messages.common.people, { count: state.members.length })}
+                  </dd>
+                </div>
+                <div className="flex gap-1.5 text-xs tabular-nums">
+                  <dt className="text-sub/80">{messages.steps.payments}</dt>
+                  <dd className="font-semibold">
+                    {t(messages.common.items, { count: state.payments.length })}
+                  </dd>
+                </div>
+              </dl>
+              <nav data-ui="navigation" aria-label={messages.steps.label}>
+                <ol className="grid gap-1">
+                  {steps.map((step, index) => {
+                    const active = path === step.href;
+                    const content = (
+                      <>
+                        <StepNumber index={index} active={active} />
+                        <span>{step.label}</span>
+                      </>
+                    );
+                    const style = cx(
+                      'flex h-12 w-full items-center gap-3 rounded-control px-3 text-sm font-bold',
+                      active && 'accent-surface text-main',
+                    );
+                    return (
+                      <li key={step.href}>
+                        {step.ready && usable ? (
+                          <Link
+                            href={href(step.href)}
+                            className={cx(
+                              style,
+                              'focus-visible:outline-accent',
+                              !active && 'hover:bg-sub/10',
+                            )}
+                            aria-current={active ? 'step' : undefined}
+                          >
+                            {content}
+                          </Link>
+                        ) : (
+                          <span
+                            className={cx(style, !active && 'cursor-not-allowed text-sub/70')}
+                            aria-disabled="true"
+                            title={step.blockedTitle}
+                          >
+                            {content}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            </div>
+          </aside>
+        )}
         <main
           ref={mainRef}
           id="main"
           tabIndex={-1}
           className="relative min-h-0 min-w-0 space-y-4 scroll-pt-4 scroll-pb-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] outline-none max-lg:h-full max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-5 lg:pb-12"
         >
+          {suggested && (
+            <div className="flex justify-end" lang={suggested}>
+              <ActionButton icon={Languages} onClick={() => openInLanguage(suggested, pathname)}>
+                {locales.find(({ code }) => code === suggested)!.name}
+              </ActionButton>
+            </div>
+          )}
           {(storageError || workspace.storageError) && (
             <Notice alert>
               {storageError && <p>{explain(storageError)}</p>}

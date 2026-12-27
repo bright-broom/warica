@@ -65,7 +65,8 @@ test('first use supplies stable dinner defaults without writing to storage', () 
   const storage = memory();
   const loaded = loadFromStorage(storage);
   assert.ok(loaded.ok);
-  assert.equal(loaded.data.state.eventName, 'みんなでごはん');
+  // 見本の名前と通貨は、画面を開いた言語と地域で決める（tests/e2e/i18n.spec.ts）
+  assert.equal(loaded.data.state.eventName, '');
   assert.deepEqual(
     loaded.data.state.members.map((member) => member.name),
     ['A', 'B'],

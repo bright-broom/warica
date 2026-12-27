@@ -1,6 +1,7 @@
 'use client';
+import { useI18n } from '@/i18n/context';
 import { failure, notice, type Notice } from '@/i18n/error';
-import { defaultCurrency, type Currency } from '@/lib/domain/currency';
+import { defaultCurrency, guessCurrency, type Currency } from '@/lib/domain/currency';
 
 import {
   createContext,
@@ -13,6 +14,7 @@ import {
 } from 'react';
 import {
   emptyState,
+  initialState,
   type WarikanState,
   type PaymentInput,
   type Result,
@@ -56,6 +58,7 @@ import { isNativeApp, mirrorToNative, readMirrorFromNative } from '@/lib/platfor
 export const isSharedStorageError = (error: Notice) => error.key === 'errors.capacity';
 
 function useStore() {
+  const { locale, messages } = useI18n();
   const [state, setState] = useState<WarikanState>(() => emptyState());
   const stateRef = useRef(state);
   const rawRef = useRef<string | null>(null);
@@ -69,12 +72,20 @@ function useStore() {
   // 保存したイベントの一覧が変わったことを、一覧の画面に知らせる
   const [archiveRevision, setArchiveRevision] = useState(0);
 
+  /** 初回の見本。端末の言語と地域に合わせる。円は、これまでの記録と同じ形にするため項目を付けない */
+  function sampleEvent() {
+    const currency = guessCurrency(window.navigator.languages, locale);
+    return initialState(messages.members.meal, currency === defaultCurrency ? undefined : currency);
+  }
+
   function load() {
     const result = loadFromStorage();
     if (result.ok) {
       rawRef.current = result.data.raw;
-      stateRef.current = result.data.state;
-      setState(result.data.state);
+      const first = result.data.raw === null && !result.data.recovered;
+      const loaded = first ? sampleEvent() : result.data.state;
+      stateRef.current = loaded;
+      setState(loaded);
       setStorageError(null);
       setStorageConflict(false);
       setLoadBlocked(false);
@@ -109,6 +120,8 @@ function useStore() {
       const events = parseArchive(mirrored);
       if (events.ok && writeArchive(events.data).ok) setArchiveRevision((n) => n + 1);
     });
+    // 保存データを読むのは、起動したときの一度だけ
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

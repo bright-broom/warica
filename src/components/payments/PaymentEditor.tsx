@@ -146,7 +146,8 @@ export function PaymentEditor({
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (parsed === null) return;
+    // Enter での送信など、ボタンを通らない場合も、確認が済むまで登録しない
+    if (parsed === null || blocker) return;
     const result = savePayment(
       {
         payerId,
