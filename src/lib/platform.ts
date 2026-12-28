@@ -73,34 +73,34 @@ export async function readMirrorFromNative(key: string): Promise<string | null> 
   }
 }
 
-/** Present the native iOS Share Sheet when available. Returns true if handled natively. */
-export async function shareNativeText(options: { title: string; text: string }): Promise<boolean> {
-  if (!isNativeApp()) return false;
+/** dismissed：利用者が共有画面を閉じた。代わりのコピーはしない。unavailable：共有画面を使えない */
+export type ShareOutcome = 'shared' | 'dismissed' | 'unavailable';
+type ShareText = { title: string; text: string };
+
+/** iOS アプリの共有画面を開く。ブラウザでは unavailable */
+export async function shareNativeText({ title, text }: ShareText): Promise<ShareOutcome> {
+  if (!isNativeApp()) return 'unavailable';
   try {
-    const { value: canShare } = await Share.canShare();
-    if (!canShare) return false;
-    await Share.share({
-      title: options.title,
-      text: options.text,
-      dialogTitle: options.title,
-    });
-    return true;
-  } catch {
-    return false;
+    if (!(await Share.canShare()).value) return 'unavailable';
+    await Share.share({ title, text, dialogTitle: title });
+    return 'shared';
+  } catch (error) {
+    // プラグインは、閉じただけのときも「Share canceled」で失敗を返す
+    return error instanceof Error && /cancel/i.test(error.message) ? 'dismissed' : 'unavailable';
   }
 }
 
-/**
- * ブラウザから端末の共有画面（LINE・メール・コピーなど）を開く。使えない端末では false。
- * 利用者が閉じたときは、代わりのコピーをしないように true を返す。
- */
-export async function shareWebText(options: { title: string; text: string }): Promise<boolean> {
-  if (typeof navigator.share !== 'function') return false;
+/** 端末の共有画面（LINE・メール・コピーなど）を、アプリでもブラウザでも開く */
+export async function shareText(options: ShareText): Promise<ShareOutcome> {
+  if (isNativeApp()) return shareNativeText(options);
+  if (typeof navigator.share !== 'function') return 'unavailable';
   try {
     await navigator.share(options);
-    return true;
+    return 'shared';
   } catch (error) {
-    return error instanceof DOMException && error.name === 'AbortError';
+    return error instanceof DOMException && error.name === 'AbortError'
+      ? 'dismissed'
+      : 'unavailable';
   }
 }
 
