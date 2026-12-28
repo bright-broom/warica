@@ -39,7 +39,9 @@ export function GuideScreen({ slug, content, i18n }: PageData & { slug: GuideSlu
                     : t(content.guide.bySome, { names: list(payment.participantIds.map(name)) })}
                 </span>
               </span>
-              <span className="tabular-nums">{money(payment.amount, currency)}</span>
+              <span className="tabular-nums" suppressHydrationWarning>
+                {money(payment.amount, currency)}
+              </span>
             </li>
           ))}
         </ul>
