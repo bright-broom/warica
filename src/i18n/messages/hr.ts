@@ -53,6 +53,10 @@ export const hr: Messages = {
       'Troškovi, rezultati i nedovršeni unos bit će izbrisani. Naziv događaja i osobe ostaju.',
     resetAction: 'Očisti',
     resetDone: 'Troškovi su očišćeni',
+    resetAll: 'Izbriši osobe i troškove',
+    resetAllDescription:
+      'Osobe, troškovi, rezultati i nedovršeni unosi bit će izbrisani. Naziv događaja i valuta ostaju.',
+    resetAllDone: 'Izbrisano. Sada možete dodati osobe',
     latestTitle: 'Zadnji spremljeni podaci',
     latestDescription:
       'Nespremljene promjene i nedovršeni unos na ovom zaslonu bit će odbačeni, a učitat će se zadnji spremljeni podaci. Po potrebi prvo izvezite sigurnosnu kopiju.',
@@ -220,6 +224,9 @@ export const hr: Messages = {
     copyAllLabel: 'Kopiraj sva plaćanja',
     shared: 'Podijeljeno.',
     copied: 'Kopirano. Zalijepite u aplikaciju za poruke i pošaljite.',
+    copyAmount: 'Kopiraj broj {amount}',
+    amountCopied: 'Broj kopiran: {amount}',
+    amountCopyFailed: 'Kopiranje nije uspjelo',
     copyFailed: 'Kopiranje nije uspjelo. Označite tekst u nastavku i kopirajte ga.',
     shareText: 'Tekst za dijeljenje',
     copyTransfer: 'Kopiraj plaćanje: {from} → {to}',

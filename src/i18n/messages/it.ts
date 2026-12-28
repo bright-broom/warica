@@ -51,6 +51,10 @@ export const it: Messages = {
       'Verranno eliminati le spese, i risultati e gli inserimenti in corso. Il nome dell’evento e le persone restano.',
     resetAction: 'Cancella',
     resetDone: 'Spese cancellate',
+    resetAll: 'Cancella persone e spese',
+    resetAllDescription:
+      'Verranno eliminati persone, spese, risultati e dati in corso di inserimento. Il nome dell’evento e la valuta restano.',
+    resetAllDone: 'Cancellato. Ora puoi aggiungere persone',
     latestTitle: 'Ultimi dati salvati',
     latestDescription:
       'Le modifiche non salvate e gli inserimenti in corso in questa schermata verranno scartati e verranno caricati gli ultimi dati salvati. Se ti serve, esporta prima un backup.',
@@ -220,6 +224,9 @@ export const it: Messages = {
     copyAllLabel: 'Copia tutti i pagamenti',
     shared: 'Condiviso.',
     copied: 'Copiato. Incollalo in un’app di messaggistica per inviarlo.',
+    copyAmount: 'Copia la cifra {amount}',
+    amountCopied: 'Cifra copiata: {amount}',
+    amountCopyFailed: 'Impossibile copiare',
     copyFailed: 'Impossibile copiare. Seleziona il testo qui sotto e copialo.',
     shareText: 'Testo da condividere',
     copyTransfer: 'Copia il pagamento da {from} a {to}',

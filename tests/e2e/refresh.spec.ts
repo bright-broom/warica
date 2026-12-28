@@ -53,7 +53,7 @@ async function confirmReset(page: Page) {
     .click();
 }
 
-for (const path of ['/', '/payments', '/result'] as const) {
+for (const path of ['/payments', '/result'] as const) {
   test(`header refresh clears payments after confirmation from ${path} and keeps the group`, async ({
     page,
   }) => {
@@ -156,4 +156,56 @@ test('browser reload preserves the ledger and drafts; reset confirmation remains
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(report.violations).toEqual([]);
+});
+
+test('resetting on the first screen also clears the members and lets a new name be typed at once', async ({
+  page,
+}) => {
+  await setup(page);
+  await goToStep(page, '/');
+  const saved = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+  const trigger = page.getByRole('button', { name: 'メンバーと支払いをリセット', exact: true });
+  await trigger.click();
+  const dialog = page.getByRole('alertdialog', { name: 'メンバーと支払いをリセット' });
+  await expect(dialog).toContainText('イベント名と通貨は残ります');
+  await dialog.getByRole('button', { name: 'キャンセル', exact: true }).click();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBe(saved);
+  await trigger.click();
+  await confirmReset(page);
+  await expect(page).toHaveURL(/\/$/);
+  const name = page.getByLabel('メンバーの名前', { exact: true });
+  await expect(name).toBeFocused();
+  await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue(event.eventName);
+  await expect(page.getByTestId('member-list')).toHaveCount(0);
+  expect(
+    await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data, STORAGE_KEY),
+  ).toMatchObject({ members: [], payments: [], paypayLinks: [] });
+  for (const member of ['りく', 'なお']) {
+    await name.fill(member);
+    await page.getByRole('button', { name: '追加', exact: true }).click();
+  }
+  await page.reload();
+  await expect(page.getByTestId('member-list').getByRole('listitem')).toHaveCount(2);
+  await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
+  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('');
+});
+
+test('tapping an amount copies only the digits', async ({ page }) => {
+  await setup(page);
+  await goToStep(page, '/result');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: (text: string) => {
+          document.documentElement.dataset.copied = text;
+          return Promise.resolve();
+        },
+      },
+    });
+  });
+  await page.getByRole('button', { name: '¥1,500の数字をコピー' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-copied', '1500');
+  await expect(page.getByText('¥1,500の数字をコピーしました')).toBeVisible();
 });

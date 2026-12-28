@@ -55,6 +55,10 @@ export const ro: Messages = {
       'Cheltuielile, rezultatele și completarea neterminată vor fi șterse. Numele evenimentului și persoanele rămân.',
     resetAction: 'Golește',
     resetDone: 'Cheltuieli golite',
+    resetAll: 'Șterge persoanele și cheltuielile',
+    resetAllDescription:
+      'Persoanele, cheltuielile, rezultatele și datele neterminate vor fi șterse. Numele evenimentului și moneda rămân.',
+    resetAllDone: 'Șters. Acum poți adăuga persoane',
     latestTitle: 'Ultimele date salvate',
     latestDescription:
       'Modificările nesalvate și completarea neterminată de pe acest ecran vor fi abandonate, apoi se vor încărca ultimele date salvate. Dacă ai nevoie, exportă mai întâi o copie de rezervă.',
@@ -223,6 +227,9 @@ export const ro: Messages = {
     copyAllLabel: 'Copiază toate plățile',
     shared: 'Distribuit.',
     copied: 'Copiat. Lipește într-o aplicație de mesagerie ca să trimiți.',
+    copyAmount: 'Copiază numărul {amount}',
+    amountCopied: 'Număr copiat: {amount}',
+    amountCopyFailed: 'Nu s-a putut copia',
     copyFailed: 'Nu s-a putut copia. Selectează textul de mai jos și copiază-l.',
     shareText: 'Text de distribuit',
     copyTransfer: 'Copiază plata: {from} → {to}',

@@ -55,6 +55,10 @@ export const pl: Messages = {
       'Wydatki, wyniki i niedokończony wpis zostaną usunięte. Nazwa wydarzenia i osoby pozostaną.',
     resetAction: 'Wyczyść',
     resetDone: 'Wydatki wyczyszczone',
+    resetAll: 'Wyczyść osoby i wydatki',
+    resetAllDescription:
+      'Osoby, wydatki, wyniki i niedokończone wpisy zostaną usunięte. Nazwa wydarzenia i waluta pozostaną.',
+    resetAllDone: 'Wyczyszczono. Możesz dodać osoby',
     latestTitle: 'Ostatnio zapisane dane',
     latestDescription:
       'Niezapisane zmiany i niedokończony wpis na tym ekranie zostaną odrzucone, a ostatnio zapisane dane zostaną wczytane. W razie potrzeby najpierw wyeksportuj kopię zapasową.',
@@ -222,6 +226,9 @@ export const pl: Messages = {
     copyAllLabel: 'Kopiuj wszystkie płatności',
     shared: 'Udostępniono.',
     copied: 'Skopiowano. Wklej do komunikatora, aby wysłać.',
+    copyAmount: 'Kopiuj liczbę {amount}',
+    amountCopied: 'Skopiowano liczbę: {amount}',
+    amountCopyFailed: 'Nie udało się skopiować',
     copyFailed: 'Nie udało się skopiować. Zaznacz poniższy tekst i skopiuj go.',
     shareText: 'Tekst do udostępnienia',
     copyTransfer: 'Kopiuj płatność: {from} → {to}',

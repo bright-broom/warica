@@ -453,12 +453,14 @@ function useStore() {
         paidTransfers: (stateRef.current.paidTransfers ?? []).filter((_, i) => i !== index),
       });
     },
-    resetPayments(): Result<void> {
+    /** 支払いを消す。メンバーも消すときは、イベント名と通貨だけが残る */
+    resetEvent(includeMembers: boolean): Result<void> {
       if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
       // Persist before clearing the workspace. A new stamp invalidates old drafts
       // even if sessionStorage cannot be updated after the confirmed reset.
       return replaceEvent({
         ...stateRef.current,
+        ...(includeMembers ? { members: [] } : {}),
         payments: [],
         paypayLinks: [],
         ...(stateRef.current.paypayReceivers ? { paypayReceivers: [] } : {}),

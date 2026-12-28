@@ -52,6 +52,10 @@ export const hu: Messages = {
       'A kiadások, az eredmények és a befejezetlen bevitel törlődik. Az esemény neve és a résztvevők megmaradnak.',
     resetAction: 'Törlés',
     resetDone: 'A kiadások törölve',
+    resetAll: 'Személyek és kiadások törlése',
+    resetAllDescription:
+      'A személyek, a kiadások, az eredmények és a félbehagyott adatok törlődnek. Az esemény neve és a pénznem megmarad.',
+    resetAllDone: 'Törölve. Most hozzáadhatsz személyeket',
     latestTitle: 'Legutóbb mentett adatok',
     latestDescription:
       'A képernyő nem mentett módosításai és a befejezetlen bevitel elvesznek, és a legutóbb mentett adatok töltődnek be. Ha kell, előbb exportálj biztonsági mentést.',
@@ -221,6 +225,9 @@ export const hu: Messages = {
     copyAllLabel: 'Az összes utalás másolása',
     shared: 'Megosztva.',
     copied: 'Másolva. Illeszd be egy üzenetküldőbe, és küldd el.',
+    copyAmount: 'Szám másolása: {amount}',
+    amountCopied: 'Szám másolva: {amount}',
+    amountCopyFailed: 'Nem sikerült másolni',
     copyFailed: 'Nem sikerült másolni. Jelöld ki az alábbi szöveget, és másold ki.',
     shareText: 'Megosztható szöveg',
     copyTransfer: 'Utalás másolása: {from} → {to}',

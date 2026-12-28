@@ -51,6 +51,10 @@ export const fi: Messages = {
       'Kulut, tulokset ja keskeneräinen syöttö poistetaan. Tapahtuman nimi ja henkilöt säilyvät.',
     resetAction: 'Tyhjennä',
     resetDone: 'Kulut tyhjennetty',
+    resetAll: 'Tyhjennä henkilöt ja kulut',
+    resetAllDescription:
+      'Henkilöt, kulut, tulokset ja keskeneräiset tiedot poistetaan. Tapahtuman nimi ja valuutta säilyvät.',
+    resetAllDone: 'Tyhjennetty. Voit nyt lisätä henkilöitä',
     latestTitle: 'Viimeksi tallennetut tiedot',
     latestDescription:
       'Tämän näytön tallentamattomat muutokset ja keskeneräinen syöttö hylätään, ja viimeksi tallennetut tiedot ladataan. Vie ensin varmuuskopio, jos tarvitset sellaisen.',
@@ -219,6 +223,9 @@ export const fi: Messages = {
     copyAllLabel: 'Kopioi kaikki maksut',
     shared: 'Jaettu.',
     copied: 'Kopioitu. Liitä viestisovellukseen ja lähetä.',
+    copyAmount: 'Kopioi luku {amount}',
+    amountCopied: 'Luku kopioitu: {amount}',
+    amountCopyFailed: 'Kopiointi ei onnistunut',
     copyFailed: 'Kopiointi ei onnistunut. Valitse alla oleva teksti ja kopioi se.',
     shareText: 'Jaettava teksti',
     copyTransfer: 'Kopioi maksu: {from} → {to}',

@@ -45,6 +45,10 @@ export const en: Messages = {
       'This deletes the expenses, the results and any unfinished entry. The event name and people stay.',
     resetAction: 'Clear',
     resetDone: 'Expenses cleared',
+    resetAll: 'Clear people and expenses',
+    resetAllDescription:
+      'This deletes the people, expenses, results and unfinished entries. The event name and currency stay.',
+    resetAllDone: 'Cleared. You can add people now',
     latestTitle: 'Latest saved data',
     latestDescription:
       'This discards unsaved changes and unfinished entries on this screen and loads the latest saved data. Export a backup first if you need one.',
@@ -212,6 +216,9 @@ export const en: Messages = {
     copyAllLabel: 'Copy all transfers',
     shared: 'Shared.',
     copied: 'Copied. Paste it into a messaging app to send it.',
+    copyAmount: 'Copy the number {amount}',
+    amountCopied: 'Copied the number {amount}',
+    amountCopyFailed: 'Couldn’t copy',
     copyFailed: 'Couldn’t copy. Select the text below and copy it.',
     shareText: 'Text to share',
     copyTransfer: 'Copy the transfer from {from} to {to}',

@@ -53,6 +53,10 @@ export const de: Messages = {
       'Die Ausgaben, die Ergebnisse und angefangene Eingaben werden gelöscht. Der Eventname und die Personen bleiben erhalten.',
     resetAction: 'Leeren',
     resetDone: 'Ausgaben geleert',
+    resetAll: 'Personen und Ausgaben leeren',
+    resetAllDescription:
+      'Die Personen, die Ausgaben, die Ergebnisse und angefangene Eingaben werden gelöscht. Der Eventname und die Währung bleiben erhalten.',
+    resetAllDone: 'Geleert. Du kannst jetzt Personen hinzufügen',
     latestTitle: 'Neueste gespeicherte Daten',
     latestDescription:
       'Nicht gespeicherte Änderungen und angefangene Eingaben auf diesem Bildschirm werden verworfen und die neuesten gespeicherten Daten geladen. Exportiere bei Bedarf zuerst eine Sicherung.',
@@ -225,6 +229,9 @@ export const de: Messages = {
     copyAllLabel: 'Alle Zahlungen kopieren',
     shared: 'Geteilt.',
     copied: 'Kopiert. Füge den Text zum Senden in eine Messenger-App ein.',
+    copyAmount: 'Zahl {amount} kopieren',
+    amountCopied: 'Zahl kopiert: {amount}',
+    amountCopyFailed: 'Kopieren nicht möglich',
     copyFailed: 'Kopieren nicht möglich. Wähle den Text unten aus und kopiere ihn.',
     shareText: 'Text zum Teilen',
     copyTransfer: 'Zahlung von {from} an {to} kopieren',

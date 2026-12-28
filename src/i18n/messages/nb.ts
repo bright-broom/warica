@@ -53,6 +53,10 @@ export const nb: Messages = {
       'Utgiftene, resultatene og påbegynt utfylling slettes. Navnet på arrangementet og personene beholdes.',
     resetAction: 'Tøm',
     resetDone: 'Utgiftene er tømt',
+    resetAll: 'Tøm personer og utgifter',
+    resetAllDescription:
+      'Personer, utgifter, resultater og påbegynt utfylling slettes. Navnet på arrangementet og valutaen beholdes.',
+    resetAllDone: 'Tømt. Nå kan du legge til personer',
     latestTitle: 'Sist lagrede data',
     latestDescription:
       'Endringer som ikke er lagret, og påbegynt utfylling på denne skjermen forkastes, og de sist lagrede dataene lastes inn. Eksporter en sikkerhetskopi først hvis du trenger det.',
@@ -219,6 +223,9 @@ export const nb: Messages = {
     copyAllLabel: 'Kopier alle betalinger',
     shared: 'Delt.',
     copied: 'Kopiert. Lim det inn i en meldingsapp for å sende det.',
+    copyAmount: 'Kopier tallet {amount}',
+    amountCopied: 'Tallet er kopiert: {amount}',
+    amountCopyFailed: 'Kunne ikke kopiere',
     copyFailed: 'Kunne ikke kopiere. Marker teksten nedenfor og kopier den.',
     shareText: 'Tekst som kan deles',
     copyTransfer: 'Kopier betalingen fra {from} til {to}',

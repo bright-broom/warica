@@ -53,6 +53,10 @@ export const ca: Messages = {
       'S’eliminaran les despeses, els resultats i allò que tinguis a mitges. El nom de l’esdeveniment i les persones es conserven.',
     resetAction: 'Esborra',
     resetDone: 'Despeses esborrades',
+    resetAll: 'Esborra persones i despeses',
+    resetAllDescription:
+      'S’esborraran les persones, les despeses, els resultats i el que estiguis escrivint. El nom de l’esdeveniment i la moneda es conserven.',
+    resetAllDone: 'Esborrat. Ja pots afegir persones',
     latestTitle: 'Últimes dades desades',
     latestDescription:
       'Es descartaran els canvis no desats i allò que tinguis a mitges en aquesta pantalla, i es carregaran les últimes dades desades. Si et cal, exporta abans una còpia de seguretat.',
@@ -222,6 +226,9 @@ export const ca: Messages = {
     copyAllLabel: 'Copia tots els pagaments',
     shared: 'Compartit.',
     copied: 'Copiat. Enganxa-ho en una app de missatgeria per enviar-ho.',
+    copyAmount: 'Copia la xifra {amount}',
+    amountCopied: 'Xifra copiada: {amount}',
+    amountCopyFailed: 'No s’ha pogut copiar',
     copyFailed: 'No s’ha pogut copiar. Selecciona el text de sota i copia’l.',
     shareText: 'Text per compartir',
     copyTransfer: 'Copia el pagament de {from} a {to}',

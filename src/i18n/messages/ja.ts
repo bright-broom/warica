@@ -47,6 +47,10 @@ export const ja = {
       '支払い履歴・精算結果・入力中の下書きを消します。イベント名とメンバーは残ります。',
     resetAction: 'リセットする',
     resetDone: '支払いをリセットしました',
+    resetAll: 'メンバーと支払いをリセット',
+    resetAllDescription:
+      'メンバー・支払い履歴・精算結果・入力中の下書きを消します。イベント名と通貨は残ります。',
+    resetAllDone: 'リセットしました。メンバーを追加できます',
     latestTitle: '最新の保存データ',
     latestDescription:
       'この画面の未保存変更と下書きを破棄して、最新の保存内容を読み込みます。必要なら先にバックアップしてください。',
@@ -212,6 +216,9 @@ export const ja = {
     copyAllLabel: '送金一覧を一括コピー',
     shared: '共有しました。',
     copied: 'コピーしました。メッセージアプリなどに貼り付けて送れます。',
+    copyAmount: '{amount}の数字をコピー',
+    amountCopied: '{amount}の数字をコピーしました',
+    amountCopyFailed: 'コピーできませんでした',
     copyFailed: 'コピーできませんでした。下のテキストを選択してコピーしてください。',
     shareText: '共有用テキスト',
     copyTransfer: '{from}から{to}への送金をコピー',
