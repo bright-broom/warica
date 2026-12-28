@@ -259,14 +259,16 @@ export const es: Messages = {
     blocked: 'Primero revisa quién participó en los registros antiguos',
     openFailed:
       'Comprueba que los datos estén guardados y que los resultados sean correctos, y vuelve a abrirlo.',
-    madeBy: 'Enlace de cobro creado por {name} por {amount}',
+    forAll: 'Añade el enlace de PayPay de {name}. Sirve para todos los pagos a {name}.',
+    paste: 'Pegar y añadir',
+    pasteBlocked: 'No se pudo pegar automáticamente. Pégalo en el campo de abajo.',
+    afterOpen: 'Cuando hayas enviado {amount}, toca «{done}».',
     field: 'Enlace de cobro de PayPay',
     save: 'Añadir el enlace de cobro',
     saveShort: 'Añadir',
     cancel: 'Cancelar la edición del enlace',
-    howTo: 'Cómo crear un enlace de cobro',
     howToBody:
-      'Quien recibe el dinero necesita una cuenta de PayPay verificada. En un chat de LINE, toca «＋», luego «送る・受け取る» (enviar o recibir) y después «請求リンクを作成» (crear enlace de cobro). Usa el importe del resultado y pega aquí el enlace compartido.',
+      'En la app PayPay de quien recibe, abre “Myコードを共有する” (compartir Mi código) y copia el enlace sin indicar el importe. Se necesita una cuenta verificada. Puedes pegar un mensaje de LINE completo. Si el enlace deja de funcionar, cámbialo por uno nuevo.',
     guide: 'Guía oficial (en japonés)',
   },
   events: {

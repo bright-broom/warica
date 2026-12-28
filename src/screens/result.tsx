@@ -31,11 +31,10 @@ import {
 } from '@/components/ui';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { PayPayTransfer } from '@/components/result/PayPayTransfer';
-import { paypayAvailable } from '@/lib/domain/paypay';
+import { paypayAvailable, payPayUrlFor, settlementKey } from '@/lib/domain/paypay';
 import { PaymentHistory } from '@/components/payments/PaymentHistory';
 import { routes } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
-import { settlementKey } from '@/lib/domain/paypay';
 import type { MemberBalance, Settlement } from '@/lib/domain/types';
 import { site } from '@/config/site';
 import { settlementText } from '@/lib/share-text';
@@ -61,10 +60,8 @@ export default function ResultPage() {
   const order = (id: string) => state.members.findIndex((member) => member.id === id);
   const largest = Math.max(1, ...balances.map((balance) => Math.abs(balance.balance)));
   function transferText(settlement: Settlement) {
-    const link = state.paypayLinks?.find(
-      (item) => settlementKey(item) === settlementKey(settlement),
-    );
-    return `${state.eventName}\n${t(messages.text.transfer, { from: settlement.from, to: settlement.to, amount: money(settlement.amount, currency) })}${link ? `\n${link.url}` : ''}`;
+    const url = payPayUrlFor(state, settlement);
+    return `${state.eventName}\n${t(messages.text.transfer, { from: settlement.from, to: settlement.to, amount: money(settlement.amount, currency) })}${url ? `\n${url}` : ''}`;
   }
   async function copy(value = text) {
     if (

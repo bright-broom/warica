@@ -264,14 +264,16 @@ export const de: Messages = {
     blocked: 'Prüfe zuerst, wer an den älteren Einträgen beteiligt war',
     openFailed:
       'Prüfe, ob die Daten gespeichert und die Ergebnisse richtig sind, und öffne den Link dann erneut.',
-    madeBy: 'Anforderungslink von {name} über {amount}',
+    forAll: 'Füge den PayPay-Link von {name} hinzu. Er gilt für alle Zahlungen an {name}.',
+    paste: 'Einfügen und hinzufügen',
+    pasteBlocked: 'Automatisches Einfügen nicht möglich. Füge ihn unten in das Feld ein.',
+    afterOpen: 'Wenn du {amount} gesendet hast, tippe auf „{done}“.',
     field: 'PayPay-Anforderungslink',
     save: 'Anforderungslink hinzufügen',
     saveShort: 'Hinzufügen',
     cancel: 'Bearbeiten des Links abbrechen',
-    howTo: 'So erstellst du einen Anforderungslink',
     howToBody:
-      'Wer das Geld erhält, braucht ein verifiziertes PayPay-Konto. Tippe in einem LINE-Chat auf „＋“, dann auf „送る・受け取る“ (senden oder empfangen) und auf „請求リンクを作成“ (Anforderungslink erstellen). Verwende den Betrag aus der Abrechnung und füge den geteilten Link hier ein.',
+      'Öffne in der PayPay-App der empfangenden Person “Myコードを共有する” (Mein Code teilen) und kopiere den Link ohne Betrag. Ein verifiziertes Konto ist nötig. Eine ganze LINE-Nachricht kannst du unverändert einfügen. Funktioniert der Link nicht mehr, ersetze ihn durch einen neuen.',
     guide: 'Offizielle Anleitung (Japanisch)',
   },
   events: {

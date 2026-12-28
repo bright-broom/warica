@@ -258,14 +258,16 @@ export const sv: Messages = {
     blocked: 'Kontrollera först vilka som var med i de äldre posterna',
     openFailed:
       'Kontrollera att uppgifterna är sparade och att resultaten stämmer, och öppna sedan länken igen.',
-    madeBy: 'Betalningsbegäran skapad av {name} på {amount}',
+    forAll: 'Lägg till PayPay-länken för {name}. Den gäller för alla betalningar till {name}.',
+    paste: 'Klistra in och lägg till',
+    pasteBlocked: 'Det gick inte att klistra in automatiskt. Klistra in i fältet nedan.',
+    afterOpen: 'När du har skickat {amount} trycker du på ”{done}”.',
     field: 'Länk till PayPay-betalningsbegäran',
     save: 'Lägg till betalningsbegäran',
     saveShort: 'Lägg till',
     cancel: 'Avbryt redigering av länken',
-    howTo: 'Så skapar du en betalningsbegäran',
     howToBody:
-      'Den som tar emot pengarna behöver ett verifierat PayPay-konto. Tryck på ”＋” i en LINE-chatt, sedan på ”送る・受け取る” (skicka eller ta emot) och på ”請求リンクを作成” (skapa betalningsbegäran). Använd beloppet från uppgörelsen och klistra in den delade länken här.',
+      'Öppna “Myコードを共有する” (dela Min kod) i mottagarens PayPay-app och kopiera länken utan belopp. Ett verifierat konto krävs. Du kan klistra in ett helt LINE-meddelande. Om länken slutar fungera byter du till en ny.',
     guide: 'Officiell guide (på japanska)',
   },
   events: {

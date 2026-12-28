@@ -1,9 +1,9 @@
 import { failure } from '@/i18n/error';
 import { settlementPlan } from './calculations';
 import { defaultCurrency } from './currency';
-import type { PayPayRequestLink, Result, Settlement, WarikanState } from './types';
+import type { PayPayReceiver, PayPayRequestLink, Result, Settlement, WarikanState } from './types';
 
-export const PAYPAY_GUIDE_URL = 'https://paypay.ne.jp/guide/receive/';
+export const PAYPAY_GUIDE_URL = 'https://paypay.ne.jp/help/c0242/';
 
 /** Validate the destination domain only. Opaque links do not prove recipient, amount or payment. */
 export function validatePayPayUrl(input: string): Result<string> {
@@ -24,6 +24,15 @@ export function validatePayPayUrl(input: string): Result<string> {
   } catch {
     return failure('errors.paypayUrl');
   }
+}
+
+/** 貼り付けた文から、PayPay のリンクを1つ取り出す。前後に案内の文が付いていてもよい */
+export function findPayPayUrl(text: string): Result<string> {
+  for (const [candidate] of text.matchAll(/https:\/\/[^\s<>"'「」『』（）、。]+/gu)) {
+    const url = validatePayPayUrl(candidate);
+    if (url.ok) return url;
+  }
+  return failure('errors.paypayUrl');
 }
 
 export function settlementKey(settlement: Settlement): string {
@@ -78,4 +87,38 @@ export function parsePayPayLinks(
     links.push({ ...transfer, url: url.data });
   }
   return { ok: true, data: links };
+}
+
+/** 受け取る人のリンクは金額を持たないので、支払いが変わっても残す。いない人の分だけ落とす */
+export function retainPayPayReceivers(state: WarikanState): readonly PayPayReceiver[] {
+  if (!paypayAvailable(state)) return [];
+  const ids = new Set(state.members.map(({ id }) => id));
+  return (state.paypayReceivers ?? []).filter(({ memberId }) => ids.has(memberId));
+}
+
+export function parsePayPayReceivers(
+  value: unknown,
+  state: WarikanState,
+): Result<readonly PayPayReceiver[]> {
+  if (!Array.isArray(value)) return failure('errors.paypayInvalid');
+  const unused = new Set(state.members.map(({ id }) => id));
+  const receivers: PayPayReceiver[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object' || typeof item.url !== 'string')
+      return failure('errors.paypayInvalid');
+    const url = validatePayPayUrl(item.url);
+    if (!url.ok || !unused.delete(item.memberId)) return failure('errors.paypayInvalid');
+    receivers.push({ memberId: item.memberId, url: url.data });
+  }
+  return { ok: true, data: receivers };
+}
+
+/** この送金で開くリンク。送金ごとに登録したものがあれば、それを使う */
+export function payPayUrlFor(state: WarikanState, settlement: Settlement): string | undefined {
+  if (!paypayAvailable(state)) return undefined;
+  const key = settlementKey(settlement);
+  return (
+    state.paypayLinks?.find((link) => settlementKey(link) === key)?.url ??
+    state.paypayReceivers?.find(({ memberId }) => memberId === settlement.toId)?.url
+  );
 }

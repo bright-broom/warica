@@ -260,14 +260,16 @@ export const ca: Messages = {
     blocked: 'Primer comprova qui participava en els registres antics',
     openFailed:
       'Comprova que les dades estiguin desades i que els resultats siguin correctes, i torna-ho a obrir.',
-    madeBy: 'Enllaç de cobrament creat per {name} per {amount}',
+    forAll: 'Afegeix l’enllaç de PayPay de {name}. Serveix per a tots els pagaments a {name}.',
+    paste: 'Enganxa i afegeix',
+    pasteBlocked: 'No s’ha pogut enganxar automàticament. Enganxa’l al camp de sota.',
+    afterOpen: 'Quan hagis enviat {amount}, toca «{done}».',
     field: 'Enllaç de cobrament de PayPay',
     save: 'Afegeix l’enllaç de cobrament',
     saveShort: 'Afegeix',
     cancel: 'Cancel·la l’edició de l’enllaç',
-    howTo: 'Com crear un enllaç de cobrament',
     howToBody:
-      'Qui rep els diners necessita un compte de PayPay verificat. En un xat de LINE, toca «＋», després «送る・受け取る» (enviar o rebre) i «請求リンクを作成» (crear un enllaç de cobrament). Fes servir l’import del resultat i enganxa aquí l’enllaç compartit.',
+      'A l’app PayPay de qui rep, obre “Myコードを共有する” (comparteix El meu codi) i copia l’enllaç sense indicar l’import. Cal un compte verificat. Pots enganxar un missatge de LINE sencer. Si l’enllaç deixa de funcionar, canvia’l per un de nou.',
     guide: 'Guia oficial (en japonès)',
   },
   events: {

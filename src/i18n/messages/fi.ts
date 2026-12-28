@@ -257,14 +257,16 @@ export const fi: Messages = {
     blocked: 'Tarkista ensin, ketkä olivat mukana vanhoissa merkinnöissä',
     openFailed:
       'Tarkista, että tiedot on tallennettu ja tulokset ovat oikein, ja avaa linkki sitten uudelleen.',
-    madeBy: 'Maksupyynnön tekijä {name}, summa {amount}',
+    forAll: 'Lisää PayPay-linkki: {name}. Sama linkki toimii kaikissa maksuissa saajalle {name}.',
+    paste: 'Liitä ja lisää',
+    pasteBlocked: 'Automaattinen liittäminen ei onnistunut. Liitä linkki alla olevaan kenttään.',
+    afterOpen: 'Kun olet lähettänyt summan {amount}, napauta ”{done}”.',
     field: 'PayPay-maksupyynnön linkki',
     save: 'Lisää maksupyyntö',
     saveShort: 'Lisää',
     cancel: 'Peruuta linkin muokkaus',
-    howTo: 'Näin teet maksupyynnön',
     howToBody:
-      'Rahan saaja tarvitsee vahvistetun PayPay-tilin. Napauta LINE-keskustelussa ”＋”, sitten ”送る・受け取る” (lähetä tai vastaanota) ja ”請求リンクを作成” (luo maksupyyntö). Käytä tasauksen summaa ja liitä jaettu linkki tähän.',
+      'Avaa saajan PayPay-sovelluksessa “Myコードを共有する” (jaa oma koodi) ja kopioi linkki ilman summaa. Tilin on oltava vahvistettu. Voit liittää koko LINE-viestin sellaisenaan. Jos linkki lakkaa toimimasta, vaihda se uuteen.',
     guide: 'Virallinen ohje (japaniksi)',
   },
   events: {

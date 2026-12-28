@@ -2,7 +2,7 @@ import { failure, notice, type Notice } from '@/i18n/error';
 import { defaultCurrency, isCurrency, maxAmount } from '../domain/currency';
 import type { MessageKey } from '@/i18n/types';
 import { isSecret } from '../together/secret';
-import { parsePayPayLinks } from '../domain/paypay';
+import { parsePayPayLinks, parsePayPayReceivers } from '../domain/paypay';
 import {
   initialState,
   type PaidTransfer,
@@ -48,6 +48,10 @@ class Rejected extends Error {
   }
 }
 const reject = (key: MessageKey) => new Rejected(notice(key));
+function accepted<T>(result: Result<T>): T {
+  if (!result.ok) throw new Rejected(result.error);
+  return result.data;
+}
 
 /**
  * 通貨・割り方・送金済みのいずれかを使った記録は 3.2.0 にする。これらを知らない古い版が、
@@ -189,12 +193,15 @@ export function parseState(raw: string): Result<WarikanState> {
       ...(isSecret(data.room) ? { room: data.room } : {}),
       lastUpdated: data.lastUpdated,
     };
-    if (data.paypayLinks !== undefined) {
-      const links = parsePayPayLinks(data.paypayLinks, state);
-      if (!links.ok) throw new Rejected(links.error);
-      return { ok: true, data: { ...state, paypayLinks: links.data } };
-    }
-    return { ok: true, data: state };
+    const extra: Pick<WarikanState, 'paypayLinks' | 'paypayReceivers'> = {
+      ...(data.paypayLinks !== undefined
+        ? { paypayLinks: accepted(parsePayPayLinks(data.paypayLinks, state)) }
+        : {}),
+      ...(data.paypayReceivers !== undefined
+        ? { paypayReceivers: accepted(parsePayPayReceivers(data.paypayReceivers, state)) }
+        : {}),
+    };
+    return { ok: true, data: { ...state, ...extra } };
   } catch (error) {
     return {
       ok: false,
