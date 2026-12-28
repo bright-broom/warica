@@ -124,29 +124,35 @@ export function AppShell({ children }: { children: ReactNode }) {
     setMessage(result.ok ? '' : explain(result.error));
     if (result.ok) router.push(href(routes.members));
   }
-  async function resetPayments() {
+  // 最初の画面ではメンバーも消し、ほかの画面では支払いだけを消す
+  const resetsMembers = path === routes.members;
+  const resetLabel = resetsMembers ? m.resetAll : m.resetPayments;
+  async function reset() {
     if (storageConflict) {
       await loadLatest();
       return;
     }
     if (
       !(await confirm({
-        title: m.resetPayments,
-        description: state.room
-          ? `${m.resetDescription} ${messages.together.resetShared}`
-          : m.resetDescription,
+        title: resetLabel,
+        description: [
+          resetsMembers ? m.resetAllDescription : m.resetDescription,
+          ...(state.room ? [messages.together.resetShared] : []),
+        ].join(' '),
         action: m.resetAction,
         icon: RotateCcw,
       }))
     )
       return;
-    const result = store.resetPayments();
+    const result = store.resetEvent(resetsMembers);
     setMessage(result.ok ? '' : explain(result.error));
     if (!result.ok) return;
     const ready = canOpen(store.getCurrentState(), routes.payments);
     router.push(href(ready ? routes.payments : routes.members));
     void triggerHaptic('success');
-    toast.success(m.resetDone);
+    toast.success(resetsMembers ? m.resetAllDone : m.resetDone);
+    // 確認の画面が閉じたら、続けて名前を入力できるようにする
+    if (resetsMembers) setTimeout(() => document.getElementById('member-name')?.focus(), 50);
   }
   async function discardBrokenDraft() {
     if (
@@ -247,16 +253,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Button
                 variant="ghost"
                 className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
-                aria-label={m.resetPayments}
-                title={m.resetPayments}
+                aria-label={resetLabel}
+                title={resetLabel}
                 disabled={!usable}
                 onClick={(event) => {
                   event.currentTarget.focus();
-                  void resetPayments();
+                  void reset();
                 }}
               >
                 <RotateCcw className="size-[18px]" aria-hidden="true" />
-                <span className="hidden sm:inline">{m.resetPayments}</span>
+                <span className="hidden sm:inline">{resetLabel}</span>
               </Button>
             )}
           </div>

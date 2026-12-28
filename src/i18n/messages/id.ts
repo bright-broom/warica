@@ -49,6 +49,10 @@ export const id: Messages = {
       'Pengeluaran, hasil, dan isian yang belum selesai akan dihapus. Nama acara dan anggota tetap ada.',
     resetAction: 'Kosongkan',
     resetDone: 'Pengeluaran dikosongkan',
+    resetAll: 'Kosongkan orang dan pengeluaran',
+    resetAllDescription:
+      'Orang, pengeluaran, hasil, dan isian yang belum selesai akan dihapus. Nama acara dan mata uang tetap ada.',
+    resetAllDone: 'Sudah dikosongkan. Sekarang Anda bisa menambahkan orang',
     latestTitle: 'Data tersimpan terbaru',
     latestDescription:
       'Perubahan yang belum disimpan dan isian yang belum selesai di layar ini akan dibuang, lalu data tersimpan terbaru dimuat. Jika perlu, ekspor cadangan dulu.',
@@ -217,6 +221,9 @@ export const id: Messages = {
     copyAllLabel: 'Salin semua transfer',
     shared: 'Telah dibagikan.',
     copied: 'Tersalin. Tempel di aplikasi pesan untuk mengirimnya.',
+    copyAmount: 'Salin angka {amount}',
+    amountCopied: 'Angka {amount} disalin',
+    amountCopyFailed: 'Tidak bisa menyalin',
     copyFailed: 'Tidak dapat menyalin. Pilih teks di bawah dan salin.',
     shareText: 'Teks untuk dibagikan',
     copyTransfer: 'Salin transfer dari {from} ke {to}',

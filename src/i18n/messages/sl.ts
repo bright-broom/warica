@@ -55,6 +55,10 @@ export const sl: Messages = {
       'Stroški, rezultati in nedokončani vnos bodo izbrisani. Ime dogodka in osebe ostanejo.',
     resetAction: 'Počisti',
     resetDone: 'Stroški počiščeni',
+    resetAll: 'Počisti osebe in stroške',
+    resetAllDescription:
+      'Osebe, stroški, rezultati in nedokončani vnosi bodo izbrisani. Ime dogodka in valuta ostaneta.',
+    resetAllDone: 'Počiščeno. Zdaj lahko dodate osebe',
     latestTitle: 'Nazadnje shranjeni podatki',
     latestDescription:
       'Neshranjene spremembe in nedokončani vnos na tem zaslonu bodo zavrženi, naloženi pa bodo nazadnje shranjeni podatki. Po potrebi najprej izvozite varnostno kopijo.',
@@ -222,6 +226,9 @@ export const sl: Messages = {
     copyAllLabel: 'Kopiraj vsa plačila',
     shared: 'Deljeno.',
     copied: 'Kopirano. Prilepite v aplikacijo za sporočila in pošljite.',
+    copyAmount: 'Kopiraj število {amount}',
+    amountCopied: 'Število kopirano: {amount}',
+    amountCopyFailed: 'Kopiranje ni uspelo',
     copyFailed: 'Kopiranje ni uspelo. Izberite spodnje besedilo in ga kopirajte.',
     shareText: 'Besedilo za deljenje',
     copyTransfer: 'Kopiraj plačilo: {from} → {to}',

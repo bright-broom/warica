@@ -53,6 +53,10 @@ export const fr: Messages = {
       'Les dépenses, les résultats et la saisie en cours seront supprimés. Le nom de l’événement et les personnes sont conservés.',
     resetAction: 'Effacer',
     resetDone: 'Dépenses effacées',
+    resetAll: 'Effacer les personnes et les dépenses',
+    resetAllDescription:
+      'Les personnes, les dépenses, les résultats et la saisie en cours seront supprimés. Le nom de l’événement et la devise sont conservés.',
+    resetAllDone: 'Effacé. Vous pouvez ajouter des personnes',
     latestTitle: 'Dernières données enregistrées',
     latestDescription:
       'Les modifications non enregistrées et la saisie en cours sur cet écran seront abandonnées, puis les dernières données enregistrées seront chargées. Exportez d’abord une sauvegarde si nécessaire.',
@@ -224,6 +228,9 @@ export const fr: Messages = {
     copyAllLabel: 'Copier tous les paiements',
     shared: 'Partagé.',
     copied: 'Copié. Collez-le dans une messagerie pour l’envoyer.',
+    copyAmount: 'Copier le montant {amount}',
+    amountCopied: 'Montant copié : {amount}',
+    amountCopyFailed: 'Copie impossible',
     copyFailed: 'Copie impossible. Sélectionnez le texte ci-dessous et copiez-le.',
     shareText: 'Texte à partager',
     copyTransfer: 'Copier le paiement de {from} à {to}',

@@ -53,6 +53,10 @@ export const sv: Messages = {
       'Utgifterna, resultaten och påbörjad inmatning tas bort. Evenemangets namn och personerna finns kvar.',
     resetAction: 'Rensa',
     resetDone: 'Utgifterna har rensats',
+    resetAll: 'Rensa personer och utgifter',
+    resetAllDescription:
+      'Personer, utgifter, resultat och påbörjad inmatning tas bort. Evenemangets namn och valutan finns kvar.',
+    resetAllDone: 'Rensat. Nu kan du lägga till personer',
     latestTitle: 'Senast sparade data',
     latestDescription:
       'Osparade ändringar och påbörjad inmatning på den här skärmen försvinner och de senast sparade uppgifterna läses in. Exportera en säkerhetskopia först om du behöver en.',
@@ -220,6 +224,9 @@ export const sv: Messages = {
     copyAllLabel: 'Kopiera alla betalningar',
     shared: 'Delat.',
     copied: 'Kopierat. Klistra in det i en meddelandeapp för att skicka.',
+    copyAmount: 'Kopiera talet {amount}',
+    amountCopied: 'Talet kopierades: {amount}',
+    amountCopyFailed: 'Det gick inte att kopiera',
     copyFailed: 'Det gick inte att kopiera. Markera texten nedan och kopiera den.',
     shareText: 'Text att dela',
     copyTransfer: 'Kopiera betalningen från {from} till {to}',

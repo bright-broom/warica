@@ -52,6 +52,10 @@ export const ms: Messages = {
       'Perbelanjaan, keputusan dan isian yang belum siap akan dipadam. Nama acara dan ahli dikekalkan.',
     resetAction: 'Kosongkan',
     resetDone: 'Perbelanjaan dikosongkan',
+    resetAll: 'Kosongkan ahli dan perbelanjaan',
+    resetAllDescription:
+      'Ahli, perbelanjaan, keputusan dan isian yang belum siap akan dipadamkan. Nama acara dan mata wang kekal.',
+    resetAllDone: 'Dikosongkan. Kini anda boleh menambah ahli',
     latestTitle: 'Data simpanan terkini',
     latestDescription:
       'Perubahan yang belum disimpan dan isian yang belum siap pada skrin ini akan dibuang, kemudian data simpanan terkini dimuatkan. Jika perlu, eksport sandaran dahulu.',
@@ -219,6 +223,9 @@ export const ms: Messages = {
     copyAllLabel: 'Salin semua pindahan',
     shared: 'Telah dikongsi.',
     copied: 'Disalin. Tampal dalam apl pesanan untuk menghantarnya.',
+    copyAmount: 'Salin angka {amount}',
+    amountCopied: 'Angka {amount} disalin',
+    amountCopyFailed: 'Tidak dapat menyalin',
     copyFailed: 'Tidak dapat menyalin. Pilih teks di bawah dan salin.',
     shareText: 'Teks untuk dikongsi',
     copyTransfer: 'Salin pindahan daripada {from} kepada {to}',

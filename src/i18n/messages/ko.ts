@@ -48,6 +48,10 @@ export const ko: Messages = {
     resetDescription: '지출, 정산 결과, 작성 중인 내용을 삭제해요. 모임 이름과 멤버는 남아요.',
     resetAction: '비우기',
     resetDone: '지출을 비웠어요',
+    resetAll: '멤버와 지출 비우기',
+    resetAllDescription:
+      '멤버, 지출, 정산 결과, 작성 중인 내용을 삭제해요. 모임 이름과 통화는 남아요.',
+    resetAllDone: '비웠어요. 이제 멤버를 추가할 수 있어요',
     latestTitle: '최신 저장 데이터',
     latestDescription:
       '이 화면의 저장하지 않은 변경 사항과 작성 중인 내용을 버리고 최신 저장 데이터를 불러와요. 필요하면 먼저 백업해 주세요.',
@@ -213,6 +217,9 @@ export const ko: Messages = {
     copyAllLabel: '송금 목록 전체 복사',
     shared: '공유했어요.',
     copied: '복사했어요. 메신저에 붙여넣어 보내세요.',
+    copyAmount: '{amount} 숫자 복사',
+    amountCopied: '{amount} 숫자를 복사했어요',
+    amountCopyFailed: '복사하지 못했어요',
     copyFailed: '복사하지 못했어요. 아래 텍스트를 선택해 복사해 주세요.',
     shareText: '공유할 텍스트',
     copyTransfer: '{from} 님이 {to} 님에게 보낼 송금 복사',

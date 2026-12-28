@@ -1,8 +1,11 @@
 'use client';
 import { useI18n } from '@/i18n/context';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Copy } from 'lucide-react';
+import { toast } from 'sonner';
 import { Avatar } from '@/components/ui';
-import type { Currency } from '@/lib/domain/currency';
+import { Button } from '@/components/ui/button';
+import { plainAmount, type Currency } from '@/lib/domain/currency';
+import { triggerHaptic } from '@/lib/platform';
 import { characters } from '@/lib/characters';
 
 type Person = { name: string; index: number };
@@ -13,20 +16,45 @@ export function TransferFlow({
   to,
   amount,
   currency,
+  copyable = false,
 }: {
   from: Person;
   to: Person;
   amount: number;
   currency: Currency;
+  /** 金額を押すと、数字だけをコピーする。見本として並べる画面では付けない */
+  copyable?: boolean;
 }) {
-  const { messages, money } = useI18n();
+  const { messages, t, money } = useI18n();
+  const m = messages.result;
+  const label = money(amount, currency);
+  const text = 'text-xl leading-7 font-extrabold tracking-tight tabular-nums @lg:text-2xl';
+  async function copyAmount() {
+    try {
+      await navigator.clipboard.writeText(plainAmount(amount, currency));
+      void triggerHaptic('light');
+      toast.success(t(m.amountCopied, { amount: label }));
+    } catch {
+      toast.error(m.amountCopyFailed);
+    }
+  }
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 @lg:gap-5">
       <Party person={from} label={messages.result.from} />
       <div className="flex min-w-24 flex-col items-center gap-1 pt-0.5 @lg:min-w-40">
-        <strong className="text-xl leading-7 font-extrabold tracking-tight tabular-nums @lg:text-2xl">
-          {money(amount, currency)}
-        </strong>
+        {copyable ? (
+          <Button
+            variant="ghost"
+            aria-label={t(m.copyAmount, { amount: label })}
+            onClick={() => void copyAmount()}
+            className={`${text} -my-2 h-11 gap-1.5 rounded-control px-2`}
+          >
+            {label}
+            <Copy className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          </Button>
+        ) : (
+          <strong className={text}>{label}</strong>
+        )}
         <span aria-hidden="true" className="flex w-full items-center">
           <span className="-me-1.5 h-0.5 flex-1 rounded-full bg-main" />
           <ArrowRight className="rtl:-scale-x-100" size={18} strokeWidth={2.5} />

@@ -52,6 +52,10 @@ export const es: Messages = {
       'Se eliminarán los gastos, los resultados y lo que tengas a medias. El nombre del evento y las personas se conservan.',
     resetAction: 'Borrar',
     resetDone: 'Gastos borrados',
+    resetAll: 'Borrar personas y gastos',
+    resetAllDescription:
+      'Se borrarán las personas, los gastos, los resultados y lo que estés escribiendo. El nombre del evento y la moneda se conservan.',
+    resetAllDone: 'Borrado. Ya puedes añadir personas',
     latestTitle: 'Últimos datos guardados',
     latestDescription:
       'Se descartarán los cambios sin guardar y lo que tengas a medias en esta pantalla, y se cargarán los últimos datos guardados. Si lo necesitas, exporta antes una copia de seguridad.',
@@ -221,6 +225,9 @@ export const es: Messages = {
     copyAllLabel: 'Copiar todos los pagos',
     shared: 'Compartido.',
     copied: 'Copiado. Pégalo en una app de mensajería para enviarlo.',
+    copyAmount: 'Copiar la cifra {amount}',
+    amountCopied: 'Cifra copiada: {amount}',
+    amountCopyFailed: 'No se pudo copiar',
     copyFailed: 'No se pudo copiar. Selecciona el texto de abajo y cópialo.',
     shareText: 'Texto para compartir',
     copyTransfer: 'Copiar el pago de {from} a {to}',

@@ -49,6 +49,10 @@ export const vi: Messages = {
       'Các khoản chi, kết quả và nội dung đang nhập dở sẽ bị xóa. Tên sự kiện và thành viên vẫn được giữ.',
     resetAction: 'Xóa hết',
     resetDone: 'Đã xóa hết khoản chi',
+    resetAll: 'Xóa thành viên và khoản chi',
+    resetAllDescription:
+      'Thành viên, khoản chi, kết quả và nội dung đang nhập sẽ bị xóa. Tên sự kiện và loại tiền vẫn được giữ.',
+    resetAllDone: 'Đã xóa. Giờ bạn có thể thêm thành viên',
     latestTitle: 'Dữ liệu đã lưu mới nhất',
     latestDescription:
       'Các thay đổi chưa lưu và nội dung đang nhập dở trên màn hình này sẽ bị bỏ, sau đó dữ liệu đã lưu mới nhất được tải. Nếu cần, hãy xuất bản sao lưu trước.',
@@ -216,6 +220,9 @@ export const vi: Messages = {
     copyAllLabel: 'Sao chép tất cả lượt chuyển',
     shared: 'Đã chia sẻ.',
     copied: 'Đã sao chép. Hãy dán vào ứng dụng nhắn tin để gửi.',
+    copyAmount: 'Sao chép số {amount}',
+    amountCopied: 'Đã sao chép số {amount}',
+    amountCopyFailed: 'Không thể sao chép',
     copyFailed: 'Không thể sao chép. Hãy chọn văn bản bên dưới và sao chép.',
     shareText: 'Văn bản để chia sẻ',
     copyTransfer: 'Sao chép lượt chuyển từ {from} đến {to}',

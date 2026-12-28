@@ -53,6 +53,10 @@ export const ptPT: Messages = {
       'As despesas, os resultados e o que não foi concluído serão eliminados. O nome do evento e as pessoas permanecem.',
     resetAction: 'Limpar',
     resetDone: 'Despesas limpas',
+    resetAll: 'Limpar pessoas e despesas',
+    resetAllDescription:
+      'As pessoas, as despesas, os resultados e os dados por concluir serão apagados. O nome do evento e a moeda mantêm-se.',
+    resetAllDone: 'Limpo. Já pode adicionar pessoas',
     latestTitle: 'Últimos dados guardados',
     latestDescription:
       'As alterações não guardadas e o que não foi concluído neste ecrã serão descartados, e os últimos dados guardados serão carregados. Se precisar, exporte uma cópia de segurança antes.',
@@ -221,6 +225,9 @@ export const ptPT: Messages = {
     copyAllLabel: 'Copiar todos os pagamentos',
     shared: 'Partilhado.',
     copied: 'Copiado. Cole numa aplicação de mensagens para enviar.',
+    copyAmount: 'Copiar o número {amount}',
+    amountCopied: 'Número copiado: {amount}',
+    amountCopyFailed: 'Não foi possível copiar',
     copyFailed: 'Não foi possível copiar. Selecione o texto abaixo e copie.',
     shareText: 'Texto para partilhar',
     copyTransfer: 'Copiar o pagamento de {from} para {to}',

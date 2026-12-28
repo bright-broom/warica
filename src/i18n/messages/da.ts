@@ -53,6 +53,10 @@ export const da: Messages = {
       'Udgifterne, resultaterne og påbegyndt indtastning slettes. Begivenhedens navn og personerne bevares.',
     resetAction: 'Ryd',
     resetDone: 'Udgifterne er ryddet',
+    resetAll: 'Ryd personer og udgifter',
+    resetAllDescription:
+      'Personer, udgifter, resultater og påbegyndt indtastning slettes. Begivenhedens navn og valutaen bevares.',
+    resetAllDone: 'Ryddet. Du kan nu tilføje personer',
     latestTitle: 'Senest gemte data',
     latestDescription:
       'Ændringer, der ikke er gemt, og påbegyndt indtastning på denne skærm kasseres, og de senest gemte data indlæses. Eksportér først en sikkerhedskopi, hvis du har brug for det.',
@@ -220,6 +224,9 @@ export const da: Messages = {
     copyAllLabel: 'Kopiér alle betalinger',
     shared: 'Delt.',
     copied: 'Kopieret. Indsæt det i en beskedapp for at sende det.',
+    copyAmount: 'Kopiér tallet {amount}',
+    amountCopied: 'Tallet er kopieret: {amount}',
+    amountCopyFailed: 'Kunne ikke kopiere',
     copyFailed: 'Kunne ikke kopiere. Markér teksten nedenfor, og kopiér den.',
     shareText: 'Tekst til deling',
     copyTransfer: 'Kopiér betalingen fra {from} til {to}',

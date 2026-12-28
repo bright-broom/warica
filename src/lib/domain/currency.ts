@@ -129,6 +129,12 @@ export function formatMoney(amount: number, currency: Currency, locale: string):
   }).format(amount / 10 ** digits);
 }
 
+/** 送金アプリの金額欄に貼れる、記号と桁区切りのない数字 */
+export const plainAmount = (amount: number, currency: Currency): string => {
+  const digits = fractionDigits(currency);
+  return (amount / 10 ** digits).toFixed(digits);
+};
+
 /** 入力欄の前に置く記号 */
 export const currencySymbol = (currency: Currency, locale: string): string =>
   currency === 'JPY' && locale === 'ja'

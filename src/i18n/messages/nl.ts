@@ -53,6 +53,10 @@ export const nl: Messages = {
       'De uitgaven, de resultaten en onvoltooide invoer worden verwijderd. De naam van het evenement en de personen blijven staan.',
     resetAction: 'Wissen',
     resetDone: 'Uitgaven gewist',
+    resetAll: 'Personen en uitgaven wissen',
+    resetAllDescription:
+      'De personen, uitgaven, resultaten en onafgemaakte invoer worden verwijderd. De naam van het evenement en de valuta blijven.',
+    resetAllDone: 'Gewist. Je kunt nu personen toevoegen',
     latestTitle: 'Nieuwste opgeslagen gegevens',
     latestDescription:
       'Niet-opgeslagen wijzigingen en onvoltooide invoer op dit scherm vervallen en de nieuwste opgeslagen gegevens worden geladen. Exporteer zo nodig eerst een back-up.',
@@ -221,6 +225,9 @@ export const nl: Messages = {
     copyAllLabel: 'Alle betalingen kopiëren',
     shared: 'Gedeeld.',
     copied: 'Gekopieerd. Plak het in een berichtenapp om het te versturen.',
+    copyAmount: 'Getal {amount} kopiëren',
+    amountCopied: 'Getal gekopieerd: {amount}',
+    amountCopyFailed: 'Kopiëren is niet gelukt',
     copyFailed: 'Kopiëren lukt niet. Selecteer de tekst hieronder en kopieer die.',
     shareText: 'Tekst om te delen',
     copyTransfer: 'De betaling van {from} aan {to} kopiëren',

@@ -182,6 +182,7 @@ export default function ResultPage() {
                     to={{ name: settlement.to, index: order(settlement.toId) }}
                     amount={settlement.amount}
                     currency={currency}
+                    copyable
                   />
                   <TransferActions settlement={settlement}>
                     <IconAction

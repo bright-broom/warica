@@ -55,6 +55,10 @@ export const sk: Messages = {
       'Výdavky, výsledky a rozpísaný záznam sa zmažú. Názov udalosti a osoby zostanú.',
     resetAction: 'Vymazať',
     resetDone: 'Výdavky vymazané',
+    resetAll: 'Vymazať osoby a výdavky',
+    resetAllDescription:
+      'Osoby, výdavky, výsledky aj rozpísané údaje sa odstránia. Názov udalosti a mena zostanú.',
+    resetAllDone: 'Vymazané. Teraz môžete pridať osoby',
     latestTitle: 'Naposledy uložené údaje',
     latestDescription:
       'Neuložené zmeny a rozpísaný záznam na tejto obrazovke sa zahodia a načítajú sa naposledy uložené údaje. V prípade potreby najprv exportujte zálohu.',
@@ -222,6 +226,9 @@ export const sk: Messages = {
     copyAllLabel: 'Kopírovať všetky platby',
     shared: 'Zdieľané.',
     copied: 'Skopírované. Vložte to do aplikácie na správy a odošlite.',
+    copyAmount: 'Kopírovať číslo {amount}',
+    amountCopied: 'Číslo skopírované: {amount}',
+    amountCopyFailed: 'Kopírovanie sa nepodarilo',
     copyFailed: 'Kopírovanie sa nepodarilo. Označte text nižšie a skopírujte ho.',
     shareText: 'Text na zdieľanie',
     copyTransfer: 'Kopírovať platbu: {from} → {to}',

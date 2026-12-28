@@ -51,6 +51,10 @@ export const tr: Messages = {
       'Harcamalar, sonuçlar ve yarım kalan giriş silinir. Etkinlik adı ve kişiler kalır.',
     resetAction: 'Temizle',
     resetDone: 'Harcamalar temizlendi',
+    resetAll: 'Kişileri ve harcamaları temizle',
+    resetAllDescription:
+      'Kişiler, harcamalar, sonuçlar ve yarım kalan girişler silinir. Etkinlik adı ve para birimi kalır.',
+    resetAllDone: 'Temizlendi. Şimdi kişi ekleyebilirsiniz',
     latestTitle: 'Son kaydedilen veriler',
     latestDescription:
       'Bu ekrandaki kaydedilmemiş değişiklikler ve yarım kalan giriş silinir, son kaydedilen veriler yüklenir. Gerekirse önce yedek alın.',
@@ -217,6 +221,9 @@ export const tr: Messages = {
     copyAllLabel: 'Tüm ödemeleri kopyala',
     shared: 'Paylaşıldı.',
     copied: 'Kopyalandı. Göndermek için bir mesajlaşma uygulamasına yapıştırın.',
+    copyAmount: '{amount} sayısını kopyala',
+    amountCopied: 'Sayı kopyalandı: {amount}',
+    amountCopyFailed: 'Kopyalanamadı',
     copyFailed: 'Kopyalanamadı. Aşağıdaki metni seçip kopyalayın.',
     shareText: 'Paylaşılacak metin',
     copyTransfer: 'Ödemeyi kopyala: {from} → {to}',

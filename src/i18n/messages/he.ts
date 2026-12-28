@@ -52,6 +52,10 @@ export const he: Messages = {
     resetDescription: 'ההוצאות, התוצאות והרישום שלא הושלם יימחקו. שם האירוע והאנשים יישארו.',
     resetAction: 'ניקוי',
     resetDone: 'ההוצאות נוקו',
+    resetAll: 'ניקוי האנשים וההוצאות',
+    resetAllDescription:
+      'האנשים, ההוצאות, התוצאות והקלט שלא הושלם יימחקו. שם האירוע והמטבע יישארו.',
+    resetAllDone: 'נוקה. עכשיו אפשר להוסיף אנשים',
     latestTitle: 'הנתונים האחרונים שנשמרו',
     latestDescription:
       'שינויים שלא נשמרו ורישום שלא הושלם במסך הזה יימחקו, והנתונים האחרונים שנשמרו ייטענו. אם צריך, ייצאו קודם גיבוי.',
@@ -217,6 +221,9 @@ export const he: Messages = {
     copyAllLabel: 'העתקת כל ההעברות',
     shared: 'שותף.',
     copied: 'הועתק. הדביקו באפליקציית הודעות כדי לשלוח.',
+    copyAmount: 'העתקת המספר {amount}',
+    amountCopied: 'המספר {amount} הועתק',
+    amountCopyFailed: 'ההעתקה נכשלה',
     copyFailed: 'לא ניתן היה להעתיק. סמנו את הטקסט למטה והעתיקו אותו.',
     shareText: 'טקסט לשיתוף',
     copyTransfer: 'העתקת ההעברה מ־{from} אל {to}',
