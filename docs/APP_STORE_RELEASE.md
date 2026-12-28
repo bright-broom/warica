@@ -143,7 +143,7 @@ WHAT IS NEW IN 1.5
 HOW TO TEST (no login or sample files needed)
 1. Launch the app. A sample event with two members is shown.
 2. Scroll to "Record together" and tap 共有を始める (Start sharing).
-3. Tap 参加リンクを送る (Send invite link) and open the link in any browser on another device. Tap 参加する (Join).
+3. Tap 参加リンクを送る (Send invite link) and open the link in any browser on another device, or tap 参加用QRコード (Invite QR code) and scan it with another phone's camera. Tap 参加する (Join).
 4. Add an expense on either device. It appears on the other within a few seconds.
 5. Tap 全員の共有を終える (End sharing for everyone) to delete the event from our server at once.
 A received link can also be opened in the app: イベント (Events) > 参加リンクを貼り付ける (Paste an invite link).
