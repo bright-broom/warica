@@ -3,12 +3,12 @@ import { expect, test, type Page } from '@playwright/test';
 /** 許可していない読み込みや実行が止められた記録を集める */
 async function violations(page: Page) {
   const found: string[] = [];
-  await page.exposeFunction('reportViolation', (text: string) => {
-    // 本番では Cloudflare がアクセス解析を差し込む。プライバシーポリシーのとおり使わないので、止まるのが正しい
-    if (!text.includes('https://static.cloudflareinsights.com/')) found.push(text);
-  });
+  await page.exposeFunction('reportViolation', (text: string) => found.push(text));
   await page.addInitScript(() =>
     document.addEventListener('securitypolicyviolation', (event) => {
+      // 本番では Cloudflare がアクセス解析を差し込む。プライバシーポリシーのとおり使わないので、止まるのが正しい
+      const { host } = new URL(event.blockedURI, location.href);
+      if (host === 'static.cloudflareinsights.com') return;
       const report = (window as unknown as { reportViolation(text: string): void }).reportViolation;
       report(`${location.pathname}: ${event.violatedDirective} ${event.blockedURI}`);
     }),
