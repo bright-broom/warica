@@ -147,8 +147,9 @@ test('one pasted message registers the recipient for every transfer and outlives
       requestURL,
     );
   await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
-  await expect(page.getByLabel('共有用テキスト')).toHaveValue(
-    new RegExp(`PayPay → A\\n${requestURL.replace(/[?.]/g, '\\$&')}\\n`),
+  await expect(page.getByLabel('共有用テキスト')).toBeVisible();
+  expect(await page.getByLabel('共有用テキスト').inputValue()).toContain(
+    `PayPay → A\n${requestURL}\n`,
   );
 
   await goToStep(page, '/payments');
