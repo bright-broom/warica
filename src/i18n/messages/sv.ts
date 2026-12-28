@@ -92,7 +92,6 @@ export const sv: Messages = {
   },
   members: {
     title: 'Personer',
-    lead: 'Registrera vem som betalade och se vem som är skyldig vem och hur mycket. Utan konto. Det du skriver stannar på den här enheten tills du börjar dela.',
     eventName: 'Evenemangets namn',
     eventPlaceholder: 't.ex. Helg i Göteborg',
     suggestions: 'Förslag på namn',
@@ -105,7 +104,6 @@ export const sv: Messages = {
     partyShort: 'Fest',
     currency: 'Valuta',
     currencyLocked: 'Valutan kan inte ändras när utgifter har registrerats.',
-    description: 'Lägg till minst 2 personer att dela med.',
     name: 'Personens namn',
     namePlaceholder: 't.ex. Elsa',
     add: 'Lägg till',
@@ -125,7 +123,6 @@ export const sv: Messages = {
   },
   payments: {
     title: 'Utgifter',
-    lead: 'Registrera varje utgift som någon betalat för gruppen.',
     recorded: 'Registrerade utgifter',
     records: 'Registrerat',
     legacyNotice:
@@ -136,7 +133,6 @@ export const sv: Messages = {
     addTitle: 'Lägg till en utgift',
     addDescription: 'Betalaren och deltagarna följer med till nästa utgift.',
     editTitle: 'Redigera utgift',
-    editDescription: 'Ändringarna syns i resultaten när du har sparat.',
     cancelEdit: 'Avbryt redigering',
     removedMembers: 'En borttagen person är fortfarande vald. Välj betalare och deltagare igen.',
     amount: 'Belopp',
@@ -185,7 +181,6 @@ export const sv: Messages = {
   },
   history: {
     title: 'Registrerade utgifter',
-    description: 'Nyast först, 20 i taget.',
     search: 'Sök utgifter på beskrivning eller namn',
     searchPlaceholder: 'Sök beskrivning eller namn',
     clearSearch: 'Rensa sökningen',
@@ -215,7 +210,6 @@ export const sv: Messages = {
     members: 'Personer',
     payments: 'Utgifter',
     transfers: 'Betalningar',
-    transfersDescription: 'Personen i början av pilen betalar till personen i slutet.',
     shareHint: 'Skicka resultaten till alla i en meddelandeapp.',
     shareLink: 'Delningslänk',
     share: 'Dela resultat',
@@ -279,11 +273,9 @@ export const sv: Messages = {
   },
   events: {
     title: 'Evenemang',
-    lead: 'Håll isär varje resa och middag. När du byter finns det aktuella evenemanget kvar i listan.',
     current: 'Öppet nu',
     summary: '{members}, utgifter: {payments}, {total}',
     startTitle: 'Starta ett nytt evenemang',
-    startDescription: 'Med samma grupp behöver du inte skriva in namnen igen.',
     startFresh: 'Starta med nya personer',
     startSame: 'Starta med samma personer',
     started: 'Nytt evenemang har startats',

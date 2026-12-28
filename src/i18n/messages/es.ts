@@ -91,7 +91,6 @@ export const es: Messages = {
   },
   members: {
     title: 'Personas',
-    lead: 'Registra quién pagó y mira quién debe a quién y cuánto. Sin registro. Lo que escribes se queda en este dispositivo hasta que empieces a compartir.',
     eventName: 'Nombre del evento',
     eventPlaceholder: 'p. ej., Viaje a Sevilla',
     suggestions: 'Nombres de evento sugeridos',
@@ -104,7 +103,6 @@ export const es: Messages = {
     partyShort: 'Fiesta',
     currency: 'Moneda',
     currencyLocked: 'La moneda no se puede cambiar una vez registrados los gastos.',
-    description: 'Añade al menos 2 personas para dividir.',
     name: 'Nombre de la persona',
     namePlaceholder: 'p. ej., Lucía',
     add: 'Añadir',
@@ -124,7 +122,6 @@ export const es: Messages = {
   },
   payments: {
     title: 'Gastos',
-    lead: 'Registra cada gasto que alguien pagó por el grupo.',
     recorded: 'Gastos registrados',
     records: 'Registrados',
     legacyNotice:
@@ -135,7 +132,6 @@ export const es: Messages = {
     addTitle: 'Añadir un gasto',
     addDescription: 'La persona que pagó y los participantes se mantienen para el siguiente gasto.',
     editTitle: 'Editar gasto',
-    editDescription: 'Los cambios aparecen en los resultados después de guardar.',
     cancelEdit: 'Cancelar edición',
     removedMembers:
       'Sigue seleccionada una persona eliminada. Vuelve a elegir quién pagó y quién participa.',
@@ -186,7 +182,6 @@ export const es: Messages = {
   },
   history: {
     title: 'Gastos registrados',
-    description: 'Los más recientes primero, de 20 en 20.',
     search: 'Buscar gastos por descripción o nombre',
     searchPlaceholder: 'Buscar descripción o nombre',
     clearSearch: 'Borrar búsqueda',
@@ -216,7 +211,6 @@ export const es: Messages = {
     members: 'Personas',
     payments: 'Gastos',
     transfers: 'Pagos',
-    transfersDescription: 'La persona al inicio de la flecha paga a la que está al final.',
     shareHint: 'Envía estos resultados a todos en una app de mensajería.',
     shareLink: 'Enlace para compartir',
     share: 'Compartir resultados',
@@ -280,11 +274,9 @@ export const es: Messages = {
   },
   events: {
     title: 'Eventos',
-    lead: 'Separa cada viaje o cena. Al cambiar, el evento actual se queda en la lista.',
     current: 'Abierto ahora',
     summary: '{members}, gastos: {payments}, {total}',
     startTitle: 'Empezar un evento nuevo',
-    startDescription: 'Con el mismo grupo, no hace falta volver a escribir los nombres.',
     startFresh: 'Empezar con otras personas',
     startSame: 'Empezar con las mismas personas',
     started: 'Evento nuevo empezado',

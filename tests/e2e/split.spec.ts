@@ -1,3 +1,4 @@
+import { openDetails } from './payment-form';
 import { expect, test } from '@playwright/test';
 import { trip } from '../fixtures';
 import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
@@ -15,6 +16,7 @@ test('an expense can be split by ratio, then edited into fixed amounts', async (
   await page.goto('/payments');
   const list = page.getByTestId('payment-list').locator('li').first();
   await page.getByLabel('金額', { exact: true }).fill('10000');
+  await openDetails(page);
   await page.getByRole('radio', { name: '比率で割る' }).click();
   await page.getByLabel('あおいの比率').fill('2');
   await expect(page.getByText('¥2,000〜¥4,000')).toBeVisible();

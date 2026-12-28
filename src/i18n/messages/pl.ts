@@ -94,7 +94,6 @@ export const pl: Messages = {
   },
   members: {
     title: 'Osoby',
-    lead: 'Zapisuj, kto płacił, i sprawdzaj, kto komu ile jest winien. Bez rejestracji. Twoje wpisy pozostają na tym urządzeniu, dopóki nie zaczniesz udostępniać.',
     eventName: 'Nazwa wydarzenia',
     eventPlaceholder: 'np. Weekend w Krakowie',
     suggestions: 'Proponowane nazwy',
@@ -107,7 +106,6 @@ export const pl: Messages = {
     partyShort: 'Impreza',
     currency: 'Waluta',
     currencyLocked: 'Po zapisaniu wydatków nie można zmienić waluty.',
-    description: 'Dodaj co najmniej 2 osoby do podziału.',
     name: 'Imię osoby',
     namePlaceholder: 'np. Zosia',
     add: 'Dodaj',
@@ -127,7 +125,6 @@ export const pl: Messages = {
   },
   payments: {
     title: 'Wydatki',
-    lead: 'Zapisuj każdy wydatek opłacony za grupę.',
     recorded: 'Zapisane wydatki',
     records: 'Zapisane',
     legacyNotice:
@@ -138,7 +135,6 @@ export const pl: Messages = {
     addTitle: 'Dodaj wydatek',
     addDescription: 'Płacący i uczestnicy pozostają wybrani dla następnego wydatku.',
     editTitle: 'Edytuj wydatek',
-    editDescription: 'Zmiany pojawią się w wynikach po zapisaniu.',
     cancelEdit: 'Anuluj edycję',
     removedMembers: 'Nadal wybrana jest usunięta osoba. Wybierz ponownie płacącego i uczestników.',
     amount: 'Kwota',
@@ -187,7 +183,6 @@ export const pl: Messages = {
   },
   history: {
     title: 'Zapisane wydatki',
-    description: 'Od najnowszych, po 20.',
     search: 'Szukaj wydatków według opisu lub imienia',
     searchPlaceholder: 'Szukaj opisu lub imienia',
     clearSearch: 'Wyczyść wyszukiwanie',
@@ -217,7 +212,6 @@ export const pl: Messages = {
     members: 'Osoby',
     payments: 'Wydatki',
     transfers: 'Płatności',
-    transfersDescription: 'Osoba na początku strzałki płaci osobie na jej końcu.',
     shareHint: 'Wyślij te wyniki wszystkim w komunikatorze.',
     shareLink: 'Link do udostępnienia',
     share: 'Udostępnij wyniki',
@@ -280,11 +274,9 @@ export const pl: Messages = {
   },
   events: {
     title: 'Wydarzenia',
-    lead: 'Prowadź każdy wyjazd i kolację osobno. Po przełączeniu bieżące wydarzenie zostaje na liście.',
     current: 'Teraz otwarte',
     summary: '{members}, wydatki: {payments}, {total}',
     startTitle: 'Zacznij nowe wydarzenie',
-    startDescription: 'Z tą samą grupą nie musisz ponownie wpisywać imion.',
     startFresh: 'Zacznij z nowymi osobami',
     startSame: 'Zacznij z tymi samymi osobami',
     started: 'Rozpoczęto nowe wydarzenie',

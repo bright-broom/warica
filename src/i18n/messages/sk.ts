@@ -94,7 +94,6 @@ export const sk: Messages = {
   },
   members: {
     title: 'Osoby',
-    lead: 'Zapisujte, kto platil, a uvidíte, kto komu koľko dlhuje. Bez registrácie. Vaše záznamy zostávajú v tomto zariadení, kým nezačnete zdieľať.',
     eventName: 'Názov udalosti',
     eventPlaceholder: 'napr. Víkend v Tatrách',
     suggestions: 'Návrhy názvov',
@@ -107,7 +106,6 @@ export const sk: Messages = {
     partyShort: 'Oslava',
     currency: 'Mena',
     currencyLocked: 'Po zapísaní výdavkov už menu nemožno zmeniť.',
-    description: 'Pridajte aspoň 2 osoby, medzi ktoré sa bude deliť.',
     name: 'Meno osoby',
     namePlaceholder: 'napr. Nina',
     add: 'Pridať',
@@ -127,7 +125,6 @@ export const sk: Messages = {
   },
   payments: {
     title: 'Výdavky',
-    lead: 'Zapíšte každý výdavok, ktorý niekto zaplatil za skupinu.',
     recorded: 'Zapísané výdavky',
     records: 'Zapísané',
     legacyNotice:
@@ -138,7 +135,6 @@ export const sk: Messages = {
     addTitle: 'Pridať výdavok',
     addDescription: 'Platca a účastníci zostanú vybraní aj pre ďalší výdavok.',
     editTitle: 'Upraviť výdavok',
-    editDescription: 'Zmeny sa vo výsledkoch prejavia po uložení.',
     cancelEdit: 'Zrušiť úpravu',
     removedMembers: 'Stále je vybraná odobratá osoba. Znova vyberte platcu a účastníkov.',
     amount: 'Suma',
@@ -187,7 +183,6 @@ export const sk: Messages = {
   },
   history: {
     title: 'Zapísané výdavky',
-    description: 'Od najnovších, po 20.',
     search: 'Hľadať výdavky podľa popisu alebo mena',
     searchPlaceholder: 'Hľadať popis alebo meno',
     clearSearch: 'Vymazať hľadanie',
@@ -217,7 +212,6 @@ export const sk: Messages = {
     members: 'Osoby',
     payments: 'Výdavky',
     transfers: 'Platby',
-    transfersDescription: 'Osoba na začiatku šípky platí osobe na jej konci.',
     shareHint: 'Pošlite tieto výsledky všetkým v aplikácii na správy.',
     shareLink: 'Odkaz na zdieľanie',
     share: 'Zdieľať výsledky',
@@ -280,11 +274,9 @@ export const sk: Messages = {
   },
   events: {
     title: 'Udalosti',
-    lead: 'Veďte každý výlet aj večeru zvlášť. Keď prepnete, aktuálna udalosť zostane v zozname.',
     current: 'Práve otvorené',
     summary: '{members}, výdavky: {payments}, {total}',
     startTitle: 'Začať novú udalosť',
-    startDescription: 'S rovnakou skupinou nemusíte mená zadávať znova.',
     startFresh: 'Začať s novými osobami',
     startSame: 'Začať s rovnakými osobami',
     started: 'Nová udalosť sa začala',

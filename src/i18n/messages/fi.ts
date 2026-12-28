@@ -90,7 +90,6 @@ export const fi: Messages = {
   },
   members: {
     title: 'Henkilöt',
-    lead: 'Kirjaa, kuka maksoi, ja näe, kuka on velkaa kenelle ja kuinka paljon. Ilman tiliä. Syöttämäsi tiedot pysyvät tällä laitteella, kunnes aloitat jakamisen.',
     eventName: 'Tapahtuman nimi',
     eventPlaceholder: 'esim. Viikonloppu Tampereella',
     suggestions: 'Nimiehdotukset',
@@ -103,7 +102,6 @@ export const fi: Messages = {
     partyShort: 'Bileet',
     currency: 'Valuutta',
     currencyLocked: 'Valuuttaa ei voi vaihtaa, kun kuluja on kirjattu.',
-    description: 'Lisää vähintään 2 henkilöä, joiden kesken jaetaan.',
     name: 'Henkilön nimi',
     namePlaceholder: 'esim. Aino',
     add: 'Lisää',
@@ -123,7 +121,6 @@ export const fi: Messages = {
   },
   payments: {
     title: 'Kulut',
-    lead: 'Kirjaa jokainen kulu, jonka joku maksoi ryhmän puolesta.',
     recorded: 'Kirjatut kulut',
     records: 'Kirjattu',
     legacyNotice:
@@ -134,7 +131,6 @@ export const fi: Messages = {
     addTitle: 'Lisää kulu',
     addDescription: 'Maksaja ja mukana olevat säilyvät seuraavaan kuluun.',
     editTitle: 'Muokkaa kulua',
-    editDescription: 'Muutokset näkyvät tuloksissa tallennuksen jälkeen.',
     cancelEdit: 'Peruuta muokkaus',
     removedMembers:
       'Poistettu henkilö on yhä valittuna. Valitse maksaja ja mukana olevat uudelleen.',
@@ -184,7 +180,6 @@ export const fi: Messages = {
   },
   history: {
     title: 'Kirjatut kulut',
-    description: 'Uusimmat ensin, 20 kerrallaan.',
     search: 'Hae kuluja kuvauksella tai nimellä',
     searchPlaceholder: 'Hae kuvausta tai nimeä',
     clearSearch: 'Tyhjennä haku',
@@ -214,7 +209,6 @@ export const fi: Messages = {
     members: 'Henkilöt',
     payments: 'Kulut',
     transfers: 'Maksut',
-    transfersDescription: 'Nuolen alussa oleva maksaa nuolen päässä olevalle.',
     shareHint: 'Lähetä tulokset kaikille viestisovelluksessa.',
     shareLink: 'Jakolinkki',
     share: 'Jaa tulokset',
@@ -278,11 +272,9 @@ export const fi: Messages = {
   },
   events: {
     title: 'Tapahtumat',
-    lead: 'Pidä jokainen matka ja illallinen erillään. Kun vaihdat, nykyinen tapahtuma säilyy luettelossa.',
     current: 'Avoinna nyt',
     summary: '{members}, kulut: {payments}, {total}',
     startTitle: 'Aloita uusi tapahtuma',
-    startDescription: 'Samalla porukalla nimiä ei tarvitse kirjoittaa uudelleen.',
     startFresh: 'Aloita uusilla henkilöillä',
     startSame: 'Aloita samoilla henkilöillä',
     started: 'Uusi tapahtuma aloitettu',

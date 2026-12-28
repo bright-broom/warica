@@ -90,7 +90,6 @@ export const te: Messages = {
   },
   members: {
     title: 'వ్యక్తులు',
-    lead: 'ఎవరు డబ్బు ఇచ్చారో నమోదు చేసి, ఎవరు ఎవరికి ఎంత ఇవ్వాలో చూడండి. సైన్ అప్ లేదు. మీరు షేర్ చేయడం ప్రారంభించే వరకు మీరు రాసినవి ఈ పరికరంలోనే ఉంటాయి.',
     eventName: 'కార్యక్రమం పేరు',
     eventPlaceholder: 'ఉదా. అరకు యాత్ర',
     suggestions: 'సూచించిన పేర్లు',
@@ -103,7 +102,6 @@ export const te: Messages = {
     partyShort: 'పార్టీ',
     currency: 'కరెన్సీ',
     currencyLocked: 'ఖర్చులు నమోదు చేశాక కరెన్సీ మార్చలేరు.',
-    description: 'పంచుకోవడానికి కనీసం 2 వ్యక్తులను చేర్చండి.',
     name: 'వ్యక్తి పేరు',
     namePlaceholder: 'ఉదా. లక్ష్మి',
     add: 'చేర్చు',
@@ -123,7 +121,6 @@ export const te: Messages = {
   },
   payments: {
     title: 'ఖర్చులు',
-    lead: 'గుంపు కోసం ఎవరైనా ఇచ్చిన ప్రతి ఖర్చును నమోదు చేయండి.',
     recorded: 'నమోదు చేసిన ఖర్చులు',
     records: 'నమోదైనవి',
     legacyNotice:
@@ -134,7 +131,6 @@ export const te: Messages = {
     addTitle: 'ఖర్చు చేర్చు',
     addDescription: 'డబ్బు ఇచ్చినవారు, పాల్గొన్నవారు తర్వాతి ఖర్చుకు కూడా అలాగే ఉంటారు.',
     editTitle: 'ఖర్చు సవరించు',
-    editDescription: 'సేవ్ చేశాక మార్పులు ఫలితాల్లో కనిపిస్తాయి.',
     cancelEdit: 'సవరణ రద్దు చేయి',
     removedMembers:
       'తీసివేసిన వ్యక్తి ఇంకా ఎంపికలో ఉన్నారు. డబ్బు ఇచ్చినవారిని, పాల్గొన్నవారిని మళ్లీ ఎంచుకోండి.',
@@ -184,7 +180,6 @@ export const te: Messages = {
   },
   history: {
     title: 'నమోదు చేసిన ఖర్చులు',
-    description: 'కొత్తవి ముందు, ఒకసారి 20.',
     search: 'వివరం లేదా పేరుతో ఖర్చులు వెతుకు',
     searchPlaceholder: 'వివరం లేదా పేరు వెతుకు',
     clearSearch: 'వెతుకులాట తుడిచేయి',
@@ -214,7 +209,6 @@ export const te: Messages = {
     members: 'వ్యక్తులు',
     payments: 'ఖర్చులు',
     transfers: 'చెల్లింపులు',
-    transfersDescription: 'బాణం మొదట్లో ఉన్నవారు చివర ఉన్నవారికి ఇవ్వాలి.',
     shareHint: 'ఈ ఫలితాలను మెసేజింగ్ యాప్‌లో అందరికీ పంపండి.',
     shareLink: 'షేర్ లింక్',
     share: 'ఫలితాలు షేర్ చేయి',
@@ -277,11 +271,9 @@ export const te: Messages = {
   },
   events: {
     title: 'కార్యక్రమాలు',
-    lead: 'ప్రతి యాత్రను, భోజనాన్ని విడిగా ఉంచండి. మారినప్పుడు ప్రస్తుత కార్యక్రమం జాబితాలో ఉంటుంది.',
     current: 'ఇప్పుడు తెరిచి ఉంది',
     summary: '{members}, ఖర్చులు: {payments}, {total}',
     startTitle: 'కొత్త కార్యక్రమం ప్రారంభించు',
-    startDescription: 'అదే గుంపు అయితే పేర్లు మళ్లీ రాయనక్కర్లేదు.',
     startFresh: 'కొత్త వ్యక్తులతో ప్రారంభించు',
     startSame: 'అదే వ్యక్తులతో ప్రారంభించు',
     started: 'కొత్త కార్యక్రమం మొదలైంది',

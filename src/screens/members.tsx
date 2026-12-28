@@ -8,7 +8,7 @@ import { ArrowRight, Check, House, Pencil, Plane, Plus, Utensils, X } from 'luci
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import {
-  ActionRow,
+  NextStep,
   Avatar,
   Badge,
   Field,
@@ -89,7 +89,7 @@ export default function MembersPage() {
   }
   return (
     <>
-      <PageHeader title={m.title}>{m.lead}</PageHeader>
+      <PageHeader title={m.title} />
       <Panel>
         <Field id="event-name" label={m.eventName}>
           <TextInput
@@ -102,7 +102,7 @@ export default function MembersPage() {
             autoComplete="off"
           />
         </Field>
-        <div className="mt-3">
+        <div className="mt-2">
           <ChoiceChips
             label={m.suggestions}
             hint={m.pick}
@@ -111,8 +111,11 @@ export default function MembersPage() {
             choices={eventChoices}
           />
         </div>
-        <div className="mt-5">
-          <Field id="currency" label={m.currency}>
+        <div className="mt-3 flex items-center justify-between gap-4 sm:block">
+          <Label htmlFor="currency" className="shrink-0 text-sm font-semibold sm:mb-2">
+            {m.currency}
+          </Label>
+          <div className="min-w-0 flex-1">
             <SelectInput
               id="currency"
               value={currency}
@@ -128,16 +131,16 @@ export default function MembersPage() {
                 </NativeSelectOption>
               ))}
             </SelectInput>
-          </Field>
-          {currencyLocked && (
-            <p id="currency-hint" className="mt-2 text-xs text-muted-foreground">
-              {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
-            </p>
-          )}
+          </div>
         </div>
+        {currencyLocked && (
+          <p id="currency-hint" className="mt-1 text-xs text-muted-foreground">
+            {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
+          </p>
+        )}
       </Panel>
       <Panel>
-        <SectionHeader title={m.title} description={m.description}>
+        <SectionHeader title={m.title}>
           <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>
         </SectionHeader>
         <form className="flex items-end gap-2" onSubmit={add}>
@@ -170,9 +173,9 @@ export default function MembersPage() {
           </div>
         )}
         {state.members.length ? (
-          <ul data-testid="member-list" className="mt-5 divide-y divide-border">
+          <ul data-testid="member-list" className="mt-2 divide-y divide-border">
             {state.members.map((member, index) => (
-              <li key={member.id} className="min-w-0 py-2">
+              <li key={member.id} className="min-w-0 py-1">
                 <div className="flex min-h-10 min-w-0 items-center gap-2">
                   {editId === member.id ? (
                     <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -244,7 +247,7 @@ export default function MembersPage() {
           {payments.blockedReason}
         </p>
       )}
-      <ActionRow>
+      <NextStep>
         {payments.ready ? (
           <ActionLink href={href(routes.payments)} icon={ArrowRight} trailingIcon variant="primary">
             {i18n.messages.steps.addPayments}
@@ -254,7 +257,7 @@ export default function MembersPage() {
             {i18n.messages.steps.addPayments}
           </ActionButton>
         )}
-      </ActionRow>
+      </NextStep>
     </>
   );
 }

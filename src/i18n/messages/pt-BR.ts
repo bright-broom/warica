@@ -92,7 +92,6 @@ export const ptBR: Messages = {
   },
   members: {
     title: 'Pessoas',
-    lead: 'Registre quem pagou e veja quem deve quanto a quem. Sem cadastro. O que você digita fica neste aparelho até você começar a compartilhar.',
     eventName: 'Nome do evento',
     eventPlaceholder: 'ex.: Fim de semana em Paraty',
     suggestions: 'Nomes de evento sugeridos',
@@ -105,7 +104,6 @@ export const ptBR: Messages = {
     partyShort: 'Festa',
     currency: 'Moeda',
     currencyLocked: 'Não é possível mudar a moeda depois de registrar despesas.',
-    description: 'Adicione pelo menos 2 pessoas para dividir.',
     name: 'Nome da pessoa',
     namePlaceholder: 'ex.: Ana',
     add: 'Adicionar',
@@ -125,7 +123,6 @@ export const ptBR: Messages = {
   },
   payments: {
     title: 'Despesas',
-    lead: 'Registre cada despesa que alguém pagou pelo grupo.',
     recorded: 'Despesas registradas',
     records: 'Registradas',
     legacyNotice:
@@ -136,7 +133,6 @@ export const ptBR: Messages = {
     addTitle: 'Adicionar uma despesa',
     addDescription: 'Quem pagou e os participantes são mantidos na próxima despesa.',
     editTitle: 'Editar despesa',
-    editDescription: 'As alterações aparecem nos resultados depois de salvar.',
     cancelEdit: 'Cancelar edição',
     removedMembers:
       'Uma pessoa removida ainda está selecionada. Escolha de novo quem pagou e quem participa.',
@@ -186,7 +182,6 @@ export const ptBR: Messages = {
   },
   history: {
     title: 'Despesas registradas',
-    description: 'Das mais recentes às mais antigas, 20 por vez.',
     search: 'Buscar despesas por descrição ou nome',
     searchPlaceholder: 'Buscar descrição ou nome',
     clearSearch: 'Limpar busca',
@@ -216,7 +211,6 @@ export const ptBR: Messages = {
     members: 'Pessoas',
     payments: 'Despesas',
     transfers: 'Pagamentos',
-    transfersDescription: 'A pessoa no início da seta paga a pessoa no fim.',
     shareHint: 'Envie estes resultados a todos em um app de mensagens.',
     shareLink: 'Link de compartilhamento',
     share: 'Compartilhar resultados',
@@ -279,11 +273,9 @@ export const ptBR: Messages = {
   },
   events: {
     title: 'Eventos',
-    lead: 'Separe cada viagem ou jantar. Ao trocar, o evento atual continua na lista.',
     current: 'Aberto agora',
     summary: '{members}, despesas: {payments}, {total}',
     startTitle: 'Começar um novo evento',
-    startDescription: 'Com o mesmo grupo, não é preciso digitar os nomes de novo.',
     startFresh: 'Começar com outras pessoas',
     startSame: 'Começar com as mesmas pessoas',
     started: 'Novo evento iniciado',

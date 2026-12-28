@@ -92,7 +92,6 @@ export const de: Messages = {
   },
   members: {
     title: 'Personen',
-    lead: 'Erfasse, wer bezahlt hat, und sieh, wer wem wie viel schuldet. Ohne Anmeldung. Deine Eingaben bleiben auf diesem Gerät, bis du mit dem Teilen beginnst.',
     eventName: 'Eventname',
     eventPlaceholder: 'z. B. Wochenende in Hamburg',
     suggestions: 'Vorgeschlagene Eventnamen',
@@ -105,7 +104,6 @@ export const de: Messages = {
     partyShort: 'Party',
     currency: 'Währung',
     currencyLocked: 'Die Währung kann nicht mehr geändert werden, sobald Ausgaben erfasst sind.',
-    description: 'Füge mindestens 2 Personen hinzu, die sich die Kosten teilen.',
     name: 'Name der Person',
     namePlaceholder: 'z. B. Mia',
     add: 'Hinzufügen',
@@ -127,7 +125,6 @@ export const de: Messages = {
   },
   payments: {
     title: 'Ausgaben',
-    lead: 'Erfasse jede Ausgabe, die jemand für die Gruppe bezahlt hat.',
     recorded: 'Erfasste Ausgaben',
     records: 'Erfasst',
     legacyNotice:
@@ -139,7 +136,6 @@ export const de: Messages = {
     addDescription:
       'Die zahlende Person und die Beteiligten werden für die nächste Ausgabe übernommen.',
     editTitle: 'Ausgabe bearbeiten',
-    editDescription: 'Deine Änderungen erscheinen nach dem Speichern in den Ergebnissen.',
     cancelEdit: 'Bearbeiten abbrechen',
     removedMembers:
       'Eine entfernte Person ist noch ausgewählt. Wähle erneut, wer bezahlt hat und wer beteiligt ist.',
@@ -190,7 +186,6 @@ export const de: Messages = {
   },
   history: {
     title: 'Erfasste Ausgaben',
-    description: 'Neueste zuerst, jeweils 20.',
     search: 'Ausgaben nach Beschreibung oder Name suchen',
     searchPlaceholder: 'Beschreibung oder Name suchen',
     clearSearch: 'Suche löschen',
@@ -220,7 +215,6 @@ export const de: Messages = {
     members: 'Personen',
     payments: 'Ausgaben',
     transfers: 'Zahlungen',
-    transfersDescription: 'Die Person am Anfang des Pfeils zahlt an die Person am Ende.',
     shareHint: 'Sende diese Ergebnisse in einer Messenger-App an alle.',
     shareLink: 'Link zum Teilen',
     share: 'Ergebnisse teilen',
@@ -285,11 +279,9 @@ export const de: Messages = {
   },
   events: {
     title: 'Events',
-    lead: 'Halte jede Reise und jedes Essen getrennt. Beim Wechseln bleibt das aktuelle Event in der Liste.',
     current: 'Gerade geöffnet',
     summary: '{members}, Ausgaben: {payments}, {total}',
     startTitle: 'Neues Event starten',
-    startDescription: 'Bei derselben Gruppe musst du die Namen nicht noch einmal eingeben.',
     startFresh: 'Mit neuen Personen starten',
     startSame: 'Mit denselben Personen starten',
     started: 'Neues Event gestartet',

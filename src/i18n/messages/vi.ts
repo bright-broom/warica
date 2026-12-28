@@ -88,7 +88,6 @@ export const vi: Messages = {
   },
   members: {
     title: 'Thành viên',
-    lead: 'Ghi lại ai đã trả tiền và xem ai nợ ai bao nhiêu. Không cần đăng ký. Nội dung bạn nhập chỉ nằm trên thiết bị này cho đến khi bạn bắt đầu chia sẻ.',
     eventName: 'Tên sự kiện',
     eventPlaceholder: 'VD: Cuối tuần ở Đà Lạt',
     suggestions: 'Gợi ý tên sự kiện',
@@ -101,7 +100,6 @@ export const vi: Messages = {
     partyShort: 'Tiệc',
     currency: 'Loại tiền',
     currencyLocked: 'Không thể đổi loại tiền sau khi đã ghi khoản chi.',
-    description: 'Thêm ít nhất 2 người để chia tiền.',
     name: 'Tên thành viên',
     namePlaceholder: 'VD: Lan',
     add: 'Thêm',
@@ -121,7 +119,6 @@ export const vi: Messages = {
   },
   payments: {
     title: 'Khoản chi',
-    lead: 'Ghi từng khoản mà ai đó đã trả cho cả nhóm.',
     recorded: 'Khoản chi đã ghi',
     records: 'Đã ghi',
     legacyNotice:
@@ -132,7 +129,6 @@ export const vi: Messages = {
     addTitle: 'Thêm khoản chi',
     addDescription: 'Người trả và những người tham gia được giữ lại cho khoản chi tiếp theo.',
     editTitle: 'Sửa khoản chi',
-    editDescription: 'Thay đổi sẽ hiện trong kết quả sau khi bạn lưu.',
     cancelEdit: 'Hủy chỉnh sửa',
     removedMembers:
       'Vẫn đang chọn một người đã bị xóa. Hãy chọn lại người trả và những người tham gia.',
@@ -181,7 +177,6 @@ export const vi: Messages = {
   },
   history: {
     title: 'Khoản chi đã ghi',
-    description: 'Mới nhất trước, mỗi trang 20 khoản.',
     search: 'Tìm khoản chi theo nội dung hoặc tên',
     searchPlaceholder: 'Tìm nội dung hoặc tên',
     clearSearch: 'Xóa tìm kiếm',
@@ -211,7 +206,6 @@ export const vi: Messages = {
     members: 'Thành viên',
     payments: 'Khoản chi',
     transfers: 'Chuyển tiền',
-    transfersDescription: 'Người ở đầu mũi tên trả cho người ở cuối.',
     shareHint: 'Gửi kết quả này cho mọi người qua ứng dụng nhắn tin.',
     shareLink: 'Liên kết chia sẻ',
     share: 'Chia sẻ kết quả',
@@ -274,11 +268,9 @@ export const vi: Messages = {
   },
   events: {
     title: 'Sự kiện',
-    lead: 'Tách riêng từng chuyến đi hoặc bữa ăn. Khi chuyển, sự kiện hiện tại vẫn nằm trong danh sách.',
     current: 'Đang mở',
     summary: '{members}, khoản chi: {payments}, {total}',
     startTitle: 'Bắt đầu sự kiện mới',
-    startDescription: 'Nếu vẫn là nhóm cũ, bạn không cần nhập lại tên.',
     startFresh: 'Bắt đầu với người mới',
     startSame: 'Bắt đầu với cùng thành viên',
     started: 'Đã bắt đầu sự kiện mới',

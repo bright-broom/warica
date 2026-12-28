@@ -3,7 +3,7 @@ import { useI18n } from '@/i18n/context';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { ActionButton, ActionLink } from '@/components/actions';
-import { ActionRow, Notice, PageHeader, cx } from '@/components/ui';
+import { ActionRow, NextStep, Notice, PageHeader, cx } from '@/components/ui';
 import { PaymentEditor } from '@/components/payments/PaymentEditor';
 import { QuickEntry } from '@/components/payments/QuickEntry';
 import { PaymentHistory } from '@/components/payments/PaymentHistory';
@@ -24,27 +24,30 @@ export default function PaymentsPage() {
   }
   return (
     <>
-      <PageHeader title={m.title}>{m.lead}</PageHeader>
-      <dl
-        aria-label={m.recorded}
-        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-panel accent-surface px-4 py-3 text-sm sm:px-6 lg:hidden"
-      >
-        <div className="flex items-baseline gap-2">
-          <dt className="font-semibold">{messages.shell.total}</dt>
-          <dd className="text-2xl font-extrabold tracking-tight tabular-nums">
-            {money(total, currency)}
-          </dd>
-        </div>
-        <div className="flex items-baseline gap-2">
-          <dt className="font-semibold">{m.records}</dt>
-          <dd className="tabular-nums">
-            {t(messages.common.items, { count: state.payments.length })}
-          </dd>
-        </div>
-      </dl>
+      {/* 見出しと合計を1行に並べ、入力欄を上に寄せる */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <PageHeader title={m.title} />
+        <dl
+          aria-label={m.recorded}
+          className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 rounded-control accent-surface px-3 py-1 text-xs lg:hidden"
+        >
+          <div className="flex items-baseline gap-2">
+            <dt className="font-semibold">{messages.shell.total}</dt>
+            <dd className="text-xl leading-8 font-extrabold tracking-tight tabular-nums">
+              {money(total, currency)}
+            </dd>
+          </div>
+          <div className="flex items-baseline gap-2">
+            <dt className="sr-only">{m.records}</dt>
+            <dd className="tabular-nums">
+              {t(messages.common.items, { count: state.payments.length })}
+            </dd>
+          </div>
+        </dl>
+      </div>
       {state.payments.some((p) => p.needsReview) && <Notice>{m.legacyNotice}</Notice>}
-      <div className={cx('space-y-4 sm:space-y-5', state.payments.length && 'split-columns')}>
-        <div className="space-y-4 sm:space-y-5">
+      <div className={cx('space-y-3 sm:space-y-5', state.payments.length && 'split-columns')}>
+        <div className="space-y-3 sm:space-y-5">
           <QuickEntry />
           <PaymentEditor onDone={complete} />
         </div>
@@ -60,10 +63,7 @@ export default function PaymentsPage() {
           />
         )}
       </div>
-      <ActionRow>
-        <ActionLink href={href(routes.members)} icon={ArrowLeft} variant="ghost">
-          {messages.shell.backToMembers}
-        </ActionLink>
+      <NextStep>
         {state.payments.length ? (
           <ActionLink href={href(routes.result)} icon={ArrowRight} trailingIcon variant="primary">
             {m.seeResult}
@@ -73,6 +73,11 @@ export default function PaymentsPage() {
             {m.seeResult}
           </ActionButton>
         )}
+      </NextStep>
+      <ActionRow>
+        <ActionLink href={href(routes.members)} icon={ArrowLeft} variant="ghost">
+          {messages.shell.backToMembers}
+        </ActionLink>
       </ActionRow>
     </>
   );

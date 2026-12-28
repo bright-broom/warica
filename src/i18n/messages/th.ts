@@ -88,7 +88,6 @@ export const th: Messages = {
   },
   members: {
     title: 'สมาชิก',
-    lead: 'บันทึกว่าใครจ่าย แล้วดูว่าใครต้องจ่ายใครเท่าไร ไม่ต้องสมัคร ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้นจนกว่าคุณจะเริ่มแชร์',
     eventName: 'ชื่อกิจกรรม',
     eventPlaceholder: 'เช่น เที่ยวเชียงใหม่',
     suggestions: 'ชื่อกิจกรรมแนะนำ',
@@ -101,7 +100,6 @@ export const th: Messages = {
     partyShort: 'ปาร์ตี้',
     currency: 'สกุลเงิน',
     currencyLocked: 'เปลี่ยนสกุลเงินไม่ได้หลังจากบันทึกค่าใช้จ่ายแล้ว',
-    description: 'เพิ่มคนที่จะหารกันอย่างน้อย 2 คน',
     name: 'ชื่อสมาชิก',
     namePlaceholder: 'เช่น แพร',
     add: 'เพิ่ม',
@@ -121,7 +119,6 @@ export const th: Messages = {
   },
   payments: {
     title: 'ค่าใช้จ่าย',
-    lead: 'บันทึกค่าใช้จ่ายแต่ละรายการที่มีคนจ่ายแทนกลุ่ม',
     recorded: 'ค่าใช้จ่ายที่บันทึกแล้ว',
     records: 'บันทึกแล้ว',
     legacyNotice:
@@ -132,7 +129,6 @@ export const th: Messages = {
     addTitle: 'เพิ่มค่าใช้จ่าย',
     addDescription: 'คนจ่ายและคนร่วมหารจะใช้ต่อในรายการถัดไป',
     editTitle: 'แก้ไขค่าใช้จ่าย',
-    editDescription: 'การเปลี่ยนแปลงจะแสดงในผลสรุปหลังจากบันทึก',
     cancelEdit: 'ยกเลิกการแก้ไข',
     removedMembers: 'ยังเลือกคนที่ถูกลบไปแล้วอยู่ โปรดเลือกคนจ่ายและคนร่วมหารใหม่',
     amount: 'จำนวนเงิน',
@@ -179,7 +175,6 @@ export const th: Messages = {
   },
   history: {
     title: 'ค่าใช้จ่ายที่บันทึกแล้ว',
-    description: 'ใหม่สุดก่อน หน้าละ 20 รายการ',
     search: 'ค้นหาค่าใช้จ่ายจากคำอธิบายหรือชื่อ',
     searchPlaceholder: 'ค้นหาคำอธิบายหรือชื่อ',
     clearSearch: 'ล้างการค้นหา',
@@ -209,7 +204,6 @@ export const th: Messages = {
     members: 'สมาชิก',
     payments: 'ค่าใช้จ่าย',
     transfers: 'การโอน',
-    transfersDescription: 'คนที่ต้นลูกศรจ่ายให้คนที่ปลายลูกศร',
     shareHint: 'ส่งผลสรุปนี้ให้ทุกคนผ่านแอปแชต',
     shareLink: 'ลิงก์สำหรับแชร์',
     share: 'แชร์ผลสรุป',
@@ -272,11 +266,9 @@ export const th: Messages = {
   },
   events: {
     title: 'กิจกรรม',
-    lead: 'แยกแต่ละทริปหรือมื้ออาหารออกจากกัน เมื่อสลับ กิจกรรมปัจจุบันจะยังอยู่ในรายการ',
     current: 'เปิดอยู่ตอนนี้',
     summary: '{members}, ค่าใช้จ่าย: {payments}, {total}',
     startTitle: 'เริ่มกิจกรรมใหม่',
-    startDescription: 'ถ้าเป็นกลุ่มเดิม ไม่ต้องกรอกชื่อใหม่',
     startFresh: 'เริ่มกับคนใหม่',
     startSame: 'เริ่มกับสมาชิกเดิม',
     started: 'เริ่มกิจกรรมใหม่แล้ว',

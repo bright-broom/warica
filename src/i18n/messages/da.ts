@@ -92,7 +92,6 @@ export const da: Messages = {
   },
   members: {
     title: 'Personer',
-    lead: 'Registrer, hvem der betalte, og se, hvem der skylder hvem og hvor meget. Uden konto. Det, du skriver, bliver på denne enhed, indtil du begynder at dele.',
     eventName: 'Begivenhedens navn',
     eventPlaceholder: 'f.eks. Weekend i Aarhus',
     suggestions: 'Forslag til navne',
@@ -105,7 +104,6 @@ export const da: Messages = {
     partyShort: 'Fest',
     currency: 'Valuta',
     currencyLocked: 'Valutaen kan ikke ændres, når der er registreret udgifter.',
-    description: 'Tilføj mindst 2 personer at dele med.',
     name: 'Personens navn',
     namePlaceholder: 'f.eks. Freja',
     add: 'Tilføj',
@@ -125,7 +123,6 @@ export const da: Messages = {
   },
   payments: {
     title: 'Udgifter',
-    lead: 'Registrer hver udgift, som nogen har betalt for gruppen.',
     recorded: 'Registrerede udgifter',
     records: 'Registreret',
     legacyNotice:
@@ -136,7 +133,6 @@ export const da: Messages = {
     addTitle: 'Tilføj en udgift',
     addDescription: 'Betaleren og deltagerne bevares til den næste udgift.',
     editTitle: 'Rediger udgift',
-    editDescription: 'Dine ændringer vises i resultaterne, når du har gemt.',
     cancelEdit: 'Annuller redigering',
     removedMembers: 'En fjernet person er stadig valgt. Vælg betaler og deltagere igen.',
     amount: 'Beløb',
@@ -185,7 +181,6 @@ export const da: Messages = {
   },
   history: {
     title: 'Registrerede udgifter',
-    description: 'Nyeste først, 20 ad gangen.',
     search: 'Søg i udgifter efter beskrivelse eller navn',
     searchPlaceholder: 'Søg efter beskrivelse eller navn',
     clearSearch: 'Ryd søgning',
@@ -215,7 +210,6 @@ export const da: Messages = {
     members: 'Personer',
     payments: 'Udgifter',
     transfers: 'Betalinger',
-    transfersDescription: 'Personen i starten af pilen betaler til personen i enden.',
     shareHint: 'Send resultaterne til alle i en beskedapp.',
     shareLink: 'Delingslink',
     share: 'Del resultater',
@@ -278,11 +272,9 @@ export const da: Messages = {
   },
   events: {
     title: 'Begivenheder',
-    lead: 'Hold hver tur og middag for sig. Når du skifter, bliver den aktuelle begivenhed på listen.',
     current: 'Åben nu',
     summary: '{members}, udgifter: {payments}, {total}',
     startTitle: 'Start en ny begivenhed',
-    startDescription: 'Med den samme gruppe behøver du ikke skrive navnene igen.',
     startFresh: 'Start med nye personer',
     startSame: 'Start med de samme personer',
     started: 'Ny begivenhed er startet',

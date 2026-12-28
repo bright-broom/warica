@@ -21,6 +21,8 @@ import { createPaymentSearchIndex, searchPayments } from '@/lib/domain/payment-h
 import { scrollToContent } from '@/lib/scroll';
 
 const PAGE_SIZE = 20;
+/** これより少ないときは見渡せるので、検索の欄を出さない */
+const SEARCH_FROM = 6;
 
 export function PaymentHistory({
   onEdit,
@@ -52,6 +54,7 @@ export function PaymentHistory({
   );
   const index = useMemo(() => createPaymentSearchIndex(payments, members), [payments, members]);
   const matching = useMemo(() => searchPayments(index, query), [index, query]);
+  const searchable = !!query || payments.length >= SEARCH_FROM;
   const lastPage = Math.max(0, Math.ceil(matching.length / PAGE_SIZE) - 1);
   const currentPage = Math.min(page, lastPage);
   const start = currentPage * PAGE_SIZE;
@@ -79,46 +82,52 @@ export function PaymentHistory({
       className="scroll-mt-4 outline-none"
     >
       <Panel>
-        <SectionHeader title={m.title} description={m.description}>
+        <SectionHeader title={m.title}>
           <Badge>{t(messages.common.items, { count: payments.length })}</Badge>
         </SectionHeader>
-        <div className="mb-3 flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <TextInput
-              ref={searchRef}
-              type="search"
-              aria-label={m.search}
-              placeholder={m.searchPlaceholder}
-              className="pe-10 [&::-webkit-search-cancel-button]:appearance-none"
-              value={query}
-              maxLength={100}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(0);
-              }}
-            />
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
+        {searchable && (
+          <div className="mb-3 flex items-center gap-2">
+            <div className="relative min-w-0 flex-1">
+              <TextInput
+                ref={searchRef}
+                type="search"
+                aria-label={m.search}
+                placeholder={m.searchPlaceholder}
+                className="pe-10 [&::-webkit-search-cancel-button]:appearance-none"
+                value={query}
+                maxLength={100}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setPage(0);
+                }}
+              />
+              <Search
+                size={18}
+                aria-hidden="true"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
+            </div>
+            {query && (
+              <IconAction
+                label={m.clearSearch}
+                icon={X}
+                onClick={() => {
+                  setQuery('');
+                  setPage(0);
+                  searchRef.current?.focus();
+                }}
+              />
+            )}
           </div>
-          {query && (
-            <IconAction
-              label={m.clearSearch}
-              icon={X}
-              onClick={() => {
-                setQuery('');
-                setPage(0);
-                searchRef.current?.focus();
-              }}
-            />
-          )}
-        </div>
+        )}
         <p
           role="status"
           aria-atomic="true"
-          className="mb-4 text-end text-xs text-muted-foreground tabular-nums"
+          className={
+            query || lastPage > 0
+              ? 'mb-2 text-end text-xs text-muted-foreground tabular-nums'
+              : 'sr-only'
+          }
         >
           <span className="sr-only">{m.showing}</span>
           {matching.length
@@ -136,10 +145,10 @@ export function PaymentHistory({
               return (
                 <li
                   key={payment.id}
-                  className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-4 first:pt-0 last:pb-0 @lg:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+                  className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 first:pt-0 last:pb-0"
                 >
                   <Avatar name={payer ?? '?'} index={order.get(payment.payerId) ?? 0} />
-                  <div className="min-w-0 space-y-1 text-xs leading-5 text-muted-foreground wrap-anywhere">
+                  <div className="min-w-0 text-xs leading-5 text-muted-foreground wrap-anywhere">
                     <h3 className="text-base font-bold text-main">{titleOf(payment)}</h3>
                     <p>
                       {m.payer}
@@ -148,7 +157,7 @@ export function PaymentHistory({
                     <p>
                       {m.participants}
                       {list(participantLabels(payment))}
-                      <span className="ms-1 tabular-nums">
+                      <span className="ms-1 whitespace-nowrap tabular-nums">
                         ({t(messages.common.people, { count: payment.participantIds.length })})
                       </span>
                     </p>
@@ -159,12 +168,12 @@ export function PaymentHistory({
                       </p>
                     )}
                   </div>
-                  <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 @lg:col-start-3 @lg:flex-col @lg:items-end">
-                    <strong className="text-xl font-extrabold tracking-tight tabular-nums">
+                  <div className="flex flex-col items-end">
+                    <strong className="text-lg leading-6 font-extrabold tracking-tight tabular-nums">
                       {money(payment.amount, currency)}
                     </strong>
                     {onEdit && (
-                      <div className="ms-auto flex">
+                      <div className="-me-2 flex">
                         <IconAction
                           label={t(m.edit, { name: titleOf(payment) })}
                           icon={Pencil}

@@ -88,7 +88,6 @@ export const or: Messages = {
   },
   members: {
     title: 'ଲୋକ',
-    lead: 'କିଏ ପଇସା ଦେଲା ଲେଖନ୍ତୁ ଏବଂ କିଏ କାହାକୁ କେତେ ଦେବ ଦେଖନ୍ତୁ। ସାଇନ୍ ଅପ୍ ନାହିଁ। ସେୟାର ଆରମ୍ଭ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣ ଲେଖିଥିବା ଜିନିଷ ଏହି ଡିଭାଇସରେ ହିଁ ରହେ।',
     eventName: 'କାର୍ଯ୍ୟକ୍ରମର ନାମ',
     eventPlaceholder: 'ଯେପରି ପୁରୀ ଯାତ୍ରା',
     suggestions: 'ପ୍ରସ୍ତାବିତ ନାମ',
@@ -101,7 +100,6 @@ export const or: Messages = {
     partyShort: 'ପାର୍ଟି',
     currency: 'ମୁଦ୍ରା',
     currencyLocked: 'ଖର୍ଚ୍ଚ ଲେଖିବା ପରେ ମୁଦ୍ରା ବଦଳାଯାଇପାରିବ ନାହିଁ।',
-    description: 'ଯେଉଁମାନଙ୍କ ମଧ୍ୟରେ ବାଣ୍ଟିବେ, ସେପରି ଅତି କମରେ 2 ଜଣଙ୍କୁ ଯୋଡ଼ନ୍ତୁ।',
     name: 'ଲୋକଙ୍କ ନାମ',
     namePlaceholder: 'ଯେପରି ସସ୍ମିତା',
     add: 'ଯୋଡ଼ନ୍ତୁ',
@@ -121,7 +119,6 @@ export const or: Messages = {
   },
   payments: {
     title: 'ଖର୍ଚ୍ଚ',
-    lead: 'ଦଳ ପାଇଁ କେହି ଦେଇଥିବା ପ୍ରତ୍ୟେକ ଖର୍ଚ୍ଚ ଲେଖନ୍ତୁ।',
     recorded: 'ଲେଖାଥିବା ଖର୍ଚ୍ଚ',
     records: 'ଲେଖାଥିବା',
     legacyNotice:
@@ -132,7 +129,6 @@ export const or: Messages = {
     addTitle: 'ଖର୍ଚ୍ଚ ଯୋଡ଼ନ୍ତୁ',
     addDescription: 'ପଇସା ଦେଇଥିବା ଲୋକ ଓ ସାମିଲ ଲୋକ ପରବର୍ତ୍ତୀ ଖର୍ଚ୍ଚ ପାଇଁ ମଧ୍ୟ ସେମିତି ରହନ୍ତି।',
     editTitle: 'ଖର୍ଚ୍ଚ ସଂଶୋଧନ କରନ୍ତୁ',
-    editDescription: 'ସେଭ୍ କରିବା ପରେ ପରିବର୍ତ୍ତନ ଫଳାଫଳରେ ଦେଖାଯିବ।',
     cancelEdit: 'ସଂଶୋଧନ ବାତିଲ କରନ୍ତୁ',
     removedMembers:
       'ହଟାଯାଇଥିବା ଲୋକ ଏବେ ମଧ୍ୟ ବଛାଯାଇଛନ୍ତି। ପଇସା ଦେଇଥିବା ଲୋକ ଓ ସାମିଲ ଲୋକଙ୍କୁ ପୁଣି ବାଛନ୍ତୁ।',
@@ -181,7 +177,6 @@ export const or: Messages = {
   },
   history: {
     title: 'ଲେଖାଥିବା ଖର୍ଚ୍ଚ',
-    description: 'ନୂଆ ପ୍ରଥମେ, ଥରକେ 20ଟି।',
     search: 'ବିବରଣୀ କିମ୍ବା ନାମରେ ଖର୍ଚ୍ଚ ଖୋଜନ୍ତୁ',
     searchPlaceholder: 'ବିବରଣୀ କିମ୍ବା ନାମ ଖୋଜନ୍ତୁ',
     clearSearch: 'ଖୋଜା ଲିଭାନ୍ତୁ',
@@ -211,7 +206,6 @@ export const or: Messages = {
     members: 'ଲୋକ',
     payments: 'ଖର୍ଚ୍ଚ',
     transfers: 'ଦେଣନେଣ',
-    transfersDescription: 'ତୀରର ଆରମ୍ଭରେ ଥିବା ଲୋକ ଶେଷରେ ଥିବା ଲୋକଙ୍କୁ ଦେବେ।',
     shareHint: 'ଏହି ଫଳାଫଳ ମେସେଜିଂ ଆପରେ ସମସ୍ତଙ୍କୁ ପଠାନ୍ତୁ।',
     shareLink: 'ସେୟାର ଲିଙ୍କ୍',
     share: 'ଫଳାଫଳ ସେୟାର କରନ୍ତୁ',
@@ -274,11 +268,9 @@ export const or: Messages = {
   },
   events: {
     title: 'କାର୍ଯ୍ୟକ୍ରମ',
-    lead: 'ପ୍ରତ୍ୟେକ ଯାତ୍ରା କିମ୍ବା ଖାଇବାକୁ ଅଲଗା ରଖନ୍ତୁ। ବଦଳାଇଲେ ବର୍ତ୍ତମାନର କାର୍ଯ୍ୟକ୍ରମ ତାଲିକାରେ ରହେ।',
     current: 'ଏବେ ଖୋଲା ଅଛି',
     summary: '{members}, ଖର୍ଚ୍ଚ: {payments}, {total}',
     startTitle: 'ନୂଆ କାର୍ଯ୍ୟକ୍ରମ ଆରମ୍ଭ କରନ୍ତୁ',
-    startDescription: 'ସେହି ଦଳ ହେଲେ ନାମ ପୁଣି ଲେଖିବାକୁ ପଡ଼ିବ ନାହିଁ।',
     startFresh: 'ନୂଆ ଲୋକଙ୍କ ସହ ଆରମ୍ଭ କରନ୍ତୁ',
     startSame: 'ସେହି ଲୋକଙ୍କ ସହ ଆରମ୍ଭ କରନ୍ତୁ',
     started: 'ନୂଆ କାର୍ଯ୍ୟକ୍ରମ ଆରମ୍ଭ ହେଲା',

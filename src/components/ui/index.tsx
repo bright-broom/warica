@@ -40,7 +40,7 @@ export function Panel({
       data-ui="panel"
       data-tone={tone}
       className={cn(
-        '@container block min-w-0 rounded-panel p-4 shadow-none sm:p-6',
+        '@container block min-w-0 rounded-panel px-4 py-3 shadow-none sm:p-6',
         panelTones[tone],
         className,
       )}
@@ -59,11 +59,9 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="space-y-2 px-1 pt-1">
+    <div className="space-y-1 px-1 sm:space-y-2 sm:pt-1">
       {step && <p className="text-xs font-semibold text-muted-foreground">{step}</p>}
-      <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl">
-        {title}
-      </h1>
+      <h1 className="text-2xl leading-tight font-extrabold tracking-tight sm:text-4xl">{title}</h1>
       {children && (
         <div className="max-w-3xl text-sm leading-6 text-pretty text-muted-foreground">
           {children}
@@ -83,7 +81,7 @@ export function SectionHeader({
   children?: ReactNode;
 }) {
   return (
-    <CardHeader data-ui="section-header" className="mb-4 grid gap-1 p-0">
+    <CardHeader data-ui="section-header" className="mb-2 grid gap-1 p-0 sm:mb-4">
       <div className="flex min-h-8 items-center gap-2">
         <CardTitle className="text-lg font-bold" role="heading" aria-level={2}>
           {title}
@@ -214,7 +212,7 @@ export function Notice({ children, alert = false }: { children: ReactNode; alert
 /** 補足の説明。見出しを押すと開く。 */
 export function Help({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Collapsible className="mt-4 flex flex-col items-end text-sm leading-6 text-muted-foreground">
+    <Collapsible className="mt-1 flex flex-col items-end text-sm leading-6 text-muted-foreground">
       <CollapsibleTrigger asChild>
         <Button
           variant="ghost"
@@ -253,7 +251,7 @@ export function EmptyState({
   return (
     <div
       data-ui="empty-state"
-      className="flex flex-col items-start gap-3 rounded-panel border border-dashed border-input px-5 py-8 text-sm leading-6 wrap-anywhere sm:px-8"
+      className="flex flex-col items-start gap-2 rounded-panel border border-dashed border-input px-4 py-4 text-sm leading-6 wrap-anywhere sm:px-8 sm:py-8"
     >
       <Icon size={28} className="text-muted-foreground" aria-hidden="true" />
       <Heading className="text-base font-semibold text-main">{title}</Heading>
@@ -280,7 +278,23 @@ export function AvatarStack({ names, max = 6 }: { names: readonly string[]; max?
  */
 export function ActionRow({ children }: { children: ReactNode }) {
   return (
-    <div className="ms-auto flex w-fit flex-col items-stretch gap-2 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
+    <div className="ms-auto flex w-fit flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3 sm:pt-2">
+      {children}
+    </div>
+  );
+}
+
+/**
+ * 次の画面へ進む操作。スマホでは画面の下に固定し、長い画面でも最後まで送らずに押せるようにする。
+ * 本文の下の余白のぶんだけ下げて、画面の端にそろえる。
+ * 文字を入力している間は、キーボードの上の狭い場所をふさがないように固定を外す（globals.css）。
+ */
+export function NextStep({ children }: { children: ReactNode }) {
+  return (
+    <div
+      data-ui="next-step"
+      className="z-10 flex justify-end border-t border-border bg-canvas pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] max-lg:sticky max-lg:bottom-[calc(-0.5rem-env(safe-area-inset-bottom))] lg:border-0"
+    >
       {children}
     </div>
   );

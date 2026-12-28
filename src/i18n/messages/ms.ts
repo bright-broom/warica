@@ -91,7 +91,6 @@ export const ms: Messages = {
   },
   members: {
     title: 'Ahli',
-    lead: 'Rekod siapa yang membayar dan lihat siapa berhutang dengan siapa serta berapa. Tanpa pendaftaran. Isian anda kekal pada peranti ini sehingga anda mula berkongsi.',
     eventName: 'Nama acara',
     eventPlaceholder: 'cth. Hujung minggu di Melaka',
     suggestions: 'Cadangan nama acara',
@@ -104,7 +103,6 @@ export const ms: Messages = {
     partyShort: 'Parti',
     currency: 'Mata wang',
     currencyLocked: 'Mata wang tidak boleh ditukar selepas perbelanjaan direkod.',
-    description: 'Tambah sekurang-kurangnya 2 orang untuk berkongsi.',
     name: 'Nama ahli',
     namePlaceholder: 'cth. Aisyah',
     add: 'Tambah',
@@ -124,7 +122,6 @@ export const ms: Messages = {
   },
   payments: {
     title: 'Perbelanjaan',
-    lead: 'Rekod setiap perbelanjaan yang dibayar oleh seseorang untuk kumpulan.',
     recorded: 'Perbelanjaan direkod',
     records: 'Direkod',
     legacyNotice:
@@ -135,7 +132,6 @@ export const ms: Messages = {
     addTitle: 'Tambah perbelanjaan',
     addDescription: 'Pembayar dan peserta dikekalkan untuk perbelanjaan seterusnya.',
     editTitle: 'Edit perbelanjaan',
-    editDescription: 'Perubahan muncul dalam keputusan selepas anda menyimpan.',
     cancelEdit: 'Batal edit',
     removedMembers: 'Orang yang telah dibuang masih dipilih. Pilih semula pembayar dan peserta.',
     amount: 'Amaun',
@@ -184,7 +180,6 @@ export const ms: Messages = {
   },
   history: {
     title: 'Perbelanjaan direkod',
-    description: 'Terbaharu dahulu, 20 setiap halaman.',
     search: 'Cari perbelanjaan mengikut keterangan atau nama',
     searchPlaceholder: 'Cari keterangan atau nama',
     clearSearch: 'Kosongkan carian',
@@ -214,7 +209,6 @@ export const ms: Messages = {
     members: 'Ahli',
     payments: 'Perbelanjaan',
     transfers: 'Pindahan',
-    transfersDescription: 'Orang di pangkal anak panah membayar orang di hujungnya.',
     shareHint: 'Hantar keputusan ini kepada semua melalui apl pesanan.',
     shareLink: 'Pautan kongsi',
     share: 'Kongsi keputusan',
@@ -278,11 +272,9 @@ export const ms: Messages = {
   },
   events: {
     title: 'Acara',
-    lead: 'Asingkan setiap percutian atau makan malam. Apabila anda bertukar, acara semasa kekal dalam senarai.',
     current: 'Sedang dibuka',
     summary: '{members}, perbelanjaan: {payments}, {total}',
     startTitle: 'Mulakan acara baharu',
-    startDescription: 'Dengan kumpulan yang sama, anda tidak perlu memasukkan nama semula.',
     startFresh: 'Mulakan dengan orang baharu',
     startSame: 'Mulakan dengan orang yang sama',
     started: 'Acara baharu dimulakan',

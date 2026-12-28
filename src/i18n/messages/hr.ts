@@ -92,7 +92,6 @@ export const hr: Messages = {
   },
   members: {
     title: 'Osobe',
-    lead: 'Zabilježite tko je platio i pogledajte tko kome koliko duguje. Bez registracije. Vaši unosi ostaju na ovom uređaju dok ne počnete dijeliti.',
     eventName: 'Naziv događaja',
     eventPlaceholder: 'npr. Vikend u Splitu',
     suggestions: 'Prijedlozi naziva',
@@ -105,7 +104,6 @@ export const hr: Messages = {
     partyShort: 'Zabava',
     currency: 'Valuta',
     currencyLocked: 'Valuta se ne može promijeniti nakon što su troškovi zabilježeni.',
-    description: 'Dodajte najmanje 2 osobe među kojima se dijeli.',
     name: 'Ime osobe',
     namePlaceholder: 'npr. Mia',
     add: 'Dodaj',
@@ -125,7 +123,6 @@ export const hr: Messages = {
   },
   payments: {
     title: 'Troškovi',
-    lead: 'Zabilježite svaki trošak koji je netko platio za grupu.',
     recorded: 'Zabilježeni troškovi',
     records: 'Zabilježeno',
     legacyNotice:
@@ -136,7 +133,6 @@ export const hr: Messages = {
     addTitle: 'Dodaj trošak',
     addDescription: 'Platitelj i sudionici ostaju odabrani i za sljedeći trošak.',
     editTitle: 'Uredi trošak',
-    editDescription: 'Promjene se u rezultatima vide nakon spremanja.',
     cancelEdit: 'Odustani od uređivanja',
     removedMembers: 'Još je odabrana uklonjena osoba. Ponovno odaberite platitelja i sudionike.',
     amount: 'Iznos',
@@ -185,7 +181,6 @@ export const hr: Messages = {
   },
   history: {
     title: 'Zabilježeni troškovi',
-    description: 'Najnoviji prvi, po 20.',
     search: 'Traži troškove po opisu ili imenu',
     searchPlaceholder: 'Traži opis ili ime',
     clearSearch: 'Očisti pretragu',
@@ -215,7 +210,6 @@ export const hr: Messages = {
     members: 'Osobe',
     payments: 'Troškovi',
     transfers: 'Plaćanja',
-    transfersDescription: 'Osoba na početku strelice plaća osobi na kraju.',
     shareHint: 'Pošaljite ove rezultate svima u aplikaciji za poruke.',
     shareLink: 'Poveznica za dijeljenje',
     share: 'Podijeli rezultate',
@@ -279,11 +273,9 @@ export const hr: Messages = {
   },
   events: {
     title: 'Događaji',
-    lead: 'Vodite svako putovanje ili večeru zasebno. Kad se prebacite, trenutačni događaj ostaje na popisu.',
     current: 'Sada otvoreno',
     summary: '{members}, troškovi: {payments}, {total}',
     startTitle: 'Započni novi događaj',
-    startDescription: 'S istom grupom ne morate ponovno upisivati imena.',
     startFresh: 'Započni s novim osobama',
     startSame: 'Započni s istim osobama',
     started: 'Novi događaj je započet',

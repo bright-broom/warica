@@ -96,11 +96,11 @@ export function QuickEntry() {
 
   return (
     <Panel>
-      <SectionHeader title={m.title} description={m.description} />
+      <SectionHeader title={m.title} />
       <TextArea
         id="quick-entry"
         aria-label={m.label}
-        className="min-h-20 text-base leading-7"
+        className="field-sizing-content min-h-12 py-2 text-base leading-7"
         maxLength={MAX_QUICK_ENTRY_LENGTH}
         placeholder={m.placeholder}
         value={text}

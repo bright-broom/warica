@@ -90,7 +90,6 @@ export const tr: Messages = {
   },
   members: {
     title: 'Kişiler',
-    lead: 'Kimin ödediğini kaydedin, kimin kime ne kadar borçlu olduğunu görün. Üyelik yok. Paylaşmaya başlayana kadar girdikleriniz bu cihazda kalır.',
     eventName: 'Etkinlik adı',
     eventPlaceholder: 'örn. Kapadokya’da hafta sonu',
     suggestions: 'Önerilen etkinlik adları',
@@ -103,7 +102,6 @@ export const tr: Messages = {
     partyShort: 'Parti',
     currency: 'Para birimi',
     currencyLocked: 'Harcama kaydedildikten sonra para birimi değiştirilemez.',
-    description: 'Bölüşecek en az 2 kişi ekleyin.',
     name: 'Kişinin adı',
     namePlaceholder: 'örn. Elif',
     add: 'Ekle',
@@ -123,7 +121,6 @@ export const tr: Messages = {
   },
   payments: {
     title: 'Harcamalar',
-    lead: 'Birinin grup için ödediği her harcamayı kaydedin.',
     recorded: 'Kaydedilen harcamalar',
     records: 'Kaydedilenler',
     legacyNotice:
@@ -134,7 +131,6 @@ export const tr: Messages = {
     addTitle: 'Harcama ekle',
     addDescription: 'Ödeyen kişi ve dahil olanlar sonraki harcamada da seçili kalır.',
     editTitle: 'Harcamayı düzenle',
-    editDescription: 'Değişiklikler kaydettikten sonra sonuçlara yansır.',
     cancelEdit: 'Düzenlemeden vazgeç',
     removedMembers: 'Kaldırılmış bir kişi hâlâ seçili. Ödeyeni ve dahil olanları yeniden seçin.',
     amount: 'Tutar',
@@ -182,7 +178,6 @@ export const tr: Messages = {
   },
   history: {
     title: 'Kaydedilen harcamalar',
-    description: 'Yeniden eskiye, 20’şer 20’şer.',
     search: 'Harcamaları açıklamaya veya ada göre ara',
     searchPlaceholder: 'Açıklama veya ad ara',
     clearSearch: 'Aramayı temizle',
@@ -212,7 +207,6 @@ export const tr: Messages = {
     members: 'Kişiler',
     payments: 'Harcamalar',
     transfers: 'Ödemeler',
-    transfersDescription: 'Okun başındaki kişi, ucundaki kişiye öder.',
     shareHint: 'Bu sonuçları bir mesajlaşma uygulamasıyla herkese gönderin.',
     shareLink: 'Paylaşım bağlantısı',
     share: 'Sonuçları paylaş',
@@ -275,11 +269,9 @@ export const tr: Messages = {
   },
   events: {
     title: 'Etkinlikler',
-    lead: 'Her geziyi veya yemeği ayrı tutun. Geçiş yaptığınızda geçerli etkinlik listede kalır.',
     current: 'Şu an açık',
     summary: '{members}, harcamalar: {payments}, {total}',
     startTitle: 'Yeni etkinlik başlat',
-    startDescription: 'Aynı grupla adları yeniden girmeniz gerekmez.',
     startFresh: 'Yeni kişilerle başlat',
     startSame: 'Aynı kişilerle başlat',
     started: 'Yeni etkinlik başladı',

@@ -88,7 +88,6 @@ export const id: Messages = {
   },
   members: {
     title: 'Anggota',
-    lead: 'Catat siapa yang membayar, lalu lihat siapa berutang kepada siapa dan berapa. Tanpa pendaftaran. Isian Anda tetap di perangkat ini sampai Anda mulai berbagi.',
     eventName: 'Nama acara',
     eventPlaceholder: 'mis. Akhir pekan di Bandung',
     suggestions: 'Saran nama acara',
@@ -101,7 +100,6 @@ export const id: Messages = {
     partyShort: 'Pesta',
     currency: 'Mata uang',
     currencyLocked: 'Mata uang tidak dapat diubah setelah ada pengeluaran.',
-    description: 'Tambahkan minimal 2 orang untuk patungan.',
     name: 'Nama anggota',
     namePlaceholder: 'mis. Sari',
     add: 'Tambah',
@@ -122,7 +120,6 @@ export const id: Messages = {
   },
   payments: {
     title: 'Pengeluaran',
-    lead: 'Catat setiap pengeluaran yang dibayar seseorang untuk grup.',
     recorded: 'Pengeluaran tercatat',
     records: 'Tercatat',
     legacyNotice:
@@ -133,7 +130,6 @@ export const id: Messages = {
     addTitle: 'Tambah pengeluaran',
     addDescription: 'Pembayar dan peserta tetap terpilih untuk pengeluaran berikutnya.',
     editTitle: 'Ubah pengeluaran',
-    editDescription: 'Perubahan muncul di hasil setelah Anda menyimpan.',
     cancelEdit: 'Batal mengubah',
     removedMembers: 'Orang yang sudah dihapus masih terpilih. Pilih lagi pembayar dan pesertanya.',
     amount: 'Jumlah',
@@ -182,7 +178,6 @@ export const id: Messages = {
   },
   history: {
     title: 'Pengeluaran tercatat',
-    description: 'Terbaru dulu, 20 per halaman.',
     search: 'Cari pengeluaran menurut keterangan atau nama',
     searchPlaceholder: 'Cari keterangan atau nama',
     clearSearch: 'Hapus pencarian',
@@ -212,7 +207,6 @@ export const id: Messages = {
     members: 'Anggota',
     payments: 'Pengeluaran',
     transfers: 'Transfer',
-    transfersDescription: 'Orang di awal panah membayar orang di ujungnya.',
     shareHint: 'Kirim hasil ini ke semua orang lewat aplikasi pesan.',
     shareLink: 'Tautan berbagi',
     share: 'Bagikan hasil',
@@ -275,11 +269,9 @@ export const id: Messages = {
   },
   events: {
     title: 'Acara',
-    lead: 'Pisahkan setiap liburan atau makan malam. Saat berpindah, acara saat ini tetap ada di daftar.',
     current: 'Sedang dibuka',
     summary: '{members}, pengeluaran: {payments}, {total}',
     startTitle: 'Mulai acara baru',
-    startDescription: 'Dengan grup yang sama, Anda tidak perlu memasukkan nama lagi.',
     startFresh: 'Mulai dengan orang baru',
     startSame: 'Mulai dengan orang yang sama',
     started: 'Acara baru dimulai',

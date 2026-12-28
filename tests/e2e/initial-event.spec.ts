@@ -1,3 +1,4 @@
+import { openDetails, payer } from './payment-form';
 import { goToStep } from './page-arrows';
 import { expect, test } from '@playwright/test';
 
@@ -10,9 +11,8 @@ test('first use needs only an amount, preserves the unsaved draft on reload, and
   await expect(page.getByRole('button', { name: 'Aの名前を編集', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Bの名前を編集', exact: true })).toBeVisible();
   await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
-  await expect(page.getByLabel('支払った人', { exact: true }).locator('option:checked')).toHaveText(
-    'A',
-  );
+  await expect(payer(page, 'A')).toBeChecked();
+  await openDetails(page);
   await expect(page.getByRole('checkbox', { name: 'A', exact: true })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'B', exact: true })).toBeChecked();
   await page.getByLabel('金額', { exact: true }).fill('1001');
@@ -20,6 +20,7 @@ test('first use needs only an amount, preserves the unsaved draft on reload, and
   expect(await page.evaluate(() => localStorage.getItem('warican-app-data-v2'))).toBeNull();
   await page.reload();
   await expect(page.getByLabel('金額', { exact: true })).toHaveValue('1001');
+  await openDetails(page);
   await expect(page.getByRole('checkbox', { name: 'B', exact: true })).toBeChecked();
   await page.getByRole('button', { name: 'この支払いを追加する' }).click();
   await page.getByRole('link', { name: '精算結果を見る', exact: true }).click();

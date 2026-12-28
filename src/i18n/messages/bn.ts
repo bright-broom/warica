@@ -89,7 +89,6 @@ export const bn: Messages = {
   },
   members: {
     title: 'সদস্য',
-    lead: 'কে টাকা দিয়েছে লিখুন, আর দেখুন কে কাকে কত দেবে। সাইন আপ নেই। শেয়ার শুরু না করা পর্যন্ত আপনার লেখা এই ডিভাইসেই থাকে।',
     eventName: 'অনুষ্ঠানের নাম',
     eventPlaceholder: 'যেমন কক্সবাজার ভ্রমণ',
     suggestions: 'প্রস্তাবিত নাম',
@@ -102,7 +101,6 @@ export const bn: Messages = {
     partyShort: 'পার্টি',
     currency: 'মুদ্রা',
     currencyLocked: 'খরচ লেখার পর মুদ্রা বদলানো যায় না।',
-    description: 'যাদের মধ্যে ভাগ হবে এমন অন্তত ২ জন যোগ করুন।',
     name: 'সদস্যের নাম',
     namePlaceholder: 'যেমন মিতা',
     add: 'যোগ করুন',
@@ -122,7 +120,6 @@ export const bn: Messages = {
   },
   payments: {
     title: 'খরচ',
-    lead: 'দলের জন্য কেউ যে খরচ দিয়েছে, প্রতিটি লিখুন।',
     recorded: 'লেখা খরচ',
     records: 'লেখা হয়েছে',
     legacyNotice:
@@ -133,7 +130,6 @@ export const bn: Messages = {
     addTitle: 'খরচ যোগ করুন',
     addDescription: 'যে দিয়েছে ও যারা অংশ নিয়েছে, তা পরের খরচেও থাকবে।',
     editTitle: 'খরচ সম্পাদনা',
-    editDescription: 'সংরক্ষণের পর পরিবর্তন ফলাফলে দেখা যাবে।',
     cancelEdit: 'সম্পাদনা বাতিল',
     removedMembers: 'সরানো একজন এখনো বাছাই করা আছে। কে দিয়েছে ও কারা অংশ নিয়েছে আবার বেছে নিন।',
     amount: 'পরিমাণ',
@@ -180,7 +176,6 @@ export const bn: Messages = {
   },
   history: {
     title: 'লেখা খরচ',
-    description: 'নতুনগুলো আগে, একবারে ২০টি।',
     search: 'বিবরণ বা নাম দিয়ে খরচ খুঁজুন',
     searchPlaceholder: 'বিবরণ বা নাম খুঁজুন',
     clearSearch: 'খোঁজা মুছুন',
@@ -210,7 +205,6 @@ export const bn: Messages = {
     members: 'সদস্য',
     payments: 'খরচ',
     transfers: 'লেনদেন',
-    transfersDescription: 'তীরের শুরুর জন শেষের জনকে টাকা দেয়।',
     shareHint: 'মেসেজিং অ্যাপে এই ফলাফল সবাইকে পাঠান।',
     shareLink: 'শেয়ার লিংক',
     share: 'ফলাফল শেয়ার করুন',
@@ -273,11 +267,9 @@ export const bn: Messages = {
   },
   events: {
     title: 'অনুষ্ঠান',
-    lead: 'প্রতিটি ভ্রমণ বা খাওয়া আলাদা রাখুন। বদলালে বর্তমান অনুষ্ঠান তালিকায় থাকে।',
     current: 'এখন খোলা',
     summary: '{members}, খরচ: {payments}, {total}',
     startTitle: 'নতুন অনুষ্ঠান শুরু করুন',
-    startDescription: 'একই দল হলে নাম আবার লিখতে হয় না।',
     startFresh: 'নতুন সদস্য নিয়ে শুরু করুন',
     startSame: 'একই সদস্য নিয়ে শুরু করুন',
     started: 'নতুন অনুষ্ঠান শুরু হয়েছে',

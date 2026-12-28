@@ -87,7 +87,6 @@ export const ko: Messages = {
   },
   members: {
     title: '멤버',
-    lead: '누가 냈는지 기록하면 누가 누구에게 얼마를 보낼지 알 수 있어요. 가입은 필요 없어요. 공유를 시작하기 전까지 입력한 내용은 이 기기에만 저장돼요.',
     eventName: '모임 이름',
     eventPlaceholder: '예: 제주도 여행',
     suggestions: '모임 이름 추천',
@@ -100,7 +99,6 @@ export const ko: Messages = {
     partyShort: '파티',
     currency: '통화',
     currencyLocked: '지출을 기록한 뒤에는 통화를 바꿀 수 없어요.',
-    description: '함께 나눌 사람을 2명 이상 추가하세요.',
     name: '멤버 이름',
     namePlaceholder: '예: 지우',
     add: '추가',
@@ -120,7 +118,6 @@ export const ko: Messages = {
   },
   payments: {
     title: '지출',
-    lead: '대신 낸 지출을 한 건씩 기록하세요.',
     recorded: '기록한 지출',
     records: '기록',
     legacyNotice:
@@ -131,7 +128,6 @@ export const ko: Messages = {
     addTitle: '지출 추가',
     addDescription: '이어서 추가하면 낸 사람과 나눌 사람이 그대로 유지돼요.',
     editTitle: '지출 편집',
-    editDescription: '저장하면 정산 결과에 반영돼요.',
     cancelEdit: '편집 취소',
     removedMembers: '삭제된 멤버가 선택되어 있어요. 낸 사람과 나눌 사람을 다시 선택해 주세요.',
     amount: '금액',
@@ -178,7 +174,6 @@ export const ko: Messages = {
   },
   history: {
     title: '지출 기록',
-    description: '최신순으로 20건씩 표시해요.',
     search: '내용이나 이름으로 지출 검색',
     searchPlaceholder: '내용이나 이름 검색',
     clearSearch: '검색어 지우기',
@@ -208,7 +203,6 @@ export const ko: Messages = {
     members: '멤버',
     payments: '지출',
     transfers: '송금',
-    transfersDescription: '화살표가 시작되는 사람이 끝나는 사람에게 보내요.',
     shareHint: '메신저로 이 결과를 모두에게 보낼 수 있어요.',
     shareLink: '공유 링크',
     share: '결과 공유',
@@ -271,11 +265,9 @@ export const ko: Messages = {
   },
   events: {
     title: '모임',
-    lead: '여행이나 식사마다 따로 기록하세요. 다른 모임으로 바꿔도 지금 모임은 목록에 남아요.',
     current: '지금 열린 모임',
     summary: '{members}, 지출 {payments}, {total}',
     startTitle: '새 모임 시작',
-    startDescription: '같은 사람들이라면 이름을 다시 입력하지 않아도 돼요.',
     startFresh: '새 멤버로 시작',
     startSame: '같은 멤버로 시작',
     started: '새 모임을 시작했어요',

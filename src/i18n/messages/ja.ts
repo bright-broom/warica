@@ -86,7 +86,6 @@ export const ja = {
   },
   members: {
     title: 'メンバー',
-    lead: '立て替えを記録すると、誰が誰にいくら送ればよいかが分かります。ログイン不要。共有を始めるまで、入力はこの端末の中だけに保存します。',
     eventName: 'イベント名',
     eventPlaceholder: '例：京都旅行',
     suggestions: 'イベント名の候補',
@@ -99,7 +98,6 @@ export const ja = {
     partyShort: 'パーティ',
     currency: '通貨',
     currencyLocked: '支払いを記録した後は、通貨を変えられません。',
-    description: '割り勘する人を2人以上登録します。',
     name: 'メンバーの名前',
     namePlaceholder: '例：あおい',
     add: '追加',
@@ -119,7 +117,6 @@ export const ja = {
   },
   payments: {
     title: '支払い',
-    lead: '立て替えた支払いを1件ずつ記録します。',
     recorded: '記録した支払い',
     records: '記録',
     legacyNotice:
@@ -130,7 +127,6 @@ export const ja = {
     addTitle: '支払いを追加',
     addDescription: '続けて追加すると、支払った人と対象者を引き継ぎます。',
     editTitle: '支払いを編集',
-    editDescription: '内容を直して「変更を保存する」を押すと、精算結果に反映されます。',
     cancelEdit: '編集をキャンセル',
     removedMembers: '削除されたメンバーが選ばれています。支払った人と対象者を選び直してください。',
     amount: '金額',
@@ -177,7 +173,6 @@ export const ja = {
   },
   history: {
     title: '支払いの記録',
-    description: '新しい順に20件ずつ表示します。',
     search: '支払いの履歴を内容・名前で検索',
     searchPlaceholder: '内容・名前で検索',
     clearSearch: '履歴の検索をクリア',
@@ -207,7 +202,6 @@ export const ja = {
     members: 'メンバー',
     payments: '支払い',
     transfers: '送金',
-    transfersDescription: '矢印の元の人が、先の人に送ります。',
     shareHint: 'メッセージアプリで、この結果を全員に送れます。',
     shareLink: '共有リンク',
     share: '結果を共有',
@@ -270,11 +264,9 @@ export const ja = {
   },
   events: {
     title: 'イベント',
-    lead: '旅行や飲み会ごとに分けて記録します。別のイベントに切り替えても、いまの内容は一覧に残ります。',
     current: 'いま開いているイベント',
     summary: '{members}・支払い{payments}・{total}',
     startTitle: '新しいイベントを始める',
-    startDescription: '同じ顔ぶれなら、メンバーの名前を入れ直さずに始められます。',
     startFresh: 'メンバーも新しくする',
     startSame: '同じメンバーで始める',
     started: '新しいイベントを始めました',
@@ -298,9 +290,9 @@ export const ja = {
   },
   together: {
     title: 'みんなで記録',
-    lead: 'リンクを送ると、受け取った人もこのイベントに支払いを書き込めます。相手はアプリもログインもいりません。',
+    lead: 'リンクを送ると、相手もアプリやログインなしで書き込めます。',
     storing:
-      '共有すると、イベント名・メンバー・支払いを暗号化してサーバーに保存します。リンクを知っている人は、誰でも見て編集できます。最後の変更から90日たつと消えます。',
+      '内容は暗号化してサーバーに保存。リンクを知る人は誰でも見て編集できます。最後の変更から90日で消えます。',
     start: '共有を始める',
     active: '共有中',
     syncing: '最新の内容を確かめています',
