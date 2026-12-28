@@ -259,14 +259,16 @@ export const nl: Messages = {
     blocked: 'Controleer eerst wie meedeed in de oudere notities',
     openFailed:
       'Controleer of de gegevens zijn opgeslagen en de resultaten kloppen, en open de link dan opnieuw.',
-    madeBy: 'Betaalverzoek van {name} voor {amount}',
+    forAll: 'Voeg de PayPay-link van {name} toe. Die werkt voor alle betalingen aan {name}.',
+    paste: 'Plakken en toevoegen',
+    pasteBlocked: 'Automatisch plakken lukte niet. Plak de link in het veld hieronder.',
+    afterOpen: 'Tik op “{done}” zodra je {amount} hebt verstuurd.',
     field: 'Link naar PayPay-betaalverzoek',
     save: 'Betaalverzoek toevoegen',
     saveShort: 'Toevoegen',
     cancel: 'Bewerken van de link annuleren',
-    howTo: 'Zo maak je een betaalverzoek',
     howToBody:
-      'Wie het geld ontvangt, heeft een geverifieerd PayPay-account nodig. Tik in een LINE-chat op ‘＋’, dan op ‘送る・受け取る’ (sturen of ontvangen) en op ‘請求リンクを作成’ (betaalverzoek maken). Gebruik het af te rekenen bedrag en plak de gedeelde link hier.',
+      'Open in de PayPay-app van de ontvanger “Myコードを共有する” (Mijn code delen) en kopieer de link zonder bedrag. Een geverifieerd account is nodig. Je kunt een heel LINE-bericht plakken. Werkt de link niet meer, vervang hem dan door een nieuwe.',
     guide: 'Officiële uitleg (Japans)',
   },
   events: {

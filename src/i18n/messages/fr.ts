@@ -262,14 +262,16 @@ export const fr: Messages = {
     blocked: 'Vérifiez d’abord qui était concerné dans les anciens enregistrements',
     openFailed:
       'Vérifiez que les données sont enregistrées et que les résultats sont corrects, puis rouvrez le lien.',
-    madeBy: 'Lien de demande créé par {name} pour {amount}',
+    forAll: 'Ajoutez le lien PayPay de {name}. Il sert pour tous les paiements à {name}.',
+    paste: 'Coller et ajouter',
+    pasteBlocked: 'Impossible de coller automatiquement. Collez-le dans le champ ci-dessous.',
+    afterOpen: 'Une fois {amount} envoyés, touchez « {done} ».',
     field: 'Lien de demande PayPay',
     save: 'Ajouter le lien de demande',
     saveShort: 'Ajouter',
     cancel: 'Annuler la modification du lien',
-    howTo: 'Comment créer un lien de demande',
     howToBody:
-      'La personne qui reçoit l’argent doit avoir un compte PayPay vérifié. Dans une discussion LINE, touchez « ＋ », puis « 送る・受け取る » (envoyer ou recevoir), puis « 請求リンクを作成 » (créer un lien de demande). Indiquez le montant à régler et collez ici le lien partagé.',
+      'Dans l’app PayPay du bénéficiaire, ouvrez “Myコードを共有する” (partager Mon code) et copiez le lien sans indiquer de montant. Un compte vérifié est nécessaire. Vous pouvez coller un message LINE entier. Si le lien ne s’ouvre plus, remplacez-le par un nouveau.',
     guide: 'Guide officiel (en japonais)',
   },
   events: {

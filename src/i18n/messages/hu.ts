@@ -259,14 +259,16 @@ export const hu: Messages = {
     blocked: 'Előbb ellenőrizd az érintetteket a régi bejegyzésekben',
     openFailed:
       'Ellenőrizd, hogy az adatok el vannak-e mentve és az eredmény helyes-e, majd nyisd meg újra.',
-    madeBy: 'Fizetési kérés, készítette: {name}, összeg: {amount}',
+    forAll: 'Add hozzá a PayPay-linket: {name}. Minden fizetéshez használható (címzett: {name}).',
+    paste: 'Beillesztés és hozzáadás',
+    pasteBlocked: 'Nem sikerült automatikusan beilleszteni. Illeszd be az alábbi mezőbe.',
+    afterOpen: 'Ha elküldted: {amount}, koppints erre: „{done}”.',
     field: 'PayPay fizetési kérés linkje',
     save: 'Fizetési kérés hozzáadása',
     saveShort: 'Hozzáadás',
     cancel: 'Link szerkesztésének megszakítása',
-    howTo: 'Így készíts fizetési kérést',
     howToBody:
-      'A pénz címzettjének hitelesített PayPay-fiókra van szüksége. Egy LINE-csevegésben koppints a „＋”, majd a „送る・受け取る” (küldés vagy fogadás) és a „請求リンクを作成” (kérés linkjének létrehozása) elemre. Az elszámolás összegét használd, és illeszd be ide a megosztott linket.',
+      'A címzett PayPay alkalmazásában nyisd meg a “Myコードを共有する” (Saját kód megosztása) pontot, és másold ki a linket összeg nélkül. Ellenőrzött fiók szükséges. Egy teljes LINE-üzenetet is beilleszthetsz. Ha a link már nem működik, cseréld újra.',
     guide: 'Hivatalos útmutató (japánul)',
   },
   events: {

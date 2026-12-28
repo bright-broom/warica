@@ -261,14 +261,16 @@ export const ro: Messages = {
     blocked: 'Verifică mai întâi participanții din înregistrările vechi',
     openFailed:
       'Verifică dacă datele sunt salvate și rezultatele corecte, apoi deschide din nou linkul.',
-    madeBy: 'Link de solicitare creat de {name} pentru {amount}',
+    forAll: 'Adaugă linkul PayPay: {name}. Este valabil pentru toate plățile către {name}.',
+    paste: 'Lipește și adaugă',
+    pasteBlocked: 'Nu s-a putut lipi automat. Lipește linkul în câmpul de mai jos.',
+    afterOpen: 'După ce ai trimis {amount}, atinge „{done}”.',
     field: 'Link de solicitare PayPay',
     save: 'Adaugă linkul de solicitare',
     saveShort: 'Adaugă',
     cancel: 'Anulează editarea linkului',
-    howTo: 'Cum creezi un link de solicitare',
     howToBody:
-      'Cine primește banii are nevoie de un cont PayPay verificat. Într-o conversație LINE, atinge „＋”, apoi „送る・受け取る” (trimite sau primește) și „請求リンクを作成” (creează link de solicitare). Folosește suma din decontare și lipește aici linkul distribuit.',
+      'În aplicația PayPay a destinatarului, deschide “Myコードを共有する” (distribuie Codul meu) și copiază linkul fără sumă. Este nevoie de un cont verificat. Poți lipi un mesaj LINE întreg. Dacă linkul nu mai funcționează, înlocuiește-l cu unul nou.',
     guide: 'Ghid oficial (în japoneză)',
   },
   events: {

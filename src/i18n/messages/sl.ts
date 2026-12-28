@@ -260,14 +260,16 @@ export const sl: Messages = {
     blocked: 'Najprej preverite udeležence v starejših vnosih',
     openFailed:
       'Preverite, ali so podatki shranjeni in rezultati pravilni, nato povezavo znova odprite.',
-    madeBy: 'Povezava z zahtevkom za {amount}, ustvaril/-a: {name}',
+    forAll: 'Dodajte povezavo PayPay: {name}. Velja za vsa plačila (prejemnik: {name}).',
+    paste: 'Prilepi in dodaj',
+    pasteBlocked: 'Samodejno lepljenje ni uspelo. Povezavo prilepite v spodnje polje.',
+    afterOpen: 'Ko pošljete {amount}, tapnite »{done}«.',
     field: 'Povezava z zahtevkom PayPay',
     save: 'Dodaj povezavo z zahtevkom',
     saveShort: 'Dodaj',
     cancel: 'Prekliči urejanje povezave',
-    howTo: 'Kako ustvariti povezavo z zahtevkom',
     howToBody:
-      'Prejemnik denarja potrebuje preverjen račun PayPay. V klepetu LINE tapnite »＋«, nato »送る・受け取る« (pošlji ali prejmi) in »請求リンクを作成« (ustvari povezavo z zahtevkom). Uporabite znesek iz poravnave in deljeno povezavo prilepite sem.',
+      'V prejemnikovi aplikaciji PayPay odprite “Myコードを共有する” (deli Mojo kodo) in kopirajte povezavo brez zneska. Potreben je preverjen račun. Prilepite lahko celotno sporočilo LINE. Če povezava ne deluje več, jo zamenjajte z novo.',
     guide: 'Uradni vodnik (v japonščini)',
   },
   events: {

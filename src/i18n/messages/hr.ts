@@ -258,14 +258,16 @@ export const hr: Messages = {
     blocked: 'Prvo provjerite sudionike u starijim zapisima',
     openFailed:
       'Provjerite jesu li podaci spremljeni i rezultati točni, pa ponovno otvorite poveznicu.',
-    madeBy: 'Poveznica sa zahtjevom za {amount}, izradio/la: {name}',
+    forAll: 'Dodajte PayPay poveznicu: {name}. Vrijedi za sva plaćanja (primatelj: {name}).',
+    paste: 'Zalijepi i dodaj',
+    pasteBlocked: 'Automatsko lijepljenje nije uspjelo. Zalijepite poveznicu u polje ispod.',
+    afterOpen: 'Kad pošaljete {amount}, dodirnite „{done}”.',
     field: 'Poveznica sa zahtjevom PayPay',
     save: 'Dodaj poveznicu sa zahtjevom',
     saveShort: 'Dodaj',
     cancel: 'Odustani od uređivanja poveznice',
-    howTo: 'Kako izraditi poveznicu sa zahtjevom',
     howToBody:
-      'Primatelj novca treba potvrđeni PayPay račun. U LINE razgovoru dodirnite „＋”, zatim „送る・受け取る” (pošalji ili primi) i „請求リンクを作成” (izradi poveznicu sa zahtjevom). Upotrijebite iznos iz obračuna i ovdje zalijepite podijeljenu poveznicu.',
+      'U primateljevoj aplikaciji PayPay otvorite “Myコードを共有する” (podijeli Moj kod) i kopirajte poveznicu bez iznosa. Potreban je potvrđen račun. Možete zalijepiti cijelu poruku iz LINE-a. Ako poveznica prestane raditi, zamijenite je novom.',
     guide: 'Službeni vodič (na japanskom)',
   },
   events: {

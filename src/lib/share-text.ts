@@ -2,6 +2,7 @@ import type { I18n } from '@/i18n/create';
 import { site } from '@/config/site';
 import { settlementPlan, totalAmount } from './domain/calculations';
 import { defaultCurrency } from './domain/currency';
+import { retainPayPayReceivers } from './domain/paypay';
 import type { WarikanState } from './domain/types';
 
 /** 共有する文章。最後に、何で計算したかと開き方を付ける */
@@ -9,6 +10,11 @@ export function settlementText(state: WarikanState, { messages, t, money, href }
   const { text, common } = messages;
   const currency = state.currency ?? defaultCurrency;
   const { pending, paid } = settlementPlan(state);
+  // 受け取った人がそのまま送れるように、受け取る人のリンクを1人1回だけ付ける
+  const links = retainPayPayReceivers(state).flatMap(({ memberId, url }) => {
+    const transfer = pending.find(({ toId }) => toId === memberId);
+    return transfer ? ['', `PayPay → ${transfer.to}`, url] : [];
+  });
   return [
     t(text.heading, { event: state.eventName || common.defaultEvent }),
     t(text.summary, {
@@ -22,6 +28,7 @@ export function settlementText(state: WarikanState, { messages, t, money, href }
           t(text.transfer, { from, to, amount: money(amount, currency) }),
         )
       : [paid.length ? text.allPaid : text.none]),
+    ...links,
     ...(state.payments.some((payment) => payment.needsReview) ? ['', text.legacy] : []),
     '',
     text.credit,
