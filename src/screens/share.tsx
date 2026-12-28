@@ -70,6 +70,7 @@ export default function SharePage() {
                   to={{ name: to, index: people.indexOf(to) }}
                   amount={amount}
                   currency={currency}
+                  copyable
                 />
               </li>
             ))}

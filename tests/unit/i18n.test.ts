@@ -10,7 +10,13 @@ import {
   matchLocale,
   splitLocale,
 } from '../../src/i18n/locales';
-import { currencies, formatMoney, fractionDigits, maxAmount } from '../../src/lib/domain/currency';
+import {
+  currencies,
+  formatMoney,
+  fractionDigits,
+  plainAmount,
+  maxAmount,
+} from '../../src/lib/domain/currency';
 
 test('every App Store localization maps to exactly one language', () => {
   const stores = allLocales.flatMap(({ appStore }) => [...appStore]);
@@ -89,6 +95,8 @@ test('messages choose the plural form and keep user text literal', () => {
 test('money uses whole minor units and stays within safe integers', () => {
   assert.equal(formatMoney(76000, 'JPY', 'ja'), '¥76,000');
   assert.equal(formatMoney(1234, 'USD', 'en'), '$12.34');
+  assert.equal(plainAmount(76000, 'JPY'), '76000');
+  assert.equal(plainAmount(1230, 'USD'), '12.30');
   assert.equal(fractionDigits('KWD'), 3);
   for (const currency of currencies)
     assert.ok(Number.isSafeInteger(maxAmount(currency) * 10_000), currency);

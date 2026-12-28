@@ -48,7 +48,6 @@ test('PayPay request links persist, copy and open the exact URL without marking 
   await setup(page);
   await page.getByRole('button', { name: 'BからAへのPayPay請求リンクを登録' }).click();
   const input = page.getByLabel('PayPay請求リンク', { exact: true });
-  await expect(input).toBeFocused();
   await input.fill('https://paypay.ne.jp.evil.example/request');
   await page.getByRole('button', { name: '請求リンクを登録する', exact: true }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'HTTPS' })).toBeVisible();
@@ -60,6 +59,7 @@ test('PayPay request links persist, copy and open the exact URL without marking 
     .analyze();
   expect(editorAudit.violations).toEqual([]);
   await page.getByRole('button', { name: '請求リンクを登録する', exact: true }).click();
+  await expect(page.getByText('宛先・金額はPayPayで確認')).toBeVisible();
   await page.reload();
   const open = page.getByRole('link', { name: 'BからAへのPayPayを開く' });
   await expect(open).toHaveAttribute('href', requestURL);
@@ -67,7 +67,7 @@ test('PayPay request links persist, copy and open the exact URL without marking 
     (key) => JSON.parse(localStorage.getItem(key)!).data,
     storageKey,
   );
-  expect(ledger.paypayLinks).toHaveLength(1);
+  expect(ledger.paypayReceivers).toHaveLength(1);
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -83,6 +83,9 @@ test('PayPay request links persist, copy and open the exact URL without marking 
   expect(popup.url()).toBe(requestURL);
   expect(opened).toEqual([requestURL]);
   await popup.close();
+  await expect(
+    page.getByText('¥1,500を送ったら「送金済みにする」を押してください。'),
+  ).toBeVisible();
   await expect(page).toHaveURL(/\/result$/);
   expect(
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data, storageKey),
@@ -103,26 +106,60 @@ test('PayPay request links persist, copy and open the exact URL without marking 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('changed amounts invalidate links permanently and importing a backup replaces link data', async ({
+test('one pasted message registers the recipient for every transfer and outlives amount changes', async ({
   page,
 }) => {
   await setup(page);
   const backup = await page.evaluate((key) => localStorage.getItem(key)!, storageKey);
-  await register(page);
-  for (const amount of ['4000', '3000']) {
-    await goToStep(page, '/payments');
-    await page.getByRole('button', { name: 'ホテルを編集' }).click();
-    await page.getByLabel('金額', { exact: true }).fill(amount);
-    await page.getByRole('button', { name: '変更を保存する' }).click();
-    await goToStep(page, '/result');
-    await expect(page).toHaveURL(/\/result$/);
-    await page.reload();
-    await expect(
-      page.getByRole('button', { name: 'BからAへのPayPay請求リンクを登録' }),
-    ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'BからAへのPayPayを開く' })).toHaveCount(0);
-  }
-  await register(page);
+  // 3人目を加えて、Aへの送金を2件にする
+  await goToStep(page, '/');
+  await page.getByLabel('メンバーの名前', { exact: true }).fill('C');
+  await page.getByRole('button', { name: '追加', exact: true }).click();
+  await page.getByRole('button', { name: 'Cを支払いに含める' }).click();
+  await goToStep(page, '/result');
+  await expect(page.getByTestId('transfer-list').getByRole('listitem')).toHaveCount(2);
+
+  const clipboard = (read: string | null) =>
+    page.evaluate((text) => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          readText: () =>
+            text === null ? Promise.reject(new Error('denied')) : Promise.resolve(text),
+          writeText: () => Promise.reject(new Error('denied')),
+        },
+      });
+    }, read);
+  const paste = page.getByRole('button', { name: '貼り付けて登録' });
+  await page.getByRole('button', { name: 'BからAへのPayPay請求リンクを登録' }).click();
+  await clipboard(null);
+  await paste.click();
+  await expect(page.getByRole('alert').filter({ hasText: '下の欄に' })).toBeVisible();
+  await expect(page.getByLabel('PayPay請求リンク', { exact: true })).toBeFocused();
+  await clipboard('PayPayで送ってください');
+  await paste.click();
+  await expect(page.getByRole('alert').filter({ hasText: 'HTTPS' })).toBeVisible();
+  await clipboard(`PayPayで受け取ります\n${requestURL}\nよろしく`);
+  await paste.click();
+  for (const name of ['B', 'C'])
+    await expect(page.getByRole('link', { name: `${name}からAへのPayPayを開く` })).toHaveAttribute(
+      'href',
+      requestURL,
+    );
+  await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
+  await expect(page.getByLabel('共有用テキスト')).toBeVisible();
+  expect(await page.getByLabel('共有用テキスト').inputValue()).toContain(
+    `PayPay → A\n${requestURL}\n`,
+  );
+
+  await goToStep(page, '/payments');
+  await page.getByRole('button', { name: 'ホテルを編集' }).click();
+  await page.getByLabel('金額', { exact: true }).fill('6000');
+  await page.getByRole('button', { name: '変更を保存する' }).click();
+  await goToStep(page, '/result');
+  await page.reload();
+  await expect(page.getByTestId('transfer-list')).toContainText('¥2,000');
+  await expect(page.getByRole('link', { name: 'CからAへのPayPayを開く' })).toBeVisible();
   await page.getByLabel('バックアップファイル').setInputFiles({
     name: 'backup.json',
     mimeType: 'application/json',
@@ -135,7 +172,7 @@ test('changed amounts invalidate links permanently and importing a backup replac
   await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue('旅行');
   expect(
     await page.evaluate(
-      (key) => JSON.parse(localStorage.getItem(key)!).data.paypayLinks ?? [],
+      (key) => JSON.parse(localStorage.getItem(key)!).data.paypayReceivers ?? [],
       storageKey,
     ),
   ).toEqual([]);
@@ -189,4 +226,20 @@ test('failed saves and stale tabs block PayPay handoff while retaining the regis
   expect(opened).toEqual([]);
   expect(context.pages()).toHaveLength(2);
   await other.close();
+});
+
+test('pasting into the field registers without pressing the button', async ({ page }) => {
+  await setup(page);
+  await page.getByRole('button', { name: 'BからAへのPayPay請求リンクを登録' }).click();
+  await page.getByLabel('PayPay請求リンク', { exact: true }).evaluate((input, text) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/plain', text);
+    input.dispatchEvent(
+      new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }),
+    );
+  }, `受け取りリンク ${requestURL}`);
+  await expect(page.getByRole('link', { name: 'BからAへのPayPayを開く' })).toHaveAttribute(
+    'href',
+    requestURL,
+  );
 });

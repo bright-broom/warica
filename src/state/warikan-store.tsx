@@ -35,11 +35,14 @@ import {
   validatePayment,
 } from '@/lib/domain/validation';
 import {
-  currentSettlements,
+  findPayPayUrl,
+  payPayUrlFor,
   retainPayPayLinks,
+  retainPayPayReceivers,
   settlementKey,
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
+import { setParticipation } from '@/lib/domain/late-member';
 import { calculateMemberBalances, settlementPlan, totalAmount } from '@/lib/domain/calculations';
 import {
   ARCHIVE_KEY,
@@ -208,6 +211,7 @@ function useStore() {
     const updated = {
       ...next,
       ...(next.paypayLinks ? { paypayLinks: retainPayPayLinks(next) } : {}),
+      ...(next.paypayReceivers ? { paypayReceivers: retainPayPayReceivers(next) } : {}),
       lastUpdated: new Date().toISOString(),
     };
     if (new Blob([serializeState(updated)]).size > MAX_FILE_SIZE) {
@@ -384,6 +388,32 @@ function useStore() {
           ];
       return commit({ ...current, payments });
     },
+    /** まとめて追加する。1件でも登録できないものがあれば、どれも追加しない */
+    savePayments(inputs: readonly PaymentInput[]): Result<{ ids: readonly string[] }> {
+      const current = stateRef.current;
+      if (current.payments.length + inputs.length > MAX_PAYMENTS)
+        return failure('errors.paymentLimit');
+      const added = [];
+      for (const input of inputs) {
+        const result = validatePayment(input, current.members, current.currency);
+        if (!result.ok) return result;
+        added.push({
+          ...result.data,
+          id: crypto.randomUUID(),
+          createdAt: new Date().toISOString(),
+        });
+      }
+      const saved = commit({ ...current, payments: [...current.payments, ...added] });
+      return saved.ok ? { ok: true, data: { ids: added.map(({ id }) => id) } } : saved;
+    },
+    /** 記録済みの支払いに、後から加わった人を含める。取り消すときは included を false にする */
+    includeMember(memberId: string, paymentIds: readonly string[], included = true) {
+      const current = stateRef.current;
+      return commit({
+        ...current,
+        payments: setParticipation(current, memberId, paymentIds, included),
+      });
+    },
     removePayment(id: string) {
       const payments = stateRef.current.payments.filter((p) => p.id !== id);
       return commit({
@@ -423,14 +453,17 @@ function useStore() {
         paidTransfers: (stateRef.current.paidTransfers ?? []).filter((_, i) => i !== index),
       });
     },
-    resetPayments(): Result<void> {
+    /** 支払いを消す。メンバーも消すときは、イベント名と通貨だけが残る */
+    resetEvent(includeMembers: boolean): Result<void> {
       if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
       // Persist before clearing the workspace. A new stamp invalidates old drafts
       // even if sessionStorage cannot be updated after the confirmed reset.
       return replaceEvent({
         ...stateRef.current,
+        ...(includeMembers ? { members: [] } : {}),
         payments: [],
         paypayLinks: [],
+        ...(stateRef.current.paypayReceivers ? { paypayReceivers: [] } : {}),
         paidTransfers: [],
       });
     },
@@ -490,39 +523,37 @@ function useStore() {
       if (!archive.ok) return archive;
       return saveArchive(archive.data.filter((event) => event.id !== id));
     },
-    savePayPayLink(settlement: Settlement, input: string): Result<void> {
+    /** 受け取る人の PayPay のリンクを登録する。貼り付けた文のままでよい。null のときは消す */
+    setPayPayReceiver(memberId: string, input: string | null): Result<void> {
       const current = stateRef.current;
-      const transfer = currentSettlements(current).find(
-        (item) => settlementKey(item) === settlementKey(settlement),
-      );
-      if (!transfer || current.payments.some((payment) => payment.needsReview))
+      if (!current.members.some(({ id }) => id === memberId))
         return failure('errors.transferChanged');
-      const url = validatePayPayUrl(input);
-      if (!url.ok) return url;
+      const url = input === null ? null : findPayPayUrl(input);
+      if (url && !url.ok) return url;
       return commit({
         ...current,
-        paypayLinks: [
-          ...(current.paypayLinks ?? []).filter(
-            (item) => settlementKey(item) !== settlementKey(settlement),
-          ),
-          { ...transfer, url: url.data },
+        // 送金ごとの古いリンクが残ると、新しく登録したリンクより優先されてしまう
+        paypayLinks: (current.paypayLinks ?? []).filter(({ toId }) => toId !== memberId),
+        paypayReceivers: [
+          ...(current.paypayReceivers ?? []).filter((item) => item.memberId !== memberId),
+          ...(url ? [{ memberId, url: url.data }] : []),
         ],
-      });
-    },
-    removePayPayLink(settlement: Settlement) {
-      return commit({
-        ...stateRef.current,
-        paypayLinks: (stateRef.current.paypayLinks ?? []).filter(
-          (item) => settlementKey(item) !== settlementKey(settlement),
-        ),
       });
     },
     preparePayPayHandoff(settlement: Settlement, url: string): boolean {
       const current = stateRef.current;
-      const linked = retainPayPayLinks(current).some(
-        (item) => settlementKey(item) === settlementKey(settlement) && item.url === url,
+      const pending = settlementPlan(current).pending.some(
+        (item) => settlementKey(item) === settlementKey(settlement),
       );
-      if (!linked || !validatePayPayUrl(url).ok || loadBlocked || !isLoaded) return false;
+      if (
+        !pending ||
+        current.payments.some((payment) => payment.needsReview) ||
+        payPayUrlFor(current, settlement) !== url ||
+        !validatePayPayUrl(url).ok ||
+        loadBlocked ||
+        !isLoaded
+      )
+        return false;
       // Recheck storage before leaving, including changes made by another tab.
       return persist(current);
     },

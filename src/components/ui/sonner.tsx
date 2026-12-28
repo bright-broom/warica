@@ -20,10 +20,14 @@ const Toaster = ({ ...props }: ToasterProps) => {
       duration={3000}
       // 続けて追加しても通知が重なってヘッダーを覆わないよう、1件ずつ出す
       visibleToasts={1}
+      // iPhone の時計やカメラの下に隠れないようにする
+      mobileOffset={{ top: 'calc(1rem + env(safe-area-inset-top))' }}
       toastOptions={{
         classNames: {
           toast: '!border-main/15 !bg-main !text-sub',
           success: '[&_[data-icon]]:text-accent',
+          actionButton:
+            '!h-11 !shrink-0 !rounded-control !bg-accent !px-4 !text-sm !font-bold !text-main',
         },
       }}
       className="toaster group"

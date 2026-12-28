@@ -53,6 +53,10 @@ export const de: Messages = {
       'Die Ausgaben, die Ergebnisse und angefangene Eingaben werden gelöscht. Der Eventname und die Personen bleiben erhalten.',
     resetAction: 'Leeren',
     resetDone: 'Ausgaben geleert',
+    resetAll: 'Personen und Ausgaben leeren',
+    resetAllDescription:
+      'Die Personen, die Ausgaben, die Ergebnisse und angefangene Eingaben werden gelöscht. Der Eventname und die Währung bleiben erhalten.',
+    resetAllDone: 'Geleert. Du kannst jetzt Personen hinzufügen',
     latestTitle: 'Neueste gespeicherte Daten',
     latestDescription:
       'Nicht gespeicherte Änderungen und angefangene Eingaben auf diesem Bildschirm werden verworfen und die neuesten gespeicherten Daten geladen. Exportiere bei Bedarf zuerst eine Sicherung.',
@@ -111,6 +115,15 @@ export const de: Messages = {
     editName: 'Namen {name} bearbeiten',
     remove: '{name} entfernen',
     empty: 'Noch niemand hinzugefügt.',
+    joinNotice: '{name} ist noch an keiner Ausgabe beteiligt.',
+    joinDescription:
+      'Wähle die Ausgaben, an denen {name} beteiligt ist. Sie werden neu aufgeteilt.',
+    joinAction: '{name} an Ausgaben beteiligen',
+    joinSkip: 'Jetzt nicht',
+    joined: 'Neu aufgeteilt',
+    undo: 'Rückgängig',
+    joinCustom:
+      'Nach Verhältnis oder Betrag geteilte Ausgaben änderst du beim Bearbeiten der Ausgabe.',
   },
   payments: {
     title: 'Ausgaben',
@@ -216,6 +229,9 @@ export const de: Messages = {
     copyAllLabel: 'Alle Zahlungen kopieren',
     shared: 'Geteilt.',
     copied: 'Kopiert. Füge den Text zum Senden in eine Messenger-App ein.',
+    copyAmount: 'Zahl {amount} kopieren',
+    amountCopied: 'Zahl kopiert: {amount}',
+    amountCopyFailed: 'Kopieren nicht möglich',
     copyFailed: 'Kopieren nicht möglich. Wähle den Text unten aus und kopiere ihn.',
     shareText: 'Text zum Teilen',
     copyTransfer: 'Zahlung von {from} an {to} kopieren',
@@ -255,14 +271,16 @@ export const de: Messages = {
     blocked: 'Prüfe zuerst, wer an den älteren Einträgen beteiligt war',
     openFailed:
       'Prüfe, ob die Daten gespeichert und die Ergebnisse richtig sind, und öffne den Link dann erneut.',
-    madeBy: 'Anforderungslink von {name} über {amount}',
+    forAll: 'Füge den PayPay-Link von {name} hinzu. Er gilt für alle Zahlungen an {name}.',
+    paste: 'Einfügen und hinzufügen',
+    pasteBlocked: 'Automatisches Einfügen nicht möglich. Füge ihn unten in das Feld ein.',
+    afterOpen: 'Wenn du {amount} gesendet hast, tippe auf „{done}“.',
     field: 'PayPay-Anforderungslink',
     save: 'Anforderungslink hinzufügen',
     saveShort: 'Hinzufügen',
     cancel: 'Bearbeiten des Links abbrechen',
-    howTo: 'So erstellst du einen Anforderungslink',
     howToBody:
-      'Wer das Geld erhält, braucht ein verifiziertes PayPay-Konto. Tippe in einem LINE-Chat auf „＋“, dann auf „送る・受け取る“ (senden oder empfangen) und auf „請求リンクを作成“ (Anforderungslink erstellen). Verwende den Betrag aus der Abrechnung und füge den geteilten Link hier ein.',
+      'Öffne in der PayPay-App der empfangenden Person “Myコードを共有する” (Mein Code teilen) und kopiere den Link ohne Betrag. Ein verifiziertes Konto ist nötig. Eine ganze LINE-Nachricht kannst du unverändert einfügen. Funktioniert der Link nicht mehr, ersetze ihn durch einen neuen.',
     guide: 'Offizielle Anleitung (Japanisch)',
   },
   events: {
@@ -309,6 +327,8 @@ export const de: Messages = {
       'Dieses Event kann nicht geteilt werden. Es hat zu viele Ausgaben oder die Daten sind nicht lesbar.',
     ended: 'Das Teilen wurde beendet. Alles ist weiterhin auf diesem Gerät.',
     send: 'Einladungslink senden',
+    inviteLink: 'Einladungslink (zum Teilen antippen)',
+    copyInvite: 'Einladungslink kopieren',
     invitation: 'Erfasse mit mir die Ausgaben für „{event}“',
     code: 'Einladungs-QR-Code',
     codeHint: 'Mit der Kamera eines anderen Handys scannen, um die Einladung zu öffnen.',

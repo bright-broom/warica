@@ -11,6 +11,20 @@ export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform();
 }
 
+/** Windows・Android・ブラウザから、アプリとしてインストールして開いているか */
+export function isInstalledApp(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches;
+}
+
+/** 電波がないときも開けるようにする。iOS アプリは画面を同梱しているので使わない */
+export function registerOfflineSupport(): void {
+  if (isNativeApp() || process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator))
+    return;
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    /* 使えないブラウザでは、通信があるときだけ開ける */
+  });
+}
+
 /** Configure iOS status bar and keyboard behavior once on native startup. */
 export async function initNativePlatform(): Promise<void> {
   if (!isNativeApp()) return;
@@ -59,20 +73,34 @@ export async function readMirrorFromNative(key: string): Promise<string | null> 
   }
 }
 
-/** Present the native iOS Share Sheet when available. Returns true if handled natively. */
-export async function shareNativeText(options: { title: string; text: string }): Promise<boolean> {
-  if (!isNativeApp()) return false;
+/** dismissed：利用者が共有画面を閉じた。代わりのコピーはしない。unavailable：共有画面を使えない */
+export type ShareOutcome = 'shared' | 'dismissed' | 'unavailable';
+type ShareText = { title: string; text: string };
+
+/** iOS アプリの共有画面を開く。ブラウザでは unavailable */
+export async function shareNativeText({ title, text }: ShareText): Promise<ShareOutcome> {
+  if (!isNativeApp()) return 'unavailable';
   try {
-    const { value: canShare } = await Share.canShare();
-    if (!canShare) return false;
-    await Share.share({
-      title: options.title,
-      text: options.text,
-      dialogTitle: options.title,
-    });
-    return true;
-  } catch {
-    return false;
+    if (!(await Share.canShare()).value) return 'unavailable';
+    await Share.share({ title, text, dialogTitle: title });
+    return 'shared';
+  } catch (error) {
+    // プラグインは、閉じただけのときも「Share canceled」で失敗を返す
+    return error instanceof Error && /cancel/i.test(error.message) ? 'dismissed' : 'unavailable';
+  }
+}
+
+/** 端末の共有画面（LINE・メール・コピーなど）を、アプリでもブラウザでも開く */
+export async function shareText(options: ShareText): Promise<ShareOutcome> {
+  if (isNativeApp()) return shareNativeText(options);
+  if (typeof navigator.share !== 'function') return 'unavailable';
+  try {
+    await navigator.share(options);
+    return 'shared';
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'AbortError'
+      ? 'dismissed'
+      : 'unavailable';
   }
 }
 

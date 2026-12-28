@@ -47,7 +47,10 @@ export interface WarikanState {
   /** ないときは円（通貨を選べなかった版の記録） */
   readonly currency?: Currency;
   readonly paidTransfers?: readonly PaidTransfer[];
+  /** 送金ごとの請求リンク。以前の版で登録したもの */
   readonly paypayLinks?: readonly PayPayRequestLink[];
+  /** 受け取る人ごとのリンク。その人への送金すべてで使う */
+  readonly paypayReceivers?: readonly PayPayReceiver[];
   /** 「みんなで記録」の合言葉。ないときは、この端末だけの記録 */
   readonly room?: string;
 }
@@ -69,6 +72,11 @@ export interface Settlement {
 }
 
 export interface PayPayRequestLink extends Settlement {
+  readonly url: string;
+}
+
+export interface PayPayReceiver {
+  readonly memberId: MemberId;
   readonly url: string;
 }
 
