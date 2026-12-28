@@ -324,6 +324,8 @@ export const ro: Messages = {
       'Evenimentul nu poate fi distribuit. Are prea multe cheltuieli sau datele nu pot fi citite.',
     ended: 'Distribuirea s-a încheiat. Totul rămâne pe acest dispozitiv.',
     send: 'Trimite linkul de invitație',
+    inviteLink: 'Link de invitație (atinge pentru a distribui)',
+    copyInvite: 'Copiază linkul de invitație',
     invitation: 'Notează cu mine cheltuielile pentru „{event}”',
     code: 'Cod QR de invitație',
     codeHint: 'Scanează-l cu camera altui telefon pentru a deschide invitația.',

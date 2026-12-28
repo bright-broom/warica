@@ -323,6 +323,8 @@ export const sl: Messages = {
       'Tega dogodka ni mogoče deliti. Ima preveč stroškov ali pa podatkov ni mogoče prebrati.',
     ended: 'Deljenje je končano. Vse ostaja v tej napravi.',
     send: 'Pošlji povezavo z vabilom',
+    inviteLink: 'Povezava za povabilo (tapnite za deljenje)',
+    copyInvite: 'Kopiraj povezavo za povabilo',
     invitation: 'Beležite z mano stroške za »{event}«',
     code: 'Koda QR z vabilom',
     codeHint: 'Skenirajte jo s kamero drugega telefona, da odprete vabilo.',

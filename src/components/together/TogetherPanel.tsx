@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Check, Link2, LogOut, QrCode as QrCodeIcon, Unlink, Users } from 'lucide-react';
-import { ActionButton } from '@/components/actions';
+import { Check, Copy, LogOut, QrCode as QrCodeIcon, Share2, Unlink, Users } from 'lucide-react';
+import { ActionButton, IconAction } from '@/components/actions';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import {
   ActionRow,
@@ -13,12 +13,13 @@ import {
   TextInput,
   cx,
 } from '@/components/ui';
+import { Button } from '@/components/ui/button';
 import { QrCode } from '@/components/ui/qr-code';
 import { routes } from '@/config/navigation';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { origin } from '@/lib/together/room';
-import { shareNativeText, triggerHaptic } from '@/lib/platform';
+import { shareNativeText, shareWebText, triggerHaptic } from '@/lib/platform';
 import { useTogether } from '@/state/together';
 import { useWarikanStore } from '@/state/warikan-store';
 
@@ -40,7 +41,10 @@ export function TogetherPanel() {
   async function send(secret: string) {
     const title = t(m.invitation, { event: state.eventName || messages.common.defaultEvent });
     const text = `${title}\n${link(secret)}`;
-    if (await shareNativeText({ title, text })) return;
+    if ((await shareNativeText({ title, text })) || (await shareWebText({ title, text }))) return;
+    await copy(text);
+  }
+  async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -91,6 +95,26 @@ export function TogetherPanel() {
           >
             {status === 'off' ? m.syncing : m[status]}
           </p>
+          <p id="invite-link" className="mt-4 text-sm font-semibold">
+            {m.inviteLink}
+          </p>
+          <div className="mt-2 flex items-center gap-1">
+            <Button
+              variant="outline"
+              className="h-control min-w-0 flex-1 justify-start rounded-control px-3 font-normal"
+              aria-describedby="invite-link"
+              onClick={() => void send(room)}
+            >
+              <span dir="ltr" className="truncate">
+                {link(room)}
+              </span>
+            </Button>
+            <IconAction
+              label={m.copyInvite}
+              icon={copied ? Check : Copy}
+              onClick={() => void copy(link(room))}
+            />
+          </div>
           <ActionRow>
             <ActionButton
               icon={QrCodeIcon}
@@ -99,11 +123,7 @@ export function TogetherPanel() {
             >
               {m.code}
             </ActionButton>
-            <ActionButton
-              icon={copied ? Check : Link2}
-              variant="primary"
-              onClick={() => void send(room)}
-            >
+            <ActionButton icon={Share2} variant="primary" onClick={() => void send(room)}>
               {m.send}
             </ActionButton>
           </ActionRow>

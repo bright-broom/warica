@@ -322,6 +322,8 @@ export const pl: Messages = {
       'Nie można udostępnić tego wydarzenia. Ma zbyt wiele wydatków lub danych nie da się odczytać.',
     ended: 'Udostępnianie zakończone. Wszystko pozostaje na tym urządzeniu.',
     send: 'Wyślij link z zaproszeniem',
+    inviteLink: 'Link z zaproszeniem (dotknij, aby udostępnić)',
+    copyInvite: 'Kopiuj link z zaproszeniem',
     invitation: 'Zapisuj ze mną wydatki: „{event}”',
     code: 'Kod QR zaproszenia',
     codeHint: 'Zeskanuj go aparatem innego telefonu, aby otworzyć zaproszenie.',

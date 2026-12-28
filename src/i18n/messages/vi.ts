@@ -315,6 +315,8 @@ export const vi: Messages = {
     failed: 'Không thể chia sẻ sự kiện này. Có quá nhiều khoản chi hoặc không đọc được dữ liệu.',
     ended: 'Đã kết thúc chia sẻ. Mọi thứ vẫn còn trên thiết bị này.',
     send: 'Gửi liên kết mời',
+    inviteLink: 'Liên kết mời (nhấn để chia sẻ)',
+    copyInvite: 'Sao chép liên kết mời',
     invitation: 'Cùng mình ghi lại các khoản chi của “{event}” nhé',
     code: 'Mã QR mời',
     codeHint: 'Quét bằng camera của điện thoại khác để mở lời mời.',

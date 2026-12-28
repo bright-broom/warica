@@ -317,6 +317,8 @@ export const id: Messages = {
       'Acara ini tidak dapat dibagikan. Pengeluarannya terlalu banyak atau datanya tidak dapat dibaca.',
     ended: 'Berbagi telah berakhir. Semuanya masih ada di perangkat ini.',
     send: 'Kirim tautan undangan',
+    inviteLink: 'Tautan undangan (ketuk untuk membagikan)',
+    copyInvite: 'Salin tautan undangan',
     invitation: 'Catat pengeluaran “{event}” bersama saya',
     code: 'Kode QR undangan',
     codeHint: 'Pindai dengan kamera ponsel lain untuk membuka undangan.',

@@ -320,6 +320,8 @@ export const ms: Messages = {
       'Acara ini tidak boleh dikongsi. Perbelanjaan terlalu banyak atau data tidak dapat dibaca.',
     ended: 'Perkongsian telah tamat. Semuanya masih ada pada peranti ini.',
     send: 'Hantar pautan jemputan',
+    inviteLink: 'Pautan jemputan (ketik untuk berkongsi)',
+    copyInvite: 'Salin pautan jemputan',
     invitation: 'Rekod perbelanjaan “{event}” bersama saya',
     code: 'Kod QR jemputan',
     codeHint: 'Imbas dengan kamera telefon lain untuk membuka jemputan.',

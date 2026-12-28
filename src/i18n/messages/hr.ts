@@ -321,6 +321,8 @@ export const hr: Messages = {
       'Ovaj se događaj ne može dijeliti. Ima previše troškova ili se podaci ne mogu pročitati.',
     ended: 'Dijeljenje je završeno. Sve ostaje na ovom uređaju.',
     send: 'Pošalji poveznicu s pozivnicom',
+    inviteLink: 'Poveznica za poziv (dodirnite za dijeljenje)',
+    copyInvite: 'Kopiraj poveznicu za poziv',
     invitation: 'Bilježite sa mnom troškove za „{event}”',
     code: 'QR kôd pozivnice',
     codeHint: 'Skenirajte ga kamerom drugog telefona da biste otvorili pozivnicu.',

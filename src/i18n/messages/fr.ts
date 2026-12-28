@@ -325,6 +325,8 @@ export const fr: Messages = {
       'Impossible de partager cet événement. Il contient trop de dépenses ou les données sont illisibles.',
     ended: 'Le partage est terminé. Tout reste sur cet appareil.',
     send: 'Envoyer le lien d’invitation',
+    inviteLink: 'Lien d’invitation (touchez pour partager)',
+    copyInvite: 'Copier le lien d’invitation',
     invitation: 'Notez avec moi les dépenses de « {event} »',
     code: 'QR code d’invitation',
     codeHint: 'Scannez-le avec l’appareil photo d’un autre téléphone pour ouvrir l’invitation.',

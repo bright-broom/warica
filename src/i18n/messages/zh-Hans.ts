@@ -306,6 +306,8 @@ export const zhHans: Messages = {
     failed: '无法共享此活动。支出过多，或数据无法读取。',
     ended: '共享已结束。内容仍保留在本设备上。',
     send: '发送邀请链接',
+    inviteLink: '邀请链接（点按即可分享）',
+    copyInvite: '复制邀请链接',
     invitation: '一起记录“{event}”的支出吧',
     code: '邀请二维码',
     codeHint: '用另一部手机的相机扫描，即可打开邀请。',

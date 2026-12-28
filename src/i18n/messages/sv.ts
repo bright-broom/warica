@@ -321,6 +321,8 @@ export const sv: Messages = {
       'Det går inte att dela evenemanget. Det har för många utgifter eller så går det inte att läsa uppgifterna.',
     ended: 'Delningen har avslutats. Allt finns kvar på den här enheten.',
     send: 'Skicka inbjudningslänk',
+    inviteLink: 'Inbjudningslänk (tryck för att dela)',
+    copyInvite: 'Kopiera inbjudningslänk',
     invitation: 'Registrera utgifterna för ”{event}” med mig',
     code: 'QR-kod för inbjudan',
     codeHint: 'Skanna den med en annan telefons kamera för att öppna inbjudan.',

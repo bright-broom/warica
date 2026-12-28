@@ -321,6 +321,8 @@ export const ptBR: Messages = {
       'Não é possível compartilhar este evento. Há despesas demais ou os dados não podem ser lidos.',
     ended: 'O compartilhamento terminou. Tudo continua neste aparelho.',
     send: 'Enviar link de convite',
+    inviteLink: 'Link de convite (toque para compartilhar)',
+    copyInvite: 'Copiar link de convite',
     invitation: 'Registre comigo as despesas de “{event}”',
     code: 'QR Code do convite',
     codeHint: 'Escaneie com a câmera de outro celular para abrir o convite.',

@@ -320,6 +320,8 @@ export const da: Messages = {
       'Begivenheden kan ikke deles. Den har for mange udgifter, eller dataene kan ikke læses.',
     ended: 'Delingen er afsluttet. Alt ligger stadig på denne enhed.',
     send: 'Send invitationslink',
+    inviteLink: 'Invitationslink (tryk for at dele)',
+    copyInvite: 'Kopiér invitationslink',
     invitation: 'Registrer udgifterne til “{event}” sammen med mig',
     code: 'QR-kode til invitation',
     codeHint: 'Scan den med kameraet på en anden telefon for at åbne invitationen.',

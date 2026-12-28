@@ -316,6 +316,8 @@ export const tr: Messages = {
     failed: 'Bu etkinlik paylaşılamıyor. Çok fazla harcama var veya veriler okunamıyor.',
     ended: 'Paylaşım sona erdi. Her şey bu cihazda duruyor.',
     send: 'Davet bağlantısı gönder',
+    inviteLink: 'Davet bağlantısı (paylaşmak için dokunun)',
+    copyInvite: 'Davet bağlantısını kopyala',
     invitation: '“{event}” harcamalarını benimle kaydet',
     code: 'Davet QR kodu',
     codeHint: 'Daveti açmak için başka bir telefonun kamerasıyla tarayın.',
