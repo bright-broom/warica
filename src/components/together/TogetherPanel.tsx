@@ -19,7 +19,7 @@ import { routes } from '@/config/navigation';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { origin } from '@/lib/together/room';
-import { shareNativeText, shareWebText, triggerHaptic } from '@/lib/platform';
+import { shareText, triggerHaptic } from '@/lib/platform';
 import { useTogether } from '@/state/together';
 import { useWarikanStore } from '@/state/warikan-store';
 
@@ -41,8 +41,7 @@ export function TogetherPanel() {
   async function send(secret: string) {
     const title = t(m.invitation, { event: state.eventName || messages.common.defaultEvent });
     const text = `${title}\n${link(secret)}`;
-    if ((await shareNativeText({ title, text })) || (await shareWebText({ title, text }))) return;
-    await copy(text);
+    if ((await shareText({ title, text })) === 'unavailable') await copy(text);
   }
   async function copy(text: string) {
     try {

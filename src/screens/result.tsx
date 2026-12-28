@@ -64,12 +64,12 @@ export default function ResultPage() {
     return `${state.eventName}\n${t(messages.text.transfer, { from: settlement.from, to: settlement.to, amount: money(settlement.amount, currency) })}${url ? `\n${url}` : ''}`;
   }
   async function copy(value = text) {
-    if (
-      await shareNativeText({
-        title: t(messages.text.heading, { event: state.eventName || messages.common.defaultEvent }),
-        text: value,
-      })
-    ) {
+    const outcome = await shareNativeText({
+      title: t(messages.text.heading, { event: state.eventName || messages.common.defaultEvent }),
+      text: value,
+    });
+    if (outcome === 'dismissed') return;
+    if (outcome === 'shared') {
       void triggerHaptic('light');
       setShowText(false);
       setMessage(m.shared);
