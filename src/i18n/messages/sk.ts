@@ -113,6 +113,13 @@ export const sk: Messages = {
     editName: 'Upraviť meno {name}',
     remove: 'Odobrať: {name}',
     empty: 'Zatiaľ nikto nebol pridaný.',
+    joinNotice: '{name} zatiaľ nie je v žiadnom výdavku.',
+    joinDescription: 'Vyberte výdavky, na ktorých sa {name} podieľa. Rozdelia sa znova.',
+    joinAction: 'Zahrnúť do výdavkov: {name}',
+    joinSkip: 'Teraz nie',
+    joined: 'Znova rozdelené',
+    undo: 'Vrátiť späť',
+    joinCustom: 'Výdavky delené pomerom alebo sumou zmeníte ich úpravou.',
   },
   payments: {
     title: 'Výdavky',

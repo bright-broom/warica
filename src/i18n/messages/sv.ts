@@ -111,6 +111,13 @@ export const sv: Messages = {
     editName: 'Redigera namnet {name}',
     remove: 'Ta bort {name}',
     empty: 'Ingen har lagts till än.',
+    joinNotice: '{name} är inte med i någon utgift än.',
+    joinDescription: 'Välj utgifterna som {name} delar. De delas upp på nytt.',
+    joinAction: 'Ta med {name} i utgifter',
+    joinSkip: 'Inte nu',
+    joined: 'Uppdelat på nytt',
+    undo: 'Ångra',
+    joinCustom: 'Utgifter som delats efter andel eller belopp ändrar du genom att redigera dem.',
   },
   payments: {
     title: 'Utgifter',

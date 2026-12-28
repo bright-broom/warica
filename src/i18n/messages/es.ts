@@ -110,6 +110,13 @@ export const es: Messages = {
     editName: 'Editar el nombre {name}',
     remove: 'Quitar a {name}',
     empty: 'Aún no has añadido a nadie.',
+    joinNotice: '{name} aún no está en ningún gasto.',
+    joinDescription: 'Elige los gastos que comparte {name}. Se repartirán de nuevo.',
+    joinAction: 'Incluir a {name} en los gastos',
+    joinSkip: 'Ahora no',
+    joined: 'Repartido de nuevo',
+    undo: 'Deshacer',
+    joinCustom: 'Los gastos repartidos por proporción o importe se cambian al editarlos.',
   },
   payments: {
     title: 'Gastos',

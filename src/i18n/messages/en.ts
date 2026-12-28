@@ -103,6 +103,13 @@ export const en: Messages = {
     editName: 'Edit the name {name}',
     remove: 'Remove {name}',
     empty: 'No one added yet.',
+    joinNotice: '{name} isn’t in any expense yet.',
+    joinDescription: 'Choose the expenses {name} shares. They will be split again.',
+    joinAction: 'Include {name} in expenses',
+    joinSkip: 'Not now',
+    joined: 'Split again',
+    undo: 'Undo',
+    joinCustom: 'Expenses split by ratio or amount can be changed by editing them.',
   },
   payments: {
     title: 'Expenses',

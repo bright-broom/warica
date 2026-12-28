@@ -113,6 +113,13 @@ export const cs: Messages = {
     editName: 'Upravit jméno {name}',
     remove: 'Odebrat: {name}',
     empty: 'Zatím nikdo nebyl přidán.',
+    joinNotice: '{name} zatím není v žádném výdaji.',
+    joinDescription: 'Vyberte výdaje, na kterých se {name} podílí. Rozdělí se znovu.',
+    joinAction: 'Zahrnout do výdajů: {name}',
+    joinSkip: 'Teď ne',
+    joined: 'Znovu rozděleno',
+    undo: 'Vrátit zpět',
+    joinCustom: 'Výdaje dělené poměrem nebo částkou změníte jejich úpravou.',
   },
   payments: {
     title: 'Výdaje',

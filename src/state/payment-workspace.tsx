@@ -4,6 +4,7 @@ import { defaultCurrency } from '@/lib/domain/currency';
 import { amountToInput } from '@/lib/domain/input';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useWarikanStore } from '@/state/warikan-store';
+import { keepEveryone } from '@/lib/domain/late-member';
 import type { Payment } from '@/lib/domain/types';
 import {
   DRAFT_KEY,
@@ -21,6 +22,7 @@ function useWorkspace() {
   const current = useRef(value);
   const revision = useRef<number | null>(null);
   const readBlocked = useRef(false);
+  const roster = useRef<readonly string[]>([]);
   const [storageError, setStorageError] = useState<Notice | null>(null);
 
   function persist(next = current.current): boolean {
@@ -56,6 +58,19 @@ function useWorkspace() {
       return false;
     }
   }
+  /** 次の支払いで全員を選んでいるときは、増えた人も入れる。割り方を決めた入力と、編集中の支払いは変えない */
+  function includeNewMembers() {
+    const { draft } = current.current;
+    if (!draft.participantIds || draft.split) return;
+    const participantIds = keepEveryone(
+      draft.participantIds,
+      roster.current,
+      store.getCurrentState().members.map(({ id }) => id),
+    );
+    if (!participantIds) return;
+    current.current = { ...current.current, draft: { ...draft, participantIds } };
+    setValue(current.current);
+  }
   // The provider persists across routes. Initial hydration restores the tab's draft;
   // explicit event replacement clears it, including imports of the same event.
   useEffect(() => {
@@ -66,8 +81,12 @@ function useWorkspace() {
       setValue(current.current);
       readBlocked.current = false;
       persist();
-    } else if (!readBlocked.current) persist();
+    } else {
+      includeNewMembers();
+      if (!readBlocked.current) persist();
+    }
     revision.current = store.eventRevision;
+    roster.current = store.getCurrentState().members.map(({ id }) => id);
     // Store functions read current refs; these lifecycle transitions are the dependencies.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store.isLoaded, store.loadBlocked, store.eventRevision, store.state.lastUpdated]);

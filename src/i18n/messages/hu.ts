@@ -110,6 +110,14 @@ export const hu: Messages = {
     editName: 'Név szerkesztése: {name}',
     remove: 'Eltávolítás: {name}',
     empty: 'Még nincs hozzáadva senki.',
+    joinNotice: '{name} még egyik kiadásban sem szerepel.',
+    joinDescription:
+      'Válaszd ki a kiadásokat, amelyekben {name} is részt vesz. Újra elosztjuk őket.',
+    joinAction: 'Hozzáadás a kiadásokhoz: {name}',
+    joinSkip: 'Most nem',
+    joined: 'Újra elosztva',
+    undo: 'Visszavonás',
+    joinCustom: 'Az arány vagy összeg szerint elosztott kiadásokat szerkesztéssel módosíthatod.',
   },
   payments: {
     title: 'Kiadások',

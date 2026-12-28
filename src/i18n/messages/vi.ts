@@ -107,6 +107,13 @@ export const vi: Messages = {
     editName: 'Sửa tên {name}',
     remove: 'Xóa {name}',
     empty: 'Chưa có ai.',
+    joinNotice: '{name} chưa có trong khoản chi nào.',
+    joinDescription: 'Chọn các khoản chi có {name} tham gia. Chúng sẽ được chia lại.',
+    joinAction: 'Thêm {name} vào khoản chi',
+    joinSkip: 'Để sau',
+    joined: 'Đã chia lại',
+    undo: 'Hoàn tác',
+    joinCustom: 'Khoản chi chia theo tỷ lệ hoặc số tiền được thay đổi khi chỉnh sửa.',
   },
   payments: {
     title: 'Khoản chi',

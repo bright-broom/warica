@@ -111,6 +111,14 @@ export const fr: Messages = {
     editName: 'Modifier le nom {name}',
     remove: 'Retirer {name}',
     empty: 'Personne n’a encore été ajouté.',
+    joinNotice: '{name} ne participe encore à aucune dépense.',
+    joinDescription:
+      'Choisissez les dépenses partagées par {name}. Elles seront réparties à nouveau.',
+    joinAction: 'Inclure {name} dans les dépenses',
+    joinSkip: 'Pas maintenant',
+    joined: 'Dépenses réparties à nouveau',
+    undo: 'Annuler',
+    joinCustom: 'Les dépenses réparties par ratio ou par montant se changent en les modifiant.',
   },
   payments: {
     title: 'Dépenses',

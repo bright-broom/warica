@@ -73,25 +73,28 @@ for (const restored of [false, true]) {
   });
 }
 
-test('adding a member cannot change an in-progress split or the remembered next-entry selection', async ({
+test('everyone stays everyone when a member is added, and a smaller selection is left alone', async ({
   page,
 }) => {
   await setup(page);
+  const addLater = async (name: string) => {
+    await goToStep(page, '/');
+    await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
+    await page.getByRole('button', { name: '追加', exact: true }).click();
+    await goToStep(page, '/payments');
+  };
   await page.getByLabel('金額', { exact: true }).fill('3000');
-  await goToStep(page, '/');
-  await page.getByLabel('メンバーの名前', { exact: true }).fill('そら');
-  await page.getByRole('button', { name: '追加', exact: true }).click();
-  await goToStep(page, '/payments');
-  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).not.toBeChecked();
+  await addLater('そら');
+  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).toBeChecked();
   await page.reload();
-  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).toBeChecked();
   await page.getByRole('button', { name: 'この支払いを追加する', exact: true }).click();
-  await expect(page.getByTestId('payment-list')).not.toContainText('そら');
-  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).not.toBeChecked();
-  await page.getByRole('link', { name: '精算結果を見る', exact: true }).click();
-  await expect(page.getByTestId('balance-row').filter({ hasText: 'そら' })).toContainText(
-    '精算不要',
-  );
+  await expect(page.getByTestId('payment-list')).toContainText('そら');
+
+  await page.getByRole('checkbox', { name: 'りく', exact: true }).uncheck();
+  await addLater('ゆい');
+  await expect(page.getByRole('checkbox', { name: 'ゆい', exact: true })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'りく', exact: true })).not.toBeChecked();
 });
 
 test('editing a saved payment cannot hide an invalid member selection in the separate new draft', async ({

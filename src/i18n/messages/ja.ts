@@ -105,6 +105,13 @@ export const ja = {
     editName: '{name}の名前を編集',
     remove: '{name}を削除',
     empty: 'まだメンバーがいません。',
+    joinNotice: '{name}は、まだどの支払いにも入っていません。',
+    joinDescription: '含める支払いを選ぶと、{name}も入れて割り直します。',
+    joinAction: '{name}を支払いに含める',
+    joinSkip: 'いまは含めない',
+    joined: '割り直しました',
+    undo: '元に戻す',
+    joinCustom: '比率や金額を決めた支払いは、支払いの編集で直してください。',
   },
   payments: {
     title: '支払い',

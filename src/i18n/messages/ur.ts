@@ -109,6 +109,13 @@ export const ur: Messages = {
     editName: 'نام {name} میں ترمیم کریں',
     remove: '{name} کو ہٹائیں',
     empty: 'ابھی کوئی شامل نہیں۔',
+    joinNotice: '{name} ابھی کسی خرچ میں شامل نہیں۔',
+    joinDescription: 'وہ اخراجات چنیں جن میں {name} شریک ہے۔ انہیں دوبارہ تقسیم کیا جائے گا۔',
+    joinAction: '{name} کو اخراجات میں شامل کریں',
+    joinSkip: 'ابھی نہیں',
+    joined: 'دوبارہ تقسیم ہو گیا',
+    undo: 'واپس کریں',
+    joinCustom: 'تناسب یا رقم سے تقسیم اخراجات کو ترمیم کر کے بدلیں۔',
   },
   payments: {
     title: 'اخراجات',

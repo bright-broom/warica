@@ -108,6 +108,13 @@ export const mr: Messages = {
     editName: '{name} हे नाव संपादित करा',
     remove: '{name} यांना काढा',
     empty: 'अजून कोणीही जोडलेले नाही.',
+    joinNotice: '{name} अजून कोणत्याही खर्चात नाही.',
+    joinDescription: 'ज्या खर्चांत {name} सहभागी आहे ते निवडा. ते पुन्हा विभागले जातील.',
+    joinAction: '{name} ला खर्चांत सामील करा',
+    joinSkip: 'आत्ता नाही',
+    joined: 'पुन्हा विभागले',
+    undo: 'पूर्ववत करा',
+    joinCustom: 'प्रमाण किंवा रकमेनुसार विभागलेले खर्च संपादित करून बदला.',
   },
   payments: {
     title: 'खर्च',

@@ -109,6 +109,13 @@ export const te: Messages = {
     editName: '{name} పేరును సవరించు',
     remove: '{name}ను తీసివేయి',
     empty: 'ఇంకా ఎవరినీ చేర్చలేదు.',
+    joinNotice: '{name} ఇంకా ఏ ఖర్చులోనూ లేరు.',
+    joinDescription: '{name} పాలుపంచుకునే ఖర్చులను ఎంచుకోండి. వాటిని మళ్లీ పంచుతాము.',
+    joinAction: '{name}ను ఖర్చుల్లో చేర్చండి',
+    joinSkip: 'ఇప్పుడు వద్దు',
+    joined: 'మళ్లీ పంచబడింది',
+    undo: 'రద్దు చేయండి',
+    joinCustom: 'నిష్పత్తి లేదా మొత్తంతో పంచిన ఖర్చులను సవరించి మార్చండి.',
   },
   payments: {
     title: 'ఖర్చులు',

@@ -111,6 +111,14 @@ export const nl: Messages = {
     editName: 'De naam {name} bewerken',
     remove: '{name} verwijderen',
     empty: 'Nog niemand toegevoegd.',
+    joinNotice: '{name} doet nog aan geen enkele uitgave mee.',
+    joinDescription: 'Kies de uitgaven die {name} deelt. Ze worden opnieuw verdeeld.',
+    joinAction: '{name} aan uitgaven toevoegen',
+    joinSkip: 'Niet nu',
+    joined: 'Opnieuw verdeeld',
+    undo: 'Ongedaan maken',
+    joinCustom:
+      'Uitgaven die op verhouding of bedrag zijn verdeeld, wijzig je door ze te bewerken.',
   },
   payments: {
     title: 'Uitgaven',

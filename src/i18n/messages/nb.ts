@@ -111,6 +111,13 @@ export const nb: Messages = {
     editName: 'Rediger navnet {name}',
     remove: 'Fjern {name}',
     empty: 'Ingen er lagt til ennå.',
+    joinNotice: '{name} er ikke med i noen utgift ennå.',
+    joinDescription: 'Velg utgiftene {name} deler. De blir fordelt på nytt.',
+    joinAction: 'Ta med {name} i utgifter',
+    joinSkip: 'Ikke nå',
+    joined: 'Fordelt på nytt',
+    undo: 'Angre',
+    joinCustom: 'Utgifter fordelt etter forhold eller beløp endres ved å redigere dem.',
   },
   payments: {
     title: 'Utgifter',

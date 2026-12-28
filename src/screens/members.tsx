@@ -19,9 +19,11 @@ import {
   SelectInput,
   TextInput,
 } from '@/components/ui';
+import { JoinPayments } from '@/components/payments/JoinPayments';
 import { TogetherPanel } from '@/components/together/TogetherPanel';
 import { Label } from '@/components/ui/label';
 import { navigation, routes } from '@/config/navigation';
+import { hasJoined, joinablePayments } from '@/lib/domain/late-member';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 import type { Result } from '@/lib/domain/types';
 
@@ -32,8 +34,16 @@ export default function MembersPage() {
   const i18n = useI18n();
   const { t, href, explain, locale } = i18n;
   const m = i18n.messages.members;
-  const { state, currency, setCurrency, setEventName, addMember, editMember, removeMember } =
-    useWarikanStore();
+  const {
+    state,
+    currency,
+    setCurrency,
+    setEventName,
+    addMember,
+    editMember,
+    removeMember,
+    getCurrentState,
+  } = useWarikanStore();
   const eventChoices = [
     { label: m.trip, short: m.tripShort, icon: Plane },
     { label: m.meal, short: m.mealShort, icon: Utensils },
@@ -46,6 +56,9 @@ export default function MembersPage() {
   const [editId, setEditId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
   const [error, setError] = useState<Problem | null>(null);
+  const [joining, setJoining] = useState<string | null>(null);
+  const canJoin = (id: string) =>
+    !hasJoined(state.payments, id) && !!joinablePayments(state.payments, id).length;
   const payments = navigation(state, i18n.messages.steps).find(
     (step) => step.href === routes.payments,
   )!;
@@ -59,7 +72,13 @@ export default function MembersPage() {
     show(result);
     if (result.ok) {
       setName('');
-      nameRef.current?.focus();
+      // 記録を始めた後に増えた人は、続けて、含める支払いを選べるようにする。
+      // キーボードが欄を隠さないよう、そのときは入力欄から離れる
+      const added = getCurrentState().members.at(-1)!.id;
+      if (joinablePayments(state.payments, added).length) {
+        setJoining(added);
+        nameRef.current?.blur();
+      } else nameRef.current?.focus();
     }
   }
   function saveEdit() {
@@ -153,55 +172,64 @@ export default function MembersPage() {
         {state.members.length ? (
           <ul data-testid="member-list" className="mt-5 divide-y divide-border">
             {state.members.map((member, index) => (
-              <li key={member.id} className="flex min-h-14 min-w-0 items-center gap-2 py-2">
-                {editId === member.id ? (
-                  <div className="flex min-w-0 flex-1 items-center gap-1">
-                    <Label htmlFor="edit-member" className="sr-only">
-                      {m.newName}
-                    </Label>
-                    <TextInput
-                      id="edit-member"
-                      value={editName}
-                      onChange={(e) => setEditName(e.target.value)}
-                      maxLength={20}
-                      autoFocus
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !composing(e)) {
-                          e.preventDefault();
-                          saveEdit();
-                        }
-                        if (e.key === 'Escape') setEditId(null);
-                      }}
-                    />
-                    <IconAction
-                      label={m.saveName}
-                      icon={Check}
-                      variant="primary"
-                      onClick={saveEdit}
-                    />
-                    <IconAction label={m.cancelEdit} icon={X} onClick={() => setEditId(null)} />
-                  </div>
-                ) : (
-                  <>
-                    <Avatar name={member.name} index={index} />
-                    <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
-                      {member.name}
-                    </span>
-                    <IconAction
-                      icon={Pencil}
-                      label={t(m.editName, { name: member.name })}
-                      onClick={() => {
-                        setEditId(member.id);
-                        setEditName(member.name);
-                        setError(null);
-                      }}
-                    />
-                    <IconAction
-                      icon={X}
-                      label={t(m.remove, { name: member.name })}
-                      onClick={() => show(removeMember(member.id))}
-                    />
-                  </>
+              <li key={member.id} className="min-w-0 py-2">
+                <div className="flex min-h-10 min-w-0 items-center gap-2">
+                  {editId === member.id ? (
+                    <div className="flex min-w-0 flex-1 items-center gap-1">
+                      <Label htmlFor="edit-member" className="sr-only">
+                        {m.newName}
+                      </Label>
+                      <TextInput
+                        id="edit-member"
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        maxLength={20}
+                        autoFocus
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !composing(e)) {
+                            e.preventDefault();
+                            saveEdit();
+                          }
+                          if (e.key === 'Escape') setEditId(null);
+                        }}
+                      />
+                      <IconAction
+                        label={m.saveName}
+                        icon={Check}
+                        variant="primary"
+                        onClick={saveEdit}
+                      />
+                      <IconAction label={m.cancelEdit} icon={X} onClick={() => setEditId(null)} />
+                    </div>
+                  ) : (
+                    <>
+                      <Avatar name={member.name} index={index} />
+                      <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
+                        {member.name}
+                      </span>
+                      <IconAction
+                        icon={Pencil}
+                        label={t(m.editName, { name: member.name })}
+                        onClick={() => {
+                          setEditId(member.id);
+                          setEditName(member.name);
+                          setError(null);
+                        }}
+                      />
+                      <IconAction
+                        icon={X}
+                        label={t(m.remove, { name: member.name })}
+                        onClick={() => show(removeMember(member.id))}
+                      />
+                    </>
+                  )}
+                </div>
+                {canJoin(member.id) && (
+                  <JoinPayments
+                    member={member}
+                    open={joining === member.id}
+                    onOpenChange={(open) => setJoining(open ? member.id : null)}
+                  />
                 )}
               </li>
             ))}
