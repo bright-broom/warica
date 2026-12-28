@@ -16,6 +16,7 @@ interface QuickEntryMessages {
   skip: Message;
   add: Message;
   added: Message;
+  undo: string;
   needPayer: string;
   nothing: string;
 }
@@ -27,7 +28,7 @@ interface QuickEntryMessages {
 export const quickEntryMessages: Partial<Record<Locale, QuickEntryMessages>> = {
   ja: {
     title: 'ひとことで入力',
-    description: '話すように書くだけ。チャットの文も貼り付けられます。',
+    description: '話すように書くだけ。チャットの貼り付けもOK',
     label: '支払いの文',
     placeholder: '例：宿48000あおい、タクシー3200はる ゆい以外',
     preview: '読み取った支払い',
@@ -40,6 +41,7 @@ export const quickEntryMessages: Partial<Record<Locale, QuickEntryMessages>> = {
     skip: '{memo}を外す',
     add: '{count}件を追加する',
     added: '{count}件 追加しました',
+    undo: '元に戻す',
     needPayer: '支払った人を選ぶと追加できます',
     nothing: '金額が見つかりません。「宿48000あおい」のように書いてください。',
   },

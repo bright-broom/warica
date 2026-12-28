@@ -50,3 +50,19 @@ test('other languages keep the form without it', async ({ page }) => {
   await expect(page.locator('#amount')).toBeVisible();
   await expect(page.locator('#quick-entry')).toHaveCount(0);
 });
+
+test('added payments can be undone, and an unfinished sentence survives moving away', async ({
+  page,
+}) => {
+  await page.goto('/payments');
+  const text = page.getByLabel('支払いの文');
+  const list = page.getByTestId('payment-list').locator('li');
+  await text.fill('宿48000あおい、昼食三千円はる');
+  await page.reload();
+  await expect(text).toHaveValue('宿48000あおい、昼食三千円はる');
+  await page.getByRole('button', { name: '2件を追加する' }).click();
+  await expect(list).toHaveCount(2);
+  await page.getByRole('button', { name: '元に戻す' }).click();
+  await expect(list).toHaveCount(0);
+  await expect(text).toHaveValue('宿48000あおい、昼食三千円はる');
+});

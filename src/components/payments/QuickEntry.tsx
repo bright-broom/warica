@@ -1,6 +1,7 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Plus, X } from 'lucide-react';
+import { toast } from 'sonner';
 import { ActionButton, IconAction } from '@/components/actions';
 import { NativeSelectOption } from '@/components/ui/native-select';
 import { Notice, Panel, SectionHeader, SelectInput, TextArea } from '@/components/ui';
@@ -8,22 +9,44 @@ import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { quickEntryMessages } from '@/i18n/quick-entry';
 import { MAX_QUICK_ENTRY_LENGTH, parseQuickEntry } from '@/lib/domain/quick-entry';
+import { triggerHaptic } from '@/lib/platform';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 
+/** 書きかけの文。画面を移っても、読み直しても残す */
+const TEXT_KEY = 'warica-quick-entry';
+
 /** 文から支払いを読み取り、確かめてからまとめて登録する。読み取りは端末の中だけで行う。 */
-export function QuickEntry({ onDone }: { onDone: (message: string) => void }) {
+export function QuickEntry() {
   const { locale, t, money, list, explain } = useI18n();
   const m = quickEntryMessages[locale];
   const {
     state: { members },
     currency,
     savePayments,
+    removePayment,
   } = useWarikanStore();
   const [text, setText] = useState('');
   // 選び直した人と外した支払い。文を書き足しても残るよう、位置ではなく内容で覚える
   const [payers, setPayers] = useState<Record<string, string>>({});
   const [skipped, setSkipped] = useState<readonly string[]>([]);
   const [error, setError] = useState<Problem | null>(null);
+  useEffect(() => {
+    try {
+      setText(window.sessionStorage.getItem(TEXT_KEY) ?? '');
+    } catch {
+      /* 保存できないブラウザでは、書きかけを残さないだけにする */
+    }
+  }, []);
+  function write(next: string) {
+    setText(next);
+    setError(null);
+    try {
+      if (next) window.sessionStorage.setItem(TEXT_KEY, next);
+      else window.sessionStorage.removeItem(TEXT_KEY);
+    } catch {
+      /* 同上 */
+    }
+  }
   const entries = useMemo(() => {
     const seen = new Map<string, number>();
     return parseQuickEntry(text, members, currency).map((entry) => {
@@ -54,11 +77,21 @@ export function QuickEntry({ onDone }: { onDone: (message: string) => void }) {
       setError(isSharedStorageError(result.error) ? null : result.error);
       return;
     }
-    setText('');
+    write('');
     setPayers({});
     setSkipped([]);
-    setError(null);
-    onDone(t(m.added, { count: rows.length }));
+    void triggerHaptic('success');
+    const { ids } = result.data;
+    toast.success(t(m.added, { count: ids.length }), {
+      duration: 8000,
+      action: {
+        label: m.undo,
+        onClick: () => {
+          ids.forEach((id) => removePayment(id));
+          write(text);
+        },
+      },
+    });
   }
 
   return (
@@ -71,10 +104,7 @@ export function QuickEntry({ onDone }: { onDone: (message: string) => void }) {
         maxLength={MAX_QUICK_ENTRY_LENGTH}
         placeholder={m.placeholder}
         value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          setError(null);
-        }}
+        onChange={(event) => write(event.target.value)}
       />
 
       {!!text.trim() && !entries.length && (

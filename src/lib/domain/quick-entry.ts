@@ -22,7 +22,7 @@ type Token =
 
 /** 4万8千円・4万8000円・5千円・48,000円・¥48000・48000 */
 const AMOUNT =
-  /([¥$€£]\s*)?(\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)?)(?:(万)(?:(\d)千)?(\d{1,4})?|(千)(\d{1,3})?)?\s*(円|ドル|ユーロ)?/y;
+  /([¥$€£]\s*)?(\d+(?:\.\d+)?)(?:(万)(?:(\d)千)?(\d{1,4})?|(千)(\d{1,3})?)?\s*(円|ドル|ユーロ)?/y;
 /** 後ろに付くと、金額ではなく人数・日付・時刻などになる語 */
 const COUNTER = /^\s*(?:人|名|泊|日|月|年|時|分|次|軒|件|回|本|杯|個|枚|番|階|号|歳|%|[:/]|\d)/;
 const HONORIFIC = /^(?:さん|ちゃん|くん|さま|君|様)/;
@@ -35,8 +35,52 @@ const JOINER = /^(?:と|や|・|&)/;
 const VERB =
   /(?:を|が)?(?:支払い?|払っ|はらっ|立て替え|立替え?|たてかえ|出し)(?:てくれた|といた|ておいた|ました|った|た)?(?:よ|ね|から|ので|です)*|(?:でした|だった|かかった|です)(?:よ|ね)*/g;
 /** 「1人1500円」は、入る人の数を掛けて合計にする */
-const EACH = /(?<!\d)(?:1|一)人(?:あたり|当たり|につき)?\s*$/;
+const EACH = /(^|\D)(?:1|一)人(?:あたり|当たり|につき)?\s*$/;
 const CLOCK_OR_DATE = /\d{1,2}[:/]\d{1,2}/g;
+
+const KANJI_DIGITS: Record<string, number> = {
+  〇: 0,
+  一: 1,
+  二: 2,
+  三: 3,
+  四: 4,
+  五: 5,
+  六: 6,
+  七: 7,
+  八: 8,
+  九: 9,
+};
+const KANJI_UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000, 万: 10_000 };
+/** 三千円・二万五千円。「百円ショップ」のような店の呼び名は、金額にしない */
+const KANJI_AMOUNT = /[〇一二三四五六七八九十百千万]+(?=\s*円(?!ショップ|均一|玉))/g;
+function fromKanji(text: string): string {
+  let total = 0;
+  let section = 0;
+  let digit = 0;
+  for (const char of text) {
+    const unit = KANJI_UNITS[char];
+    if (unit === 10_000) {
+      total += (section + digit || 1) * unit;
+      section = digit = 0;
+    } else if (unit) {
+      section += (digit || 1) * unit;
+      digit = 0;
+    } else digit = digit * 10 + KANJI_DIGITS[char];
+  }
+  return String(total + section + digit);
+}
+/** 全角・漢数字・桁区切りを、同じ形の数字にそろえる */
+const normalizeNumbers = (line: string) =>
+  line
+    .replace(KANJI_AMOUNT, (match, at: number) =>
+      /[\d万千]/.test(line[at - 1] ?? '') ? match : fromKanji(match),
+    )
+    .replace(/\d+(?:,\d{3})+(?!\d)/g, (match) =>
+      /^\d{1,3},/.test(match) ? match.split(',').join('') : match,
+    );
+/** 音声入力やチャットで変わりやすい、ひらがなとカタカナの違いをなくす。文字数は変えない */
+const toHiragana = (text: string) =>
+  text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));
 
 const script = (char: string | undefined) =>
   !char
@@ -63,14 +107,13 @@ function readAmount(text: string, at: number, currency: Currency) {
   const end = at + all.length;
   if (/[\d:/.÷×*]/.test(text[at - 1] ?? '') || (!unit && COUNTER.test(text.slice(end))))
     return null;
-  const plain = base.replaceAll(',', '');
   const written = man
-    ? Math.round(Number(plain) * 10_000) + Number(sen ?? 0) * 1000 + Number(rest ?? 0)
+    ? Math.round(Number(base) * 10_000) + Number(sen ?? 0) * 1000 + Number(rest ?? 0)
     : thousand
-      ? Math.round(Number(plain) * 1000) + Number(below ?? 0)
-      : plain;
+      ? Math.round(Number(base) * 1000) + Number(below ?? 0)
+      : base;
   const value = parseAmount(String(written), currency);
-  return value ? { value, end, explicit, small: Number(plain) < 100 } : null;
+  return value ? { value, end, explicit, small: Number(base) < 100 } : null;
 }
 
 function tokenize(text: string, members: readonly Member[], currency: Currency): Token[] {
@@ -78,21 +121,28 @@ function tokenize(text: string, members: readonly Member[], currency: Currency):
     .map(({ id, name }) => ({ id, name: name.normalize('NFKC').trim() }))
     .filter(({ name }) => name)
     .sort((a, b) => b.name.length - a.name.length);
-  const nameAt = (at: number, afterToken: boolean, particleBefore: boolean) =>
-    names.find(({ name }) => {
-      if (!text.startsWith(name, at)) return false;
-      if (!afterToken && !particleBefore && sameWord(text[at - 1], name[0])) return false;
+  const folded = toHiragana(text);
+  const nameAt = (at: number, afterToken: boolean, particleBefore: boolean) => {
+    const fits = (name: string) => {
+      const last = text[at + name.length - 1];
       const rest = text.slice(at + name.length);
+      if (!afterToken && !particleBefore && sameWord(text[at - 1], text[at])) return false;
       return (
-        !sameWord(name.at(-1), rest[0]) ||
+        !sameWord(last, rest[0]) ||
         /^[がはのとをに]/.test(rest) ||
         HONORIFIC.test(rest) ||
         EXCEPT.test(rest) ||
         ONLY.test(rest) ||
-        (script(name.at(-1)) === 'han' && name.length > 1) ||
-        (script(rest[0]) !== 'letter' && names.some((other) => rest.startsWith(other.name)))
+        (script(last) === 'han' && name.length > 1) ||
+        (script(rest[0]) !== 'letter' &&
+          names.some((other) => toHiragana(rest).startsWith(toHiragana(other.name))))
       );
-    });
+    };
+    return (
+      names.find(({ name }) => text.startsWith(name, at) && fits(name)) ??
+      names.find(({ name }) => folded.startsWith(toHiragana(name), at) && fits(name))
+    );
+  };
   // 「2軒目 9600円」のように、単位付きの金額があるときは、単位のない小さな数を金額にしない
   let hasExplicit = false;
   for (let i = 0; i < text.length; i += 1)
@@ -101,7 +151,7 @@ function tokenize(text: string, members: readonly Member[], currency: Currency):
   const tokens: Token[] = [];
   let i = 0;
   while (i < text.length) {
-    const previous = tokens.at(-1);
+    const previous = tokens[tokens.length - 1] as Token | undefined;
     const afterToken = !!previous && previous.type !== 'text';
     // 「3500円はりくが」の「は」の後ろ
     const particleBefore = previous?.type === 'text' && /^[はをと]$/.test(previous.text);
@@ -139,7 +189,7 @@ function tokenize(text: string, members: readonly Member[], currency: Currency):
     const amount = readAmount(text, i, currency);
     if (amount && (amount.explicit || !amount.small || !hasExplicit)) {
       const each = previous?.type === 'text' && EACH.test(previous.text);
-      if (each) previous.text = previous.text.replace(EACH, '');
+      if (each) previous.text = previous.text.replace(EACH, '$1');
       tokens.push({ type: 'amount', value: amount.value, each });
       i = amount.end;
       continue;
@@ -228,7 +278,7 @@ export function parseQuickEntry(
   for (const line of input.slice(0, MAX_QUICK_ENTRY_LENGTH).normalize('NFKC').split('\n')) {
     const parts: Token[][] = [];
     let pending: Token[] = [];
-    for (const segment of line.split(/[、。;!?]|,(?!\d{3}(?!\d))|(?<!\d),/)) {
+    for (const segment of normalizeNumbers(line).split(/[、。;!?,]/)) {
       const tokens = tokenize(segment, members, currency);
       if (tokens.some(({ type }) => type === 'amount')) {
         parts.push(...divide([...pending, ...tokens]));
@@ -236,7 +286,7 @@ export function parseQuickEntry(
         continue;
       }
       // 金額のない部分は、直前の支払いの「ゆい以外」か、次の支払いの「あおいが」
-      const last = parts.at(-1);
+      const last = parts[parts.length - 1];
       const people = tokens.filter(({ type }) => type === 'filter' || type === 'name');
       if (
         last &&

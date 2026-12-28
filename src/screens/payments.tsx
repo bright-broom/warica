@@ -45,12 +45,7 @@ export default function PaymentsPage() {
       {state.payments.some((p) => p.needsReview) && <Notice>{m.legacyNotice}</Notice>}
       <div className={cx('space-y-4 sm:space-y-5', state.payments.length && 'split-columns')}>
         <div className="space-y-4 sm:space-y-5">
-          <QuickEntry
-            onDone={(message) => {
-              void triggerHaptic('success');
-              toast.success(message);
-            }}
-          />
+          <QuickEntry />
           <PaymentEditor onDone={complete} />
         </div>
         {!!state.payments.length && (
