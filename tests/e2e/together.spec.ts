@@ -219,7 +219,7 @@ test('a failed start explains itself without touching the text below', async ({ 
   await expect(alert).toContainText('つながりませんでした');
   const [above, below] = [
     await alert.boundingBox(),
-    await page.getByText('共有すると、イベント名').boundingBox(),
+    await page.getByText('内容は暗号化して').boundingBox(),
   ];
   expect(below!.y - (above!.y + above!.height)).toBeGreaterThanOrEqual(12);
 });

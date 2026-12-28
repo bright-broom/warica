@@ -92,7 +92,6 @@ export const nb: Messages = {
   },
   members: {
     title: 'Personer',
-    lead: 'Registrer hvem som betalte, og se hvem som skylder hvem og hvor mye. Uten konto. Det du skriver, blir på denne enheten til du begynner å dele.',
     eventName: 'Navn på arrangementet',
     eventPlaceholder: 'f.eks. Helg i Bergen',
     suggestions: 'Forslag til navn',
@@ -105,7 +104,6 @@ export const nb: Messages = {
     partyShort: 'Fest',
     currency: 'Valuta',
     currencyLocked: 'Valutaen kan ikke endres når utgifter er registrert.',
-    description: 'Legg til minst 2 personer å dele med.',
     name: 'Navn på personen',
     namePlaceholder: 'f.eks. Nora',
     add: 'Legg til',
@@ -125,7 +123,6 @@ export const nb: Messages = {
   },
   payments: {
     title: 'Utgifter',
-    lead: 'Registrer hver utgift noen har betalt for gruppen.',
     recorded: 'Registrerte utgifter',
     records: 'Registrert',
     legacyNotice:
@@ -136,7 +133,6 @@ export const nb: Messages = {
     addTitle: 'Legg til en utgift',
     addDescription: 'Betaleren og deltakerne beholdes til neste utgift.',
     editTitle: 'Rediger utgift',
-    editDescription: 'Endringene vises i resultatene når du har lagret.',
     cancelEdit: 'Avbryt redigering',
     removedMembers: 'En fjernet person er fortsatt valgt. Velg betaler og deltakere på nytt.',
     amount: 'Beløp',
@@ -184,7 +180,6 @@ export const nb: Messages = {
   },
   history: {
     title: 'Registrerte utgifter',
-    description: 'Nyeste først, 20 om gangen.',
     search: 'Søk i utgifter etter beskrivelse eller navn',
     searchPlaceholder: 'Søk etter beskrivelse eller navn',
     clearSearch: 'Tøm søket',
@@ -214,7 +209,6 @@ export const nb: Messages = {
     members: 'Personer',
     payments: 'Utgifter',
     transfers: 'Betalinger',
-    transfersDescription: 'Personen i starten av pilen betaler til personen i enden.',
     shareHint: 'Send resultatene til alle i en meldingsapp.',
     shareLink: 'Delingslenke',
     share: 'Del resultater',
@@ -277,11 +271,9 @@ export const nb: Messages = {
   },
   events: {
     title: 'Arrangementer',
-    lead: 'Hold hver tur og middag for seg. Når du bytter, blir det gjeldende arrangementet værende i listen.',
     current: 'Åpent nå',
     summary: '{members}, utgifter: {payments}, {total}',
     startTitle: 'Start et nytt arrangement',
-    startDescription: 'Med samme gruppe trenger du ikke å skrive inn navnene på nytt.',
     startFresh: 'Start med nye personer',
     startSame: 'Start med de samme personene',
     started: 'Nytt arrangement er startet',

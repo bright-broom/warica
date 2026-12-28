@@ -92,7 +92,6 @@ export const ptPT: Messages = {
   },
   members: {
     title: 'Pessoas',
-    lead: 'Registe quem pagou e veja quem deve quanto a quem. Sem registo. O que introduz fica neste dispositivo até começar a partilhar.',
     eventName: 'Nome do evento',
     eventPlaceholder: 'ex.: Fim de semana no Porto',
     suggestions: 'Nomes de evento sugeridos',
@@ -105,7 +104,6 @@ export const ptPT: Messages = {
     partyShort: 'Festa',
     currency: 'Moeda',
     currencyLocked: 'Não é possível mudar a moeda depois de registar despesas.',
-    description: 'Adicione pelo menos 2 pessoas para dividir.',
     name: 'Nome da pessoa',
     namePlaceholder: 'ex.: Ana',
     add: 'Adicionar',
@@ -125,7 +123,6 @@ export const ptPT: Messages = {
   },
   payments: {
     title: 'Despesas',
-    lead: 'Registe cada despesa que alguém pagou pelo grupo.',
     recorded: 'Despesas registadas',
     records: 'Registradas',
     legacyNotice:
@@ -136,7 +133,6 @@ export const ptPT: Messages = {
     addTitle: 'Adicionar uma despesa',
     addDescription: 'Quem pagou e os participantes são mantidos na próxima despesa.',
     editTitle: 'Editar despesa',
-    editDescription: 'As alterações aparecem nos resultados depois de guardar.',
     cancelEdit: 'Cancelar edição',
     removedMembers:
       'Uma pessoa removida ainda está selecionada. Escolha novamente quem pagou e quem participa.',
@@ -186,7 +182,6 @@ export const ptPT: Messages = {
   },
   history: {
     title: 'Despesas registadas',
-    description: 'Das mais recentes às mais antigas, 20 por vez.',
     search: 'Pesquisar despesas por descrição ou nome',
     searchPlaceholder: 'Pesquisar descrição ou nome',
     clearSearch: 'Limpar pesquisa',
@@ -216,7 +211,6 @@ export const ptPT: Messages = {
     members: 'Pessoas',
     payments: 'Despesas',
     transfers: 'Pagamentos',
-    transfersDescription: 'A pessoa no início da seta paga a pessoa no fim.',
     shareHint: 'Envie estes resultados a todos numa aplicação de mensagens.',
     shareLink: 'Link de partilha',
     share: 'Partilhar resultados',
@@ -279,11 +273,9 @@ export const ptPT: Messages = {
   },
   events: {
     title: 'Eventos',
-    lead: 'Separe cada viagem ou jantar. Ao mudar, o evento atual continua na lista.',
     current: 'Aberto agora',
     summary: '{members}, despesas: {payments}, {total}',
     startTitle: 'Começar um novo evento',
-    startDescription: 'Com o mesmo grupo, não é preciso introduzir os nomes novamente.',
     startFresh: 'Começar com outras pessoas',
     startSame: 'Começar com as mesmas pessoas',
     started: 'Novo evento iniciado',

@@ -188,6 +188,8 @@
 }
 [data-ui='choice'][data-state='on'] {
   border-color: var(--brand-main);
+  /* 上の紙の色が accent-soft を打ち消すので、選択中の面もここで塗る */
+  background-color: color-mix(in srgb, var(--brand-accent) 38%, var(--app-paper));
 }
 [data-slot='label']:has([data-slot='checkbox']) {
   border: 1px solid var(--input);
@@ -230,4 +232,9 @@
   .split-columns > * {
     margin-block: 0;
   }
+}
+
+/* 文字を入力している間は、下に固定した操作を元の位置に戻す（キーボードの上をふさがない） */
+main:has(input:focus, textarea:focus) [data-ui='next-step'] {
+  position: static;
 }

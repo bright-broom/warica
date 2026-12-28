@@ -1,3 +1,4 @@
+import { chosenPayers, openDetails, payer } from './payment-form';
 import { goToStep } from './page-arrows';
 import { savedEmptyEvent } from './saved-empty-event';
 import { expect, test, type Page } from '@playwright/test';
@@ -55,6 +56,7 @@ test('complete flow: selected participants, immediate reload, edit, copy fallbac
   await setup(page);
   await page.getByLabel('金額', { exact: true }).fill('3000');
   await page.getByLabel('何の支払い？').fill('ランチ');
+  await openDetails(page);
   await page.getByRole('checkbox', { name: 'あおい', exact: true }).uncheck();
   await page.getByRole('checkbox', { name: 'りく', exact: true }).uncheck();
   await page.getByRole('button', { name: 'この支払いを追加する' }).click();
@@ -169,7 +171,7 @@ test('denied saves retain input across routes, retry persists it', async ({ page
   }
   await expect(page.locator('main [role=alert]')).toContainText('保存できません');
   await page.getByRole('link', { name: '支払いを記録する' }).click();
-  await expect(page.getByLabel('支払った人')).toHaveValue(/.+/);
+  await expect(chosenPayers(page)).toHaveCount(1);
   await page.getByRole('link', { name: 'メンバーに戻る' }).click();
   await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue('未保存の旅行');
   await page.evaluate(() =>
@@ -387,12 +389,13 @@ test('payment drafts survive route changes and continuous entry keeps payer and 
     await expect(page.getByRole('navigation', { name: '割り勘の手順' })).toBeHidden();
     expect(submit && submit.y + submit.height <= page.viewportSize()!.height).toBeTruthy();
   }
-  await page.getByLabel('支払った人').selectOption({ label: 'はる' });
+  await payer(page, 'はる').click();
   await page.getByLabel('金額', { exact: true }).fill('１２，８００');
   await expect(page.getByLabel('金額', { exact: true })).toHaveValue('12800');
-  await page.getByLabel('金額', { exact: true }).press('Enter');
-  await expect(page.getByLabel('何の支払い？')).toBeFocused();
+  await page.getByLabel('何の支払い？').press('Enter');
+  await expect(page.getByLabel('金額', { exact: true })).toBeFocused();
   await page.getByLabel('宿泊', { exact: true }).click();
+  await openDetails(page);
   await page.getByRole('checkbox', { name: 'りく', exact: true }).uncheck();
   await goToStep(page, '/');
   await goToStep(page, '/payments');
@@ -407,7 +410,7 @@ test('payment drafts survive route changes and continuous entry keeps payer and 
   ).toBeVisible();
   await expect(page.getByLabel('金額', { exact: true })).toHaveValue('');
   await expect(page.getByLabel('金額', { exact: true })).toBeFocused();
-  await expect(page.getByLabel('支払った人').locator('option:checked')).toHaveText('はる');
+  await expect(payer(page, 'はる')).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'りく', exact: true })).not.toBeChecked();
   await page.getByLabel('金額', { exact: true }).fill('500');
   await page.getByLabel('何の支払い？').fill('次の支払い');
@@ -505,6 +508,7 @@ test('shadcn controls support keyboard selection, help, tooltips and safe confir
   await choice.click();
   await expect(choice).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByLabel('何の支払い？')).toHaveValue('宿泊');
+  await openDetails(page);
   const participant = page.getByRole('checkbox', { name: 'あおい', exact: true });
   await participant.focus();
   await participant.press('Space');
@@ -661,7 +665,8 @@ test('mobile actions stay in the right half with usable touch targets', async ({
   test.skip(!isMobile, 'Right hand layout applies to phones.');
   async function rightHandActions() {
     const controls = page.locator(
-      'button:visible, [role="checkbox"]:visible, [role="radio"]:visible, a[data-ui="button"]:visible',
+      // 払った人の名前は、右から詰めて並べ、人数が多いと左まで届く
+      'button:not([data-payer]):visible, [role="checkbox"]:visible, a[data-ui="button"]:visible',
     );
     const targets = await controls.evaluateAll((elements) =>
       elements.map((element) => ({

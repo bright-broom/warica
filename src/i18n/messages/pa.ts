@@ -89,7 +89,6 @@ export const pa: Messages = {
   },
   members: {
     title: 'ਲੋਕ',
-    lead: 'ਦਰਜ ਕਰੋ ਕਿ ਕਿਸ ਨੇ ਪੈਸੇ ਦਿੱਤੇ ਅਤੇ ਦੇਖੋ ਕਿਸ ਨੇ ਕਿਸ ਨੂੰ ਕਿੰਨੇ ਦੇਣੇ ਹਨ। ਸਾਈਨ ਅੱਪ ਨਹੀਂ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਾਂਝਾ ਕਰਨਾ ਸ਼ੁਰੂ ਨਹੀਂ ਕਰਦੇ, ਤੁਹਾਡਾ ਲਿਖਿਆ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਰਹਿੰਦਾ ਹੈ।',
     eventName: 'ਸਮਾਗਮ ਦਾ ਨਾਮ',
     eventPlaceholder: 'ਜਿਵੇਂ ਅੰਮ੍ਰਿਤਸਰ ਦੀ ਸੈਰ',
     suggestions: 'ਸੁਝਾਏ ਨਾਮ',
@@ -102,7 +101,6 @@ export const pa: Messages = {
     partyShort: 'ਪਾਰਟੀ',
     currency: 'ਮੁਦਰਾ',
     currencyLocked: 'ਖਰਚੇ ਦਰਜ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁਦਰਾ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।',
-    description: 'ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਵੰਡਣਾ ਹੈ, ਅਜਿਹੇ ਘੱਟੋ-ਘੱਟ 2 ਲੋਕ ਜੋੜੋ।',
     name: 'ਵਿਅਕਤੀ ਦਾ ਨਾਮ',
     namePlaceholder: 'ਜਿਵੇਂ ਸਿਮਰਨ',
     add: 'ਜੋੜੋ',
@@ -122,7 +120,6 @@ export const pa: Messages = {
   },
   payments: {
     title: 'ਖਰਚੇ',
-    lead: 'ਸਮੂਹ ਲਈ ਕਿਸੇ ਵੱਲੋਂ ਦਿੱਤਾ ਹਰ ਖਰਚਾ ਦਰਜ ਕਰੋ।',
     recorded: 'ਦਰਜ ਖਰਚੇ',
     records: 'ਦਰਜ',
     legacyNotice:
@@ -133,7 +130,6 @@ export const pa: Messages = {
     addTitle: 'ਖਰਚਾ ਜੋੜੋ',
     addDescription: 'ਪੈਸੇ ਦੇਣ ਵਾਲਾ ਅਤੇ ਸ਼ਾਮਲ ਲੋਕ ਅਗਲੇ ਖਰਚੇ ਲਈ ਵੀ ਰਹਿੰਦੇ ਹਨ।',
     editTitle: 'ਖਰਚਾ ਸੋਧੋ',
-    editDescription: 'ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ ਤਬਦੀਲੀਆਂ ਨਤੀਜਿਆਂ ਵਿੱਚ ਦਿਸਣਗੀਆਂ।',
     cancelEdit: 'ਸੋਧ ਰੱਦ ਕਰੋ',
     removedMembers:
       'ਹਟਾਇਆ ਵਿਅਕਤੀ ਹਾਲੇ ਵੀ ਚੁਣਿਆ ਹੋਇਆ ਹੈ। ਪੈਸੇ ਦੇਣ ਵਾਲੇ ਅਤੇ ਸ਼ਾਮਲ ਲੋਕਾਂ ਨੂੰ ਦੁਬਾਰਾ ਚੁਣੋ।',
@@ -182,7 +178,6 @@ export const pa: Messages = {
   },
   history: {
     title: 'ਦਰਜ ਖਰਚੇ',
-    description: 'ਨਵੇਂ ਪਹਿਲਾਂ, ਇੱਕ ਵਾਰ ਵਿੱਚ 20।',
     search: 'ਵੇਰਵੇ ਜਾਂ ਨਾਮ ਨਾਲ ਖਰਚੇ ਖੋਜੋ',
     searchPlaceholder: 'ਵੇਰਵਾ ਜਾਂ ਨਾਮ ਖੋਜੋ',
     clearSearch: 'ਖੋਜ ਸਾਫ਼ ਕਰੋ',
@@ -212,7 +207,6 @@ export const pa: Messages = {
     members: 'ਲੋਕ',
     payments: 'ਖਰਚੇ',
     transfers: 'ਭੁਗਤਾਨ',
-    transfersDescription: 'ਤੀਰ ਦੇ ਸ਼ੁਰੂ ਵਾਲਾ ਵਿਅਕਤੀ ਅਖੀਰ ਵਾਲੇ ਨੂੰ ਦਿੰਦਾ ਹੈ।',
     shareHint: 'ਇਹ ਨਤੀਜੇ ਮੈਸੇਜਿੰਗ ਐਪ ਰਾਹੀਂ ਸਾਰਿਆਂ ਨੂੰ ਭੇਜੋ।',
     shareLink: 'ਸਾਂਝਾ ਲਿੰਕ',
     share: 'ਨਤੀਜੇ ਸਾਂਝੇ ਕਰੋ',
@@ -275,11 +269,9 @@ export const pa: Messages = {
   },
   events: {
     title: 'ਸਮਾਗਮ',
-    lead: 'ਹਰ ਸੈਰ ਜਾਂ ਖਾਣਾ ਵੱਖਰਾ ਰੱਖੋ। ਬਦਲਣ ’ਤੇ ਮੌਜੂਦਾ ਸਮਾਗਮ ਸੂਚੀ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।',
     current: 'ਹੁਣ ਖੁੱਲ੍ਹਾ ਹੈ',
     summary: '{members}, ਖਰਚੇ: {payments}, {total}',
     startTitle: 'ਨਵਾਂ ਸਮਾਗਮ ਸ਼ੁਰੂ ਕਰੋ',
-    startDescription: 'ਉਹੀ ਸਮੂਹ ਹੋਵੇ ਤਾਂ ਨਾਮ ਦੁਬਾਰਾ ਨਹੀਂ ਲਿਖਣੇ ਪੈਂਦੇ।',
     startFresh: 'ਨਵੇਂ ਲੋਕਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ',
     startSame: 'ਉਨ੍ਹਾਂ ਹੀ ਲੋਕਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ',
     started: 'ਨਵਾਂ ਸਮਾਗਮ ਸ਼ੁਰੂ ਹੋਇਆ',

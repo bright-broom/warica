@@ -94,7 +94,6 @@ export const sl: Messages = {
   },
   members: {
     title: 'Osebe',
-    lead: 'Zabeležite, kdo je plačal, in poglejte, kdo komu koliko dolguje. Brez registracije. Vaši vnosi ostanejo v tej napravi, dokler ne začnete deliti.',
     eventName: 'Ime dogodka',
     eventPlaceholder: 'npr. Vikend v Piranu',
     suggestions: 'Predlagana imena',
@@ -107,7 +106,6 @@ export const sl: Messages = {
     partyShort: 'Zabava',
     currency: 'Valuta',
     currencyLocked: 'Ko so stroški zabeleženi, valute ni več mogoče spremeniti.',
-    description: 'Dodajte vsaj 2 osebi, med kateri se deli.',
     name: 'Ime osebe',
     namePlaceholder: 'npr. Zala',
     add: 'Dodaj',
@@ -127,7 +125,6 @@ export const sl: Messages = {
   },
   payments: {
     title: 'Stroški',
-    lead: 'Zabeležite vsak strošek, ki ga je kdo plačal za skupino.',
     recorded: 'Zabeleženi stroški',
     records: 'Zabeleženo',
     legacyNotice:
@@ -138,7 +135,6 @@ export const sl: Messages = {
     addTitle: 'Dodaj strošek',
     addDescription: 'Plačnik in udeleženci ostanejo izbrani tudi za naslednji strošek.',
     editTitle: 'Uredi strošek',
-    editDescription: 'Spremembe se v rezultatih pokažejo po shranjevanju.',
     cancelEdit: 'Prekliči urejanje',
     removedMembers: 'Še vedno je izbrana odstranjena oseba. Znova izberite plačnika in udeležence.',
     amount: 'Znesek',
@@ -187,7 +183,6 @@ export const sl: Messages = {
   },
   history: {
     title: 'Zabeleženi stroški',
-    description: 'Najprej najnovejši, po 20.',
     search: 'Išči stroške po opisu ali imenu',
     searchPlaceholder: 'Išči opis ali ime',
     clearSearch: 'Počisti iskanje',
@@ -217,7 +212,6 @@ export const sl: Messages = {
     members: 'Osebe',
     payments: 'Stroški',
     transfers: 'Plačila',
-    transfersDescription: 'Oseba na začetku puščice plača osebi na koncu.',
     shareHint: 'Pošljite te rezultate vsem v aplikaciji za sporočila.',
     shareLink: 'Povezava za deljenje',
     share: 'Deli rezultate',
@@ -281,11 +275,9 @@ export const sl: Messages = {
   },
   events: {
     title: 'Dogodki',
-    lead: 'Vsak izlet ali večerjo vodite posebej. Ko preklopite, trenutni dogodek ostane na seznamu.',
     current: 'Zdaj odprto',
     summary: '{members}, stroški: {payments}, {total}',
     startTitle: 'Začni nov dogodek',
-    startDescription: 'Z isto skupino imen ni treba znova vnašati.',
     startFresh: 'Začni z novimi osebami',
     startSame: 'Začni z istimi osebami',
     started: 'Nov dogodek se je začel',

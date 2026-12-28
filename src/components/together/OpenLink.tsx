@@ -24,24 +24,26 @@ export function OpenLink() {
   return (
     <Panel>
       <form className="space-y-3" onSubmit={open}>
-        <Field id="join-link" label={m.linkField}>
-          <TextInput
-            id="join-link"
-            value={value}
-            dir="ltr"
-            autoComplete="off"
-            onChange={(event) => {
-              setValue(event.target.value);
-              setInvalid(false);
-            }}
-          />
-        </Field>
-        {invalid && <Notice alert>{messages.errors.linkUnreadable}</Notice>}
-        <div className="flex justify-end">
+        <div className="flex flex-wrap items-end justify-end gap-2">
+          <div className="min-w-36 flex-1">
+            <Field id="join-link" label={m.linkField}>
+              <TextInput
+                id="join-link"
+                value={value}
+                dir="ltr"
+                autoComplete="off"
+                onChange={(event) => {
+                  setValue(event.target.value);
+                  setInvalid(false);
+                }}
+              />
+            </Field>
+          </div>
           <ActionButton type="submit" icon={ArrowRight} trailingIcon disabled={!value.trim()}>
             {m.openLink}
           </ActionButton>
         </div>
+        {invalid && <Notice alert>{messages.errors.linkUnreadable}</Notice>}
       </form>
     </Panel>
   );

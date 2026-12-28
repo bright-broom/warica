@@ -92,7 +92,6 @@ export const ca: Messages = {
   },
   members: {
     title: 'Persones',
-    lead: 'Registra qui ha pagat i mira qui deu a qui i quant. Sense registre. El que escrius es queda en aquest dispositiu fins que comencis a compartir.',
     eventName: 'Nom de l’esdeveniment',
     eventPlaceholder: 'p. ex., Cap de setmana a Girona',
     suggestions: 'Noms suggerits',
@@ -105,7 +104,6 @@ export const ca: Messages = {
     partyShort: 'Festa',
     currency: 'Moneda',
     currencyLocked: 'La moneda no es pot canviar un cop s’han registrat despeses.',
-    description: 'Afegeix almenys 2 persones amb qui dividir.',
     name: 'Nom de la persona',
     namePlaceholder: 'p. ex., Laia',
     add: 'Afegeix',
@@ -125,7 +123,6 @@ export const ca: Messages = {
   },
   payments: {
     title: 'Despeses',
-    lead: 'Registra cada despesa que algú ha pagat pel grup.',
     recorded: 'Despeses registrades',
     records: 'Registrades',
     legacyNotice:
@@ -136,7 +133,6 @@ export const ca: Messages = {
     addTitle: 'Afegeix una despesa',
     addDescription: 'Qui ha pagat i els participants es mantenen per a la despesa següent.',
     editTitle: 'Edita la despesa',
-    editDescription: 'Els canvis apareixen als resultats després de desar.',
     cancelEdit: 'Cancel·la l’edició',
     removedMembers:
       'Encara hi ha seleccionada una persona eliminada. Torna a triar qui ha pagat i qui hi participa.',
@@ -187,7 +183,6 @@ export const ca: Messages = {
   },
   history: {
     title: 'Despeses registrades',
-    description: 'Les més recents primer, de 20 en 20.',
     search: 'Cerca despeses per descripció o nom',
     searchPlaceholder: 'Cerca descripció o nom',
     clearSearch: 'Esborra la cerca',
@@ -217,7 +212,6 @@ export const ca: Messages = {
     members: 'Persones',
     payments: 'Despeses',
     transfers: 'Pagaments',
-    transfersDescription: 'La persona a l’inici de la fletxa paga la que és al final.',
     shareHint: 'Envia aquests resultats a tothom en una app de missatgeria.',
     shareLink: 'Enllaç per compartir',
     share: 'Comparteix els resultats',
@@ -281,11 +275,9 @@ export const ca: Messages = {
   },
   events: {
     title: 'Esdeveniments',
-    lead: 'Separa cada viatge o sopar. Quan canvies, l’esdeveniment actual es queda a la llista.',
     current: 'Obert ara',
     summary: '{members}, despeses: {payments}, {total}',
     startTitle: 'Comença un esdeveniment nou',
-    startDescription: 'Amb el mateix grup no cal tornar a escriure els noms.',
     startFresh: 'Comença amb altres persones',
     startSame: 'Comença amb les mateixes persones',
     started: 'Esdeveniment nou començat',

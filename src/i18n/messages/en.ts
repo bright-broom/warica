@@ -84,7 +84,6 @@ export const en: Messages = {
   },
   members: {
     title: 'People',
-    lead: 'Record who paid, and see who owes whom and how much. No sign-up. Your entries stay on this device until you start sharing.',
     eventName: 'Event name',
     eventPlaceholder: 'e.g. Weekend in Rome',
     suggestions: 'Suggested event names',
@@ -97,7 +96,6 @@ export const en: Messages = {
     partyShort: 'Party',
     currency: 'Currency',
     currencyLocked: 'The currency can’t be changed once expenses are recorded.',
-    description: 'Add at least 2 people to split with.',
     name: 'Person’s name',
     namePlaceholder: 'e.g. Emma',
     add: 'Add',
@@ -117,7 +115,6 @@ export const en: Messages = {
   },
   payments: {
     title: 'Expenses',
-    lead: 'Record each expense someone paid for the group.',
     recorded: 'Recorded expenses',
     records: 'Recorded',
     legacyNotice:
@@ -128,7 +125,6 @@ export const en: Messages = {
     addTitle: 'Add an expense',
     addDescription: 'The payer and the people included carry over to the next expense.',
     editTitle: 'Edit expense',
-    editDescription: 'Your changes appear in the results after you save.',
     cancelEdit: 'Cancel editing',
     removedMembers:
       'A removed person is still selected. Choose the payer and the people included again.',
@@ -177,7 +173,6 @@ export const en: Messages = {
   },
   history: {
     title: 'Recorded expenses',
-    description: 'Newest first, 20 at a time.',
     search: 'Search expenses by description or name',
     searchPlaceholder: 'Search description or name',
     clearSearch: 'Clear search',
@@ -207,7 +202,6 @@ export const en: Messages = {
     members: 'People',
     payments: 'Expenses',
     transfers: 'Transfers',
-    transfersDescription: 'The person at the start of the arrow pays the person at the end.',
     shareHint: 'Send these results to everyone in a messaging app.',
     shareLink: 'Share link',
     share: 'Share results',
@@ -270,11 +264,9 @@ export const en: Messages = {
   },
   events: {
     title: 'Events',
-    lead: 'Keep each trip or dinner separate. When you switch, the current event stays in the list.',
     current: 'Open now',
     summary: '{members}, expenses: {payments}, {total}',
     startTitle: 'Start a new event',
-    startDescription: 'With the same group, you don’t need to enter the names again.',
     startFresh: 'Start with new people',
     startSame: 'Start with the same people',
     started: 'New event started',

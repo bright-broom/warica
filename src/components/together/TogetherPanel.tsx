@@ -81,7 +81,7 @@ export function TogetherPanel() {
   }
   return (
     <Panel>
-      <SectionHeader title={m.title} description={m.lead}>
+      <SectionHeader title={m.title} description={room ? undefined : m.lead}>
         {room && <Badge>{m.active}</Badge>}
       </SectionHeader>
       {error && <Notice alert>{explain(error)}</Notice>}
@@ -94,7 +94,7 @@ export function TogetherPanel() {
           >
             {status === 'off' ? m.syncing : m[status]}
           </p>
-          <p id="invite-link" className="mt-4 text-sm font-semibold">
+          <p id="invite-link" className="mt-2 text-sm font-semibold">
             {m.inviteLink}
           </p>
           <div className="mt-2 flex items-center gap-1">
@@ -114,18 +114,20 @@ export function TogetherPanel() {
               onClick={() => void copy(link(room))}
             />
           </div>
-          <ActionRow>
-            <ActionButton
-              icon={QrCodeIcon}
-              aria-expanded={codeFor === room}
-              onClick={() => setCodeFor(codeFor === room ? null : room)}
-            >
-              {m.code}
-            </ActionButton>
-            <ActionButton icon={Share2} variant="primary" onClick={() => void send(room)}>
-              {m.send}
-            </ActionButton>
-          </ActionRow>
+          <div className="mt-2">
+            <ActionRow>
+              <ActionButton
+                icon={QrCodeIcon}
+                aria-expanded={codeFor === room}
+                onClick={() => setCodeFor(codeFor === room ? null : room)}
+              >
+                {m.code}
+              </ActionButton>
+              <ActionButton icon={Share2} variant="primary" onClick={() => void send(room)}>
+                {m.send}
+              </ActionButton>
+            </ActionRow>
+          </div>
           {codeFor === room && (
             <div className="mt-4 flex flex-col items-center gap-2">
               <QrCode value={link(room)} label={m.code} />
@@ -148,7 +150,7 @@ export function TogetherPanel() {
               </Field>
             </div>
           )}
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">{m.storing}</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{m.storing}</p>
           <div className="mt-2 flex flex-wrap justify-end gap-1">
             <ActionButton
               variant="ghost"
@@ -171,10 +173,13 @@ export function TogetherPanel() {
       ) : (
         <>
           {ended && <Notice>{m.ended}</Notice>}
-          <p className={cx('text-xs leading-5 text-muted-foreground', (error || ended) && 'mt-4')}>
-            {m.storing}
-          </p>
-          <ActionRow>
+          <div
+            className={cx(
+              'flex flex-wrap items-center justify-end gap-x-4 gap-y-2',
+              (error || ended) && 'mt-4',
+            )}
+          >
+            <p className="min-w-40 flex-1 text-xs leading-5 text-muted-foreground">{m.storing}</p>
             <ActionButton
               icon={Users}
               disabled={busy || !isLoaded || loadBlocked}
@@ -182,7 +187,7 @@ export function TogetherPanel() {
             >
               {m.start}
             </ActionButton>
-          </ActionRow>
+          </div>
         </>
       )}
     </Panel>

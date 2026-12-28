@@ -92,7 +92,6 @@ export const nl: Messages = {
   },
   members: {
     title: 'Personen',
-    lead: 'Noteer wie heeft betaald en zie wie hoeveel aan wie moet betalen. Zonder account. Je invoer blijft op dit apparaat totdat je begint met delen.',
     eventName: 'Naam van het evenement',
     eventPlaceholder: 'bijv. Weekend in Maastricht',
     suggestions: 'Voorgestelde namen',
@@ -105,7 +104,6 @@ export const nl: Messages = {
     partyShort: 'Feest',
     currency: 'Valuta',
     currencyLocked: 'De valuta kan niet meer worden gewijzigd als er uitgaven zijn genoteerd.',
-    description: 'Voeg minstens 2 personen toe om mee te delen.',
     name: 'Naam van de persoon',
     namePlaceholder: 'bijv. Sanne',
     add: 'Toevoegen',
@@ -126,7 +124,6 @@ export const nl: Messages = {
   },
   payments: {
     title: 'Uitgaven',
-    lead: 'Noteer elke uitgave die iemand voor de groep heeft betaald.',
     recorded: 'Genoteerde uitgaven',
     records: 'Genoteerd',
     legacyNotice:
@@ -137,7 +134,6 @@ export const nl: Messages = {
     addTitle: 'Uitgave toevoegen',
     addDescription: 'De betaler en de deelnemers blijven staan voor de volgende uitgave.',
     editTitle: 'Uitgave bewerken',
-    editDescription: 'Je wijzigingen verschijnen in de resultaten nadat je hebt opgeslagen.',
     cancelEdit: 'Bewerken annuleren',
     removedMembers:
       'Er is nog een verwijderde persoon geselecteerd. Kies opnieuw wie heeft betaald en wie meedoet.',
@@ -186,7 +182,6 @@ export const nl: Messages = {
   },
   history: {
     title: 'Genoteerde uitgaven',
-    description: 'Nieuwste eerst, 20 tegelijk.',
     search: 'Zoek uitgaven op omschrijving of naam',
     searchPlaceholder: 'Zoek omschrijving of naam',
     clearSearch: 'Zoekopdracht wissen',
@@ -216,7 +211,6 @@ export const nl: Messages = {
     members: 'Personen',
     payments: 'Uitgaven',
     transfers: 'Betalingen',
-    transfersDescription: 'De persoon aan het begin van de pijl betaalt de persoon aan het eind.',
     shareHint: 'Stuur deze resultaten naar iedereen in een berichtenapp.',
     shareLink: 'Deellink',
     share: 'Resultaten delen',
@@ -280,11 +274,9 @@ export const nl: Messages = {
   },
   events: {
     title: 'Evenementen',
-    lead: 'Houd elke reis en elk etentje apart. Als je wisselt, blijft het huidige evenement in de lijst staan.',
     current: 'Nu geopend',
     summary: '{members}, uitgaven: {payments}, {total}',
     startTitle: 'Nieuw evenement starten',
-    startDescription: 'Met dezelfde groep hoef je de namen niet opnieuw in te vullen.',
     startFresh: 'Met nieuwe personen starten',
     startSame: 'Met dezelfde personen starten',
     started: 'Nieuw evenement gestart',

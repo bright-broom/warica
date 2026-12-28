@@ -30,7 +30,7 @@ export const quickEntryMessages: Partial<Record<Locale, QuickEntryMessages>> = {
     title: 'ひとことで入力',
     description: '話すように書くだけ。チャットの貼り付けもOK',
     label: '支払いの文',
-    placeholder: '例：宿48000あおい、タクシー3200はる ゆい以外',
+    placeholder: '例：宿48000あおい ゆい以外',
     preview: '読み取った支払い',
     noMemo: '内容なし',
     payerOf: '{memo}を支払った人',

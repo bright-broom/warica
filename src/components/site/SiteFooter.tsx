@@ -11,7 +11,7 @@ import { LanguageSelect } from '@/components/site/LanguageSelect';
 import { useI18n } from '@/i18n/context';
 import { isNativeApp, shareNativeText } from '@/lib/platform';
 
-const linkStyle = 'inline-flex min-h-11 items-center underline underline-offset-4';
+const linkStyle = 'inline-flex min-h-8 items-center underline underline-offset-4';
 
 /** アプリの紹介と、使い方・サポートへのリンク。静的な HTML にも含めて、検索から読めるようにする。 */
 export function SiteFooter() {
@@ -21,7 +21,7 @@ export function SiteFooter() {
   const [native, setNative] = useState(false);
   useEffect(() => setNative(isNativeApp()), []);
   return (
-    <footer className="mt-8 space-y-5 border-t border-border px-1 pt-6 text-sm leading-6">
+    <footer className="mt-4 space-y-2 border-t border-border px-1 pt-3 text-xs leading-5 sm:mt-8 sm:space-y-4 sm:pt-6 sm:text-sm sm:leading-6">
       {native ? (
         <div className="flex flex-wrap justify-end gap-2">
           <ActionButton
@@ -43,15 +43,10 @@ export function SiteFooter() {
           </Button>
         </div>
       ) : (
-        <div className="space-y-3">
-          <p className="max-w-prose text-muted-foreground">{m.intro}</p>
-          <div className="flex justify-end sm:justify-start">
-            <AppStoreLink />
-          </div>
-        </div>
+        <p className="max-w-prose text-muted-foreground">{m.intro}</p>
       )}
       <nav aria-label={m.links}>
-        <ul className="flex flex-wrap gap-x-5">
+        <ul className="flex flex-wrap gap-x-4">
           <li>
             <Link href={href('/about')} className={linkStyle}>
               {m.about}
@@ -76,7 +71,10 @@ export function SiteFooter() {
           </li>
         </ul>
       </nav>
-      <LanguageSelect />
+      <div className="flex flex-wrap items-center justify-end gap-2 sm:justify-between">
+        <LanguageSelect />
+        {!native && <AppStoreLink />}
+      </div>
     </footer>
   );
 }

@@ -97,7 +97,6 @@ export const ar: Messages = {
   },
   members: {
     title: 'الأشخاص',
-    lead: 'سجّل من دفع واعرف من يدين لمن وكم. بلا تسجيل حساب. ما تدخله يبقى على هذا الجهاز حتى تبدأ المشاركة.',
     eventName: 'اسم المناسبة',
     eventPlaceholder: 'مثال: عطلة في دبي',
     suggestions: 'أسماء مقترحة',
@@ -110,7 +109,6 @@ export const ar: Messages = {
     partyShort: 'حفلة',
     currency: 'العملة',
     currencyLocked: 'لا يمكن تغيير العملة بعد تسجيل المصاريف.',
-    description: 'أضف شخصين على الأقل للتقسيم بينهم.',
     name: 'اسم الشخص',
     namePlaceholder: 'مثال: سارة',
     add: 'إضافة',
@@ -130,7 +128,6 @@ export const ar: Messages = {
   },
   payments: {
     title: 'المصاريف',
-    lead: 'سجّل كل مصروف دفعه أحدهم عن المجموعة.',
     recorded: 'المصاريف المسجّلة',
     records: 'المسجّلة',
     legacyNotice:
@@ -141,7 +138,6 @@ export const ar: Messages = {
     addTitle: 'إضافة مصروف',
     addDescription: 'يبقى الدافع والمشاركون محددين للمصروف التالي.',
     editTitle: 'تعديل المصروف',
-    editDescription: 'تظهر تغييراتك في النتائج بعد الحفظ.',
     cancelEdit: 'إلغاء التعديل',
     removedMembers: 'ما زال شخص تمت إزالته محددًا. اختر الدافع والمشاركين من جديد.',
     amount: 'المبلغ',
@@ -188,7 +184,6 @@ export const ar: Messages = {
   },
   history: {
     title: 'المصاريف المسجّلة',
-    description: 'الأحدث أولًا، 20 في كل صفحة.',
     search: 'البحث في المصاريف حسب الوصف أو الاسم',
     searchPlaceholder: 'ابحث عن وصف أو اسم',
     clearSearch: 'مسح البحث',
@@ -218,7 +213,6 @@ export const ar: Messages = {
     members: 'الأشخاص',
     payments: 'المصاريف',
     transfers: 'التحويلات',
-    transfersDescription: 'الشخص في بداية السهم يدفع للشخص في نهايته.',
     shareHint: 'أرسل هذه النتائج إلى الجميع عبر تطبيق مراسلة.',
     shareLink: 'رابط المشاركة',
     share: 'مشاركة النتائج',
@@ -281,11 +275,9 @@ export const ar: Messages = {
   },
   events: {
     title: 'المناسبات',
-    lead: 'افصل كل رحلة أو عشاء على حدة. عند التبديل تبقى المناسبة الحالية في القائمة.',
     current: 'المفتوحة الآن',
     summary: '{members}، المصاريف: {payments}، {total}',
     startTitle: 'بدء مناسبة جديدة',
-    startDescription: 'مع المجموعة نفسها لا تحتاج إلى إدخال الأسماء من جديد.',
     startFresh: 'البدء بأشخاص جدد',
     startSame: 'البدء بالأشخاص أنفسهم',
     started: 'بدأت مناسبة جديدة',

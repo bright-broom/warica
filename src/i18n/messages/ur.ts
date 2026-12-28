@@ -90,7 +90,6 @@ export const ur: Messages = {
   },
   members: {
     title: 'افراد',
-    lead: 'درج کریں کہ کس نے ادائیگی کی، اور دیکھیں کس نے کس کو کتنا دینا ہے۔ سائن اپ نہیں۔ جب تک آپ شیئر کرنا شروع نہ کریں، آپ کا اندراج اسی ڈیوائس پر رہتا ہے۔',
     eventName: 'تقریب کا نام',
     eventPlaceholder: 'مثلاً مری کا سفر',
     suggestions: 'تجویز کردہ نام',
@@ -103,7 +102,6 @@ export const ur: Messages = {
     partyShort: 'دعوت',
     currency: 'کرنسی',
     currencyLocked: 'اخراجات درج ہونے کے بعد کرنسی تبدیل نہیں ہو سکتی۔',
-    description: 'جن میں بل بانٹنا ہے ایسے کم از کم 2 افراد شامل کریں۔',
     name: 'فرد کا نام',
     namePlaceholder: 'مثلاً عائشہ',
     add: 'شامل کریں',
@@ -123,7 +121,6 @@ export const ur: Messages = {
   },
   payments: {
     title: 'اخراجات',
-    lead: 'گروپ کے لیے کی گئی ہر ادائیگی درج کریں۔',
     recorded: 'درج شدہ اخراجات',
     records: 'درج شدہ',
     legacyNotice:
@@ -134,7 +131,6 @@ export const ur: Messages = {
     addTitle: 'خرچ شامل کریں',
     addDescription: 'ادا کرنے والا اور شامل افراد اگلے خرچ کے لیے برقرار رہتے ہیں۔',
     editTitle: 'خرچ میں ترمیم کریں',
-    editDescription: 'تبدیلیاں محفوظ کرنے کے بعد نتائج میں نظر آتی ہیں۔',
     cancelEdit: 'ترمیم منسوخ کریں',
     removedMembers:
       'ہٹایا گیا فرد ابھی تک منتخب ہے۔ ادا کرنے والے اور شامل افراد کو دوبارہ منتخب کریں۔',
@@ -183,7 +179,6 @@ export const ur: Messages = {
   },
   history: {
     title: 'درج شدہ اخراجات',
-    description: 'نئے پہلے، ایک وقت میں 20۔',
     search: 'تفصیل یا نام سے اخراجات تلاش کریں',
     searchPlaceholder: 'تفصیل یا نام تلاش کریں',
     clearSearch: 'تلاش صاف کریں',
@@ -213,7 +208,6 @@ export const ur: Messages = {
     members: 'افراد',
     payments: 'اخراجات',
     transfers: 'ادائیگیاں',
-    transfersDescription: 'تیر کے شروع والا فرد آخر والے فرد کو ادا کرتا ہے۔',
     shareHint: 'یہ نتائج کسی میسجنگ ایپ میں سب کو بھیجیں۔',
     shareLink: 'شیئر لنک',
     share: 'نتائج شیئر کریں',
@@ -276,11 +270,9 @@ export const ur: Messages = {
   },
   events: {
     title: 'تقریبات',
-    lead: 'ہر سفر یا کھانے کو الگ رکھیں۔ بدلنے پر موجودہ تقریب فہرست میں رہتی ہے۔',
     current: 'ابھی کھلی ہے',
     summary: '{members}، اخراجات: {payments}، {total}',
     startTitle: 'نئی تقریب شروع کریں',
-    startDescription: 'وہی گروپ ہو تو نام دوبارہ لکھنے کی ضرورت نہیں۔',
     startFresh: 'نئے افراد کے ساتھ شروع کریں',
     startSame: 'انہی افراد کے ساتھ شروع کریں',
     started: 'نئی تقریب شروع ہو گئی',

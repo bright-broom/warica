@@ -23,12 +23,12 @@ export function ChoiceChips({
   value: string;
   onValueChange: (value: string) => void;
   choices: readonly Choice[];
-  /** スマホで候補の左に出す短い説明 */
-  hint: string;
+  /** スマホで候補の左に出す短い説明。入力欄の横に並べるときは付けない */
+  hint?: string;
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <p className="text-xs leading-5 text-muted-foreground sm:hidden">{hint}</p>
+      {hint && <p className="text-xs leading-5 text-muted-foreground sm:hidden">{hint}</p>}
       <ToggleGroup
         type="single"
         spacing={1}

@@ -90,7 +90,6 @@ export const hi: Messages = {
   },
   members: {
     title: 'लोग',
-    lead: 'दर्ज करें कि किसने भुगतान किया और देखें किसे किसको कितना देना है। साइन अप नहीं। जब तक आप साझा करना शुरू नहीं करते, आपकी जानकारी इसी डिवाइस पर रहती है।',
     eventName: 'कार्यक्रम का नाम',
     eventPlaceholder: 'जैसे गोवा की यात्रा',
     suggestions: 'सुझाए गए नाम',
@@ -103,7 +102,6 @@ export const hi: Messages = {
     partyShort: 'पार्टी',
     currency: 'मुद्रा',
     currencyLocked: 'खर्च दर्ज होने के बाद मुद्रा नहीं बदली जा सकती।',
-    description: 'जिनमें बाँटना है, ऐसे कम से कम 2 लोग जोड़ें।',
     name: 'व्यक्ति का नाम',
     namePlaceholder: 'जैसे प्रिया',
     add: 'जोड़ें',
@@ -123,7 +121,6 @@ export const hi: Messages = {
   },
   payments: {
     title: 'खर्च',
-    lead: 'समूह के लिए किया गया हर भुगतान दर्ज करें।',
     recorded: 'दर्ज खर्च',
     records: 'दर्ज',
     legacyNotice:
@@ -134,7 +131,6 @@ export const hi: Messages = {
     addTitle: 'खर्च जोड़ें',
     addDescription: 'भुगतान करने वाला और शामिल लोग अगले खर्च के लिए बने रहते हैं।',
     editTitle: 'खर्च संपादित करें',
-    editDescription: 'सहेजने के बाद बदलाव नतीजों में दिखेंगे।',
     cancelEdit: 'संपादन रद्द करें',
     removedMembers:
       'हटाया गया व्यक्ति अब भी चुना हुआ है। भुगतान करने वाले और शामिल लोगों को फिर से चुनें।',
@@ -183,7 +179,6 @@ export const hi: Messages = {
   },
   history: {
     title: 'दर्ज खर्च',
-    description: 'नए पहले, एक बार में 20।',
     search: 'विवरण या नाम से खर्च खोजें',
     searchPlaceholder: 'विवरण या नाम खोजें',
     clearSearch: 'खोज साफ़ करें',
@@ -213,7 +208,6 @@ export const hi: Messages = {
     members: 'लोग',
     payments: 'खर्च',
     transfers: 'भुगतान',
-    transfersDescription: 'तीर की शुरुआत वाला व्यक्ति आखिर वाले को देता है।',
     shareHint: 'ये नतीजे किसी मैसेजिंग ऐप से सबको भेजें।',
     shareLink: 'साझा लिंक',
     share: 'नतीजे साझा करें',
@@ -276,11 +270,9 @@ export const hi: Messages = {
   },
   events: {
     title: 'कार्यक्रम',
-    lead: 'हर यात्रा या खाने का हिसाब अलग रखें। बदलने पर मौजूदा कार्यक्रम सूची में बना रहता है।',
     current: 'अभी खुला है',
     summary: '{members}, खर्च: {payments}, {total}',
     startTitle: 'नया कार्यक्रम शुरू करें',
-    startDescription: 'वही समूह हो तो नाम दोबारा नहीं लिखने पड़ते।',
     startFresh: 'नए लोगों के साथ शुरू करें',
     startSame: 'उन्हीं लोगों के साथ शुरू करें',
     started: 'नया कार्यक्रम शुरू हुआ',

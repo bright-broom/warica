@@ -90,7 +90,6 @@ export const gu: Messages = {
   },
   members: {
     title: 'લોકો',
-    lead: 'કોણે પૈસા આપ્યા તે નોંધો અને જુઓ કોણે કોને કેટલા આપવાના છે. સાઇન અપ નહીં. શેર કરવાનું શરૂ ન કરો ત્યાં સુધી તમે લખેલું આ ડિવાઇસ પર જ રહે છે.',
     eventName: 'પ્રસંગનું નામ',
     eventPlaceholder: 'દા.ત. કચ્છનો પ્રવાસ',
     suggestions: 'સૂચવેલાં નામ',
@@ -103,7 +102,6 @@ export const gu: Messages = {
     partyShort: 'પાર્ટી',
     currency: 'ચલણ',
     currencyLocked: 'ખર્ચ નોંધ્યા પછી ચલણ બદલી શકાતું નથી.',
-    description: 'જેમની વચ્ચે વહેંચવું છે એવા ઓછામાં ઓછા 2 લોકો ઉમેરો.',
     name: 'વ્યક્તિનું નામ',
     namePlaceholder: 'દા.ત. ખુશી',
     add: 'ઉમેરો',
@@ -123,7 +121,6 @@ export const gu: Messages = {
   },
   payments: {
     title: 'ખર્ચ',
-    lead: 'જૂથ માટે કોઈએ આપેલો દરેક ખર્ચ નોંધો.',
     recorded: 'નોંધેલા ખર્ચ',
     records: 'નોંધેલા',
     legacyNotice:
@@ -134,7 +131,6 @@ export const gu: Messages = {
     addTitle: 'ખર્ચ ઉમેરો',
     addDescription: 'પૈસા આપનાર અને સામેલ લોકો આગળના ખર્ચ માટે પણ રહે છે.',
     editTitle: 'ખર્ચમાં ફેરફાર કરો',
-    editDescription: 'સાચવ્યા પછી ફેરફાર પરિણામમાં દેખાશે.',
     cancelEdit: 'ફેરફાર રદ કરો',
     removedMembers: 'દૂર કરેલી વ્યક્તિ હજુ પસંદ છે. પૈસા આપનાર અને સામેલ લોકોને ફરી પસંદ કરો.',
     amount: 'રકમ',
@@ -181,7 +177,6 @@ export const gu: Messages = {
   },
   history: {
     title: 'નોંધેલા ખર્ચ',
-    description: 'નવા પહેલાં, એક વખતે 20.',
     search: 'વર્ણન અથવા નામથી ખર્ચ શોધો',
     searchPlaceholder: 'વર્ણન અથવા નામ શોધો',
     clearSearch: 'શોધ સાફ કરો',
@@ -211,7 +206,6 @@ export const gu: Messages = {
     members: 'લોકો',
     payments: 'ખર્ચ',
     transfers: 'ચુકવણી',
-    transfersDescription: 'તીરની શરૂઆતની વ્યક્તિ છેડાની વ્યક્તિને આપે છે.',
     shareHint: 'આ પરિણામ મેસેજિંગ ઍપથી બધાને મોકલો.',
     shareLink: 'શેર લિંક',
     share: 'પરિણામ શેર કરો',
@@ -274,11 +268,9 @@ export const gu: Messages = {
   },
   events: {
     title: 'પ્રસંગો',
-    lead: 'દરેક પ્રવાસ અથવા જમણ અલગ રાખો. બદલો ત્યારે હાલનો પ્રસંગ યાદીમાં રહે છે.',
     current: 'હાલ ખુલ્લું છે',
     summary: '{members}, ખર્ચ: {payments}, {total}',
     startTitle: 'નવો પ્રસંગ શરૂ કરો',
-    startDescription: 'એ જ જૂથ હોય તો નામ ફરી લખવાં પડતાં નથી.',
     startFresh: 'નવા લોકો સાથે શરૂ કરો',
     startSame: 'એ જ લોકો સાથે શરૂ કરો',
     started: 'નવો પ્રસંગ શરૂ થયો',

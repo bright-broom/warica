@@ -91,7 +91,6 @@ export const hu: Messages = {
   },
   members: {
     title: 'Résztvevők',
-    lead: 'Rögzítsd, ki fizetett, és nézd meg, ki kinek mennyivel tartozik. Regisztráció nélkül. A bevitt adatok ezen az eszközön maradnak, amíg el nem indítod a megosztást.',
     eventName: 'Az esemény neve',
     eventPlaceholder: 'pl. Hétvége a Balatonon',
     suggestions: 'Javasolt eseménynevek',
@@ -104,7 +103,6 @@ export const hu: Messages = {
     partyShort: 'Buli',
     currency: 'Pénznem',
     currencyLocked: 'A pénznem nem módosítható, ha már vannak rögzített kiadások.',
-    description: 'Adj hozzá legalább 2 résztvevőt, akik között elosztod.',
     name: 'A résztvevő neve',
     namePlaceholder: 'pl. Anna',
     add: 'Hozzáadás',
@@ -125,7 +123,6 @@ export const hu: Messages = {
   },
   payments: {
     title: 'Kiadások',
-    lead: 'Rögzíts minden kiadást, amelyet valaki a csoport helyett fizetett.',
     recorded: 'Rögzített kiadások',
     records: 'Rögzítve',
     legacyNotice:
@@ -136,7 +133,6 @@ export const hu: Messages = {
     addTitle: 'Kiadás hozzáadása',
     addDescription: 'A fizető és az érintettek a következő kiadásnál is megmaradnak.',
     editTitle: 'Kiadás szerkesztése',
-    editDescription: 'A módosítások mentés után jelennek meg az eredményekben.',
     cancelEdit: 'Szerkesztés megszakítása',
     removedMembers:
       'Még ki van jelölve egy eltávolított résztvevő. Válaszd ki újra a fizetőt és az érintetteket.',
@@ -186,7 +182,6 @@ export const hu: Messages = {
   },
   history: {
     title: 'Rögzített kiadások',
-    description: 'A legújabbak elöl, 20-asával.',
     search: 'Kiadások keresése leírás vagy név szerint',
     searchPlaceholder: 'Leírás vagy név keresése',
     clearSearch: 'Keresés törlése',
@@ -216,7 +211,6 @@ export const hu: Messages = {
     members: 'Résztvevők',
     payments: 'Kiadások',
     transfers: 'Utalások',
-    transfersDescription: 'A nyíl elején lévő személy fizet a végén lévőnek.',
     shareHint: 'Küldd el az eredményt mindenkinek egy üzenetküldőben.',
     shareLink: 'Megosztási link',
     share: 'Eredmény megosztása',
@@ -280,11 +274,9 @@ export const hu: Messages = {
   },
   events: {
     title: 'Események',
-    lead: 'Vezess külön minden utazást és vacsorát. Váltáskor a jelenlegi esemény a listában marad.',
     current: 'Most megnyitva',
     summary: '{members}, kiadások: {payments}, {total}',
     startTitle: 'Új esemény indítása',
-    startDescription: 'Ugyanazzal a társasággal nem kell újra beírnod a neveket.',
     startFresh: 'Indítás új résztvevőkkel',
     startSame: 'Indítás ugyanazokkal',
     started: 'Új esemény elindítva',

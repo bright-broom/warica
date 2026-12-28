@@ -22,6 +22,7 @@ import {
   EmptyState,
   Field,
   Help,
+  NextStep,
   Notice,
   PageHeader,
   Panel,
@@ -92,7 +93,7 @@ export default function ResultPage() {
   }
   return (
     <>
-      <PageHeader title={m.title}>{m.lead}</PageHeader>
+      <PageHeader title={m.title} />
       {error && <Notice alert>{explain(error)}</Notice>}
       {state.payments.some((p) => p.needsReview) && (
         <Notice>
@@ -107,10 +108,10 @@ export default function ResultPage() {
           <p className="min-w-0 font-bold wrap-anywhere">{state.eventName}</p>
           <AvatarStack names={state.members.map((member) => member.name)} />
         </div>
-        <dl className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
+        <dl className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-2">
           <div className="me-auto">
             <dt className="text-sm font-semibold">{messages.shell.total}</dt>
-            <dd className="text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
+            <dd className="text-4xl leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
               {money(total, currency)}
             </dd>
           </div>
@@ -128,12 +129,12 @@ export default function ResultPage() {
           </div>
         </dl>
       </Panel>
-      <div className="split-columns space-y-4 sm:space-y-5">
+      <div className="split-columns space-y-3 sm:space-y-5">
         <Panel>
-          <SectionHeader title={m.transfers} description={m.transfersDescription}>
+          <SectionHeader title={m.transfers}>
             <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
           </SectionHeader>
-          <div className="mb-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-3">
+          <div className="mb-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
             <p className="min-w-28 flex-1 text-xs leading-5 text-muted-foreground">{m.shareHint}</p>
             <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row">
               {shareUrl && !state.payments.some((p) => p.needsReview) && (
@@ -175,7 +176,7 @@ export default function ResultPage() {
               {settlements.map((settlement) => (
                 <li
                   key={`${state.eventName}-${settlementKey(settlement)}`}
-                  className="space-y-2 py-5 first:pt-1 last:pb-0"
+                  className="space-y-1 py-3 first:pt-1 last:pb-0"
                 >
                   <TransferFlow
                     from={{ name: settlement.from, index: order(settlement.fromId) }}
@@ -244,9 +245,9 @@ export default function ResultPage() {
             </section>
           )}
         </Panel>
-        <div className="min-w-0 space-y-4 sm:space-y-5">
+        <div className="min-w-0 space-y-3 sm:space-y-5">
           <Panel>
-            <SectionHeader title={m.breakdown} description={m.breakdownDescription} />
+            <SectionHeader title={m.breakdown} />
             <div className="divide-y divide-border">
               {balances.map((balance) => (
                 <BalanceRow
@@ -257,15 +258,19 @@ export default function ResultPage() {
                 />
               ))}
             </div>
-            <Help label={m.about}>{m.aboutBody}</Help>
+            <Help label={m.about}>
+              {m.lead} {m.breakdownDescription} {m.aboutBody}
+            </Help>
           </Panel>
           <PaymentHistory />
         </div>
       </div>
-      <ActionRow>
+      <NextStep>
         <ActionLink href={href(routes.payments)} icon={ArrowLeft}>
           {m.editPayments}
         </ActionLink>
+      </NextStep>
+      <ActionRow>
         <ActionLink href={href(routes.events)} icon={CalendarPlus}>
           {m.nextEvent}
         </ActionLink>
@@ -295,7 +300,7 @@ function BalanceRow({
   return (
     <div
       data-testid="balance-row"
-      className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 py-4 first:pt-0"
+      className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 py-2.5 first:pt-0"
     >
       <Avatar name={balance.memberName} index={index} />
       <div className="min-w-0">
@@ -312,7 +317,7 @@ function BalanceRow({
         </dl>
         <div
           aria-hidden="true"
-          className="relative my-2 h-2 overflow-hidden rounded-full bg-border"
+          className="relative my-1 h-2 overflow-hidden rounded-full bg-border"
         >
           <span
             className={cx(

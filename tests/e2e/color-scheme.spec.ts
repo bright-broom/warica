@@ -1,3 +1,4 @@
+import { openDetails } from './payment-form';
 import { expect, test } from '@playwright/test';
 import { palette } from '../../src/design/theme';
 import { savedEmptyEvent } from './saved-empty-event';
@@ -13,6 +14,7 @@ test('the light-only design is unaffected by the dark colour scheme', async ({ p
     await page.getByRole('button', { name: '追加', exact: true }).click();
   }
   await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
+  await openDetails(page);
   const checkbox = page.getByRole('checkbox', { name: 'あおい', exact: true });
   await expect(checkbox).toBeChecked();
   const [background, main] = await checkbox.evaluate((element) => [

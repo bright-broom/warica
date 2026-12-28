@@ -91,7 +91,6 @@ export const he: Messages = {
   },
   members: {
     title: 'אנשים',
-    lead: 'רושמים מי שילם ורואים מי חייב למי וכמה. בלי הרשמה. מה שתזינו נשאר במכשיר הזה עד שתתחילו לשתף.',
     eventName: 'שם האירוע',
     eventPlaceholder: 'למשל: סוף שבוע באילת',
     suggestions: 'הצעות לשם',
@@ -104,7 +103,6 @@ export const he: Messages = {
     partyShort: 'מסיבה',
     currency: 'מטבע',
     currencyLocked: 'אי אפשר לשנות את המטבע אחרי שנרשמו הוצאות.',
-    description: 'הוסיפו לפחות 2 אנשים לחלוקה.',
     name: 'שם האדם',
     namePlaceholder: 'למשל: נועה',
     add: 'הוספה',
@@ -124,7 +122,6 @@ export const he: Messages = {
   },
   payments: {
     title: 'הוצאות',
-    lead: 'רשמו כל הוצאה שמישהו שילם עבור הקבוצה.',
     recorded: 'הוצאות שנרשמו',
     records: 'נרשמו',
     legacyNotice:
@@ -135,7 +132,6 @@ export const he: Messages = {
     addTitle: 'הוספת הוצאה',
     addDescription: 'המשלם והמשתתפים נשמרים להוצאה הבאה.',
     editTitle: 'עריכת הוצאה',
-    editDescription: 'השינויים יופיעו בתוצאות אחרי השמירה.',
     cancelEdit: 'ביטול העריכה',
     removedMembers: 'עדיין נבחר אדם שהוסר. בחרו שוב את המשלם ואת המשתתפים.',
     amount: 'סכום',
@@ -182,7 +178,6 @@ export const he: Messages = {
   },
   history: {
     title: 'הוצאות שנרשמו',
-    description: 'מהחדשה לישנה, 20 בכל עמוד.',
     search: 'חיפוש הוצאות לפי תיאור או שם',
     searchPlaceholder: 'חיפוש תיאור או שם',
     clearSearch: 'ניקוי החיפוש',
@@ -212,7 +207,6 @@ export const he: Messages = {
     members: 'אנשים',
     payments: 'הוצאות',
     transfers: 'העברות',
-    transfersDescription: 'מי שבתחילת החץ משלם למי שבסופו.',
     shareHint: 'שלחו את התוצאות לכולם באפליקציית הודעות.',
     shareLink: 'קישור לשיתוף',
     share: 'שיתוף התוצאות',
@@ -275,11 +269,9 @@ export const he: Messages = {
   },
   events: {
     title: 'אירועים',
-    lead: 'הפרידו בין טיולים וארוחות. כשעוברים, האירוע הנוכחי נשאר ברשימה.',
     current: 'פתוח עכשיו',
     summary: '{members}, הוצאות: {payments}, {total}',
     startTitle: 'התחלת אירוע חדש',
-    startDescription: 'עם אותה קבוצה אין צורך להזין את השמות שוב.',
     startFresh: 'התחלה עם אנשים חדשים',
     startSame: 'התחלה עם אותם אנשים',
     started: 'התחיל אירוע חדש',

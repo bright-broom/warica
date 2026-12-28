@@ -94,7 +94,6 @@ export const ro: Messages = {
   },
   members: {
     title: 'Persoane',
-    lead: 'Notează cine a plătit și vezi cine cui datorează și cât. Fără cont. Ce introduci rămâne pe acest dispozitiv până începi să distribui.',
     eventName: 'Numele evenimentului',
     eventPlaceholder: 'ex.: Weekend la Brașov',
     suggestions: 'Nume sugerate',
@@ -107,7 +106,6 @@ export const ro: Messages = {
     partyShort: 'Petrecere',
     currency: 'Monedă',
     currencyLocked: 'Moneda nu mai poate fi schimbată după înregistrarea cheltuielilor.',
-    description: 'Adaugă cel puțin 2 persoane între care împarți.',
     name: 'Numele persoanei',
     namePlaceholder: 'ex.: Maria',
     add: 'Adaugă',
@@ -127,7 +125,6 @@ export const ro: Messages = {
   },
   payments: {
     title: 'Cheltuieli',
-    lead: 'Înregistrează fiecare cheltuială plătită de cineva pentru grup.',
     recorded: 'Cheltuieli înregistrate',
     records: 'Înregistrate',
     legacyNotice:
@@ -138,7 +135,6 @@ export const ro: Messages = {
     addTitle: 'Adaugă o cheltuială',
     addDescription: 'Plătitorul și participanții rămân selectați pentru următoarea cheltuială.',
     editTitle: 'Editează cheltuiala',
-    editDescription: 'Modificările apar în rezultate după salvare.',
     cancelEdit: 'Anulează editarea',
     removedMembers:
       'Este încă selectată o persoană eliminată. Alege din nou plătitorul și participanții.',
@@ -188,7 +184,6 @@ export const ro: Messages = {
   },
   history: {
     title: 'Cheltuieli înregistrate',
-    description: 'Cele mai noi primele, câte 20.',
     search: 'Caută cheltuieli după descriere sau nume',
     searchPlaceholder: 'Caută descriere sau nume',
     clearSearch: 'Șterge căutarea',
@@ -218,7 +213,6 @@ export const ro: Messages = {
     members: 'Persoane',
     payments: 'Cheltuieli',
     transfers: 'Plăți',
-    transfersDescription: 'Persoana de la începutul săgeții plătește persoanei de la capăt.',
     shareHint: 'Trimite aceste rezultate tuturor într-o aplicație de mesagerie.',
     shareLink: 'Link de distribuire',
     share: 'Distribuie rezultatele',
@@ -282,11 +276,9 @@ export const ro: Messages = {
   },
   events: {
     title: 'Evenimente',
-    lead: 'Ține separat fiecare excursie sau cină. Când schimbi, evenimentul curent rămâne în listă.',
     current: 'Deschis acum',
     summary: '{members}, cheltuieli: {payments}, {total}',
     startTitle: 'Începe un eveniment nou',
-    startDescription: 'Cu același grup, nu trebuie să introduci din nou numele.',
     startFresh: 'Începe cu alte persoane',
     startSame: 'Începe cu aceleași persoane',
     started: 'Eveniment nou început',

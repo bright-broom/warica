@@ -90,7 +90,6 @@ export const kn: Messages = {
   },
   members: {
     title: 'ಜನರು',
-    lead: 'ಯಾರು ಹಣ ಕೊಟ್ಟರು ಎಂದು ದಾಖಲಿಸಿ, ಯಾರು ಯಾರಿಗೆ ಎಷ್ಟು ಕೊಡಬೇಕು ಎಂದು ನೋಡಿ. ಸೈನ್ ಅಪ್ ಇಲ್ಲ. ನೀವು ಹಂಚಿಕೆ ಆರಂಭಿಸುವವರೆಗೆ ನೀವು ಬರೆದದ್ದು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.',
     eventName: 'ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು',
     eventPlaceholder: 'ಉದಾ. ಮೈಸೂರು ಪ್ರವಾಸ',
     suggestions: 'ಸೂಚಿಸಿದ ಹೆಸರುಗಳು',
@@ -103,7 +102,6 @@ export const kn: Messages = {
     partyShort: 'ಪಾರ್ಟಿ',
     currency: 'ಕರೆನ್ಸಿ',
     currencyLocked: 'ಖರ್ಚುಗಳನ್ನು ದಾಖಲಿಸಿದ ನಂತರ ಕರೆನ್ಸಿ ಬದಲಾಯಿಸಲಾಗದು.',
-    description: 'ಹಂಚಿಕೊಳ್ಳಲು ಕನಿಷ್ಠ 2 ಜನರನ್ನು ಸೇರಿಸಿ.',
     name: 'ವ್ಯಕ್ತಿಯ ಹೆಸರು',
     namePlaceholder: 'ಉದಾ. ಕಾವ್ಯ',
     add: 'ಸೇರಿಸಿ',
@@ -123,7 +121,6 @@ export const kn: Messages = {
   },
   payments: {
     title: 'ಖರ್ಚುಗಳು',
-    lead: 'ಗುಂಪಿಗಾಗಿ ಯಾರಾದರೂ ಕೊಟ್ಟ ಪ್ರತಿ ಖರ್ಚನ್ನು ದಾಖಲಿಸಿ.',
     recorded: 'ದಾಖಲಿಸಿದ ಖರ್ಚುಗಳು',
     records: 'ದಾಖಲಾದವು',
     legacyNotice:
@@ -134,7 +131,6 @@ export const kn: Messages = {
     addTitle: 'ಖರ್ಚು ಸೇರಿಸಿ',
     addDescription: 'ಹಣ ಕೊಟ್ಟವರು ಮತ್ತು ಭಾಗವಹಿಸಿದವರು ಮುಂದಿನ ಖರ್ಚಿಗೂ ಹಾಗೇ ಇರುತ್ತಾರೆ.',
     editTitle: 'ಖರ್ಚು ತಿದ್ದಿ',
-    editDescription: 'ಉಳಿಸಿದ ನಂತರ ಬದಲಾವಣೆಗಳು ಫಲಿತಾಂಶದಲ್ಲಿ ಕಾಣುತ್ತವೆ.',
     cancelEdit: 'ತಿದ್ದುಪಡಿ ರದ್ದುಮಾಡಿ',
     removedMembers:
       'ತೆಗೆದ ವ್ಯಕ್ತಿ ಇನ್ನೂ ಆಯ್ಕೆಯಲ್ಲಿದ್ದಾರೆ. ಹಣ ಕೊಟ್ಟವರನ್ನು ಮತ್ತು ಭಾಗವಹಿಸಿದವರನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.',
@@ -185,7 +181,6 @@ export const kn: Messages = {
   },
   history: {
     title: 'ದಾಖಲಿಸಿದ ಖರ್ಚುಗಳು',
-    description: 'ಹೊಸದು ಮೊದಲು, ಒಮ್ಮೆಗೆ 20.',
     search: 'ವಿವರಣೆ ಅಥವಾ ಹೆಸರಿನಿಂದ ಖರ್ಚು ಹುಡುಕಿ',
     searchPlaceholder: 'ವಿವರಣೆ ಅಥವಾ ಹೆಸರು ಹುಡುಕಿ',
     clearSearch: 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ',
@@ -215,7 +210,6 @@ export const kn: Messages = {
     members: 'ಜನರು',
     payments: 'ಖರ್ಚುಗಳು',
     transfers: 'ಪಾವತಿಗಳು',
-    transfersDescription: 'ಬಾಣದ ಆರಂಭದಲ್ಲಿರುವವರು ಕೊನೆಯಲ್ಲಿರುವವರಿಗೆ ಕೊಡಬೇಕು.',
     shareHint: 'ಈ ಫಲಿತಾಂಶಗಳನ್ನು ಮೆಸೇಜಿಂಗ್ ಆ್ಯಪ್ ಮೂಲಕ ಎಲ್ಲರಿಗೂ ಕಳುಹಿಸಿ.',
     shareLink: 'ಹಂಚಿಕೆ ಲಿಂಕ್',
     share: 'ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ',
@@ -279,11 +273,9 @@ export const kn: Messages = {
   },
   events: {
     title: 'ಕಾರ್ಯಕ್ರಮಗಳು',
-    lead: 'ಪ್ರತಿ ಪ್ರವಾಸ ಅಥವಾ ಊಟವನ್ನು ಬೇರೆಯಾಗಿ ಇರಿಸಿ. ಬದಲಾಯಿಸಿದಾಗ ಈಗಿನ ಕಾರ್ಯಕ್ರಮ ಪಟ್ಟಿಯಲ್ಲಿ ಇರುತ್ತದೆ.',
     current: 'ಈಗ ತೆರೆದಿದೆ',
     summary: '{members}, ಖರ್ಚುಗಳು: {payments}, {total}',
     startTitle: 'ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಆರಂಭಿಸಿ',
-    startDescription: 'ಅದೇ ಗುಂಪಾದರೆ ಹೆಸರುಗಳನ್ನು ಮತ್ತೆ ಬರೆಯಬೇಕಿಲ್ಲ.',
     startFresh: 'ಹೊಸ ಜನರೊಂದಿಗೆ ಆರಂಭಿಸಿ',
     startSame: 'ಅದೇ ಜನರೊಂದಿಗೆ ಆರಂಭಿಸಿ',
     started: 'ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಆರಂಭವಾಗಿದೆ',

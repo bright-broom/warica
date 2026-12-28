@@ -94,7 +94,6 @@ export const uk: Messages = {
   },
   members: {
     title: 'Учасники',
-    lead: 'Записуйте, хто платив, і дивіться, хто кому скільки винен. Без реєстрації. Усе введене залишається на цьому пристрої, доки ви не відкриєте доступ.',
     eventName: 'Назва події',
     eventPlaceholder: 'напр. Вихідні у Львові',
     suggestions: 'Варіанти назви',
@@ -107,7 +106,6 @@ export const uk: Messages = {
     partyShort: 'Вечірка',
     currency: 'Валюта',
     currencyLocked: 'Після запису витрат валюту змінити не можна.',
-    description: 'Додайте щонайменше 2 людей, між якими ділите витрати.',
     name: 'Ім’я учасника',
     namePlaceholder: 'напр. Софія',
     add: 'Додати',
@@ -127,7 +125,6 @@ export const uk: Messages = {
   },
   payments: {
     title: 'Витрати',
-    lead: 'Записуйте кожну витрату, яку хтось оплатив за групу.',
     recorded: 'Записані витрати',
     records: 'Записано',
     legacyNotice:
@@ -138,7 +135,6 @@ export const uk: Messages = {
     addTitle: 'Додати витрату',
     addDescription: 'Платник і учасники зберігаються для наступної витрати.',
     editTitle: 'Змінити витрату',
-    editDescription: 'Зміни з’являться в результатах після збереження.',
     cancelEdit: 'Скасувати зміну',
     removedMembers: 'Досі вибрано видаленого учасника. Виберіть платника й учасників заново.',
     amount: 'Сума',
@@ -187,7 +183,6 @@ export const uk: Messages = {
   },
   history: {
     title: 'Записані витрати',
-    description: 'Спершу нові, по 20.',
     search: 'Пошук витрат за описом або ім’ям',
     searchPlaceholder: 'Пошук за описом або ім’ям',
     clearSearch: 'Очистити пошук',
@@ -217,7 +212,6 @@ export const uk: Messages = {
     members: 'Учасники',
     payments: 'Витрати',
     transfers: 'Перекази',
-    transfersDescription: 'Людина на початку стрілки платить тому, хто в кінці.',
     shareHint: 'Надішліть ці результати всім у месенджері.',
     shareLink: 'Посилання на результат',
     share: 'Поділитися результатами',
@@ -281,11 +275,9 @@ export const uk: Messages = {
   },
   events: {
     title: 'Події',
-    lead: 'Ведіть кожну поїздку чи вечерю окремо. Під час перемикання поточна подія залишається в списку.',
     current: 'Відкрито зараз',
     summary: '{members}, витрати: {payments}, {total}',
     startTitle: 'Почати нову подію',
-    startDescription: 'З тією самою компанією не потрібно вводити імена знову.',
     startFresh: 'Почати з новими учасниками',
     startSame: 'Почати з тими самими учасниками',
     started: 'Нову подію розпочато',

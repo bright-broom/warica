@@ -84,7 +84,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <PageHeader title={m.title}>{m.lead}</PageHeader>
+      <PageHeader title={m.title} />
       {error && <Notice alert>{explain(error)}</Notice>}
       <Panel tone="accent">
         <h2 className="text-sm font-semibold">{m.current}</h2>
@@ -98,7 +98,7 @@ export default function EventsPage() {
       </Panel>
       <TogetherPanel />
       <Panel>
-        <SectionHeader title={m.startTitle} description={m.startDescription} />
+        <SectionHeader title={m.startTitle} />
         <ActionRow>
           <ActionButton icon={UserPlus} onClick={() => void start(false)}>
             {m.startFresh}
@@ -123,10 +123,10 @@ export default function EventsPage() {
           {archive.events.length ? (
             <ul data-testid="event-list" className="divide-y divide-border">
               {archive.events.map((event) => (
-                <li key={event.id} className="flex items-center gap-2 py-3">
+                <li key={event.id} className="flex items-center gap-2 py-1.5">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold wrap-anywhere">{nameOf(event.state)}</p>
-                    <p className="text-sm leading-6 text-muted-foreground tabular-nums">
+                    <p className="text-xs leading-5 text-muted-foreground tabular-nums">
                       {event.state ? summary(event.state) : m.unreadableReason}
                       <br />
                       {t(m.savedAt, { date: date(event.savedAt) })}

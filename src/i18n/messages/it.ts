@@ -90,7 +90,6 @@ export const it: Messages = {
   },
   members: {
     title: 'Persone',
-    lead: 'Registra chi ha pagato e vedi chi deve quanto a chi. Senza registrazione. Ciò che inserisci resta su questo dispositivo finché non inizi a condividere.',
     eventName: 'Nome dell’evento',
     eventPlaceholder: 'es. Weekend a Firenze',
     suggestions: 'Nomi evento suggeriti',
@@ -103,7 +102,6 @@ export const it: Messages = {
     partyShort: 'Festa',
     currency: 'Valuta',
     currencyLocked: 'La valuta non si può cambiare dopo aver registrato delle spese.',
-    description: 'Aggiungi almeno 2 persone con cui dividere.',
     name: 'Nome della persona',
     namePlaceholder: 'es. Giulia',
     add: 'Aggiungi',
@@ -123,7 +121,6 @@ export const it: Messages = {
   },
   payments: {
     title: 'Spese',
-    lead: 'Registra ogni spesa che qualcuno ha pagato per il gruppo.',
     recorded: 'Spese registrate',
     records: 'Registrate',
     legacyNotice:
@@ -134,7 +131,6 @@ export const it: Messages = {
     addTitle: 'Aggiungi una spesa',
     addDescription: 'Chi ha pagato e i partecipanti restano gli stessi per la spesa successiva.',
     editTitle: 'Modifica spesa',
-    editDescription: 'Le modifiche compaiono nei risultati dopo il salvataggio.',
     cancelEdit: 'Annulla modifica',
     removedMembers:
       'È ancora selezionata una persona rimossa. Scegli di nuovo chi ha pagato e chi partecipa.',
@@ -185,7 +181,6 @@ export const it: Messages = {
   },
   history: {
     title: 'Spese registrate',
-    description: 'Dalla più recente, 20 alla volta.',
     search: 'Cerca le spese per descrizione o nome',
     searchPlaceholder: 'Cerca descrizione o nome',
     clearSearch: 'Cancella ricerca',
@@ -215,7 +210,6 @@ export const it: Messages = {
     members: 'Persone',
     payments: 'Spese',
     transfers: 'Pagamenti',
-    transfersDescription: 'La persona all’inizio della freccia paga quella alla fine.',
     shareHint: 'Invia questi risultati a tutti con un’app di messaggistica.',
     shareLink: 'Link di condivisione',
     share: 'Condividi risultati',
@@ -278,11 +272,9 @@ export const it: Messages = {
   },
   events: {
     title: 'Eventi',
-    lead: 'Tieni separati ogni viaggio e ogni cena. Quando cambi, l’evento attuale resta nell’elenco.',
     current: 'Aperto ora',
     summary: '{members}, spese: {payments}, {total}',
     startTitle: 'Inizia un nuovo evento',
-    startDescription: 'Con lo stesso gruppo non devi reinserire i nomi.',
     startFresh: 'Inizia con altre persone',
     startSame: 'Inizia con le stesse persone',
     started: 'Nuovo evento iniziato',

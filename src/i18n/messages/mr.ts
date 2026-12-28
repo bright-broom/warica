@@ -89,7 +89,6 @@ export const mr: Messages = {
   },
   members: {
     title: 'लोक',
-    lead: 'कोणी पैसे दिले ते नोंदवा आणि कोणी कोणाला किती द्यायचे ते पाहा. साइन अप नाही. तुम्ही शेअर करणे सुरू करेपर्यंत लिहिलेले याच डिव्हाइसवर राहते.',
     eventName: 'कार्यक्रमाचे नाव',
     eventPlaceholder: 'उदा. महाबळेश्वर सहल',
     suggestions: 'सुचवलेली नावे',
@@ -102,7 +101,6 @@ export const mr: Messages = {
     partyShort: 'पार्टी',
     currency: 'चलन',
     currencyLocked: 'खर्च नोंदवल्यानंतर चलन बदलता येत नाही.',
-    description: 'ज्यांच्यात वाटायचे आहे असे किमान २ जण जोडा.',
     name: 'व्यक्तीचे नाव',
     namePlaceholder: 'उदा. स्नेहा',
     add: 'जोडा',
@@ -122,7 +120,6 @@ export const mr: Messages = {
   },
   payments: {
     title: 'खर्च',
-    lead: 'गटासाठी कोणी दिलेला प्रत्येक खर्च नोंदवा.',
     recorded: 'नोंदवलेले खर्च',
     records: 'नोंदवले',
     legacyNotice:
@@ -133,7 +130,6 @@ export const mr: Messages = {
     addTitle: 'खर्च जोडा',
     addDescription: 'पैसे देणारी व्यक्ती आणि सहभागी पुढच्या खर्चासाठी तसेच राहतात.',
     editTitle: 'खर्च संपादित करा',
-    editDescription: 'जतन केल्यानंतर बदल निकालात दिसतील.',
     cancelEdit: 'संपादन रद्द करा',
     removedMembers:
       'काढून टाकलेली व्यक्ती अजूनही निवडलेली आहे. पैसे देणारी व्यक्ती आणि सहभागी पुन्हा निवडा.',
@@ -181,7 +177,6 @@ export const mr: Messages = {
   },
   history: {
     title: 'नोंदवलेले खर्च',
-    description: 'नवीन आधी, एका वेळी २०.',
     search: 'वर्णन किंवा नावाने खर्च शोधा',
     searchPlaceholder: 'वर्णन किंवा नाव शोधा',
     clearSearch: 'शोध पुसा',
@@ -211,7 +206,6 @@ export const mr: Messages = {
     members: 'लोक',
     payments: 'खर्च',
     transfers: 'व्यवहार',
-    transfersDescription: 'बाणाच्या सुरुवातीची व्यक्ती शेवटच्या व्यक्तीला पैसे देते.',
     shareHint: 'हे निकाल मेसेजिंग ॲपवरून सर्वांना पाठवा.',
     shareLink: 'शेअर लिंक',
     share: 'निकाल शेअर करा',
@@ -274,11 +268,9 @@ export const mr: Messages = {
   },
   events: {
     title: 'कार्यक्रम',
-    lead: 'प्रत्येक सहल किंवा जेवण वेगळे ठेवा. बदलल्यावर सध्याचा कार्यक्रम यादीत राहतो.',
     current: 'आता उघडा आहे',
     summary: '{members}, खर्च: {payments}, {total}',
     startTitle: 'नवीन कार्यक्रम सुरू करा',
-    startDescription: 'तोच गट असेल तर नावे पुन्हा लिहावी लागत नाहीत.',
     startFresh: 'नवीन लोकांसह सुरू करा',
     startSame: 'त्याच लोकांसह सुरू करा',
     started: 'नवीन कार्यक्रम सुरू झाला',
