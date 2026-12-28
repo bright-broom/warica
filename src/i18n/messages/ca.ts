@@ -323,6 +323,8 @@ export const ca: Messages = {
       'No es pot compartir aquest esdeveniment. Té massa despeses o no es poden llegir les dades.',
     ended: 'S’ha deixat de compartir. Tot continua en aquest dispositiu.',
     send: 'Envia l’enllaç d’invitació',
+    inviteLink: 'Enllaç d’invitació (toca per compartir)',
+    copyInvite: 'Copia l’enllaç d’invitació',
     invitation: 'Anota amb mi les despeses de «{event}»',
     code: 'Codi QR d’invitació',
     codeHint: 'Escaneja’l amb la càmera d’un altre mòbil per obrir la invitació.',

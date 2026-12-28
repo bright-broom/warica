@@ -7,6 +7,8 @@ import { PNG } from 'pngjs';
 async function device(browser: Browser): Promise<Page> {
   const context = await browser.newContext({ locale: 'ja-JP' });
   await context.addInitScript(() => {
+    // 端末の共有画面がないブラウザとして始める。ある場合は個別のテストで差し替える
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
@@ -207,4 +209,40 @@ test('sharing screens are readable and accessible', async ({ page, browser }) =>
     const report = await new AxeBuilder({ page: target }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(report.violations).toEqual([]);
   }
+});
+
+test('pressing the invite link opens the share sheet of the device', async ({ browser }) => {
+  const page = await device(browser);
+  await page.goto('/');
+  for (const name of ['あおい', 'はる']) {
+    await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
+    await page.getByRole('button', { name: '追加', exact: true }).click();
+  }
+  await page.getByRole('button', { name: '共有を始める' }).click();
+  await expect(status(page)).toHaveText('最新の内容です');
+  const seen = (key: '__shared' | '__copied') =>
+    page.evaluate((name) => (window as unknown as Record<string, string>)[name], key);
+  const sheet = (dismiss: boolean) =>
+    page.evaluate((abort) => {
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async ({ text }: ShareData) => {
+          (window as unknown as { __shared?: string }).__shared = text;
+          if (abort) throw new DOMException('closed', 'AbortError');
+        },
+      });
+    }, dismiss);
+  const link = page.getByRole('button', { name: /\/join#/ });
+  // 閉じただけのときは、勝手にコピーしない
+  for (const dismiss of [true, false]) {
+    await sheet(dismiss);
+    await link.click();
+    await expect.poll(() => seen('__shared')).toMatch(/一緒に記録しませんか？\nhttps?:.+\/join#/);
+    expect(await seen('__copied')).toBeUndefined();
+  }
+  await page.getByRole('button', { name: '参加用URLをコピー' }).click();
+  await expect.poll(() => seen('__copied')).toBe(await link.innerText());
+  const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(audit.violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

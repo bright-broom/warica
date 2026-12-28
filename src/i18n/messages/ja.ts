@@ -309,6 +309,8 @@ export const ja = {
     failed: '共有できない内容です。支払いが多すぎるか、データを読み取れません。',
     ended: '共有は終了しました。内容はこの端末に残っています。',
     send: '参加リンクを送る',
+    inviteLink: '参加用URL（押すと共有できます）',
+    copyInvite: '参加用URLをコピー',
     invitation: '「{event}」の支払いを一緒に記録しませんか？',
     code: '参加用QRコード',
     codeHint: '相手のスマホのカメラで読み取ると、参加画面が開きます。',

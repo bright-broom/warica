@@ -322,6 +322,8 @@ export const nl: Messages = {
       'Dit evenement kan niet worden gedeeld. Er zijn te veel uitgaven of de gegevens zijn onleesbaar.',
     ended: 'Het delen is beëindigd. Alles staat nog op dit apparaat.',
     send: 'Uitnodigingslink sturen',
+    inviteLink: 'Uitnodigingslink (tik om te delen)',
+    copyInvite: 'Uitnodigingslink kopiëren',
     invitation: 'Noteer samen met mij de uitgaven voor ‘{event}’',
     code: 'QR-code voor uitnodiging',
     codeHint: 'Scan de code met de camera van een andere telefoon om de uitnodiging te openen.',

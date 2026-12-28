@@ -90,6 +90,20 @@ export async function shareNativeText(options: { title: string; text: string }):
   }
 }
 
+/**
+ * ブラウザから端末の共有画面（LINE・メール・コピーなど）を開く。使えない端末では false。
+ * 利用者が閉じたときは、代わりのコピーをしないように true を返す。
+ */
+export async function shareWebText(options: { title: string; text: string }): Promise<boolean> {
+  if (typeof navigator.share !== 'function') return false;
+  try {
+    await navigator.share(options);
+    return true;
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'AbortError';
+  }
+}
+
 const REVIEW_KEY = 'warica-review-requested';
 
 /** 同じ人に続けて頼まない間隔。年間の回数の上限は iOS が守る */

@@ -311,6 +311,8 @@ export const en: Messages = {
     failed: 'This event can’t be shared. It has too many expenses, or the data can’t be read.',
     ended: 'Sharing has ended. Everything is still on this device.',
     send: 'Send invite link',
+    inviteLink: 'Invite link (tap to share)',
+    copyInvite: 'Copy invite link',
     invitation: 'Record the expenses for “{event}” with me',
     code: 'Invite QR code',
     codeHint: 'Scan it with another phone’s camera to open the invite.',

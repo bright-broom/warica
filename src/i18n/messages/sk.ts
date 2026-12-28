@@ -321,6 +321,8 @@ export const sk: Messages = {
     failed: 'Túto udalosť nemožno zdieľať. Má príliš veľa výdavkov alebo sa údaje nedajú prečítať.',
     ended: 'Zdieľanie sa skončilo. Všetko zostáva v tomto zariadení.',
     send: 'Poslať odkaz s pozvánkou',
+    inviteLink: 'Odkaz s pozvánkou (ťuknutím zdieľajte)',
+    copyInvite: 'Kopírovať odkaz s pozvánkou',
     invitation: 'Zapisujte so mnou výdavky k udalosti „{event}“',
     code: 'QR kód s pozvánkou',
     codeHint: 'Naskenujte ho fotoaparátom iného telefónu a pozvánka sa otvorí.',

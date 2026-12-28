@@ -319,6 +319,8 @@ export const nb: Messages = {
       'Arrangementet kan ikke deles. Det har for mange utgifter, eller dataene kan ikke leses.',
     ended: 'Delingen er avsluttet. Alt ligger fortsatt på denne enheten.',
     send: 'Send invitasjonslenke',
+    inviteLink: 'Invitasjonslenke (trykk for å dele)',
+    copyInvite: 'Kopier invitasjonslenke',
     invitation: 'Registrer utgiftene for «{event}» sammen med meg',
     code: 'QR-kode for invitasjon',
     codeHint: 'Skann den med kameraet på en annen telefon for å åpne invitasjonen.',

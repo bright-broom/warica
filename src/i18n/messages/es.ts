@@ -322,6 +322,8 @@ export const es: Messages = {
       'No se puede compartir este evento. Tiene demasiados gastos o no se pueden leer los datos.',
     ended: 'Se ha dejado de compartir. Todo sigue en este dispositivo.',
     send: 'Enviar enlace de invitación',
+    inviteLink: 'Enlace de invitación (toca para compartir)',
+    copyInvite: 'Copiar enlace de invitación',
     invitation: 'Anota conmigo los gastos de «{event}»',
     code: 'Código QR de invitación',
     codeHint: 'Escanéalo con la cámara de otro móvil para abrir la invitación.',

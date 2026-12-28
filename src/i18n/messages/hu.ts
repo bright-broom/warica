@@ -321,6 +321,8 @@ export const hu: Messages = {
     failed: 'Ez az esemény nem osztható meg. Túl sok a kiadás, vagy az adatok nem olvashatók.',
     ended: 'A megosztás véget ért. Minden megmaradt ezen az eszközön.',
     send: 'Meghívó link küldése',
+    inviteLink: 'Meghívólink (koppints a megosztáshoz)',
+    copyInvite: 'Meghívólink másolása',
     invitation: 'Rögzítsd velem a(z) „{event}” kiadásait',
     code: 'Meghívó QR-kód',
     codeHint: 'Olvasd be egy másik telefon kamerájával a meghívó megnyitásához.',

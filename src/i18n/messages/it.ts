@@ -319,6 +319,8 @@ export const it: Messages = {
     failed: 'Impossibile condividere questo evento. Ha troppe spese o i dati non sono leggibili.',
     ended: 'La condivisione è terminata. Tutto resta su questo dispositivo.',
     send: 'Invia link di invito',
+    inviteLink: 'Link di invito (tocca per condividere)',
+    copyInvite: 'Copia link di invito',
     invitation: 'Registra con me le spese di “{event}”',
     code: 'Codice QR di invito',
     codeHint: 'Inquadralo con la fotocamera di un altro telefono per aprire l’invito.',

@@ -327,6 +327,8 @@ export const de: Messages = {
       'Dieses Event kann nicht geteilt werden. Es hat zu viele Ausgaben oder die Daten sind nicht lesbar.',
     ended: 'Das Teilen wurde beendet. Alles ist weiterhin auf diesem Gerät.',
     send: 'Einladungslink senden',
+    inviteLink: 'Einladungslink (zum Teilen antippen)',
+    copyInvite: 'Einladungslink kopieren',
     invitation: 'Erfasse mit mir die Ausgaben für „{event}“',
     code: 'Einladungs-QR-Code',
     codeHint: 'Mit der Kamera eines anderen Handys scannen, um die Einladung zu öffnen.',

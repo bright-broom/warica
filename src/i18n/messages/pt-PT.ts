@@ -321,6 +321,8 @@ export const ptPT: Messages = {
       'Não é possível partilhar este evento. Tem demasiadas despesas ou os dados não podem ser lidos.',
     ended: 'A partilha terminou. Tudo continua neste dispositivo.',
     send: 'Enviar convite',
+    inviteLink: 'Ligação de convite (toque para partilhar)',
+    copyInvite: 'Copiar ligação de convite',
     invitation: 'Registe comigo as despesas de “{event}”',
     code: 'Código QR do convite',
     codeHint: 'Leia-o com a câmara de outro telemóvel para abrir o convite.',

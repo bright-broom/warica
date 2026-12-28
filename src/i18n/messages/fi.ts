@@ -319,6 +319,8 @@ export const fi: Messages = {
     failed: 'Tapahtumaa ei voi jakaa. Siinä on liikaa kuluja tai tietoja ei voi lukea.',
     ended: 'Jakaminen on päättynyt. Kaikki on edelleen tällä laitteella.',
     send: 'Lähetä kutsulinkki',
+    inviteLink: 'Kutsulinkki (jaa napauttamalla)',
+    copyInvite: 'Kopioi kutsulinkki',
     invitation: 'Kirjaa kanssani tapahtuman ”{event}” kulut',
     code: 'Kutsun QR-koodi',
     codeHint: 'Avaa kutsu skannaamalla koodi toisen puhelimen kameralla.',

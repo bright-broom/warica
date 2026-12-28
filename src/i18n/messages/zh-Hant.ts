@@ -306,6 +306,8 @@ export const zhHant: Messages = {
     failed: '無法共用此活動。支出過多，或資料無法讀取。',
     ended: '共用已結束。內容仍保留在本裝置上。',
     send: '傳送邀請連結',
+    inviteLink: '邀請連結（點按即可分享）',
+    copyInvite: '複製邀請連結',
     invitation: '一起記錄「{event}」的支出吧',
     code: '邀請 QR Code',
     codeHint: '用另一支手機的相機掃描，即可開啟邀請。',

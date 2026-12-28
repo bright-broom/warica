@@ -310,6 +310,8 @@ export const ko: Messages = {
     failed: '이 모임은 공유할 수 없어요. 지출이 너무 많거나 데이터를 읽을 수 없어요.',
     ended: '공유가 끝났어요. 내용은 이 기기에 남아 있어요.',
     send: '초대 링크 보내기',
+    inviteLink: '초대 링크(눌러서 공유)',
+    copyInvite: '초대 링크 복사',
     invitation: '‘{event}’ 지출을 함께 기록해요',
     code: '초대 QR 코드',
     codeHint: '다른 휴대폰의 카메라로 스캔하면 초대 화면이 열려요.',
