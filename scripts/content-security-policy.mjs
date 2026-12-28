@@ -10,12 +10,12 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const HEAD = '<head><meta charSet="utf-8"/>';
-const INLINE = /<script((?:\s[^>]*)?)>([\s\S]*?)<\/script>/g;
+const INLINE = /<script((?:\s[^>]*)?)>([\s\S]*?)<\/script[^>]*>/gi;
 const hash = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
 function policy(html) {
   const scripts = [...html.matchAll(INLINE)]
-    .filter(([, attributes]) => !/\ssrc=/.test(attributes))
+    .filter(([, attributes]) => !/\ssrc=/i.test(attributes))
     .map(([, , text]) => hash(text));
   return Object.entries({
     'default-src': ["'self'"],
