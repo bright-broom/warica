@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
+import { deriveKeys, newSecret } from '../../src/lib/together/room';
 
 /** 別々の端末として、保存領域を分けて開く */
 async function device(browser: Browser): Promise<Page> {
@@ -181,6 +182,33 @@ test('the server sees no readable content and refuses strangers', async ({ brows
   expect((await request.get(address, { headers: wrong })).status()).toBe(403);
   // 使われていない保存領域に、書き換えから入ることはできない
   expect((await request.get('/api/other')).status()).toBe(404);
+});
+
+test('the server stops reading a body that is too large, even without its length', async ({
+  baseURL,
+}) => {
+  const secret = newSecret();
+  const { id, token } = await deriveKeys(secret);
+  const send = (megabytes: number) =>
+    fetch(`${baseURL}/api/rooms/${id}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: new ReadableStream({
+        start(controller) {
+          for (let i = 0; i < megabytes * 10; i++) controller.enqueue(new Uint8Array(100_000));
+          controller.close();
+        },
+      }),
+      duplex: 'half',
+    } as RequestInit).then(({ status }) => status);
+  expect(await send(3)).toBe(413);
+  // 上限までなら、分けて届いても受け取る
+  expect(await send(1)).toBe(201);
+  const removed = await fetch(`${baseURL}/api/rooms/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(removed.status).toBe(204);
 });
 
 test('a failed start explains itself without touching the text below', async ({ page }) => {

@@ -1,0 +1,22 @@
+# 依存関係の更新を、毎週まとめて PR にする。セキュリティの修正は、この予定を待たずに届く
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '09:00', timezone: Asia/Tokyo }
+    open-pull-requests-limit: 3
+    cooldown: { default-days: 7 }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # 大きな版は iOS の設定や画面の作りも変わるので、手で上げる
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly, timezone: Asia/Tokyo }
+    cooldown: { default-days: 7 }
+    groups:
+      actions:
+        patterns: ['*']

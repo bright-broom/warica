@@ -1,7 +1,7 @@
 'use client';
 import { useI18n } from '@/i18n/context';
-import { locales, splitLocale, type Locale } from '@/i18n/locales';
-import { openInLanguage, preferredLocale, savedLocale } from '@/i18n/preference';
+import { locales, splitLocale } from '@/i18n/locales';
+import { openInLanguage } from '@/i18n/preference';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { usePathname, useRouter } from 'next/navigation';
@@ -11,7 +11,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpFromLine,
-  Check,
   CalendarDays,
   FileWarning,
   Languages,
@@ -26,24 +25,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
+import { EventSidebar } from '@/components/layout/EventSidebar';
+import { useLeaveWarning, useStartup, useVisibleField } from '@/components/layout/shell-effects';
+import { StepProgress } from '@/components/layout/StepProgress';
+import { useBackup } from '@/components/layout/use-backup';
 import { ActionButton, ActionLink } from '@/components/actions';
 import { EmptyState, Notice, cx } from '@/components/ui';
 import { SiteFooter } from '@/components/site/SiteFooter';
-import { canOpen, navigation, normalizePath, routes, type Step } from '@/config/navigation';
+import { canOpen, navigation, normalizePath, routes } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
-import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
-import {
-  exportJsonBackup,
-  initNativePlatform,
-  isInstalledApp,
-  isNativeApp,
-  registerOfflineSupport,
-  triggerHaptic,
-} from '@/lib/platform';
+import { triggerHaptic } from '@/lib/platform';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
-  const { messages, t, money, href, explain, locale } = useI18n();
+  const { messages, href, explain, locale } = useI18n();
   const m = messages.shell;
   const pathname = normalizePath(usePathname());
   const { path } = splitLocale(pathname);
@@ -51,8 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const store = useWarikanStore();
   const confirm = useConfirmation();
   const workspace = usePaymentWorkspace();
-  const { state, isLoaded, loadBlocked, storageError, storageConflict, notice, total, currency } =
-    store;
+  const { state, isLoaded, loadBlocked, storageError, storageConflict, notice } = store;
   const inputRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
   const steps = navigation(state, messages.steps);
@@ -60,51 +54,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const usable = isLoaded && !loadBlocked;
   // 記事・サポート・共有された結果は、この端末の保存データを使わない
   const isDocument = !current && path !== routes.events;
-  useEffect(() => {
-    void initNativePlatform();
-  }, []);
-  useEffect(() => registerOfflineSupport(), []);
-  const [suggested, setSuggested] = useState<Locale | null>(null);
-  useEffect(() => {
-    const preferred = preferredLocale();
-    if (preferred === locale) return;
-    // アプリは端末の言語で始める。Web は URL の言語を優先し、切り替えの案内だけを出す
-    if (isNativeApp() || isInstalledApp()) {
-      // その言語の URL を開いても別の言語が出たときは、開き直しを繰り返さない
-      if (splitLocale(window.location.pathname).locale !== preferred)
-        openInLanguage(preferred, pathname, false);
-    } else if (!savedLocale()) setSuggested(preferred);
-    // 起動したときに一度だけ確かめる
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const suggested = useStartup(locale, pathname);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [path, store.eventRevision]);
-  useEffect(() => {
-    // キーボードが出て本文が縮んだとき、入力中の欄をキーボードより上に出す。
-    // iOS では window の resize が本文の高さより先に届くため、本文そのものの大きさを見る
-    const main = mainRef.current;
-    if (!main) return;
-    let height = main.clientHeight;
-    const observer = new ResizeObserver(() => {
-      const shrunk = main.clientHeight < height;
-      height = main.clientHeight;
-      const field = document.activeElement;
-      if (shrunk && field?.matches('input, textarea, select') && main.contains(field))
-        field.scrollIntoView({ block: 'nearest' });
-    });
-    observer.observe(main);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!storageError && !workspace.storageError) return;
-    const protect = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = '';
-    };
-    window.addEventListener('beforeunload', protect);
-    return () => window.removeEventListener('beforeunload', protect);
-  }, [storageError, workspace.storageError]);
+  useVisibleField(mainRef);
+  useLeaveWarning(!!storageError || !!workspace.storageError);
 
   function retry() {
     store.retryStorage();
@@ -166,49 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       return;
     if (workspace.discardDrafts()) setMessage(m.draftDiscarded);
   }
-  function download() {
-    void exportJsonBackup(
-      `warica-${new Date().toISOString().slice(0, 10)}.json`,
-      serializeState(state),
-      { title: m.backupTitle, share: m.backupShare },
-    ).then((ok) => {
-      setMessage(ok ? m.exported : m.exportFailed);
-    });
-  }
-
-  async function importFile(file?: File) {
-    if (!file) return;
-    try {
-      if (file.size > MAX_FILE_SIZE) {
-        setMessage(m.importTooLarge);
-        return;
-      }
-      const raw = await file.text();
-      const validated = parseState(raw);
-      if (!validated.ok) {
-        setMessage(explain(validated.error));
-        return;
-      }
-      if (
-        !(await confirm({
-          title: m.importBackup,
-          description: t(m.importDescription, {
-            name: validated.data.eventName || messages.common.untitledEvent,
-          }),
-          action: m.importAction,
-          icon: ArrowUpFromLine,
-        }))
-      )
-        return;
-      const result = store.importBackup(raw);
-      setMessage(result.ok ? m.imported : explain(result.error));
-      if (result.ok) router.push(href(routes.members));
-    } catch {
-      setMessage(m.importFailed);
-    } finally {
-      if (inputRef.current) inputRef.current.value = '';
-    }
-  }
+  const { exportBackup, importBackup } = useBackup(setMessage);
 
   return (
     <div
@@ -268,90 +181,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         )}
       </header>
-      {current && <Progress steps={steps} path={path} />}
+      {current && <StepProgress steps={steps} path={path} />}
       <div
         className={cx(
           'grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:gap-10',
           !isDocument && 'lg:grid-cols-[16rem_minmax(0,1fr)]',
         )}
       >
-        {!isDocument && (
-          <aside className="hidden text-sub lg:sticky lg:top-8 lg:block lg:min-w-0">
-            <div className="rounded-panel bg-main p-3">
-              <dl
-                aria-label={m.eventSummary}
-                className="flex flex-wrap gap-x-4 gap-y-3 px-3 pt-3 pb-5 text-sm"
-              >
-                <div className="w-full">
-                  <dt className="sr-only">{m.event}</dt>
-                  <dd className="text-base leading-6 font-bold wrap-anywhere">
-                    {state.eventName || m.noEventName}
-                  </dd>
-                </div>
-                <div className="w-full">
-                  <dt className="text-xs text-sub/80">{m.total}</dt>
-                  <dd className="text-3xl leading-tight font-extrabold tracking-tight text-accent tabular-nums wrap-anywhere">
-                    {money(total, currency)}
-                  </dd>
-                </div>
-                <div className="flex gap-1.5 text-xs tabular-nums">
-                  <dt className="text-sub/80">{messages.steps.members}</dt>
-                  <dd className="font-semibold">
-                    {t(messages.common.people, { count: state.members.length })}
-                  </dd>
-                </div>
-                <div className="flex gap-1.5 text-xs tabular-nums">
-                  <dt className="text-sub/80">{messages.steps.payments}</dt>
-                  <dd className="font-semibold">
-                    {t(messages.common.items, { count: state.payments.length })}
-                  </dd>
-                </div>
-              </dl>
-              <nav data-ui="navigation" aria-label={messages.steps.label}>
-                <ol className="grid gap-1">
-                  {steps.map((step, index) => {
-                    const active = path === step.href;
-                    const content = (
-                      <>
-                        <StepNumber index={index} active={active} />
-                        <span>{step.label}</span>
-                      </>
-                    );
-                    const style = cx(
-                      'flex h-12 w-full items-center gap-3 rounded-control px-3 text-sm font-bold',
-                      active && 'accent-surface text-main',
-                    );
-                    return (
-                      <li key={step.href}>
-                        {step.ready && usable ? (
-                          <Link
-                            href={href(step.href)}
-                            className={cx(
-                              style,
-                              'focus-visible:outline-accent',
-                              !active && 'hover:bg-sub/10',
-                            )}
-                            aria-current={active ? 'step' : undefined}
-                          >
-                            {content}
-                          </Link>
-                        ) : (
-                          <span
-                            className={cx(style, !active && 'cursor-not-allowed text-sub/70')}
-                            aria-disabled="true"
-                            title={step.blockedTitle}
-                          >
-                            {content}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </nav>
-            </div>
-          </aside>
-        )}
+        {!isDocument && <EventSidebar steps={steps} path={path} usable={usable} />}
         <main
           ref={mainRef}
           id="main"
@@ -382,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <ActionButton icon={RotateCcw} onClick={retry}>
                   {m.retrySave}
                 </ActionButton>
-                <ActionButton icon={ArrowDownToLine} onClick={download} disabled={!usable}>
+                <ActionButton icon={ArrowDownToLine} onClick={exportBackup} disabled={!usable}>
                   {m.exportBackup}
                 </ActionButton>
                 <ActionButton
@@ -456,69 +293,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             accept=".json,application/json"
             aria-label={m.backupFile}
             className="hidden"
-            onChange={(e) => void importFile(e.target.files?.[0])}
+            onChange={({ currentTarget: input }) =>
+              // 同じファイルをもう一度選べるように、読み終えたら空に戻す
+              void importBackup(input.files?.[0]).finally(() => {
+                input.value = '';
+              })
+            }
           />
         </main>
       </div>
     </div>
-  );
-}
-
-function StepNumber({ index, active }: { index: number; active: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cx(
-        'flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums',
-        active ? 'bg-main text-sub' : 'border border-current',
-      )}
-    >
-      {index + 1}
-    </span>
-  );
-}
-
-/**
- * スマホ用の進み具合。見るためのもので、押す操作は持たない
- * （移動は各画面の右下の「次へ・戻る」に集める。親指の届く範囲に操作をまとめるため）。
- */
-function Progress({ steps, path }: { steps: readonly Step[]; path: string }) {
-  const { messages } = useI18n();
-  const currentIndex = steps.findIndex((step) => step.href === path);
-  return (
-    <ol
-      aria-label={messages.steps.progress}
-      className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 text-xs font-semibold lg:hidden"
-    >
-      {steps.map((step, index) => {
-        const active = index === currentIndex;
-        // 前の段階でも、次の段階を開ける条件を満たしていなければ完了とは示さない
-        const done = currentIndex > index && !!steps[index + 1]?.ready;
-        return (
-          <li
-            key={step.href}
-            aria-current={active ? 'step' : undefined}
-            className={cx('space-y-1.5', active ? 'font-bold text-main' : 'text-muted-foreground')}
-          >
-            <span
-              aria-hidden="true"
-              className={cx(
-                'block h-1.5 rounded-full',
-                active ? 'accent-surface' : done ? 'bg-main' : 'bg-border',
-              )}
-            />
-            <span className="flex items-center gap-1 px-0.5">
-              {done && (
-                <>
-                  <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                  <span className="sr-only">{messages.common.completedStep}</span>
-                </>
-              )}
-              <span className="min-w-0 wrap-break-word">{step.label}</span>
-            </span>
-          </li>
-        );
-      })}
-    </ol>
   );
 }

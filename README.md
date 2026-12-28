@@ -168,6 +168,7 @@ sequenceDiagram
 - **同時に書いたとき**：版番号が合わない書き込みは断り、端末が最新を読み直して変更を合わせます。片方が消し、もう片方が直した支払いは残します。
 - **電波がないとき**：入力は端末に保存し、つながったら送ります。
 - **消えるとき**：最後の変更から90日、または「全員の共有を終える」でサーバーから消えます。それぞれの端末に届いた内容は残ります。
+- **画面の守り**：Web 版は、書き出したもの以外のスクリプトの実行と、ほかのサイトへの送信を、ブラウザに止めさせます。守り方の全体は [SECURITY.md](SECURITY.md) にあります。
 - **注意**：リンクを知っている人は、誰でも見て編集できます。PayPay のリンクは共有の内容に含めません。
 
 実装は [`src/lib/together/`](src/lib/together)（暗号化・統合）、[`src/state/together.tsx`](src/state/together.tsx)（同期）、[`worker/index.ts`](worker/index.ts)（保存）です。
@@ -256,7 +257,7 @@ flowchart TB
 | iPhone アプリ  | Capacitor 7（iOS 15 以降）                                                                           |
 | 共有の保存先   | Cloudflare Workers、Durable Object（SQLite）                                                         |
 | テスト         | Node の test runner（tsx）、Playwright（Chromium・WebKit）、axe-core                                 |
-| 静的検査       | ESLint、Prettier、knip（未使用コード）、デザイン規約と文の直書きの検査                               |
+| 静的検査       | ESLint、Prettier、knip（未使用コード）、デザイン規約・文の直書き・文書のリンクの検査                 |
 | 配信           | Cloudflare Workers の静的アセット（Wrangler）                                                        |
 
 ```text
@@ -281,7 +282,7 @@ src/
 worker/                   みんなで記録の API（/api/rooms/）
 ios/                      iPhone アプリのプロジェクト（Capacitor）
 public/                   配信ヘッダー、オフライン用の sw.js、アイコン
-scripts/                  アイコン・ストア用画像の生成、デザイン規約の検査
+scripts/                  書き出しの仕上げ、アイコン・ストア用画像の生成、規約と文書の検査
 tests/unit/・tests/e2e/   単体テストと、ブラウザでの操作テスト
 ```
 
@@ -320,8 +321,8 @@ pnpm ios:open            # Xcode で開く
 ## テスト
 
 ```sh
-pnpm check               # lint・デザイン規約・未使用コード・型・単体テスト・本番ビルド
-pnpm format:check
+pnpm check               # 書式・lint・デザイン規約・文書のリンク・未使用コード・型・単体テスト・本番ビルド
+pnpm format              # 書式を直す
 
 pnpm exec playwright install chromium webkit
 pnpm test:e2e --workers=3          # 3100番で配信中のビルドを使う。なければ pnpm start で起動する
@@ -346,13 +347,13 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 
 `out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトは、「みんなで記録」の API（`/api/`）だけを動かします。カスタムドメイン `warica.brightbroom.dpdns.org` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
 
-| 仕組み                 | 設定                                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| ページの配信           | 静的 HTML（`html_handling: auto-trailing-slash` で `/payments` → `payments.html`） |
-| 存在しない URL         | `out/404.html` を 404 で返す（`not_found_handling: 404-page`）                     |
-| セキュリティ用ヘッダー | `public/_headers`                                                                  |
-| サーバー処理           | `/api/rooms/` だけ（`worker/index.ts`、Durable Object）。環境変数と外部 API はなし |
-| 回数の上限             | 同じ IP アドレスから60秒に、共有の開始60回・通信900回まで                          |
+| 仕組み                 | 設定                                                                                                                       |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ページの配信           | 静的 HTML（`html_handling: auto-trailing-slash` で `/payments` → `payments.html`）                                         |
+| 存在しない URL         | `out/404.html` を 404 で返す（`not_found_handling: 404-page`）                                                             |
+| セキュリティ用ヘッダー | `public/_headers`。動かしてよいスクリプトの一覧は、ビルドの最後に各 HTML へ入れる（`scripts/content-security-policy.mjs`） |
+| サーバー処理           | `/api/rooms/` だけ（`worker/index.ts`、Durable Object）。環境変数と外部 API はなし                                         |
+| 回数の上限             | 同じ IP アドレスから60秒に、共有の開始60回・通信900回まで                                                                  |
 
 Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.brightbroom.dpdns.org 。カスタムドメイン。https://warica.toshikiii7.workers.dev でも同じ内容）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
 
@@ -379,6 +380,7 @@ PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers
 - [デザイン管理ガイド](docs/DESIGN_SYSTEM.md)：色・共通部品・画面の作り方
 - [App Store リリースガイド](docs/APP_STORE_RELEASE.md)：署名・画像・申請の手順
 - [保存性能の計測](docs/STORAGE_PERFORMANCE.md)・[公開環境の検証記録](docs/PRODUCTION_VERIFICATION.md)：記載された日付時点の履歴
+- [セキュリティ](SECURITY.md)：問題の知らせ方と、守り方
 - [使っている部品のライセンス](THIRD_PARTY_NOTICES.md)
 
 **記事**

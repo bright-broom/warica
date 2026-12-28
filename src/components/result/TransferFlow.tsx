@@ -53,7 +53,9 @@ export function TransferFlow({
             <Copy className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Button>
         ) : (
-          <strong className={text}>{label}</strong>
+          <strong className={text} suppressHydrationWarning>
+            {label}
+          </strong>
         )}
         <span aria-hidden="true" className="flex w-full items-center">
           <span className="-me-1.5 h-0.5 flex-1 rounded-full bg-main" />

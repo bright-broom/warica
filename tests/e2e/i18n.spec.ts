@@ -181,3 +181,17 @@ test('amounts read the same in every browser', async ({ page }) => {
   await expect(page.getByTestId('transfer-list')).toContainText('32,000');
   await expect(page.getByTestId('transfer-list')).not.toContainText('.00');
 });
+
+// 書き出した環境とブラウザで、通貨や数字の書き方が違う言語。ずれると画面全体が作り直される
+for (const locale of ['ar', 'uk', 'pa']) {
+  test(`the ${locale} pages keep the exported page when they start`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', ({ message }) => errors.push(message));
+    for (const path of ['', '/about', '/guide/ryokou', '/guide/keisha']) {
+      await page.goto(`/${locale}${path}`);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.waitForLoadState('networkidle');
+    }
+    expect(errors).toEqual([]);
+  });
+}

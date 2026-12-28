@@ -46,6 +46,24 @@ async function sha256(text: string): Promise<string> {
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/** 上限を超えた時点で読むのをやめる。長さを知らせずに送られても、全部をメモリに載せない */
+async function readBody(request: Request): Promise<ArrayBuffer | null> {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY) return null;
+    chunks.push(chunk);
+  }
+  const body = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body.buffer;
+}
+
 type Stored = { revision: number; body: ArrayBuffer };
 
 export class Room extends DurableObject<Env> {
@@ -134,9 +152,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (request.method !== 'POST' && request.method !== 'PUT') return reply(405);
   if (Number(request.headers.get('Content-Length')) > MAX_BODY) return reply(413);
-  const body = await request.arrayBuffer();
+  const body = await readBody(request);
+  if (!body) return reply(413);
   if (!body.byteLength) return reply(400);
-  if (body.byteLength > MAX_BODY) return reply(413);
   if (request.method === 'POST') {
     if (env.CREATE_LIMIT && !(await env.CREATE_LIMIT.limit({ key })).success) return reply(429);
     const revision = await room.create(body);

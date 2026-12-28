@@ -44,7 +44,10 @@ export function AboutScreen({ content, i18n }: PageData) {
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
         <Panel role="group" aria-label={about.screenResult}>
           <p className="text-sm font-semibold">{trip.eventName}</p>
-          <p className="text-3xl font-extrabold tracking-tight tabular-nums">
+          <p
+            className="text-3xl font-extrabold tracking-tight tabular-nums"
+            suppressHydrationWarning
+          >
             {money(totalAmount(trip.payments), currency)}
           </p>
           <ul className="mt-4 divide-y divide-border">
@@ -62,7 +65,10 @@ export function AboutScreen({ content, i18n }: PageData) {
         </Panel>
         <Panel role="group" aria-label={about.screenPayment}>
           <p className="text-sm font-semibold">{payment.memo}</p>
-          <p className="text-3xl font-extrabold tracking-tight tabular-nums">
+          <p
+            className="text-3xl font-extrabold tracking-tight tabular-nums"
+            suppressHydrationWarning
+          >
             {money(payment.amount, currency)}
           </p>
           <p className="mt-4 text-sm font-semibold">{messages.payments.splitRatio}</p>
@@ -74,7 +80,9 @@ export function AboutScreen({ content, i18n }: PageData) {
                 <span className="text-sm text-muted-foreground tabular-nums">
                   × {payment.split!.values[index]}
                 </span>
-                <span className="font-bold tabular-nums">{money(shares[index], currency)}</span>
+                <span className="font-bold tabular-nums" suppressHydrationWarning>
+                  {money(shares[index], currency)}
+                </span>
               </li>
             ))}
           </ul>

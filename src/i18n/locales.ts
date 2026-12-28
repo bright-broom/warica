@@ -113,8 +113,14 @@ export const locales = allLocales.filter(({ code }) => released.includes(code));
 /** これまでの URL（/、/payments など）で表示する言語。ほかの言語は /en/ のように先頭に付ける */
 export const defaultLocale: Locale = 'ja';
 
-/** 端末の Intl が知らない言語は、端末の既定ではなく英語の書式にする */
-export const intlLocales = (locale: string): string[] => [locale, 'en'];
+/**
+ * 端末の Intl が知らない言語は、端末の既定ではなく英語の書式にする。
+ * アラビア語の数字は環境によって ١٢٣ と 123 に分かれるので、書き出した HTML と同じ 123 にそろえる。
+ */
+export const intlLocales = (locale: string): string[] => [
+  locale === 'ar' ? 'ar-u-nu-latn' : locale,
+  'en',
+];
 
 export const isLocale = (value: string): value is Locale =>
   locales.some(({ code }) => code === value);
