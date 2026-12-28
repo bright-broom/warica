@@ -41,6 +41,12 @@ xcodebuild -exportArchive -archivePath ~/Desktop/WARICA.xcarchive \
 
 以下のメタデータは元の案。実際の保存では「最小限の送金回数」の保証を外し、オフライン対応は記録・精算計算に限定して説明した。PayPayや外部共有には通信や対応アプリが必要で、WARICA自体は送金しないことを明記した。
 
+## 1.5 のメタデータ（2026-12-28）
+
+- 名前は、検索される言葉を先に、WARICA を後に置く。同日の検索 API では「飲み会 割り勘」9位・「旅行 割り勘」18位・「立て替え」21位・「精算」27位、「割り勘」は181件に入らず、米・独・仏・韓・台の主な語も圏外だった。上位には、評価が0件でも名前が検索語で始まるアプリがある（順位は評価や利用でも変わるため、効果は公開後に比べる）
+- 主な9言語はサブタイトルにも検索される語を入れた。ほかの言語は名前の並びだけを変えた
+- 画像は6枚。2枚目に「みんなで記録」と参加用 QR コードを加えた。QR コードは見本で、実在するイベントは開かない
+
 ## 1.4 からの手順（多言語）
 
 - 文：`pnpm metadata:store` → `artifacts/store/metadata.json`（49地域分。日本語は App Store Connect の文を使う）
@@ -137,7 +143,7 @@ WHAT IS NEW IN 1.5
 HOW TO TEST (no login or sample files needed)
 1. Launch the app. A sample event with two members is shown.
 2. Scroll to "Record together" and tap 共有を始める (Start sharing).
-3. Tap 参加リンクを送る (Send invite link) and open the link in any browser on another device. Tap 参加する (Join).
+3. Tap 参加リンクを送る (Send invite link) and open the link in any browser on another device, or tap 参加用QRコード (Invite QR code) and scan it with another phone's camera. Tap 参加する (Join).
 4. Add an expense on either device. It appears on the other within a few seconds.
 5. Tap 全員の共有を終える (End sharing for everyone) to delete the event from our server at once.
 A received link can also be opened in the app: イベント (Events) > 参加リンクを貼り付ける (Paste an invite link).
