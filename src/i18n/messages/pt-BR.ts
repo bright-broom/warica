@@ -111,6 +111,13 @@ export const ptBR: Messages = {
     editName: 'Editar o nome {name}',
     remove: 'Remover {name}',
     empty: 'Ninguém foi adicionado ainda.',
+    joinNotice: '{name} ainda não está em nenhuma despesa.',
+    joinDescription: 'Escolha as despesas que {name} divide. Elas serão divididas de novo.',
+    joinAction: 'Incluir {name} nas despesas',
+    joinSkip: 'Agora não',
+    joined: 'Dividido de novo',
+    undo: 'Desfazer',
+    joinCustom: 'Despesas divididas por proporção ou valor são alteradas ao editá-las.',
   },
   payments: {
     title: 'Despesas',

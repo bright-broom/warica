@@ -105,6 +105,13 @@ export const zhHant: Messages = {
     editName: '編輯{name}的名字',
     remove: '刪除{name}',
     empty: '還沒有新增成員。',
+    joinNotice: '{name}尚未加入任何支出。',
+    joinDescription: '選擇{name}要分攤的支出，將重新計算。',
+    joinAction: '將{name}加入支出',
+    joinSkip: '暫不加入',
+    joined: '已重新分攤',
+    undo: '復原',
+    joinCustom: '按比例或金額分攤的支出，請在編輯支出時修改。',
   },
   payments: {
     title: '支出',

@@ -110,6 +110,13 @@ export const he: Messages = {
     editName: 'עריכת השם {name}',
     remove: 'הסרת {name}',
     empty: 'עדיין לא נוסף אף אחד.',
+    joinNotice: '{name}: עדיין לא נכלל באף הוצאה.',
+    joinDescription: 'בחרו את ההוצאות המשותפות עם {name}. הן יחולקו מחדש.',
+    joinAction: 'הכללת {name} בהוצאות',
+    joinSkip: 'לא עכשיו',
+    joined: 'חולק מחדש',
+    undo: 'ביטול הפעולה',
+    joinCustom: 'הוצאות שחולקו לפי יחס או סכום משנים בעריכת ההוצאה.',
   },
   payments: {
     title: 'הוצאות',

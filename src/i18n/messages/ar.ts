@@ -116,6 +116,13 @@ export const ar: Messages = {
     editName: 'تعديل الاسم {name}',
     remove: 'إزالة {name}',
     empty: 'لم تتم إضافة أحد بعد.',
+    joinNotice: '{name}: غير مشمول في أي مصروف بعد.',
+    joinDescription: 'اختر المصاريف التي يشارك فيها {name}. سيُعاد تقسيمها.',
+    joinAction: 'إضافة {name} إلى المصاريف',
+    joinSkip: 'ليس الآن',
+    joined: 'أُعيد التقسيم',
+    undo: 'تراجع',
+    joinCustom: 'المصاريف المقسّمة بالنسبة أو بالمبلغ تُغيَّر عند تعديلها.',
   },
   payments: {
     title: 'المصاريف',

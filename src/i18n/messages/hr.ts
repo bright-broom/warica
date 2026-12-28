@@ -111,6 +111,13 @@ export const hr: Messages = {
     editName: 'Uredi ime {name}',
     remove: 'Ukloni: {name}',
     empty: 'Još nitko nije dodan.',
+    joinNotice: '{name} još nije ni u jednom trošku.',
+    joinDescription: 'Odaberite troškove u kojima sudjeluje {name}. Ponovno će se podijeliti.',
+    joinAction: 'Uključi u troškove: {name}',
+    joinSkip: 'Ne sada',
+    joined: 'Ponovno podijeljeno',
+    undo: 'Poništi',
+    joinCustom: 'Troškove podijeljene omjerom ili iznosom promijenite uređivanjem.',
   },
   payments: {
     title: 'Troškovi',

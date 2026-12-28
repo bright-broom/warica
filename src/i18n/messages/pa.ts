@@ -108,6 +108,13 @@ export const pa: Messages = {
     editName: '{name} ਨਾਮ ਸੋਧੋ',
     remove: '{name} ਨੂੰ ਹਟਾਓ',
     empty: 'ਹਾਲੇ ਕੋਈ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।',
+    joinNotice: '{name} ਹਾਲੇ ਕਿਸੇ ਖਰਚੇ ਵਿੱਚ ਨਹੀਂ ਹੈ।',
+    joinDescription: 'ਉਹ ਖਰਚੇ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਵਿੱਚ {name} ਸ਼ਾਮਲ ਹੈ। ਉਹ ਮੁੜ ਵੰਡੇ ਜਾਣਗੇ।',
+    joinAction: '{name} ਨੂੰ ਖਰਚਿਆਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ',
+    joinSkip: 'ਹੁਣ ਨਹੀਂ',
+    joined: 'ਮੁੜ ਵੰਡਿਆ ਗਿਆ',
+    undo: 'ਵਾਪਸ ਕਰੋ',
+    joinCustom: 'ਅਨੁਪਾਤ ਜਾਂ ਰਕਮ ਨਾਲ ਵੰਡੇ ਖਰਚੇ ਸੋਧ ਕੇ ਬਦਲੋ।',
   },
   payments: {
     title: 'ਖਰਚੇ',

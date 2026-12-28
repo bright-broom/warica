@@ -111,6 +111,13 @@ export const da: Messages = {
     editName: 'Rediger navnet {name}',
     remove: 'Fjern {name}',
     empty: 'Ingen er tilføjet endnu.',
+    joinNotice: '{name} er ikke med i nogen udgift endnu.',
+    joinDescription: 'Vælg de udgifter, {name} deler. De bliver fordelt igen.',
+    joinAction: 'Tag {name} med i udgifter',
+    joinSkip: 'Ikke nu',
+    joined: 'Fordelt igen',
+    undo: 'Fortryd',
+    joinCustom: 'Udgifter fordelt efter forhold eller beløb ændres ved at redigere dem.',
   },
   payments: {
     title: 'Udgifter',

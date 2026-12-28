@@ -109,6 +109,13 @@ export const gu: Messages = {
     editName: '{name} નામ બદલો',
     remove: '{name} ને દૂર કરો',
     empty: 'હજુ કોઈ ઉમેરાયું નથી.',
+    joinNotice: '{name} હજી કોઈ ખર્ચમાં નથી.',
+    joinDescription: 'જે ખર્ચમાં {name} સામેલ છે તે પસંદ કરો. તે ફરી વહેંચાશે.',
+    joinAction: '{name}ને ખર્ચમાં સામેલ કરો',
+    joinSkip: 'હમણાં નહીં',
+    joined: 'ફરી વહેંચાયું',
+    undo: 'પાછું લો',
+    joinCustom: 'પ્રમાણ કે રકમથી વહેંચેલા ખર્ચ, ખર્ચમાં ફેરફાર કરીને બદલો.',
   },
   payments: {
     title: 'ખર્ચ',

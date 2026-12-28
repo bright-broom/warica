@@ -109,6 +109,13 @@ export const it: Messages = {
     editName: 'Modifica il nome {name}',
     remove: 'Rimuovi {name}',
     empty: 'Non hai ancora aggiunto nessuno.',
+    joinNotice: '{name} non è ancora in nessuna spesa.',
+    joinDescription: 'Scegli le spese condivise da {name}. Verranno divise di nuovo.',
+    joinAction: 'Includi {name} nelle spese',
+    joinSkip: 'Non ora',
+    joined: 'Spese divise di nuovo',
+    undo: 'Annulla',
+    joinCustom: 'Le spese divise per proporzione o importo si cambiano modificandole.',
   },
   payments: {
     title: 'Spese',

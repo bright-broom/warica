@@ -113,6 +113,13 @@ export const ro: Messages = {
     editName: 'Editează numele {name}',
     remove: 'Elimină: {name}',
     empty: 'Nu a fost adăugat nimeni încă.',
+    joinNotice: '{name} nu apare încă în nicio cheltuială.',
+    joinDescription: 'Alege cheltuielile la care participă {name}. Vor fi împărțite din nou.',
+    joinAction: 'Include în cheltuieli: {name}',
+    joinSkip: 'Nu acum',
+    joined: 'Împărțit din nou',
+    undo: 'Anulează',
+    joinCustom: 'Cheltuielile împărțite după proporție sau sumă se schimbă prin editare.',
   },
   payments: {
     title: 'Cheltuieli',

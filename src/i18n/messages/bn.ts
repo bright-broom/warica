@@ -108,6 +108,13 @@ export const bn: Messages = {
     editName: '{name} নামটি সম্পাদনা করুন',
     remove: '{name}-কে সরান',
     empty: 'এখনো কাউকে যোগ করা হয়নি।',
+    joinNotice: '{name} এখনও কোনো খরচে নেই।',
+    joinDescription: 'যে খরচগুলোতে {name} অংশ নেয় সেগুলো বেছে নিন। আবার ভাগ করা হবে।',
+    joinAction: '{name}-কে খরচে যোগ করুন',
+    joinSkip: 'এখন নয়',
+    joined: 'আবার ভাগ করা হয়েছে',
+    undo: 'ফিরিয়ে আনুন',
+    joinCustom: 'অনুপাত বা পরিমাণে ভাগ করা খরচ সম্পাদনা করে বদলান।',
   },
   payments: {
     title: 'খরচ',

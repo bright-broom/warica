@@ -107,6 +107,13 @@ export const th: Messages = {
     editName: 'แก้ไขชื่อ {name}',
     remove: 'ลบ {name}',
     empty: 'ยังไม่มีสมาชิก',
+    joinNotice: '{name} ยังไม่อยู่ในรายการค่าใช้จ่ายใด',
+    joinDescription: 'เลือกค่าใช้จ่ายที่ {name} ร่วมหาร ระบบจะหารใหม่',
+    joinAction: 'รวม {name} ในค่าใช้จ่าย',
+    joinSkip: 'ไว้ทีหลัง',
+    joined: 'หารใหม่แล้ว',
+    undo: 'เลิกทำ',
+    joinCustom: 'ค่าใช้จ่ายที่หารตามสัดส่วนหรือจำนวนเงิน ให้เปลี่ยนโดยแก้ไขรายการนั้น',
   },
   payments: {
     title: 'ค่าใช้จ่าย',

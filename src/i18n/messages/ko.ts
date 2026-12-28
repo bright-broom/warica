@@ -106,6 +106,13 @@ export const ko: Messages = {
     editName: '{name} 이름 편집',
     remove: '{name} 삭제',
     empty: '아직 멤버가 없어요.',
+    joinNotice: '{name} 님은 아직 어떤 지출에도 포함되지 않았습니다.',
+    joinDescription: '{name} 님이 함께 나눌 지출을 선택하면 다시 계산합니다.',
+    joinAction: '{name} 님을 지출에 포함',
+    joinSkip: '지금은 안 함',
+    joined: '다시 나누었습니다',
+    undo: '실행 취소',
+    joinCustom: '비율이나 금액으로 나눈 지출은 지출 편집에서 바꿔 주세요.',
   },
   payments: {
     title: '지출',

@@ -109,6 +109,13 @@ export const fi: Messages = {
     editName: 'Muokkaa nimeä {name}',
     remove: 'Poista {name}',
     empty: 'Ketään ei ole vielä lisätty.',
+    joinNotice: '{name} ei ole vielä mukana missään kulussa.',
+    joinDescription: 'Valitse kulut, joihin {name} osallistuu. Ne jaetaan uudelleen.',
+    joinAction: 'Lisää {name} kuluihin',
+    joinSkip: 'Ei nyt',
+    joined: 'Jaettu uudelleen',
+    undo: 'Kumoa',
+    joinCustom: 'Suhteen tai summan mukaan jaetut kulut muutetaan kulua muokkaamalla.',
   },
   payments: {
     title: 'Kulut',

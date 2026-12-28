@@ -113,6 +113,13 @@ export const pl: Messages = {
     editName: 'Edytuj imię {name}',
     remove: 'Usuń: {name}',
     empty: 'Nie dodano jeszcze nikogo.',
+    joinNotice: '{name}: brak udziału w wydatkach.',
+    joinDescription: 'Wybierz wydatki, w których {name} ma udział. Zostaną podzielone ponownie.',
+    joinAction: 'Dodaj do wydatków: {name}',
+    joinSkip: 'Nie teraz',
+    joined: 'Podzielono ponownie',
+    undo: 'Cofnij',
+    joinCustom: 'Wydatki dzielone proporcjonalnie lub kwotowo zmienisz, edytując je.',
   },
   payments: {
     title: 'Wydatki',

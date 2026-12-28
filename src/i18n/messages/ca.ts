@@ -111,6 +111,13 @@ export const ca: Messages = {
     editName: 'Edita el nom {name}',
     remove: 'Treu {name}',
     empty: 'Encara no has afegit ningú.',
+    joinNotice: '{name} encara no és a cap despesa.',
+    joinDescription: 'Tria les despeses que comparteix {name}. Es tornaran a repartir.',
+    joinAction: 'Inclou {name} a les despeses',
+    joinSkip: 'Ara no',
+    joined: 'S’ha tornat a repartir',
+    undo: 'Desfés',
+    joinCustom: 'Les despeses repartides per proporció o import es canvien editant-les.',
   },
   payments: {
     title: 'Despeses',

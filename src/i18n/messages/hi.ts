@@ -109,6 +109,13 @@ export const hi: Messages = {
     editName: 'नाम {name} संपादित करें',
     remove: '{name} को हटाएँ',
     empty: 'अभी कोई नहीं जोड़ा गया।',
+    joinNotice: '{name} अभी किसी खर्च में शामिल नहीं है।',
+    joinDescription: 'वे खर्च चुनें जिनमें {name} शामिल है। उन्हें फिर से बाँटा जाएगा।',
+    joinAction: '{name} को खर्चों में शामिल करें',
+    joinSkip: 'अभी नहीं',
+    joined: 'फिर से बाँट दिया गया',
+    undo: 'वापस लें',
+    joinCustom: 'अनुपात या राशि से बाँटे गए खर्च, खर्च संपादित करके बदलें।',
   },
   payments: {
     title: 'खर्च',

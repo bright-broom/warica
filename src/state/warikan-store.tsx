@@ -40,6 +40,7 @@ import {
   settlementKey,
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
+import { setParticipation } from '@/lib/domain/late-member';
 import { calculateMemberBalances, settlementPlan, totalAmount } from '@/lib/domain/calculations';
 import {
   ARCHIVE_KEY,
@@ -401,6 +402,14 @@ function useStore() {
       }
       const saved = commit({ ...current, payments: [...current.payments, ...added] });
       return saved.ok ? { ok: true, data: { ids: added.map(({ id }) => id) } } : saved;
+    },
+    /** 記録済みの支払いに、後から加わった人を含める。取り消すときは included を false にする */
+    includeMember(memberId: string, paymentIds: readonly string[], included = true) {
+      const current = stateRef.current;
+      return commit({
+        ...current,
+        payments: setParticipation(current, memberId, paymentIds, included),
+      });
     },
     removePayment(id: string) {
       const payments = stateRef.current.payments.filter((p) => p.id !== id);

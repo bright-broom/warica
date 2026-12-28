@@ -107,6 +107,14 @@ export const id: Messages = {
     editName: 'Ubah nama {name}',
     remove: 'Hapus {name}',
     empty: 'Belum ada anggota.',
+    joinNotice: '{name} belum masuk ke pengeluaran mana pun.',
+    joinDescription:
+      'Pilih pengeluaran yang ditanggung bersama {name}. Pembagiannya akan dihitung ulang.',
+    joinAction: 'Masukkan {name} ke pengeluaran',
+    joinSkip: 'Nanti saja',
+    joined: 'Sudah dibagi ulang',
+    undo: 'Urungkan',
+    joinCustom: 'Pengeluaran yang dibagi menurut rasio atau jumlah diubah lewat edit pengeluaran.',
   },
   payments: {
     title: 'Pengeluaran',

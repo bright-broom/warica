@@ -111,6 +111,15 @@ export const de: Messages = {
     editName: 'Namen {name} bearbeiten',
     remove: '{name} entfernen',
     empty: 'Noch niemand hinzugefügt.',
+    joinNotice: '{name} ist noch an keiner Ausgabe beteiligt.',
+    joinDescription:
+      'Wähle die Ausgaben, an denen {name} beteiligt ist. Sie werden neu aufgeteilt.',
+    joinAction: '{name} an Ausgaben beteiligen',
+    joinSkip: 'Jetzt nicht',
+    joined: 'Neu aufgeteilt',
+    undo: 'Rückgängig',
+    joinCustom:
+      'Nach Verhältnis oder Betrag geteilte Ausgaben änderst du beim Bearbeiten der Ausgabe.',
   },
   payments: {
     title: 'Ausgaben',

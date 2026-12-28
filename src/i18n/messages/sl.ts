@@ -113,6 +113,13 @@ export const sl: Messages = {
     editName: 'Uredi ime {name}',
     remove: 'Odstrani: {name}',
     empty: 'Nihče še ni dodan.',
+    joinNotice: '{name} še ni v nobenem strošku.',
+    joinDescription: 'Izberite stroške, pri katerih sodeluje {name}. Razdeljeni bodo znova.',
+    joinAction: 'Vključi v stroške: {name}',
+    joinSkip: 'Ne zdaj',
+    joined: 'Znova razdeljeno',
+    undo: 'Razveljavi',
+    joinCustom: 'Stroške, razdeljene po razmerju ali znesku, spremenite z urejanjem.',
   },
   payments: {
     title: 'Stroški',

@@ -110,6 +110,13 @@ export const ms: Messages = {
     editName: 'Edit nama {name}',
     remove: 'Buang {name}',
     empty: 'Belum ada ahli.',
+    joinNotice: '{name} belum ada dalam mana-mana perbelanjaan.',
+    joinDescription: 'Pilih perbelanjaan yang dikongsi {name}. Ia akan dibahagi semula.',
+    joinAction: 'Masukkan {name} dalam perbelanjaan',
+    joinSkip: 'Bukan sekarang',
+    joined: 'Telah dibahagi semula',
+    undo: 'Buat asal',
+    joinCustom: 'Perbelanjaan yang dibahagi ikut nisbah atau jumlah diubah dengan mengeditnya.',
   },
   payments: {
     title: 'Perbelanjaan',

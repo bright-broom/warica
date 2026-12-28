@@ -109,6 +109,13 @@ export const tr: Messages = {
     editName: '{name} adını düzenle',
     remove: 'Kaldır: {name}',
     empty: 'Henüz kimse eklenmedi.',
+    joinNotice: '{name} henüz hiçbir harcamada yok.',
+    joinDescription: 'Paylaşılacak harcamaları seçin. {name} dahil edilerek yeniden bölünür.',
+    joinAction: 'Harcamalara dahil et: {name}',
+    joinSkip: 'Şimdi değil',
+    joined: 'Yeniden bölündü',
+    undo: 'Geri al',
+    joinCustom: 'Orana veya tutara göre bölünen harcamaları düzenleyerek değiştirin.',
   },
   payments: {
     title: 'Harcamalar',
