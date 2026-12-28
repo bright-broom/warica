@@ -384,6 +384,23 @@ function useStore() {
           ];
       return commit({ ...current, payments });
     },
+    /** まとめて追加する。1件でも登録できないものがあれば、どれも追加しない */
+    savePayments(inputs: readonly PaymentInput[]): Result<void> {
+      const current = stateRef.current;
+      if (current.payments.length + inputs.length > MAX_PAYMENTS)
+        return failure('errors.paymentLimit');
+      const added = [];
+      for (const input of inputs) {
+        const result = validatePayment(input, current.members, current.currency);
+        if (!result.ok) return result;
+        added.push({
+          ...result.data,
+          id: crypto.randomUUID(),
+          createdAt: new Date().toISOString(),
+        });
+      }
+      return commit({ ...current, payments: [...current.payments, ...added] });
+    },
     removePayment(id: string) {
       const payments = stateRef.current.payments.filter((p) => p.id !== id);
       return commit({

@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { ActionButton, ActionLink } from '@/components/actions';
 import { ActionRow, Notice, PageHeader, cx } from '@/components/ui';
 import { PaymentEditor } from '@/components/payments/PaymentEditor';
+import { QuickEntry } from '@/components/payments/QuickEntry';
 import { PaymentHistory } from '@/components/payments/PaymentHistory';
 import { routes } from '@/config/navigation';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
@@ -43,7 +44,15 @@ export default function PaymentsPage() {
       </dl>
       {state.payments.some((p) => p.needsReview) && <Notice>{m.legacyNotice}</Notice>}
       <div className={cx('space-y-4 sm:space-y-5', state.payments.length && 'split-columns')}>
-        <PaymentEditor onDone={complete} />
+        <div className="space-y-4 sm:space-y-5">
+          <QuickEntry
+            onDone={(message) => {
+              void triggerHaptic('success');
+              toast.success(message);
+            }}
+          />
+          <PaymentEditor onDone={complete} />
+        </div>
         {!!state.payments.length && (
           <PaymentHistory
             onEdit={(payment) => {
