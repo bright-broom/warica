@@ -21,3 +21,8 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+
+# 静的書き出しで、画面の切り替えに使うデータを取れなかったときに /payments.txt の中身がそのまま表示される
+# 不具合を直す。Next を上げるときは tests/e2e/unstable-connection.spec.ts で要るかどうかを確かめる
+patchedDependencies:
+  next@15.5.29: patches/next@15.5.29.patch

@@ -159,6 +159,8 @@ test('every script and style of each page loads, with names Cloudflare serves as
       broken.push(`${response.status()} ${url}`);
   });
   page.on('requestfailed', (request) => {
+    // Cloudflare が本番で差し込むアクセス解析は、わざと止めている（security.spec.ts）
+    if (new URL(request.url()).host === 'static.cloudflareinsights.com') return;
     if (request.failure()?.errorText !== 'net::ERR_ABORTED') broken.push(request.url());
   });
   for (const path of ['/', '/en', '/about', '/en/guide/ryokou'])

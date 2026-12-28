@@ -1,0 +1,26 @@
+diff --git a/dist/client/components/router-reducer/fetch-server-response.js b/dist/client/components/router-reducer/fetch-server-response.js
+index 1b5e66b4cc684002e1600235f9f81296b255a6a7..51c32244f6175b67c86d6eb797b662e692720574 100644
+--- a/dist/client/components/router-reducer/fetch-server-response.js
++++ b/dist/client/components/router-reducer/fetch-server-response.js
+@@ -156,7 +156,7 @@ async function fetchServerResponse(url, options) {
+         // TODO-APP: Add a test for the case where a CORS request fails, e.g. external url redirect coming from the response.
+         // See https://github.com/vercel/next.js/issues/43605#issuecomment-1451617521 for a reproduction.
+         return {
+-            flightData: url.toString(),
++            flightData: (0, _routeparams.urlToUrlWithoutFlightMarker)(new URL(url)).toString(),
+             canonicalUrl: undefined,
+             couldBeIntercepted: false,
+             prerendered: false,
+diff --git a/dist/esm/client/components/router-reducer/fetch-server-response.js b/dist/esm/client/components/router-reducer/fetch-server-response.js
+index 06c09762991d266a9d0932d3ec51e503f8c1da77..b30699ded800e638bd21e74e01a67e990ce9a073 100644
+--- a/dist/esm/client/components/router-reducer/fetch-server-response.js
++++ b/dist/esm/client/components/router-reducer/fetch-server-response.js
+@@ -135,7 +135,7 @@ if (typeof window !== 'undefined') {
+         // TODO-APP: Add a test for the case where a CORS request fails, e.g. external url redirect coming from the response.
+         // See https://github.com/vercel/next.js/issues/43605#issuecomment-1451617521 for a reproduction.
+         return {
+-            flightData: url.toString(),
++            flightData: urlToUrlWithoutFlightMarker(new URL(url)).toString(),
+             canonicalUrl: undefined,
+             couldBeIntercepted: false,
+             prerendered: false,
