@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL,
     locale: 'ja-JP',
+    // 通信を差し替えるテストの邪魔をしないよう、オフライン用の仕組みは専用のテストでだけ動かす
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
