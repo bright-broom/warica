@@ -18,8 +18,11 @@ import { directionOf, isLocale, locales, localizePath, type Locale } from '../sr
 import { defaultCurrency, fractionDigits } from '../src/lib/domain/currency';
 import { encodeSharedResult, toSharedResult } from '../src/lib/domain/share-link';
 import { serializeState, STORAGE_KEY } from '../src/lib/persistence/storage';
+import { toShared } from '../src/lib/together/merge';
+import { deriveKeys, seal } from '../src/lib/together/room';
 import type { WarikanState } from '../src/lib/domain/types';
 
+const SAMPLE_SECRET = 'WARICA-sample-image-00';
 const base = 'http://127.0.0.1:3100';
 const out = 'artifacts/store';
 
@@ -34,6 +37,8 @@ type Shot = {
   caption: (scene: Scene) => string;
   open: (page: Page, scene: Scene) => Promise<void>;
   web?: boolean;
+  /** 共有しているイベントとして開く。サーバーの代わりに、同じ内容を暗号化して返す */
+  room?: boolean;
 };
 const at = (scene: Scene, path: string) => base + localizePath(path, scene.locale);
 async function fillExpense(page: Page, scene: Scene) {
@@ -68,14 +73,34 @@ const shots: Shot[] = [
     },
   },
   {
-    name: '2-payments',
+    name: '2-together',
+    caption: ({ content }) => content.about.features.link.title,
+    room: true,
+    open: async (page, scene) => {
+      await page.goto(at(scene, '/events'));
+      await page.getByRole('button', { name: scene.messages.together.code }).click();
+      const code = page.getByRole('img', { name: scene.messages.together.code });
+      await code.waitFor();
+      // 同期が終わっていない・失敗した表示を、ストアの画像に残さない
+      await page.getByText(scene.messages.together.synced, { exact: true }).waitFor();
+      await code.evaluate((element) => {
+        const main = document.querySelector('#main');
+        const panel = element.closest('[data-slot="card"]') ?? element;
+        if (main)
+          main.scrollTop +=
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+      });
+    },
+  },
+  {
+    name: '3-payments',
     caption: ({ content }) => content.about.steps.payments,
     open: async (page, scene) => {
       await fillExpense(page, scene);
     },
   },
   {
-    name: '3-split',
+    name: '4-split',
     caption: ({ content }) => content.about.features.fair.title,
     open: async (page, scene) => {
       await fillExpense(page, scene);
@@ -86,8 +111,8 @@ const shots: Shot[] = [
     },
   },
   {
-    name: '4-share',
-    caption: ({ content }) => content.about.features.link.title,
+    name: '5-share',
+    caption: ({ content }) => content.about.steps.send,
     web: true,
     open: async (page, scene) => {
       await page.goto(`${at(scene, '/share')}#${encodeSharedResult(toSharedResult(scene.event))}`);
@@ -95,7 +120,7 @@ const shots: Shot[] = [
     },
   },
   {
-    name: '5-members',
+    name: '6-members',
     caption: ({ content }) => content.about.privacyTitle,
     open: async (page, scene) => {
       await page.goto(at(scene, '/'));
@@ -118,6 +143,24 @@ async function capture(
     hasTouch: true,
     locale: scene.locale,
   });
+  // 見本の合言葉。画像の QR コードを読んでも、実在するイベントは開かない
+  const event = shot.room ? { ...scene.event, room: SAMPLE_SECRET } : scene.event;
+  if (shot.room) {
+    const body = Buffer.from(
+      await seal((await deriveKeys(SAMPLE_SECRET)).key, toShared(scene.event)),
+    );
+    await context.route('**/api/rooms/*', (route) =>
+      route.fulfill({
+        body,
+        headers: {
+          'Room-Revision': '1',
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Headers': '*, Authorization, Room-Revision',
+          'Access-Control-Expose-Headers': 'Room-Revision',
+        },
+      }),
+    );
+  }
   await context.addInitScript(
     ([key, raw, native]) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
@@ -125,7 +168,7 @@ async function capture(
       if (native)
         Object.assign(window, { webkit: { messageHandlers: { bridge: { postMessage() {} } } } });
     },
-    [STORAGE_KEY, serializeState(scene.event), shot.web ? '' : '1'] as const,
+    [STORAGE_KEY, serializeState(event), shot.web ? '' : '1'] as const,
   );
   const page = await context.newPage();
   await shot.open(page, scene);
@@ -139,6 +182,12 @@ const font = (locale: Locale) =>
   ({ 'zh-Hans': `'PingFang SC',`, 'zh-Hant': `'PingFang TC',`, ko: `'Apple SD Gothic Neo',` })[
     locale as string
   ] ?? (locale === 'ja' ? `'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',` : `'Avenir Next',`);
+
+/** 日本語と中国語は、語の途中で折り返さず、読点の後で改行する */
+const lines = (text: string) =>
+  /[、，]/.test(text)
+    ? `<span style="word-break:keep-all">${text.replace(/[、，]/g, '$&<wbr>')}</span>`
+    : text;
 
 async function compose(
   browser: Browser,
@@ -178,7 +227,7 @@ const devices = [
     screen: { width: 402, height: 850 },
     inner: 358,
     type: 33,
-    shots: 5,
+    shots: 6,
   },
   {
     id: 'iphone-6.3',
@@ -188,7 +237,7 @@ const devices = [
     screen: { width: 402, height: 806 },
     inner: 326,
     type: 30,
-    shots: 5,
+    shots: 6,
   },
   {
     id: 'ipad-13',
@@ -198,7 +247,7 @@ const devices = [
     screen: { width: 834, height: 1043 },
     inner: 860,
     type: 62,
-    shots: 5,
+    shots: 6,
   },
 ];
 
@@ -222,7 +271,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         browser,
         locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${shot.caption(scene)}</span></h1>
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines(shot.caption(scene))}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
@@ -240,7 +289,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
 const icon = `data:image/svg+xml;base64,${(await readFile('public/brand-icon.svg')).toString('base64')}`;
 const preview = await capture(
   browser,
-  shots[3],
+  shots.find(({ name }) => name === '5-share')!,
   await sceneFor('ja'),
   { width: 402, height: 640 },
   2,

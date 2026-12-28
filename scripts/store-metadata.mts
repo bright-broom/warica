@@ -4,7 +4,7 @@
  * 日本語の説明文だけは App Store Connect にある文を使うため、ここでは出さない。
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import { loadPage } from '../src/i18n';
+import { loadMessages, loadPage } from '../src/i18n';
 import { allLocales } from '../src/i18n/locales';
 import { storeText } from '../src/i18n/store/text';
 
@@ -21,6 +21,7 @@ const result: Record<string, Record<keyof typeof limits, string>> = {};
 for (const { code, appStore } of allLocales) {
   if (code === 'ja') continue;
   const { about } = (await loadPage(code)).content;
+  const { together } = await loadMessages(code);
   const { settle, fair, exact, link, paid, abroad } = about.features;
   const text = {
     ...storeText[code],
@@ -28,10 +29,12 @@ for (const { code, appStore } of allLocales) {
     description: [
       about.heading,
       about.lead,
-      ...[settle, fair, exact, link, paid, abroad].map(({ title, body }) => `■ ${title}\n${body}`),
+      ...[settle, link, fair, exact, paid, abroad].map(({ title, body }) => `■ ${title}\n${body}`),
       `■ ${about.privacyTitle}\n${about.privacyBody}`,
     ].join('\n\n'),
-    whatsNew: [abroad, fair, paid].map(({ title, body }) => `• ${title}\n${body}`).join('\n\n'),
+    whatsNew: [link, { title: together.code, body: together.codeHint }]
+      .map(({ title, body }) => `• ${title}\n${body}`)
+      .join('\n\n'),
   };
   for (const [key, limit] of Object.entries(limits)) {
     const { length } = text[key as keyof typeof limits];
