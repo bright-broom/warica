@@ -32,7 +32,14 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { canOpen, navigation, normalizePath, routes, type Step } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
 import { MAX_FILE_SIZE, parseState, serializeState } from '@/lib/persistence/storage';
-import { exportJsonBackup, initNativePlatform, isNativeApp, triggerHaptic } from '@/lib/platform';
+import {
+  exportJsonBackup,
+  initNativePlatform,
+  isInstalledApp,
+  isNativeApp,
+  registerOfflineSupport,
+  triggerHaptic,
+} from '@/lib/platform';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
@@ -56,12 +63,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     void initNativePlatform();
   }, []);
+  useEffect(() => registerOfflineSupport(), []);
   const [suggested, setSuggested] = useState<Locale | null>(null);
   useEffect(() => {
     const preferred = preferredLocale();
     if (preferred === locale) return;
     // アプリは端末の言語で始める。Web は URL の言語を優先し、切り替えの案内だけを出す
-    if (isNativeApp()) {
+    if (isNativeApp() || isInstalledApp()) {
       // その言語の URL を開いても別の言語が出たときは、開き直しを繰り返さない
       if (splitLocale(window.location.pathname).locale !== preferred)
         openInLanguage(preferred, pathname, false);

@@ -96,7 +96,7 @@ PC（1024px以上）は左に濃い地でイベントの概要と手順のナビ
 
 `ApplicationUI` は RootLayout に一度だけ置き、TooltipProvider・確認ダイアログ・Toaster を全画面に渡します。確認ダイアログは「キャンセル」に最初のフォーカスを置き、閉じたら押した操作に戻します。
 
-ファビコンは `pnpm generate:icons`（`scripts/generate-brand-icon.mts`）が、ヘッダーと同じ Lucide の Split から `public/brand-icon.svg` を作ります。本番ビルドの前にも作り直します。
+ファビコンは `pnpm generate:icons`（`scripts/generate-brand-icon.mts`）が、ヘッダーと同じ Lucide の Split から `public/brand-icon.svg` を作ります。本番ビルドの前にも作り直します。インストール用の PNG（`public/icons/`）は同じ印から一度だけ書き出したものなので、色や形を変えたら合わせて作り直してください（maskable は角丸なしで、印を78%に縮める）。
 
 部品の追加は `pnpm dlx shadcn@4.21.0 add <component>`。取り込んだ後は、使わないサブコンポーネントを消し、3色のテーマと44px以上の操作領域を確認してください。
 

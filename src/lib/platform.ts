@@ -11,6 +11,20 @@ export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform();
 }
 
+/** Windows・Android・ブラウザから、アプリとしてインストールして開いているか */
+export function isInstalledApp(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches;
+}
+
+/** 電波がないときも開けるようにする。iOS アプリは画面を同梱しているので使わない */
+export function registerOfflineSupport(): void {
+  if (isNativeApp() || process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator))
+    return;
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    /* 使えないブラウザでは、通信があるときだけ開ける */
+  });
+}
+
 /** Configure iOS status bar and keyboard behavior once on native startup. */
 export async function initNativePlatform(): Promise<void> {
   if (!isNativeApp()) return;
