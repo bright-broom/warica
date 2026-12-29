@@ -75,7 +75,7 @@ export const ro: Content = {
       },
       currency: {
         q: 'Pot folosi alte monede?',
-        a: 'Poți alege o monedă pentru fiecare eveniment. Selecteaz-o pe ecranul Persoane înainte de a înregistra cheltuieli. WARICA nu convertește monede.',
+        a: 'Poți alege o monedă pentru fiecare eveniment. Selecteaz-o pe ecranul Persoane înainte de a înregistra cheltuieli. Cheltuielile plătite în altă monedă se pot converti la cursul introdus de tine.',
       },
       next: {
         q: 'Cum o folosesc la următoarea întâlnire?',

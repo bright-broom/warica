@@ -1,6 +1,7 @@
 'use client';
 import { useI18n } from '@/i18n/context';
 import { failure, notice, type Notice } from '@/i18n/error';
+import { withRate } from '@/lib/domain/foreign';
 import { defaultCurrency, guessCurrency, type Currency } from '@/lib/domain/currency';
 
 import {
@@ -32,6 +33,7 @@ import {
   MAX_MEMBERS,
   MAX_PAYMENTS,
   validateMemberName,
+  validateAmount,
   validatePayment,
 } from '@/lib/domain/validation';
 import {
@@ -372,13 +374,14 @@ function useStore() {
         return failure('errors.memberInTransfer');
       return commit({ ...current, members: current.members.filter((m) => m.id !== id) });
     },
-    savePayment(input: PaymentInput, id?: string): Result<void> {
+    /** sameRate は、同じ外貨のほかの支払いも、このレートで計算し直す */
+    savePayment(input: PaymentInput, id?: string, sameRate = false): Result<void> {
       const current = stateRef.current;
       if (!id && current.payments.length >= MAX_PAYMENTS) return failure('errors.paymentLimit');
       const result = validatePayment(input, current.members, current.currency);
       if (!result.ok) return result;
       if (id && !current.payments.some((p) => p.id === id)) return failure('errors.paymentMissing');
-      const payments = id
+      const saved = id
         ? current.payments.map((p) =>
             p.id === id ? { ...result.data, id, createdAt: p.createdAt } : p,
           )
@@ -386,6 +389,19 @@ function useStore() {
             ...current.payments,
             { ...result.data, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
           ];
+      const { foreign } = result.data;
+      if (!sameRate || !foreign) return commit({ ...current, payments: saved });
+      const payments = [];
+      for (const payment of saved) {
+        const next =
+          payment.id !== id && payment.foreign?.currency === foreign.currency
+            ? withRate(payment, foreign.rate, current.currency ?? defaultCurrency)
+            : payment;
+        // 1件でも直せないものがあれば、どれも変えない
+        if (!next || !validateAmount(next.amount, current.currency))
+          return failure('errors.foreignInvalid');
+        payments.push(next);
+      }
       return commit({ ...current, payments });
     },
     /** まとめて追加する。1件でも登録できないものがあれば、どれも追加しない */

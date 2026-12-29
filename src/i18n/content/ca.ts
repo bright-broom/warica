@@ -75,7 +75,7 @@ export const ca: Content = {
       },
       currency: {
         q: 'Puc fer servir altres monedes?',
-        a: 'Pots triar una moneda per esdeveniment. Selecciona-la a la pantalla Persones abans de registrar despeses. WARICA no converteix monedes.',
+        a: 'Pots triar una moneda per esdeveniment. Selecciona-la a la pantalla Persones abans de registrar despeses. Les despeses pagades en una altra moneda es poden convertir amb el canvi que introdueixis.',
       },
       next: {
         q: 'Com la faig servir per a la pròxima trobada?',

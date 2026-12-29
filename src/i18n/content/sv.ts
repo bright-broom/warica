@@ -75,7 +75,7 @@ export const sv: Content = {
       },
       currency: {
         q: 'Kan jag använda andra valutor?',
-        a: 'Du kan välja en valuta per evenemang. Välj den på skärmen Personer innan du registrerar utgifter. WARICA räknar inte om mellan valutor.',
+        a: 'Du kan välja en valuta per evenemang. Välj den på skärmen Personer innan du registrerar utgifter. Utgifter som betalats i en annan valuta kan räknas om med en kurs du anger själv.',
       },
       next: {
         q: 'Hur använder jag det till nästa träff?',

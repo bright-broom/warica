@@ -24,6 +24,17 @@ export interface PaidTransfer {
   readonly amount: number;
 }
 
+/** 外貨で払った支払いの、元の金額。Payment の amount は、レートで直した後のイベントの通貨の額 */
+export interface Foreign {
+  readonly currency: Currency;
+  /** 外貨の最小単位 */
+  readonly amount: number;
+  /** 外貨1単位あたりの、イベントの通貨の額。入力した文字のまま持つ */
+  readonly rate: string;
+  /** 金額を決めて割ったときの、1人ずつの外貨の額。participantIds と同じ並び */
+  readonly values?: readonly number[];
+}
+
 export interface Payment {
   readonly id: PaymentId;
   readonly payerId: MemberId;
@@ -31,6 +42,7 @@ export interface Payment {
   readonly participantIds: readonly MemberId[];
   /** 均等でない割り方。values は participantIds と同じ並び。ないときは均等に割る */
   readonly split?: Split;
+  readonly foreign?: Foreign;
   readonly memo: string;
   readonly createdAt: string;
   /** Old records did not store participants; ask the user to review them. */

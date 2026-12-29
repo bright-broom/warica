@@ -5,10 +5,13 @@ import { toast } from 'sonner';
 import { ActionButton, IconAction } from '@/components/actions';
 import { NativeSelectOption } from '@/components/ui/native-select';
 import { Notice, Panel, SectionHeader, SelectInput, TextArea } from '@/components/ui';
+import { RateField } from '@/components/payments/RateField';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { quickEntryMessages } from '@/i18n/quick-entry';
-import { currencyNames } from '@/lib/domain/currency';
+import type { Currency } from '@/lib/domain/currency';
+import { convert, lastRate } from '@/lib/domain/foreign';
+import { validateAmount } from '@/lib/domain/validation';
 import { MAX_QUICK_ENTRY_LENGTH, parseQuickEntry } from '@/lib/domain/quick-entry';
 import { triggerHaptic } from '@/lib/platform';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
@@ -18,10 +21,10 @@ const TEXT_KEY = 'warica-quick-entry';
 
 /** 文から支払いを読み取り、確かめてからまとめて登録する。読み取りは端末の中だけで行う。 */
 export function QuickEntry() {
-  const { locale, t, money, list, explain } = useI18n();
+  const { locale, messages, t, money, list, explain } = useI18n();
   const m = quickEntryMessages[locale];
   const {
-    state: { members },
+    state: { members, payments },
     currency,
     savePayments,
     removePayment,
@@ -29,6 +32,8 @@ export function QuickEntry() {
   const [text, setText] = useState('');
   // 選び直した人と外した支払い。文を書き足しても残るよう、位置ではなく内容で覚える
   const [payers, setPayers] = useState<Record<string, string>>({});
+  /** 文にある外貨のレート。入れていない通貨は、前の支払いのレートを使う */
+  const [rates, setRates] = useState<Partial<Record<Currency, string>>>({});
   const [skipped, setSkipped] = useState<readonly string[]>([]);
   const [error, setError] = useState<Problem | null>(null);
   useEffect(() => {
@@ -48,33 +53,47 @@ export function QuickEntry() {
       /* 同上 */
     }
   }
-  const { entries, foreign } = useMemo(() => {
+  const entries = useMemo(() => {
     const seen = new Map<string, number>();
-    const read = parseQuickEntry(text, members, currency);
-    const own = read.filter((entry) => entry.currency === currency);
-    const entries = own.map((entry) => {
-      const base = `${entry.memo}|${entry.amount}`;
+    return parseQuickEntry(text, members, currency).map((entry) => {
+      const base = `${entry.memo}|${entry.amount}|${entry.currency}`;
       const nth = seen.get(base) ?? 0;
       seen.set(base, nth + 1);
       return { ...entry, key: `${base}|${nth}` };
     });
-    return { entries, foreign: read.filter((entry) => entry.currency !== currency) };
   }, [text, members, currency]);
   if (!m) return null;
+  const rateOf = (code: Currency) => rates[code] ?? lastRate(payments, code);
 
   const rows = entries
     .filter(({ key }) => !skipped.includes(key))
-    .map((entry) => ({ ...entry, payerId: payers[entry.key] ?? entry.payerId }));
-  const ready = rows.every(({ payerId, participantIds }) => payerId && participantIds.length);
+    .map((entry) => ({
+      ...entry,
+      payerId: payers[entry.key] ?? entry.payerId,
+      /** イベントの通貨での額。外貨のレートがまだないときは null */
+      total:
+        entry.currency === currency
+          ? entry.amount
+          : convert(entry.amount, entry.currency, rateOf(entry.currency), currency),
+    }));
+  const foreign = [
+    ...new Set(rows.filter((row) => row.currency !== currency).map((row) => row.currency)),
+  ];
+  const converted = rows.every(({ total }) => total !== null && validateAmount(total, currency));
+  const ready =
+    converted && rows.every(({ payerId, participantIds }) => payerId && participantIds.length);
 
   function add() {
     if (!m || !rows.length || !ready) return;
     const result = savePayments(
-      rows.map(({ payerId, amount, memo, participantIds }) => ({
+      rows.map(({ payerId, amount, total, memo, participantIds, currency: paidIn }) => ({
         payerId: payerId!,
-        amount,
+        amount: total!,
         memo,
         participantIds,
+        ...(paidIn === currency
+          ? {}
+          : { foreign: { currency: paidIn, amount, rate: rateOf(paidIn) } }),
       })),
     );
     if (!result.ok) {
@@ -111,16 +130,8 @@ export function QuickEntry() {
         onChange={(event) => write(event.target.value)}
       />
 
-      {!!text.trim() && !entries.length && !foreign.length && (
+      {!!text.trim() && !entries.length && (
         <p className="mt-2 text-sm text-muted-foreground">{m.nothing}</p>
-      )}
-      {!!foreign.length && (
-        <Notice>
-          {t(m.foreign, {
-            amounts: list(foreign.map((entry) => money(entry.amount, entry.currency))),
-            currency: currencyNames(locale)(currency),
-          })}
-        </Notice>
       )}
       {!!rows.length && (
         <>
@@ -129,7 +140,7 @@ export function QuickEntry() {
             className="mt-4 divide-y divide-border border-y border-border"
             data-testid="quick-entry-preview"
           >
-            {rows.map(({ key, amount, memo, payerId, participantIds }) => {
+            {rows.map(({ key, amount, total, memo, payerId, participantIds, currency: paidIn }) => {
               const name = memo || m.noMemo;
               return (
                 <li key={key} className="space-y-2 py-3">
@@ -138,7 +149,12 @@ export function QuickEntry() {
                       {name}
                     </span>
                     <strong className="text-lg font-extrabold tabular-nums">
-                      {money(amount, currency)}
+                      {money(amount, paidIn)}
+                      {paidIn !== currency && total !== null && (
+                        <span className="block text-end text-xs font-normal text-muted-foreground">
+                          {money(total, currency)}
+                        </span>
+                      )}
                     </strong>
                     <IconAction
                       label={t(m.skip, { memo: name })}
@@ -180,12 +196,26 @@ export function QuickEntry() {
               );
             })}
           </ul>
+          {foreign.map((code) => (
+            <div key={code} className="mt-3">
+              <RateField
+                id={`quick-rate-${code}`}
+                from={code}
+                value={rateOf(code)}
+                onChange={(rate) => setRates({ ...rates, [code]: rate })}
+              />
+            </div>
+          ))}
           {error && <Notice alert>{explain(error)}</Notice>}
           <div className="mt-4 flex flex-col items-end gap-1">
             <ActionButton icon={Plus} variant="primary" disabled={!ready} onClick={add}>
               {t(m.add, { count: rows.length })}
             </ActionButton>
-            {!ready && <p className="text-xs text-muted-foreground">{m.needPayer}</p>}
+            {!ready && (
+              <p className="text-xs text-muted-foreground">
+                {converted ? m.needPayer : messages.payments.needRate}
+              </p>
+            )}
           </div>
         </>
       )}

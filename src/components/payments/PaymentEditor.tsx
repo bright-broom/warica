@@ -1,8 +1,7 @@
 'use client';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
-import { currencySymbol } from '@/lib/domain/currency';
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   Banknote,
   BedDouble,
@@ -21,18 +20,42 @@ import { Label } from '@/components/ui/label';
 import { FieldSet, FieldLegend } from '@/components/ui/field';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { PayerField } from '@/components/payments/PayerField';
+import { RateField } from '@/components/payments/RateField';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { ActionButton, IconAction } from '@/components/actions';
-import { Avatar, Field, Help, Notice, Panel, SectionHeader, TextInput } from '@/components/ui';
+import { cn as cx } from '@/lib/utils';
+import { NativeSelectOption } from '@/components/ui/native-select';
+import {
+  Avatar,
+  Field,
+  Help,
+  Notice,
+  Panel,
+  SectionHeader,
+  SelectInput,
+  TextInput,
+} from '@/components/ui';
 import { usePaymentWorkspace } from '@/state/payment-workspace';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
 import { calculateShares, resolveAmounts } from '@/lib/domain/calculations';
-import { maxAmount } from '@/lib/domain/currency';
+import {
+  currencies,
+  currencyNames,
+  currencySymbol,
+  fractionDigits,
+  isCurrency,
+  maxAmount,
+} from '@/lib/domain/currency';
+import { allocate, convert, isRate, lastRate, rateFor } from '@/lib/domain/foreign';
 import type { Split } from '@/lib/domain/types';
 import { validateAmount } from '@/lib/domain/validation';
-import { MAX_AMOUNT_INPUT_LENGTH, normalizeAmountInput, parseAmount } from '@/lib/domain/input';
-import { fractionDigits } from '@/lib/domain/currency';
+import {
+  MAX_AMOUNT_INPUT_LENGTH,
+  amountToInput,
+  normalizeAmountInput,
+  parseAmount,
+} from '@/lib/domain/input';
 
 const MAX_RATIO = 100;
 export function PaymentEditor({
@@ -43,7 +66,7 @@ export function PaymentEditor({
   const { messages, t, money, explain, locale } = useI18n();
   const m = messages.payments;
   const {
-    state: { members },
+    state: { members, payments },
     currency,
     savePayment,
   } = useWarikanStore();
@@ -87,18 +110,63 @@ export function PaymentEditor({
     amountRef.current?.select();
   }, [editingId]);
   const [error, setError] = useState<Problem | null>(null);
-  const parsed = parseAmount(amount, currency);
-  const valid = parsed !== null && validateAmount(parsed, currency);
+  // 外貨で払ったときは、外貨の額を入れてもらい、レートでイベントの通貨に直す
+  const foreign = draft.foreign?.currency === currency ? undefined : draft.foreign;
+  const paidIn = foreign?.currency ?? currency;
+  const parsed = parseAmount(amount, paidIn);
+  const valid = parsed !== null && validateAmount(parsed, paidIn);
   const limits = {
-    min: { amount: 1, currency },
-    max: { amount: maxAmount(currency), currency },
+    min: { amount: 1, currency: paidIn },
+    max: { amount: maxAmount(paidIn), currency: paidIn },
   };
-  const amountError = amount.trim() && !valid ? t(m.amountInvalid, limits) : '';
-  const { split, problem: splitProblem } = readSplit();
+  const typedTotal =
+    foreign?.converted === undefined ? null : parseAmount(foreign.converted, currency);
+  const rate = !foreign
+    ? ''
+    : foreign.converted === undefined
+      ? foreign.rate
+      : (valid && typedTotal && rateFor(parsed, paidIn, typedTotal, currency)) || '';
+  /** 精算に使う、イベントの通貨での額 */
+  const total = !valid ? null : foreign ? convert(parsed, paidIn, rate, currency) : parsed;
+  const ready = total !== null && validateAmount(total, currency);
+  const amountError =
+    amount.trim() && !valid
+      ? t(m.amountInvalid, limits)
+      : foreign && valid && isRate(rate) && !ready
+        ? t(m.amountInvalid, {
+            min: { amount: 1, currency },
+            max: { amount: maxAmount(currency), currency },
+          })
+        : '';
+  const { split: written, problem: splitProblem } = readSplit();
+  // 金額を決めて割るときは、外貨の額のまま入れてもらい、合計に合うように直す
+  const split: Split | undefined =
+    foreign && ready && written?.type === 'amount'
+      ? { type: 'amount', values: allocate(total, written.values) }
+      : written;
+  const original = payments.find(({ id }) => id === editingId)?.foreign;
+  const canAlignRates =
+    !!foreign &&
+    original?.currency === foreign.currency &&
+    isRate(rate) &&
+    payments.some(
+      (payment) =>
+        payment.id !== editingId &&
+        payment.foreign?.currency === foreign.currency &&
+        payment.foreign.rate !== rate,
+    ) &&
+    original.rate !== rate;
+  const [sameRate, setSameRate] = useState(false);
+  useEffect(() => setSameRate(false), [editingId]);
+  const nameOfCurrency = useMemo(() => currencyNames(locale), [locale]);
+  const currencyChoices = useMemo(() => {
+    const used = payments.flatMap((payment) => payment.foreign?.currency ?? []);
+    return [...new Set([currency, ...used.reverse(), ...currencies])];
+  }, [currency, payments]);
   const shares =
-    valid && !missingParticipants && !splitProblem
+    ready && !missingParticipants && !splitProblem
       ? calculateShares({
-          amount: parsed,
+          amount: total,
           participantIds: selected.map((member) => member.id),
           split,
         })
@@ -117,15 +185,15 @@ export function PaymentEditor({
         ? { split: { type, values } }
         : { problem: m.needRatio };
     }
-    const values = texts.map((text) => (text ? parseAmount(text, currency) : null));
+    const values = texts.map((text) => (text ? parseAmount(text, paidIn) : null));
     if (texts.some((text, i) => text && values[i] === null))
-      return { problem: t(m.amountInvalid, { ...limits, min: { amount: 0, currency } }) };
+      return { problem: t(m.amountInvalid, { ...limits, min: { amount: 0, currency: paidIn } }) };
     if (!valid) return {};
     const result = resolveAmounts(parsed, values);
     if (result.ok) return { split: { type, values: result.values } };
     return {
       problem: t(result.difference > 0 ? m.splitShort : m.splitOver, {
-        amount: { amount: Math.abs(result.difference), currency },
+        amount: { amount: Math.abs(result.difference), currency: paidIn },
       }),
     };
   }
@@ -139,34 +207,50 @@ export function PaymentEditor({
           ? m.needParticipants
           : missingParticipants
             ? m.needConfirm
-            : (splitProblem ?? '');
+            : foreign && !isRate(rate)
+              ? m.needRate
+              : (splitProblem ?? '');
 
   const splitLabel = !draft.split
     ? m.splitEqual
     : draft.split.type === 'ratio'
       ? m.splitRatio
       : m.splitAmount;
-  const symbol = currencySymbol(currency, locale);
-  const inputMode = fractionDigits(currency) ? 'decimal' : 'numeric';
+  // 「$」はどの国のドルか分からないので、外貨は3文字の略号で出す
+  const symbol = foreign ? paidIn : currencySymbol(currency, locale);
+  const inputMode = fractionDigits(paidIn) ? 'decimal' : 'numeric';
+
+  const symbolWidth = `${2.375 + Array.from(symbol).length * 0.7}rem`;
 
   function submit(event: FormEvent) {
     event.preventDefault();
     // Enter での送信など、ボタンを通らない場合も、確認が済むまで登録しない
-    if (parsed === null || blocker) return;
+    if (parsed === null || !ready || blocker) return;
     const result = savePayment(
       {
         payerId,
-        amount: parsed,
+        amount: total,
         memo,
         participantIds: selected.map((member) => member.id),
         ...(split ? { split } : {}),
+        ...(foreign
+          ? {
+              foreign: {
+                currency: paidIn,
+                amount: parsed,
+                rate,
+                ...(written?.type === 'amount' ? { values: written.values } : {}),
+              },
+            }
+          : {}),
       },
       editingId,
+      canAlignRates && sameRate,
     );
     if (result.ok) {
-      workspace.complete();
+      workspace.complete(rate || undefined);
       setError(null);
-      onDone({ amount: parsed, edited: !!editingId });
+      onDone({ amount: total, edited: !!editingId });
       amountRef.current?.focus();
     } else setError(isSharedStorageError(result.error) ? null : result.error);
   }
@@ -226,13 +310,48 @@ export function PaymentEditor({
           <div className="flex flex-wrap items-end justify-end gap-2">
             <div className="min-w-36 flex-1">
               <Field id="amount" label={m.amount}>
-                <div className="relative">
+                <div className="relative" dir="ltr">
+                  {/* 記号を押すと通貨を選べる。見えない選択欄を、記号の上に重ねる。
+                      数字は右から左の言語でも左から書くので、記号も左に置く */}
                   <span
-                    className="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-xl text-muted-foreground"
+                    className={cx(
+                      'pointer-events-none absolute top-1/2 start-3 flex -translate-y-1/2 items-center gap-1 text-muted-foreground',
+                      foreign ? 'text-base font-semibold' : 'text-xl',
+                    )}
                     aria-hidden="true"
                   >
                     {symbol}
+                    <ChevronDown className="size-3.5 shrink-0" />
                   </span>
+                  <div
+                    className="absolute inset-y-0 start-0 z-10 overflow-hidden rounded-control has-focus-visible:outline-2 has-focus-visible:outline-main"
+                    style={{ width: symbolWidth }}
+                  >
+                    <div className="opacity-0">
+                      <SelectInput
+                        aria-label={messages.members.currency}
+                        className="h-16 cursor-pointer"
+                        value={paidIn}
+                        onChange={(event) => {
+                          const next = event.target.value;
+                          if (!isCurrency(next)) return;
+                          updateDraft({
+                            foreign:
+                              next === currency
+                                ? undefined
+                                : { currency: next, rate: lastRate(payments, next) },
+                          });
+                          amountRef.current?.focus();
+                        }}
+                      >
+                        {currencyChoices.map((code) => (
+                          <NativeSelectOption key={code} value={code}>
+                            {code} — {nameOfCurrency(code)}
+                          </NativeSelectOption>
+                        ))}
+                      </SelectInput>
+                    </div>
+                  </div>
                   <TextInput
                     ref={amountRef}
                     id="amount"
@@ -241,7 +360,7 @@ export function PaymentEditor({
                     inputMode={inputMode}
                     enterKeyHint="done"
                     dir="ltr"
-                    style={{ paddingInlineStart: `${1.5 + Array.from(symbol).length}rem` }}
+                    style={{ paddingInlineStart: symbolWidth }}
                     autoComplete="off"
                     maxLength={MAX_AMOUNT_INPUT_LENGTH}
                     value={amount}
@@ -258,13 +377,61 @@ export function PaymentEditor({
               icon={editingId ? Check : Plus}
               variant="primary"
               className="h-16 px-4"
-              disabled={!!blocker || !valid}
+              disabled={!!blocker || !ready}
               aria-label={editingId ? undefined : m.add}
               aria-describedby="payment-status"
             >
               {editingId ? m.save : messages.members.add}
             </ActionButton>
           </div>
+          {foreign && (
+            <div className="space-y-2 rounded-control bg-muted p-3">
+              <div className="grid grid-cols-2 items-end gap-3">
+                <RateField
+                  id="rate"
+                  from={paidIn}
+                  value={rate}
+                  describedBy="rate-hint"
+                  onChange={(next) => updateDraft({ foreign: { currency: paidIn, rate: next } })}
+                />
+                <Field id="converted" label={t(m.converted, { currency })}>
+                  <TextInput
+                    id="converted"
+                    type="text"
+                    inputMode={fractionDigits(currency) ? 'decimal' : 'numeric'}
+                    dir="ltr"
+                    autoComplete="off"
+                    className="tabular-nums"
+                    maxLength={MAX_AMOUNT_INPUT_LENGTH}
+                    value={foreign.converted ?? (ready ? amountToInput(total, currency) : '')}
+                    placeholder="0"
+                    aria-describedby="rate-hint"
+                    onChange={(event) =>
+                      updateDraft({
+                        foreign: {
+                          currency: paidIn,
+                          rate: foreign.rate,
+                          converted: normalizeAmountInput(event.target.value),
+                        },
+                      })
+                    }
+                  />
+                </Field>
+              </div>
+              <p id="rate-hint" className="text-xs leading-5 text-muted-foreground">
+                {m.rateHint}
+              </p>
+              {canAlignRates && (
+                <Label className="flex min-h-control cursor-pointer items-center gap-3 text-sm font-semibold">
+                  <Checkbox
+                    checked={sameRate}
+                    onCheckedChange={(checked) => setSameRate(checked === true)}
+                  />
+                  {t(m.sameRate, { currency: paidIn })}
+                </Label>
+              )}
+            </div>
+          )}
           <p
             id="payment-status"
             aria-live="polite"

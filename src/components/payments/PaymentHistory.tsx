@@ -161,6 +161,14 @@ export function PaymentHistory({
                         ({t(messages.common.people, { count: payment.participantIds.length })})
                       </span>
                     </p>
+                    {payment.foreign && (
+                      <p className="tabular-nums" suppressHydrationWarning>
+                        <bdi dir="ltr">
+                          {money(payment.foreign.amount, payment.foreign.currency)} ・ 1{' '}
+                          {payment.foreign.currency} = {payment.foreign.rate} {currency}
+                        </bdi>
+                      </p>
+                    )}
                     {payment.needsReview && (
                       <p className="inline-flex items-center gap-1.5 font-medium text-main">
                         <TriangleAlert size={14} aria-hidden="true" />

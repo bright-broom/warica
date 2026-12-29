@@ -75,7 +75,7 @@ export const ptPT: Content = {
       },
       currency: {
         q: 'Posso usar outras moedas?',
-        a: 'Pode escolher uma moeda por evento. Selecione-a no ecrã Pessoas antes de registar despesas. O WARICA não converte moedas.',
+        a: 'Pode escolher uma moeda por evento. Selecione-a no ecrã Pessoas antes de registar despesas. As despesas pagas noutra moeda podem ser convertidas ao câmbio que introduzir.',
       },
       next: {
         q: 'Como uso no próximo encontro?',

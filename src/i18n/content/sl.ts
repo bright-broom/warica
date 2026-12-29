@@ -75,7 +75,7 @@ export const sl: Content = {
       },
       currency: {
         q: 'Ali lahko uporabljam druge valute?',
-        a: 'Za vsak dogodek lahko izberete eno valuto. Izberite jo na zaslonu Osebe, preden zabeležite stroške. WARICA valut ne preračunava.',
+        a: 'Za vsak dogodek lahko izberete eno valuto. Izberite jo na zaslonu Osebe, preden zabeležite stroške. Stroške, plačane v drugi valuti, lahko preračunate po tečaju, ki ga vnesete.',
       },
       next: {
         q: 'Kako jo uporabim naslednjič?',

@@ -75,7 +75,7 @@ export const nl: Content = {
       },
       currency: {
         q: 'Kan ik andere valuta’s gebruiken?',
-        a: 'Je kunt per evenement één valuta kiezen. Doe dat op het scherm Personen voordat je uitgaven noteert. WARICA rekent valuta’s niet om.',
+        a: 'Je kunt per evenement één valuta kiezen. Doe dat op het scherm Personen voordat je uitgaven noteert. Uitgaven in een andere valuta kun je omrekenen met een koers die je zelf invult.',
       },
       next: {
         q: 'Hoe gebruik ik het voor de volgende keer?',

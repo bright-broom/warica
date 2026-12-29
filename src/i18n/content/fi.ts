@@ -75,7 +75,7 @@ export const fi: Content = {
       },
       currency: {
         q: 'Voinko käyttää muita valuuttoja?',
-        a: 'Voit valita yhden valuutan tapahtumaa kohden. Valitse se Henkilöt-näytöllä ennen kulujen kirjaamista. WARICA ei muunna valuuttoja.',
+        a: 'Voit valita yhden valuutan tapahtumaa kohden. Valitse se Henkilöt-näytöllä ennen kulujen kirjaamista. Muussa valuutassa maksetut kulut voi muuntaa itse antamallasi kurssilla.',
       },
       next: {
         q: 'Miten käytän sitä seuraavalla kerralla?',
