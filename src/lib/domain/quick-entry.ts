@@ -1,4 +1,5 @@
-import type { Currency } from './currency';
+import { SAME_NAME, UNITS } from '@/i18n/quick-entry-units';
+import { currencies, type Currency } from './currency';
 import { parseAmount } from './input';
 import type { Member } from './types';
 
@@ -6,7 +7,10 @@ import type { Member } from './types';
 export interface QuickEntry {
   /** 払った人。文から1人に決められないときは null */
   readonly payerId: string | null;
+  /** currency の最小単位 */
   readonly amount: number;
+  /** 文に書かれた通貨。書かれていなければ、イベントの通貨 */
+  readonly currency: Currency;
   readonly memo: string;
   readonly participantIds: readonly string[];
 }
@@ -16,13 +20,28 @@ export const MAX_QUICK_ENTRY_LENGTH = 2000;
 
 type Token =
   | { type: 'name'; id: string; role: 'subject' | 'receiver' | null }
-  | { type: 'amount'; value: number; each: boolean }
+  | { type: 'amount'; value: number; currency: Currency; each: boolean }
   | { type: 'filter'; ids: readonly string[]; only: boolean }
   | { type: 'text'; text: string };
 
-/** 4万8千円・4万8000円・5千円・48,000円・¥48000・48000 */
-const AMOUNT =
-  /([¥$€£]\s*)?(\d+(?:\.\d+)?)(?:(万)(?:(\d)千)?(\d{1,4})?|(千)(\d{1,3})?)?\s*(円|ドル|ユーロ)?/y;
+const CODES = currencies.join('|');
+const UNIT = `${UNITS.map(([pattern]) => pattern).join('|')}|(?:${CODES})(?![A-Za-z])`;
+const READ_UNIT = UNITS.map(
+  ([pattern, currency]) => [new RegExp(`^(?:${pattern})$`), currency] as const,
+);
+function readUnit(text: string, own: Currency): Currency {
+  if (SAME_NAME[text]?.includes(own)) return own;
+  const code = text.toUpperCase();
+  return (
+    currencies.find((currency) => currency === code) ??
+    READ_UNIT.find(([pattern]) => pattern.test(text))?.[1] ??
+    own
+  );
+}
+
+/** 4万8千円・4万8000円・5千円・48,000円・¥48000・48000・30ドル・USD 30 */
+const NUMBER = /(\d+(?:\.\d+)?)(?:(万)(?:(\d)千)?(\d{1,4})?|(千)(\d{1,3})?)?/;
+const AMOUNT = new RegExp(`(?:(${UNIT})\\s*)?${NUMBER.source}(?:\\s*(${UNIT}))?`, 'yi');
 /** 後ろに付くと、金額ではなく人数・日付・時刻などになる語 */
 const COUNTER = /^\s*(?:人|名|泊|日|月|年|時|分|次|軒|件|回|本|杯|個|枚|番|階|号|歳|%|[:/]|\d)/;
 const HONORIFIC = /^(?:さん|ちゃん|くん|さま|君|様)/;
@@ -52,7 +71,8 @@ const KANJI_DIGITS: Record<string, number> = {
 };
 const KANJI_UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000, 万: 10_000 };
 /** 三千円・二万五千円。「百円ショップ」のような店の呼び名は、金額にしない */
-const KANJI_AMOUNT = /[〇一二三四五六七八九十百千万]+(?=\s*円(?!ショップ|均一|玉))/g;
+const KANJI_AMOUNT =
+  /[〇一二三四五六七八九十百千万]+(?=\s*(?:円(?!ショップ|均一|玉)|ドル|ユーロ|ポンド|ウォン|バーツ))/g;
 function fromKanji(text: string): string {
   let total = 0;
   let section = 0;
@@ -112,8 +132,10 @@ function readAmount(text: string, at: number, currency: Currency) {
     : thousand
       ? Math.round(Number(base) * 1000) + Number(below ?? 0)
       : base;
-  const value = parseAmount(String(written), currency);
-  return value ? { value, end, explicit, small: Number(base) < 100 } : null;
+  const mark = unit ?? symbol;
+  const own = mark ? readUnit(mark, currency) : currency;
+  const value = parseAmount(String(written), own);
+  return value ? { value, currency: own, end, explicit, small: Number(base) < 100 } : null;
 }
 
 function tokenize(text: string, members: readonly Member[], currency: Currency): Token[] {
@@ -190,7 +212,7 @@ function tokenize(text: string, members: readonly Member[], currency: Currency):
     if (amount && (amount.explicit || !amount.small || !hasExplicit)) {
       const each = previous?.type === 'text' && EACH.test(previous.text);
       if (each) previous.text = previous.text.replace(EACH, '$1');
-      tokens.push({ type: 'amount', value: amount.value, each });
+      tokens.push({ type: 'amount', value: amount.value, currency: amount.currency, each });
       i = amount.end;
       continue;
     }
@@ -260,6 +282,7 @@ function toEntry(tokens: readonly Token[], members: readonly Member[]): QuickEnt
   return {
     payerId: payers.size === 1 ? [...payers][0] : null,
     amount: amount.each ? amount.value * participantIds.length : amount.value,
+    currency: amount.currency,
     memo: readMemo(tokens),
     participantIds,
   };

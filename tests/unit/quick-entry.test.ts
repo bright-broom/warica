@@ -160,3 +160,29 @@ test('桁区切りと、読点代わりのカンマを見分ける', () => {
     '宿48000,あおい': ['あおい／48000／宿／全員'],
   });
 });
+
+test('外貨は、イベントの通貨の金額として読まない', () => {
+  const foreign = (text: string, currency: 'JPY' | 'USD' | 'TWD' = 'JPY') =>
+    parseQuickEntry(text, members, currency).map(
+      (entry) => `${entry.amount} ${entry.currency} ${entry.memo}`,
+    );
+  for (const [text, expected] of Object.entries({
+    夕食30ドルあおい: ['3000 USD 夕食'],
+    '$45 タクシー はる': ['4500 USD タクシー'],
+    ランチ20ユーロはる: ['2000 EUR ランチ'],
+    屋台500バーツはる: ['50000 THB 屋台'],
+    '宿12万ウォン りく': ['120000 KRW 宿'],
+    'お茶200台湾ドル ゆい': ['20000 TWD お茶'],
+    夕食三十ドルあおい: ['3000 USD 夕食'],
+    '夕食 USD 30.5 あおい': ['3050 USD 夕食'],
+    '夕食3000円あおい、水2ドルはる': ['3000 JPY 夕食', '200 USD 水'],
+    // 店や国の名前の頭を、通貨と取り違えない
+    '3000ドンキ あおい': ['3000 JPY ドンキ'],
+    '3000フランス料理 はる': ['3000 JPY フランス料理'],
+  }))
+    assert.deepEqual(foreign(text), expected, text);
+  // 国を書かない「ドル」「元」は、同じ呼び名のイベントならその通貨
+  assert.deepEqual(foreign('夕食30ドルあおい', 'TWD'), ['3000 TWD 夕食']);
+  assert.deepEqual(foreign('夕食300元あおい', 'TWD'), ['30000 TWD 夕食']);
+  assert.deepEqual(foreign('夕食3000円あおい', 'USD'), ['3000 JPY 夕食']);
+});
