@@ -30,6 +30,7 @@ import {
   TextArea,
   cx,
 } from '@/components/ui';
+import { AppOffer } from '@/components/site/AppOffer';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { PayPayTransfer } from '@/components/result/PayPayTransfer';
 import { paypayAvailable, payPayUrlFor, settlementKey } from '@/lib/domain/paypay';
@@ -275,6 +276,7 @@ export default function ResultPage() {
           {m.nextEvent}
         </ActionLink>
       </ActionRow>
+      <AppOffer />
     </>
   );
 }

@@ -21,6 +21,7 @@
     "generate:icons": "tsx scripts/generate-brand-icon.mts",
     "check:unused": "knip",
     "images:store": "tsx scripts/store-images.mts",
+    "images:creative": "tsx scripts/store-creative.mts",
     "metadata:store": "tsx scripts/store-metadata.mts",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "deploy:production": "pnpm build && wrangler deploy",
