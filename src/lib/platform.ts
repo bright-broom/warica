@@ -110,7 +110,7 @@ const REVIEW_KEY = 'warica-review-requested';
 const REVIEW_INTERVAL = 30 * 24 * 60 * 60 * 1000;
 
 /**
- * 結果を共有した後と、すべての送金が済んだ後に、iOS 標準の評価の案内を頼む。
+ * 結果を共有した後、すべての送金が済んだ後、次のイベントを始めた後に、iOS 標準の評価の案内を頼む。
  * 表示するかどうかは iOS が決める。
  */
 export async function requestReview(): Promise<void> {
