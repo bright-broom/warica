@@ -34,7 +34,7 @@ export const de: Content = {
       },
       abroad: {
         title: 'Funktioniert überall',
-        body: 'Wähle für jedes Event aus mehr als 60 Währungen. Erfassen und Rechnen klappt auch ohne Verbindung.',
+        body: 'Wähle für jedes Event aus mehr als 60 Währungen. Erfassen und Rechnen klappt auch ohne Verbindung. Ausgaben in einer anderen Währung lassen sich mit einem Kurs umrechnen, den du selbst eingibst.',
       },
     },
     stepsTitle: 'Drei Schritte',

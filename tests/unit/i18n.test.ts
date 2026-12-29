@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -111,6 +111,13 @@ test('the iOS app declares every released language', () => {
     [...list.matchAll(/<string>(.+?)<\/string>/g)].map(([, code]) => code),
     locales.map(({ code }) => code),
   );
+  // ストアの「言語」の欄は、アプリに入っている言語ごとのフォルダから作られる
+  const project = readFileSync('ios/App/App.xcodeproj/project.pbxproj', 'utf8');
+  for (const { code } of locales) {
+    const file = `${code}.lproj/InfoPlist.strings`;
+    assert.ok(existsSync(`ios/App/App/${file}`), file);
+    assert.match(project, new RegExp(`path = "?${file}"?;`), file);
+  }
 });
 
 test('currency units never depend on the browser', () => {

@@ -34,7 +34,7 @@ export const sk: Content = {
       },
       abroad: {
         title: 'Funguje kdekoľvek',
-        body: 'Pre každú udalosť vyberte jednu z viac ako 60 mien. Zapisovanie aj výpočet fungujú bez pripojenia.',
+        body: 'Pre každú udalosť vyberte jednu z viac ako 60 mien. Zapisovanie aj výpočet fungujú bez pripojenia. Výdavky zaplatené v inej mene možno prepočítať kurzom, ktorý zadáte.',
       },
     },
     stepsTitle: 'Tri kroky',

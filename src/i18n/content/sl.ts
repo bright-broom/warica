@@ -34,7 +34,7 @@ export const sl: Content = {
       },
       abroad: {
         title: 'Deluje povsod',
-        body: 'Za vsak dogodek izberite eno od več kot 60 valut. Beleženje in izračun delujeta brez povezave.',
+        body: 'Za vsak dogodek izberite eno od več kot 60 valut. Beleženje in izračun delujeta brez povezave. Stroške, plačane v drugi valuti, lahko preračunate po tečaju, ki ga vnesete.',
       },
     },
     stepsTitle: 'Trije koraki',

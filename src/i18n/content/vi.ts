@@ -34,7 +34,7 @@ export const vi: Content = {
       },
       abroad: {
         title: 'Dùng được ở mọi nơi',
-        body: 'Chọn trong hơn 60 loại tiền cho mỗi sự kiện. Ghi và tính được cả khi không có mạng.',
+        body: 'Chọn trong hơn 60 loại tiền cho mỗi sự kiện. Ghi và tính được cả khi không có mạng. Khoản chi bằng loại tiền khác có thể quy đổi theo tỷ giá bạn nhập.',
       },
     },
     stepsTitle: 'Ba bước',

@@ -34,7 +34,7 @@ export const it: Content = {
       },
       abroad: {
         title: 'Funziona ovunque',
-        body: 'Scegli tra più di 60 valute per ogni evento. Puoi registrare e calcolare anche senza connessione.',
+        body: 'Scegli tra più di 60 valute per ogni evento. Puoi registrare e calcolare anche senza connessione. Le spese pagate in un’altra valuta si possono convertire con il cambio che inserisci.',
       },
     },
     stepsTitle: 'Tre passaggi',

@@ -34,7 +34,7 @@ export const fr: Content = {
       },
       abroad: {
         title: 'Fonctionne partout',
-        body: 'Choisissez parmi plus de 60 devises pour chaque événement. L’enregistrement et le calcul fonctionnent sans connexion.',
+        body: 'Choisissez parmi plus de 60 devises pour chaque événement. L’enregistrement et le calcul fonctionnent sans connexion. Les dépenses payées dans une autre devise peuvent être converties au taux que vous saisissez.',
       },
     },
     stepsTitle: 'Trois étapes',

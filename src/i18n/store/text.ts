@@ -11,7 +11,7 @@ export const storeText: Record<Locale, { name: string; subtitle: string; keyword
     name: '割り勘 WARICA - 立て替え・旅行の精算',
     subtitle: '飲み会・カップルの会計を登録なしでかんたん計算',
     keywords:
-      'わりかん,ワリカン,割勘,建て替え,たてかえ,傾斜,幹事,旅費,送金,ルームシェア,同棲,夫婦,友達,合宿,サークル,BBQ,女子会,支払い,共有,グループ,立替,電卓,新年会',
+      'わりかん,ワリカン,割勘,建て替え,たてかえ,傾斜,幹事,旅費,送金,ルームシェア,同棲,夫婦,友達,合宿,サークル,BBQ,女子会,支払い,共有,グループ,立替,電卓,新年会,海外,外貨',
   },
   en: {
     name: 'Split Bills & Expenses: WARICA',
