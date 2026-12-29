@@ -75,7 +75,7 @@ export const fr: Content = {
       },
       currency: {
         q: 'Puis-je utiliser d’autres devises ?',
-        a: 'Vous pouvez choisir une devise par événement. Sélectionnez-la sur l’écran Personnes avant d’enregistrer des dépenses. WARICA ne convertit pas les devises.',
+        a: 'Vous pouvez choisir une devise par événement. Sélectionnez-la sur l’écran Personnes avant d’enregistrer des dépenses. Les dépenses payées dans une autre devise peuvent être converties au taux que vous saisissez.',
       },
       next: {
         q: 'Comment l’utiliser pour la prochaine sortie ?',

@@ -75,7 +75,7 @@ export const tr: Content = {
       },
       currency: {
         q: 'Başka para birimleri kullanabilir miyim?',
-        a: 'Etkinlik başına bir para birimi seçebilirsiniz. Harcama kaydetmeden önce Kişiler ekranında seçin. WARICA para birimlerini çevirmez.',
+        a: 'Etkinlik başına bir para birimi seçebilirsiniz. Harcama kaydetmeden önce Kişiler ekranında seçin. Başka para birimiyle ödenen harcamalar, girdiğiniz kurla çevrilebilir.',
       },
       next: {
         q: 'Sonraki buluşmada nasıl kullanırım?',

@@ -75,7 +75,7 @@ export const pl: Content = {
       },
       currency: {
         q: 'Czy mogę używać innych walut?',
-        a: 'Dla każdego wydarzenia możesz wybrać jedną walutę. Zrób to na ekranie Osoby przed zapisaniem wydatków. WARICA nie przelicza walut.',
+        a: 'Dla każdego wydarzenia możesz wybrać jedną walutę. Zrób to na ekranie Osoby przed zapisaniem wydatków. Wydatki w innej walucie można przeliczyć po kursie, który wpiszesz.',
       },
       next: {
         q: 'Jak użyć jej przy następnym spotkaniu?',

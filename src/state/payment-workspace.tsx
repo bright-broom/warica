@@ -138,16 +138,19 @@ function useWorkspace() {
       );
     },
     startEditing(payment: Payment) {
-      const currency = store.getCurrentState().currency ?? defaultCurrency;
+      const { foreign } = payment;
+      const currency = foreign?.currency ?? store.getCurrentState().currency ?? defaultCurrency;
+      const fixed = foreign?.values ?? payment.split?.values;
       update({
         ...current.current,
         editing: {
           id: payment.id,
           draft: {
             payerId: payment.payerId,
-            amount: amountToInput(payment.amount, currency),
+            amount: amountToInput(foreign?.amount ?? payment.amount, currency),
             memo: payment.memo,
             participantIds: payment.participantIds,
+            ...(foreign ? { foreign: { currency, rate: foreign.rate } } : {}),
             ...(payment.split
               ? {
                   split: {
@@ -156,7 +159,7 @@ function useWorkspace() {
                       payment.participantIds.map((id, i) => [
                         id,
                         payment.split!.type === 'amount'
-                          ? amountToInput(payment.split!.values[i], currency)
+                          ? amountToInput(fixed![i], currency)
                           : String(payment.split!.values[i]),
                       ]),
                     ),
@@ -170,12 +173,30 @@ function useWorkspace() {
     cancelEditing() {
       update({ ...current.current, editing: null });
     },
-    complete() {
+    /** rate は、直した後の金額から逆算したときのレート。次の支払いに引き継ぐ */
+    complete(rate?: string) {
       const previous = current.current;
       update(
         previous.editing
           ? { ...previous, editing: null }
-          : { ...previous, draft: { ...previous.draft, amount: '', memo: '', split: undefined } },
+          : {
+              ...previous,
+              draft: {
+                ...previous.draft,
+                amount: '',
+                memo: '',
+                split: undefined,
+                // 旅先では続けて同じ通貨で払うので、通貨とレートは残す
+                ...(previous.draft.foreign
+                  ? {
+                      foreign: {
+                        currency: previous.draft.foreign.currency,
+                        rate: rate ?? previous.draft.foreign.rate,
+                      },
+                    }
+                  : {}),
+              },
+            },
       );
     },
   };

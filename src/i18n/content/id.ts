@@ -75,7 +75,7 @@ export const id: Content = {
       },
       currency: {
         q: 'Bisakah saya memakai mata uang lain?',
-        a: 'Anda dapat memilih satu mata uang per acara. Pilih di layar Anggota sebelum mencatat pengeluaran. WARICA tidak mengonversi mata uang.',
+        a: 'Anda dapat memilih satu mata uang per acara. Pilih di layar Anggota sebelum mencatat pengeluaran. Pengeluaran dalam mata uang lain bisa dikonversi dengan kurs yang Anda masukkan.',
       },
       next: {
         q: 'Bagaimana memakainya untuk pertemuan berikutnya?',

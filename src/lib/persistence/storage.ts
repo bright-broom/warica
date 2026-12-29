@@ -5,6 +5,7 @@ import { isSecret } from '../together/secret';
 import { parsePayPayLinks, parsePayPayReceivers } from '../domain/paypay';
 import {
   initialState,
+  type Foreign,
   type PaidTransfer,
   type Payment,
   type Result,
@@ -56,6 +57,7 @@ function accepted<T>(result: Result<T>): T {
 /**
  * 通貨・割り方・送金済みのいずれかを使った記録は 3.2.0 にする。これらを知らない古い版が、
  * 円の均等割りとして読んで誤った額を出さないよう、読み込みの時点で止めるため。
+ * 外貨の情報は、知らない版が読み落としても金額は正しいので、番号を変えない。
  */
 const versionOf = (state: WarikanState) =>
   state.currency || state.paidTransfers?.length || state.payments.some((p) => p.split)
@@ -78,6 +80,14 @@ const validSplitShape = (value: unknown): value is Split =>
   (value.type === 'ratio' || value.type === 'amount') &&
   Array.isArray(value.values) &&
   value.values.every((item) => typeof item === 'number');
+
+const validForeignShape = (value: unknown): value is Foreign =>
+  object(value) &&
+  isCurrency(value.currency) &&
+  typeof value.amount === 'number' &&
+  typeof value.rate === 'string' &&
+  (value.values === undefined ||
+    (Array.isArray(value.values) && value.values.every((item) => typeof item === 'number')));
 
 function parsePaidTransfers(
   value: unknown,
@@ -155,7 +165,8 @@ export function parseState(raw: string): Result<WarikanState> {
         !validDate(item.createdAt) ||
         (item.memo !== undefined && typeof item.memo !== 'string') ||
         (item.needsReview !== undefined && typeof item.needsReview !== 'boolean') ||
-        (item.split !== undefined && !validSplitShape(item.split))
+        (item.split !== undefined && !validSplitShape(item.split)) ||
+        (item.foreign !== undefined && !validForeignShape(item.foreign))
       )
         throw reject('errors.dataInvalid');
       const legacy = metadata.version === '2.0.0' && item.participantIds === undefined;
@@ -169,6 +180,7 @@ export function parseState(raw: string): Result<WarikanState> {
           memo: (item.memo as string) ?? '',
           participantIds,
           ...(item.split ? { split: item.split as Split } : {}),
+          ...(item.foreign ? { foreign: item.foreign as Foreign } : {}),
         },
         members,
         currency,

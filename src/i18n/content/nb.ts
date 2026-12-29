@@ -75,7 +75,7 @@ export const nb: Content = {
       },
       currency: {
         q: 'Kan jeg bruke andre valutaer?',
-        a: 'Du kan velge én valuta per arrangement. Velg den på skjermen Personer før du registrerer utgifter. WARICA regner ikke om mellom valutaer.',
+        a: 'Du kan velge én valuta per arrangement. Velg den på skjermen Personer før du registrerer utgifter. Utgifter betalt i en annen valuta kan regnes om med en kurs du skriver inn selv.',
       },
       next: {
         q: 'Hvordan bruker jeg det til neste gang?',

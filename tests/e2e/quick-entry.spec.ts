@@ -67,12 +67,20 @@ test('added payments can be undone, and an unfinished sentence survives moving a
   await expect(text).toHaveValue('宿48000あおい、昼食三千円はる');
 });
 
-test('an amount in another currency is not taken as yen', async ({ page }) => {
+test('an amount in another currency waits for a rate, and is never taken as yen', async ({
+  page,
+}) => {
   await page.goto('/payments');
   const text = page.getByLabel('支払いの文');
-  await text.fill('夕食30ドルあおい');
-  await expect(page.getByText('外貨はまだ読み取れません')).toContainText('$30.00');
-  await expect(page.getByTestId('quick-entry-preview')).toHaveCount(0);
+  const preview = page.getByTestId('quick-entry-preview').locator('li');
   await text.fill('夕食30ドルあおい、宿48000はる');
-  await expect(page.getByTestId('quick-entry-preview').locator('li')).toHaveCount(1);
+  await expect(preview.first()).toContainText('$30.00');
+  await expect(page.getByRole('button', { name: '2件を追加する' })).toBeDisabled();
+  await page.locator('#quick-rate-USD').fill('155.2');
+  await expect(preview.first()).toContainText('¥4,656');
+  await page.getByRole('button', { name: '2件を追加する' }).click();
+  await expect(page.getByTestId('payment-list')).toContainText('1 USD = 155.2 JPY');
+  // 次からは、前のレートを使う
+  await text.fill('水2ドルあおい');
+  await expect(preview.first()).toContainText('¥310');
 });

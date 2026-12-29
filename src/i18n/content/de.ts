@@ -75,7 +75,7 @@ export const de: Content = {
       },
       currency: {
         q: 'Kann ich andere Währungen verwenden?',
-        a: 'Du kannst pro Event eine Währung wählen. Lege sie auf dem Bildschirm „Personen“ fest, bevor du Ausgaben erfasst. WARICA rechnet Währungen nicht um.',
+        a: 'Du kannst pro Event eine Währung wählen. Lege sie auf dem Bildschirm „Personen“ fest, bevor du Ausgaben erfasst. Ausgaben in einer anderen Währung lassen sich mit einem Kurs umrechnen, den du selbst eingibst.',
       },
       next: {
         q: 'Wie nutze ich es beim nächsten Treffen?',

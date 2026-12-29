@@ -75,7 +75,7 @@ export const ms: Content = {
       },
       currency: {
         q: 'Bolehkah saya menggunakan mata wang lain?',
-        a: 'Anda boleh memilih satu mata wang bagi setiap acara. Pilih pada skrin Ahli sebelum merekod perbelanjaan. WARICA tidak menukar mata wang.',
+        a: 'Anda boleh memilih satu mata wang bagi setiap acara. Pilih pada skrin Ahli sebelum merekod perbelanjaan. Perbelanjaan dalam mata wang lain boleh ditukar pada kadar yang anda masukkan.',
       },
       next: {
         q: 'Bagaimanakah saya menggunakannya untuk perjumpaan seterusnya?',

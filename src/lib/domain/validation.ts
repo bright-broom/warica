@@ -1,7 +1,8 @@
 import { failure } from '@/i18n/error';
 import { validSplit } from './calculations';
 import { defaultCurrency, maxAmount, type Currency } from './currency';
-import type { Member, PaidTransfer, PaymentInput, Result } from './types';
+import { isRate } from './foreign';
+import type { Foreign, Member, PaidTransfer, PaymentInput, Result } from './types';
 
 export const MAX_MEMBERS = 100;
 export const MAX_PAYMENTS = 10_000;
@@ -17,6 +18,17 @@ export function validateMemberName(name: string, members: readonly Member[]): Re
 
 export function validateAmount(amount: number, currency: Currency = defaultCurrency): boolean {
   return Number.isSafeInteger(amount) && amount >= 1 && amount <= maxAmount(currency);
+}
+
+/** 外貨の情報の形。イベントと同じ通貨は、外貨として扱わない */
+function validForeign(foreign: Foreign, currency: Currency, count: number): boolean {
+  const { values } = foreign;
+  return (
+    foreign.currency !== currency &&
+    validateAmount(foreign.amount, foreign.currency) &&
+    isRate(foreign.rate) &&
+    (!values || validSplit({ type: 'amount', values }, foreign.amount, count))
+  );
 }
 
 export function validatePayment(
@@ -42,8 +54,12 @@ export function validatePayment(
   if (input.memo.length > 100) return failure('errors.memoLength');
   if (input.split && !validSplit(input.split, input.amount, input.participantIds.length))
     return failure('errors.splitInvalid');
+  if (input.foreign && !validForeign(input.foreign, currency, input.participantIds.length))
+    return failure('errors.foreignInvalid');
   const ordered = members.filter((m) => participantIds.has(m.id)).map((m) => m.id);
-  const { split, ...rest } = input;
+  const { split, foreign, ...rest } = input;
+  const reorder = (values: readonly number[]) =>
+    ordered.map((id) => values[input.participantIds.indexOf(id)]);
   // Member registration order makes the allocation of spare yen deterministic.
   return {
     ok: true,
@@ -55,7 +71,19 @@ export function validatePayment(
         ? {
             split: {
               type: split.type,
-              values: ordered.map((id) => split.values[input.participantIds.indexOf(id)]),
+              values: reorder(split.values),
+            },
+          }
+        : {}),
+      ...(foreign
+        ? {
+            foreign: {
+              currency: foreign.currency,
+              amount: foreign.amount,
+              rate: foreign.rate,
+              ...(foreign.values && split?.type === 'amount'
+                ? { values: reorder(foreign.values) }
+                : {}),
             },
           }
         : {}),

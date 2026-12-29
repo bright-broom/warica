@@ -75,7 +75,7 @@ export const vi: Content = {
       },
       currency: {
         q: 'Tôi có thể dùng loại tiền khác không?',
-        a: 'Mỗi sự kiện chọn được một loại tiền. Hãy chọn ở màn hình Thành viên trước khi ghi khoản chi. WARICA không quy đổi tiền tệ.',
+        a: 'Mỗi sự kiện chọn được một loại tiền. Hãy chọn ở màn hình Thành viên trước khi ghi khoản chi. Khoản chi bằng loại tiền khác có thể quy đổi theo tỷ giá bạn nhập.',
       },
       next: {
         q: 'Lần gặp sau tôi dùng thế nào?',

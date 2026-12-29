@@ -75,7 +75,7 @@ export const hu: Content = {
       },
       currency: {
         q: 'Használhatok más pénznemet?',
-        a: 'Eseményenként egy pénznemet választhatsz. Állítsd be a Résztvevők képernyőn, mielőtt kiadást rögzítesz. A WARICA nem vált át pénznemeket.',
+        a: 'Eseményenként egy pénznemet választhatsz. Állítsd be a Résztvevők képernyőn, mielőtt kiadást rögzítesz. A más pénznemben fizetett kiadások az általad megadott árfolyamon átválthatók.',
       },
       next: {
         q: 'Hogyan használjam a következő alkalommal?',

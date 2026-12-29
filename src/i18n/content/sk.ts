@@ -75,7 +75,7 @@ export const sk: Content = {
       },
       currency: {
         q: 'Môžem používať iné meny?',
-        a: 'Pre každú udalosť môžete zvoliť jednu menu. Vyberte ju na obrazovke Osoby pred zapísaním výdavkov. WARICA meny neprepočítava.',
+        a: 'Pre každú udalosť môžete zvoliť jednu menu. Vyberte ju na obrazovke Osoby pred zapísaním výdavkov. Výdavky zaplatené v inej mene možno prepočítať kurzom, ktorý zadáte.',
       },
       next: {
         q: 'Ako ju použijem nabudúce?',

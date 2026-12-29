@@ -75,7 +75,7 @@ export const en: Content = {
       },
       currency: {
         q: 'Can I use other currencies?',
-        a: 'You can choose one currency per event. Pick it on the People screen before recording expenses. WARICA does not convert between currencies.',
+        a: 'You can choose one currency per event. Pick it on the People screen before recording expenses. Expenses paid in another currency can be converted at a rate you enter.',
       },
       next: {
         q: 'How do I use it for the next get-together?',

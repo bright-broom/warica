@@ -75,7 +75,7 @@ export const cs: Content = {
       },
       currency: {
         q: 'Mohu používat jiné měny?',
-        a: 'Pro každou událost můžete zvolit jednu měnu. Vyberte ji na obrazovce Osoby před zapsáním výdajů. WARICA měny nepřepočítává.',
+        a: 'Pro každou událost můžete zvolit jednu měnu. Vyberte ji na obrazovce Osoby před zapsáním výdajů. Výdaje zaplacené v jiné měně lze přepočítat kurzem, který zadáte.',
       },
       next: {
         q: 'Jak ji použiju příště?',

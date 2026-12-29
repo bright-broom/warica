@@ -75,7 +75,7 @@ export const da: Content = {
       },
       currency: {
         q: 'Kan jeg bruge andre valutaer?',
-        a: 'Du kan vælge én valuta pr. begivenhed. Vælg den på skærmen Personer, før du registrerer udgifter. WARICA omregner ikke mellem valutaer.',
+        a: 'Du kan vælge én valuta pr. begivenhed. Vælg den på skærmen Personer, før du registrerer udgifter. Udgifter betalt i en anden valuta kan omregnes med en kurs, du selv indtaster.',
       },
       next: {
         q: 'Hvordan bruger jeg det til næste gang?',

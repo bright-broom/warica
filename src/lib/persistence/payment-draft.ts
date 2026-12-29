@@ -1,4 +1,5 @@
 import { failure } from '@/i18n/error';
+import { isCurrency, type Currency } from '../domain/currency';
 import type { Member, Result } from '../domain/types';
 
 export const DRAFT_KEY = 'warica-payment-draft-v1';
@@ -7,6 +8,8 @@ export type PaymentDraft = {
   amount: string;
   memo: string;
   participantIds: readonly string[] | null;
+  /** 外貨で払ったときの通貨と、入力したレート。イベントの通貨のときは持たない */
+  foreign?: { readonly currency: Currency; readonly rate: string; readonly converted?: string };
   /** 均等以外の割り方と、1人ずつの入力（読み取る前の文字のまま） */
   split?: { readonly type: 'ratio' | 'amount'; readonly inputs: Readonly<Record<string, string>> };
 };
@@ -43,6 +46,18 @@ function isDraftSplit(value: unknown): boolean {
   );
 }
 
+function isDraftForeign(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const { currency, rate, converted } = value as Record<string, unknown>;
+  return (
+    isCurrency(currency) &&
+    typeof rate === 'string' &&
+    rate.length <= 100 &&
+    (converted === undefined || (typeof converted === 'string' && converted.length <= 100))
+  );
+}
+
 function isDraft(value: unknown): value is PaymentDraft {
   if (!value || typeof value !== 'object') return false;
   const draft = value as Record<string, unknown>;
@@ -54,6 +69,7 @@ function isDraft(value: unknown): value is PaymentDraft {
     typeof draft.memo === 'string' &&
     draft.memo.length <= 100 &&
     isDraftSplit(draft.split) &&
+    isDraftForeign(draft.foreign) &&
     (draft.participantIds === null ||
       (Array.isArray(draft.participantIds) &&
         draft.participantIds.length <= 100 &&

@@ -1,3 +1,4 @@
+import { keepForeign } from '../domain/foreign';
 import type { WarikanState } from '../domain/types';
 
 /** 共有する内容。PayPay の請求リンクと、この端末だけの項目は含めない */
@@ -73,7 +74,12 @@ export function mergeShared(
   local: SharedEvent,
   remote: SharedEvent,
 ): SharedEvent {
-  const payments = mergeItems(base?.payments, local.payments, remote.payments);
+  const mine = byId(local.payments);
+  const payments = mergeItems(
+    base?.payments,
+    local.payments,
+    remote.payments.map((payment) => keepForeign(payment, mine.get(payment.id))),
+  );
   const paidTransfers = payments.length
     ? mergeItems(base?.paidTransfers, local.paidTransfers, remote.paidTransfers)
     : [];
