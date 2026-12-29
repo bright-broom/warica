@@ -34,7 +34,7 @@ export const ms: Content = {
       },
       abroad: {
         title: 'Boleh digunakan di mana-mana',
-        body: 'Pilih daripada lebih 60 mata wang bagi setiap acara. Merekod dan mengira boleh dibuat tanpa sambungan.',
+        body: 'Pilih daripada lebih 60 mata wang bagi setiap acara. Merekod dan mengira boleh dibuat tanpa sambungan. Perbelanjaan dalam mata wang lain boleh ditukar pada kadar yang anda masukkan.',
       },
     },
     stepsTitle: 'Tiga langkah',

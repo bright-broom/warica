@@ -34,7 +34,7 @@ export const en: Content = {
       },
       abroad: {
         title: 'Works anywhere',
-        body: 'Choose from more than 60 currencies for each event. Recording and calculating work without a connection.',
+        body: 'Choose from more than 60 currencies for each event. Recording and calculating work without a connection. Expenses paid in another currency can be converted at a rate you enter.',
       },
     },
     stepsTitle: 'Three steps',

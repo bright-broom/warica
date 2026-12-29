@@ -34,7 +34,7 @@ export const ptPT: Content = {
       },
       abroad: {
         title: 'Funciona em qualquer lugar',
-        body: 'Escolha entre mais de 60 moedas em cada evento. Registar e calcular funciona sem ligação.',
+        body: 'Escolha entre mais de 60 moedas em cada evento. Registar e calcular funciona sem ligação. As despesas pagas noutra moeda podem ser convertidas ao câmbio que introduzir.',
       },
     },
     stepsTitle: 'Três passos',

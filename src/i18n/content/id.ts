@@ -34,7 +34,7 @@ export const id: Content = {
       },
       abroad: {
         title: 'Bisa dipakai di mana saja',
-        body: 'Pilih dari lebih dari 60 mata uang untuk setiap acara. Mencatat dan menghitung bisa tanpa koneksi.',
+        body: 'Pilih dari lebih dari 60 mata uang untuk setiap acara. Mencatat dan menghitung bisa tanpa koneksi. Pengeluaran dalam mata uang lain bisa dikonversi dengan kurs yang Anda masukkan.',
       },
     },
     stepsTitle: 'Tiga langkah',

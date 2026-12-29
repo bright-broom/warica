@@ -34,7 +34,7 @@ export const ro: Content = {
       },
       abroad: {
         title: 'Funcționează oriunde',
-        body: 'Alege dintre peste 60 de monede pentru fiecare eveniment. Înregistrarea și calculul merg și fără conexiune.',
+        body: 'Alege dintre peste 60 de monede pentru fiecare eveniment. Înregistrarea și calculul merg și fără conexiune. Cheltuielile plătite în altă monedă se pot converti la cursul introdus de tine.',
       },
     },
     stepsTitle: 'Trei pași',

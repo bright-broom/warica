@@ -34,7 +34,7 @@ export const pl: Content = {
       },
       abroad: {
         title: 'Działa wszędzie',
-        body: 'Dla każdego wydarzenia wybierz jedną z ponad 60 walut. Zapisywanie i obliczanie działa bez połączenia.',
+        body: 'Dla każdego wydarzenia wybierz jedną z ponad 60 walut. Zapisywanie i obliczanie działa bez połączenia. Wydatki w innej walucie można przeliczyć po kursie, który wpiszesz.',
       },
     },
     stepsTitle: 'Trzy kroki',

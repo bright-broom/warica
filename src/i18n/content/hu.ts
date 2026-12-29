@@ -34,7 +34,7 @@ export const hu: Content = {
       },
       abroad: {
         title: 'Bárhol működik',
-        body: 'Eseményenként több mint 60 pénznem közül választhatsz. A rögzítés és a számolás kapcsolat nélkül is működik.',
+        body: 'Eseményenként több mint 60 pénznem közül választhatsz. A rögzítés és a számolás kapcsolat nélkül is működik. A más pénznemben fizetett kiadások az általad megadott árfolyamon átválthatók.',
       },
     },
     stepsTitle: 'Három lépés',

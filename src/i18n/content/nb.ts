@@ -34,7 +34,7 @@ export const nb: Content = {
       },
       abroad: {
         title: 'Fungerer overalt',
-        body: 'Velg blant mer enn 60 valutaer for hvert arrangement. Du kan registrere og regne uten nett.',
+        body: 'Velg blant mer enn 60 valutaer for hvert arrangement. Du kan registrere og regne uten nett. Utgifter betalt i en annen valuta kan regnes om med en kurs du skriver inn selv.',
       },
     },
     stepsTitle: 'Tre trinn',

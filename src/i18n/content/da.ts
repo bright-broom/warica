@@ -34,7 +34,7 @@ export const da: Content = {
       },
       abroad: {
         title: 'Virker overalt',
-        body: 'Vælg mellem mere end 60 valutaer for hver begivenhed. Du kan registrere og beregne uden forbindelse.',
+        body: 'Vælg mellem mere end 60 valutaer for hver begivenhed. Du kan registrere og beregne uden forbindelse. Udgifter betalt i en anden valuta kan omregnes med en kurs, du selv indtaster.',
       },
     },
     stepsTitle: 'Tre trin',

@@ -34,7 +34,7 @@ export const hr: Content = {
       },
       abroad: {
         title: 'Radi svugdje',
-        body: 'Za svaki događaj odaberite jednu od više od 60 valuta. Bilježenje i računanje rade bez veze.',
+        body: 'Za svaki događaj odaberite jednu od više od 60 valuta. Bilježenje i računanje rade bez veze. Troškovi plaćeni u drugoj valuti mogu se preračunati po tečaju koji sami unesete.',
       },
     },
     stepsTitle: 'Tri koraka',

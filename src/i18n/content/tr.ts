@@ -34,7 +34,7 @@ export const tr: Content = {
       },
       abroad: {
         title: 'Her yerde çalışır',
-        body: 'Her etkinlik için 60’tan fazla para biriminden birini seçin. Kaydetme ve hesaplama bağlantı olmadan da çalışır.',
+        body: 'Her etkinlik için 60’tan fazla para biriminden birini seçin. Kaydetme ve hesaplama bağlantı olmadan da çalışır. Başka para birimiyle ödenen harcamalar, girdiğiniz kurla çevrilebilir.',
       },
     },
     stepsTitle: 'Üç adım',

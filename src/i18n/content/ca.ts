@@ -34,7 +34,7 @@ export const ca: Content = {
       },
       abroad: {
         title: 'Funciona a tot arreu',
-        body: 'Tria entre més de 60 monedes per a cada esdeveniment. Pots registrar i calcular sense connexió.',
+        body: 'Tria entre més de 60 monedes per a cada esdeveniment. Pots registrar i calcular sense connexió. Les despeses pagades en una altra moneda es poden convertir amb el canvi que introdueixis.',
       },
     },
     stepsTitle: 'Tres passos',

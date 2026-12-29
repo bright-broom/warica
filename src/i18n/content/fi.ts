@@ -34,7 +34,7 @@ export const fi: Content = {
       },
       abroad: {
         title: 'Toimii kaikkialla',
-        body: 'Valitse jokaiselle tapahtumalle yksi yli 60 valuutasta. Kirjaaminen ja laskeminen toimivat ilman yhteyttä.',
+        body: 'Valitse jokaiselle tapahtumalle yksi yli 60 valuutasta. Kirjaaminen ja laskeminen toimivat ilman yhteyttä. Muussa valuutassa maksetut kulut voi muuntaa itse antamallasi kurssilla.',
       },
     },
     stepsTitle: 'Kolme vaihetta',

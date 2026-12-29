@@ -34,7 +34,7 @@ export const nl: Content = {
       },
       abroad: {
         title: 'Werkt overal',
-        body: 'Kies per evenement uit meer dan 60 valuta’s. Noteren en berekenen werkt ook zonder verbinding.',
+        body: 'Kies per evenement uit meer dan 60 valuta’s. Noteren en berekenen werkt ook zonder verbinding. Uitgaven in een andere valuta kun je omrekenen met een koers die je zelf invult.',
       },
     },
     stepsTitle: 'Drie stappen',

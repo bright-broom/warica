@@ -6,12 +6,14 @@
  *   pnpm images:store --og-only … OGP だけ
  * ストア用は artifacts/store/<言語>/（Git 管理外）、OGP は public/og.png に出す。
  * 見出しと画面の文は、すべて src/i18n の訳を使う。
- * iOS と同じ書体になるよう、ストア用は macOS で実行する。
+ * iOS と同じ書体になるよう、ストア用は macOS で実行する。ほかの環境で並びだけを見るときは STORE_BROWSER=chrome を付ける。
+ * 検索結果では、縦の画像が左から3枚まで見える。伝えたいことを前の3枚に置く。
  */
 import { mkdir, readFile } from 'node:fs/promises';
-import { webkit, type Browser, type Page } from '@playwright/test';
+import { chromium, webkit, type Browser, type Page } from '@playwright/test';
 import { guideExample } from '../src/content/guides';
 import { palette } from '../src/design/theme';
+import { quickEntryMessages } from '../src/i18n/quick-entry';
 import type { Content } from '../src/i18n/content/types';
 import { loadMessages, loadPage } from '../src/i18n';
 import { directionOf, isLocale, locales, localizePath, type Locale } from '../src/i18n/locales';
@@ -37,8 +39,21 @@ type Shot = {
   caption: (scene: Scene) => string;
   open: (page: Page, scene: Scene) => Promise<void>;
   web?: boolean;
+  /** この画面がある言語。ないときはすべて */
+  only?: readonly Locale[];
+  /** 支払いを記録する前のイベントとして開く */
+  empty?: boolean;
   /** 共有しているイベントとして開く。サーバーの代わりに、同じ内容を暗号化して返す */
   room?: boolean;
+};
+/** 日本語は、検索する人の困りごとに合わせて見出しを書く。ほかの言語は content の訳を使う */
+const headings: Partial<Record<Locale, Record<string, string>>> = {
+  ja: {
+    quick: 'ひとこと書けば、\nまとめて入力',
+    payments: '金額を打って、\nすぐ横の「追加」',
+    split: '飲まない人は外す、\n多めの人は比率で',
+    share: '結果はリンクで、\n全員に一度で送る',
+  },
 };
 const at = (scene: Scene, path: string) => base + localizePath(path, scene.locale);
 async function fillExpense(page: Page, scene: Scene) {
@@ -57,7 +72,7 @@ async function fillExpense(page: Page, scene: Scene) {
 }
 const shots: Shot[] = [
   {
-    name: '1-result',
+    name: 'result',
     caption: ({ content }) => content.about.heading,
     open: async (page, scene) => {
       await page.goto(at(scene, '/result'));
@@ -65,15 +80,35 @@ const shots: Shot[] = [
       await list.waitFor();
       await list.evaluate((element) => {
         const main = document.querySelector('#main');
-        const above = element.previousElementSibling;
-        if (main && above)
+        if (main)
           main.scrollTop +=
-            above.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+            element.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
       });
     },
   },
   {
-    name: '2-together',
+    name: 'quick',
+    caption: ({ locale }) => quickEntryMessages[locale]!.title,
+    only: ['ja'],
+    empty: true,
+    open: async (page, scene) => {
+      const labels = quickEntryMessages[scene.locale]!;
+      await page.goto(at(scene, '/payments'));
+      const field = page.getByLabel(labels.label);
+      await field.fill('宿48000あおい、タクシー3200はる ゆい以外');
+      await field.blur();
+      await page.getByTestId('quick-entry-preview').waitFor();
+      await field.evaluate((element) => {
+        const main = document.querySelector('#main');
+        const panel = element.closest('[data-slot="card"]') ?? element;
+        if (main)
+          main.scrollTop +=
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+      });
+    },
+  },
+  {
+    name: 'together',
     caption: ({ content }) => content.about.features.link.title,
     room: true,
     open: async (page, scene) => {
@@ -93,25 +128,37 @@ const shots: Shot[] = [
     },
   },
   {
-    name: '3-payments',
+    name: 'payments',
     caption: ({ content }) => content.about.steps.payments,
     open: async (page, scene) => {
       await fillExpense(page, scene);
     },
   },
   {
-    name: '4-split',
+    name: 'split',
     caption: ({ content }) => content.about.features.fair.title,
     open: async (page, scene) => {
+      const { payments: labels } = scene.messages;
       await fillExpense(page, scene);
+      const trigger = page.getByRole('button', { name: new RegExp(`^${labels.participants}`) });
+      await trigger.click();
       await page
         .getByRole('checkbox', { name: scene.event.members[3].name, exact: true })
         .uncheck();
-      await page.locator('#main').evaluate((main) => main.scrollTo({ top: 330 }));
+      await page.getByRole('radio', { name: labels.splitRatio }).click();
+      const ratio = page.getByLabel(labels.ratioOf.replace('{name}', scene.event.members[0].name));
+      await ratio.fill('2');
+      await ratio.blur();
+      await trigger.evaluate((element) => {
+        const main = document.querySelector('#main');
+        if (main)
+          main.scrollTop +=
+            element.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
+      });
     },
   },
   {
-    name: '5-share',
+    name: 'share',
     caption: ({ content }) => content.about.steps.send,
     web: true,
     open: async (page, scene) => {
@@ -120,7 +167,7 @@ const shots: Shot[] = [
     },
   },
   {
-    name: '6-members',
+    name: 'members',
     caption: ({ content }) => content.about.privacyTitle,
     open: async (page, scene) => {
       await page.goto(at(scene, '/'));
@@ -142,9 +189,12 @@ async function capture(
     isMobile: true,
     hasTouch: true,
     locale: scene.locale,
+    // 見本の共有の応答を、公開先のサーバーの代わりに返すため
+    bypassCSP: true,
   });
   // 見本の合言葉。画像の QR コードを読んでも、実在するイベントは開かない
-  const event = shot.room ? { ...scene.event, room: SAMPLE_SECRET } : scene.event;
+  const base = shot.empty ? { ...scene.event, payments: [] } : scene.event;
+  const event = shot.room ? { ...base, room: SAMPLE_SECRET } : base;
   if (shot.room) {
     const body = Buffer.from(
       await seal((await deriveKeys(SAMPLE_SECRET)).key, toShared(scene.event)),
@@ -185,9 +235,11 @@ const font = (locale: Locale) =>
 
 /** 日本語と中国語は、語の途中で折り返さず、読点の後で改行する */
 const lines = (text: string) =>
-  /[、，]/.test(text)
-    ? `<span style="word-break:keep-all">${text.replace(/[、，]/g, '$&<wbr>')}</span>`
-    : text;
+  text.includes('\n')
+    ? text.split('\n').join('<br>')
+    : /[、，]/.test(text)
+      ? `<span style="word-break:keep-all">${text.replace(/[、，]/g, '$&<wbr>')}</span>`
+      : text;
 
 async function compose(
   browser: Browser,
@@ -224,10 +276,9 @@ const devices = [
     w: 440,
     h: 956,
     scale: 3,
-    screen: { width: 402, height: 850 },
+    screen: { width: 402, height: 812 },
     inner: 358,
     type: 33,
-    shots: 6,
   },
   {
     id: 'iphone-6.3',
@@ -237,7 +288,6 @@ const devices = [
     screen: { width: 402, height: 806 },
     inner: 326,
     type: 30,
-    shots: 6,
   },
   {
     id: 'ipad-13',
@@ -247,11 +297,12 @@ const devices = [
     screen: { width: 834, height: 1043 },
     inner: 860,
     type: 62,
-    shots: 6,
   },
 ];
 
-const browser = await webkit.launch();
+const browser = await (process.env.STORE_BROWSER === 'chrome'
+  ? chromium.launch({ channel: 'chrome' })
+  : webkit.launch());
 async function sceneFor(locale: Locale): Promise<Scene> {
   const [{ content }, messages] = await Promise.all([loadPage(locale), loadMessages(locale)]);
   return { locale, content, messages, event: guideExample('ryokou', locale, content) };
@@ -261,8 +312,9 @@ const targets = requested.length ? requested : locales.map(({ code }) => code);
 for (const locale of process.argv.includes('--og-only') ? [] : targets) {
   const scene = await sceneFor(locale);
   await mkdir(`${out}/${locale}`, { recursive: true });
+  const shown = shots.filter(({ only }) => !only || only.includes(locale));
   for (const device of devices) {
-    for (const [index, shot] of shots.slice(0, device.shots).entries()) {
+    for (const [index, shot] of shown.entries()) {
       const image = await capture(browser, shot, scene, device.screen, 3);
       const phone = device.w < 600;
       const strip = phone ? 34 : 0;
@@ -271,7 +323,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         browser,
         locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines(shot.caption(scene))}</span></h1>
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines(headings[locale]?.[shot.name] ?? shot.caption(scene))}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
@@ -281,7 +333,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         </div>`,
         { width: device.w, height: device.h },
         device.scale,
-        `${out}/${locale}/${device.id}-${shot.name}.jpg`,
+        `${out}/${locale}/${device.id}-${index + 1}-${shot.name}.jpg`,
       );
     }
   }
@@ -289,7 +341,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
 const icon = `data:image/svg+xml;base64,${(await readFile('public/brand-icon.svg')).toString('base64')}`;
 const preview = await capture(
   browser,
-  shots.find(({ name }) => name === '5-share')!,
+  shots.find(({ name }) => name === 'share')!,
   await sceneFor('ja'),
   { width: 402, height: 640 },
   2,

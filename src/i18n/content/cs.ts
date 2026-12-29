@@ -34,7 +34,7 @@ export const cs: Content = {
       },
       abroad: {
         title: 'Funguje kdekoli',
-        body: 'Pro každou událost vyberte jednu z více než 60 měn. Zapisování i výpočet fungují bez připojení.',
+        body: 'Pro každou událost vyberte jednu z více než 60 měn. Zapisování i výpočet fungují bez připojení. Výdaje zaplacené v jiné měně lze přepočítat kurzem, který zadáte.',
       },
     },
     stepsTitle: 'Tři kroky',

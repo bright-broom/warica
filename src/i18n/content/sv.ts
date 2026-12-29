@@ -34,7 +34,7 @@ export const sv: Content = {
       },
       abroad: {
         title: 'Fungerar överallt',
-        body: 'Välj bland mer än 60 valutor för varje evenemang. Du kan registrera och räkna utan uppkoppling.',
+        body: 'Välj bland mer än 60 valutor för varje evenemang. Du kan registrera och räkna utan uppkoppling. Utgifter som betalats i en annan valuta kan räknas om med en kurs du anger själv.',
       },
     },
     stepsTitle: 'Tre steg',

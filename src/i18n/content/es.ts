@@ -34,7 +34,7 @@ export const es: Content = {
       },
       abroad: {
         title: 'Funciona en cualquier lugar',
-        body: 'Elige entre más de 60 monedas para cada evento. Puedes registrar y calcular sin conexión.',
+        body: 'Elige entre más de 60 monedas para cada evento. Puedes registrar y calcular sin conexión. Los gastos pagados en otra moneda se pueden convertir con el cambio que introduzcas.',
       },
     },
     stepsTitle: 'Tres pasos',
