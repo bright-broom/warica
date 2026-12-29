@@ -2,6 +2,10 @@
 
 AI・開発者は[AGENTS.md](../AGENTS.md)から本書、次に[BACKLOG.md](BACKLOG.md)を読む。本書は**何が確認済みで、何が未確認かの正本**。課題の状態・完了条件はBACKLOG、製品の使い方は[README](../README.md)で管理する。
 
+## 2026-12-29 の更新（URL の移行）
+
+- 正式な URL を https://warica.bright-broom.com にする。前の https://warica.brightbroom.dpdns.org は残し、記録のない人だけを新しい URL へ送る（[WAR-034](BACKLOG.md#war-034)）
+
 ## 2026-12-29 の更新（外貨の換算、1.8 に入れる）
 
 - 1つのイベントに外貨の支払いを混ぜ、入力したレートで換算して精算できるようにした（[WAR-024](BACKLOG.md#war-024)）。元の外貨の額とレートも残す。イベントの通貨だけで使うときの保存形式と計算は変わらない
