@@ -52,6 +52,7 @@ xcodebuild -exportArchive -archivePath ~/Desktop/WARICA.xcarchive \
 
 - 1.7 の画面で撮り直す。検索結果で見える前の3枚を「精算結果・ひとことで入力・みんなで記録」にした。「ひとことで入力」は日本語だけなので、日本語は7枚、ほかの言語は6枚
 - 日本語の見出しは `scripts/store-images.mts` の `headings` に置く。提出用は macOS で作り直す。並びだけを見るときは `STORE_BROWSER=chrome pnpm images:store ja`
+- 日本語の4枚目は、所有者の了承で「金額を打って、すぐ横の「追加」」から外貨の換算（`foreign`）に差し替えた。ほかの言語は支払いの入力のまま
 
 ## 1.7 の準備（2026-12-29）
 

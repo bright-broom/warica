@@ -41,6 +41,8 @@ type Shot = {
   web?: boolean;
   /** この画面がある言語。ないときはすべて */
   only?: readonly Locale[];
+  /** ほかの画面に差し替える言語 */
+  except?: readonly Locale[];
   /** 支払いを記録する前のイベントとして開く */
   empty?: boolean;
   /** 共有しているイベントとして開く。サーバーの代わりに、同じ内容を暗号化して返す */
@@ -50,7 +52,7 @@ type Shot = {
 const headings: Partial<Record<Locale, Record<string, string>>> = {
   ja: {
     quick: 'ひとこと書けば、\nまとめて入力',
-    payments: '金額を打って、\nすぐ横の「追加」',
+    foreign: '海外の支払いも、\nレートを入れて割り勘',
     split: '飲まない人は外す、\n多めの人は比率で',
     share: '結果はリンクで、\n全員に一度で送る',
   },
@@ -130,8 +132,33 @@ const shots: Shot[] = [
   {
     name: 'payments',
     caption: ({ content }) => content.about.steps.payments,
+    except: ['ja'],
     open: async (page, scene) => {
       await fillExpense(page, scene);
+    },
+  },
+  {
+    name: 'foreign',
+    caption: ({ content }) => content.about.features.abroad.title,
+    only: ['ja'],
+    empty: true,
+    open: async (page, scene) => {
+      const { payments: labels, members } = scene.messages;
+      await page.goto(at(scene, '/payments'));
+      await page.getByLabel(labels.memo).fill('ランチ');
+      await page.getByLabel(members.currency).selectOption('USD');
+      const amount = page.getByLabel(labels.amount, { exact: true });
+      await amount.fill('64');
+      const rate = page.locator('#rate');
+      await rate.fill('155');
+      await rate.blur();
+      await amount.evaluate((element) => {
+        const main = document.querySelector('#main');
+        const panel = element.closest('[data-slot="card"]') ?? element;
+        if (main)
+          main.scrollTop +=
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+      });
     },
   },
   {
@@ -312,7 +339,9 @@ const targets = requested.length ? requested : locales.map(({ code }) => code);
 for (const locale of process.argv.includes('--og-only') ? [] : targets) {
   const scene = await sceneFor(locale);
   await mkdir(`${out}/${locale}`, { recursive: true });
-  const shown = shots.filter(({ only }) => !only || only.includes(locale));
+  const shown = shots.filter(
+    ({ only, except }) => (!only || only.includes(locale)) && !except?.includes(locale),
+  );
   for (const device of devices) {
     for (const [index, shot] of shown.entries()) {
       const image = await capture(browser, shot, scene, device.screen, 3);
