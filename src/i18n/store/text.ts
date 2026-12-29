@@ -3,21 +3,22 @@ import type { Locale } from '../locales';
 /**
  * App Store の名前（30文字まで）・サブタイトル（30文字まで）・検索語（100文字まで）。
  * 名前は、検索される言葉を先に、WARICA を後に置く（2026-12-28 の検索で、名前が検索語で始まるアプリが上位に多かったため）。
+ * 日本語の名前は、いちばん多い検索の候補「割り勘アプリ」をそのまま入れる（2026-12-29）。根拠は docs/APP_STORE_RELEASE.md。
  * 名前とサブタイトルに使った語は検索語に重ねない。他社の名前は入れない。
  * 説明文・新機能・画像の見出しは content の訳から組み立てる（scripts/store-metadata.mts）。
  */
 export const storeText: Record<Locale, { name: string; subtitle: string; keywords: string }> = {
   ja: {
-    name: '割り勘 WARICA - 立て替え・旅行の精算',
-    subtitle: '飲み会・カップルの会計を登録なしでかんたん計算',
+    name: '割り勘アプリ WARICA - 立て替え・旅行の精算',
+    subtitle: '飲み会の傾斜も、カップルや同棲のお金もかんたん計算',
     keywords:
-      'わりかん,ワリカン,割勘,建て替え,たてかえ,傾斜,幹事,旅費,送金,ルームシェア,同棲,夫婦,友達,合宿,サークル,BBQ,女子会,支払い,共有,グループ,立替,電卓,新年会,海外,外貨',
+      'わりかん,ワリカン,ワリカ,割勘,会計,立替,建て替え,たてかえ,幹事,集金,貸し借り,管理,旅費,費用,夫婦,ルームシェア,折半,ガソリン代,サークル,グループ,合宿,海外,共有,電卓,記録',
   },
   en: {
     name: 'Split Bills & Expenses: WARICA',
     subtitle: 'Trip & group costs, no sign-up',
     keywords:
-      'splitter,tracker,friends,shared,roommates,travel,vacation,dinner,settle,IOU,debt,owe,tab,calculator',
+      'splitter,tracker,friends,shared,sharing,roommate,couple,travel,vacation,dinner,settle,IOU,owes,tab',
   },
   'zh-Hans': {
     name: 'AA制分账：WARICA',
@@ -29,13 +30,13 @@ export const storeText: Record<Locale, { name: string; subtitle: string; keyword
     name: '分帳計算：WARICA',
     subtitle: '旅行聚餐拆帳，誰該給誰一看就懂',
     keywords:
-      '代墊,均分,AA制,平分,費用,帳單,朋友,室友,出遊,結算,計算機,多人,情侶,聚會,開銷,欠款,記帳,花費,免費',
+      '代墊,均分,AA制,平分,費用,帳單,朋友,室友,旅遊,出遊,群組,結算,計算機,多人,情侶,聚會,開銷,欠款,記帳,花費',
   },
   ko: {
     name: '더치페이 정산: WARICA',
     subtitle: '여행·모임 비용 N빵 계산',
     keywords:
-      '엔빵,계산기,회식,총무,친구,커플,룸메이트,가계부,경비,나누기,지출,영수증,회비,송금,동아리,분담',
+      '엔빵,계산기,회식,술자리,총무,친구,커플,룸메이트,가계부,경비,나누기,지출,영수증,회비,관리,동아리,분담',
   },
   es: {
     name: 'Dividir gastos: WARICA',

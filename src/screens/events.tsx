@@ -24,7 +24,7 @@ import { totalAmount } from '@/lib/domain/calculations';
 import { defaultCurrency } from '@/lib/domain/currency';
 import type { Result, WarikanState } from '@/lib/domain/types';
 import { readArchive, toArchivedEvent, type ArchivedEvent } from '@/lib/persistence/event-archive';
-import { triggerHaptic } from '@/lib/platform';
+import { requestReview, triggerHaptic } from '@/lib/platform';
 import { useLeaveDraft } from '@/state/leave-draft';
 import { useWarikanStore } from '@/state/warikan-store';
 
@@ -61,7 +61,12 @@ export default function EventsPage() {
     router.push(href(settled ? routes.result : routes.members));
   }
   async function start(keepMembers: boolean) {
-    if (await leaveDraft()) finish(store.startEvent(keepMembers), m.started);
+    if (!(await leaveDraft())) return;
+    // 前のイベントを使い終えて、次も使う人に、評価をお願いする
+    const used = store.getCurrentState().payments.length >= 2;
+    const result = store.startEvent(keepMembers);
+    finish(result, m.started);
+    if (result.ok && used) void requestReview();
   }
   async function open(event: ArchivedEvent) {
     if (await leaveDraft())
