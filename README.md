@@ -2,12 +2,12 @@
 
 旅行や食事で誰かがまとめて払ったお金を記録すると、**誰が誰にいくら送れば精算が終わるか**が分かる、無料の割り勘アプリです。ログインはいりません。
 
-| 使う場所                      | 開き方                                                                                                                             |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| iPhone・iPad                  | [App Store からダウンロード](https://apps.apple.com/jp/app/id6842946495)                                                           |
-| Android・Windows・Mac・その他 | [ブラウザで開く](https://warica.brightbroom.dpdns.org)。対応するブラウザでは、アプリとしてインストールして電波がないときも使えます |
+| 使う場所                      | 開き方                                                                                                                        |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| iPhone・iPad                  | [App Store からダウンロード](https://apps.apple.com/jp/app/id6842946495)                                                      |
+| Android・Windows・Mac・その他 | [ブラウザで開く](https://warica.bright-broom.com)。対応するブラウザでは、アプリとしてインストールして電波がないときも使えます |
 
-> **English:** WARICA is a free bill-splitting app. Record who paid for what, and it tells you who should send how much to whom. No sign-up, 45 languages, 67 currencies. [Open the web app](https://warica.brightbroom.dpdns.org/en) or [get it on the App Store](https://apps.apple.com/app/id6842946495).
+> **English:** WARICA is a free bill-splitting app. Record who paid for what, and it tells you who should send how much to whom. No sign-up, 45 languages, 67 currencies. [Open the web app](https://warica.bright-broom.com/en) or [get it on the App Store](https://apps.apple.com/app/id6842946495).
 
 <table>
   <tr>
@@ -106,7 +106,7 @@ flowchart LR
   はる → あおい：¥3,467
 
   WARICA（無料の割り勘アプリ）で計算
-  https://warica.brightbroom.dpdns.org
+  https://warica.bright-broom.com
   ```
 
 - **共有リンク**：結果を URL の `#` 以降に入れたリンクです。入るのはイベント名・合計・人数・件数・まだ済んでいない送金だけで、`#` 以降はサーバーに送られません。長くなりすぎる結果は、文章のコピーを案内します。
@@ -203,7 +203,7 @@ sequenceDiagram
 | 支払いの件数       | 最大10,000件。ただし保存容量の上限が先に来ることがある                                                |
 | 保存・バックアップ | 1イベント2MiB（2,097,152バイト）まで。ブラウザ全体の保存容量が先に上限になることもある                |
 
-ログイン、広告、外部フォントの読み込みはありません。アプリの配信には通信があり、配信元のアクセス記録は残ります。詳しくは[プライバシーポリシー](https://warica.brightbroom.dpdns.org/privacy)にあります。
+ログイン、広告、外部フォントの読み込みはありません。アプリの配信には通信があり、配信元のアクセス記録は残ります。詳しくは[プライバシーポリシー](https://warica.bright-broom.com/privacy)にあります。
 
 ## 制約
 
@@ -345,7 +345,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 
 ## デプロイ
 
-`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトは、「みんなで記録」の API（`/api/`）だけを動かします。カスタムドメイン `warica.brightbroom.dpdns.org` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
+`out/` を Cloudflare Workers の静的アセットとして配信します。Worker のスクリプトは、「みんなで記録」の API（`/api/`）だけを動かします。カスタムドメイン `warica.bright-broom.com` はダッシュボードの Worker → ドメインで付けています（`wrangler.jsonc` には書いていません）。設定は [`wrangler.jsonc`](wrangler.jsonc)、レスポンスヘッダーは [`public/_headers`](public/_headers) です。
 
 | 仕組み                 | 設定                                                                                                                       |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -355,7 +355,7 @@ E2E は端末のエミュレーションです。実機のソフトウェアキ�
 | サーバー処理           | `/api/rooms/` だけ（`worker/index.ts`、Durable Object）。環境変数と外部 API はなし                                         |
 | 回数の上限             | 同じ IP アドレスから60秒に、共有の開始60回・通信900回まで                                                                  |
 
-Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.brightbroom.dpdns.org 。カスタムドメイン。https://warica.toshikiii7.workers.dev でも同じ内容）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
+Cloudflare の Workers Builds をこのリポジトリにつないでいます。`main` に入ると `pnpm build` → `npx wrangler deploy` で本番（https://warica.bright-broom.com 。カスタムドメイン。https://warica.toshikiii7.workers.dev でも同じ内容）に出て、ほかのブランチの push では確認用のプレビューが作られます。Node.js のバージョンは `.nvmrc` から読まれます。
 
 手元から出すとき（Cloudflare のアカウントでログインが必要です）：
 
@@ -368,7 +368,7 @@ pnpm deploy:production   # 本番に出す
 公開した URL に対して E2E を流すこともできます。
 
 ```sh
-PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers=2
+PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:e2e --workers=2
 ```
 
 ## 関連ドキュメント
@@ -390,4 +390,4 @@ PLAYWRIGHT_BASE_URL=https://warica.brightbroom.dpdns.org pnpm test:e2e --workers
 - [割り勘の入力を、ひとことで終わらせたかった話](https://note.com/bright_broom/n/n35d6e79a7e8f)（note）
 - [割り勘アプリのボタンを、ぜんぶ右に寄せたかった話](https://note.com/bright_broom/n/n22d913410648)（note）
 
-**困ったとき**：[サポート](https://warica.brightbroom.dpdns.org/support)・[ガイド：旅行の割り勘](https://warica.brightbroom.dpdns.org/guide/ryokou)・[不具合や要望](https://github.com/bright-broom/warica/issues)
+**困ったとき**：[サポート](https://warica.bright-broom.com/support)・[ガイド：旅行の割り勘](https://warica.bright-broom.com/guide/ryokou)・[不具合や要望](https://github.com/bright-broom/warica/issues)

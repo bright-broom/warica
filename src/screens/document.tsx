@@ -6,6 +6,7 @@ import { ApplicationUI } from '@/components/layout/ApplicationUI';
 import { site } from '@/config/site';
 import { palette, themeVariables } from '@/design/theme';
 import { loadMessages } from '@/i18n';
+import { formerAddressScript } from '@/lib/former-address';
 import { I18nProvider } from '@/i18n/context';
 import { defaultLocale, directionOf, localizePath, locales, type Locale } from '@/i18n/locales';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
@@ -109,6 +110,7 @@ export async function RootDocument({
       style={themeVariables}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: formerAddressScript }} />
         <I18nProvider locale={locale} messages={await loadMessages(locale)}>
           <ApplicationUI>
             <WarikanProvider>

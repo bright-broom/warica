@@ -6,7 +6,7 @@
 
 Please report vulnerabilities privately through the form above, in Japanese or English.
 
-対象は、最新の Web 版（https://warica.brightbroom.dpdns.org ）と、App Store で公開中の最新版です。
+対象は、最新の Web 版（https://warica.bright-broom.com ）と、App Store で公開中の最新版です。
 
 ## 守り方
 

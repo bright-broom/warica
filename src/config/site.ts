@@ -1,7 +1,9 @@
 /** 公開先と App Store の情報。リンクはすべてここから作る。 */
 export const site = {
   name: 'WARICA',
-  origin: 'https://warica.brightbroom.dpdns.org',
+  origin: 'https://warica.bright-broom.com',
+  /** 2026-12 までの URL。公開中のアプリとこれまでの記録が頼っているので、止めずに残す */
+  formerHost: 'warica.brightbroom.dpdns.org',
   appStoreId: '6842946495',
   appStoreUrl: 'https://apps.apple.com/app/id6842946495',
   reviewUrl: 'https://apps.apple.com/app/id6842946495?action=write-review',
