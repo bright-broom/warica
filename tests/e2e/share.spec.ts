@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { encodeSharedResult } from '../../src/lib/domain/share-link';
+import { serializeState } from '../../src/lib/persistence/storage';
 
 const key = 'warican-app-data-v2';
 const hash = encodeSharedResult({
@@ -103,3 +104,45 @@ for (const [device, userAgent, primary] of [
     await expect(main.locator('a[data-variant="default"]')).toContainText(primary);
     await context.close();
   });
+
+test('the settled screen offers the app only to people on an iPhone browser', async ({
+  browser,
+}) => {
+  const saved = serializeState({
+    eventName: '新年会',
+    members: [
+      { id: 'a', name: 'あおい' },
+      { id: 'b', name: 'はる' },
+    ],
+    payments: [
+      {
+        id: 'p',
+        payerId: 'a',
+        amount: 4000,
+        participantIds: ['a', 'b'],
+        memo: '',
+        createdAt: '2026-12-29T00:00:00.000Z',
+      },
+    ],
+    lastUpdated: '2026-12-29T00:00:00.000Z',
+  });
+  const offerFor = async (userAgent: string) => {
+    const context = await browser.newContext({ locale: 'ja-JP', userAgent });
+    await context.addInitScript(([name, value]) => localStorage.setItem(name, value), [
+      key,
+      saved,
+    ] as const);
+    const page = await context.newPage();
+    await page.goto('/result');
+    await expect(page.getByTestId('transfer-list')).toBeVisible();
+    return page.getByTestId('app-offer');
+  };
+  // LINE の中で開いたときの名乗り。Safari の案内は出ない
+  const offer = await offerFor(
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/16.0.0',
+  );
+  await expect(offer.getByRole('link')).toHaveAttribute('href', /apps\.apple\.com/);
+  await expect(
+    await offerFor('Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/140.0 Mobile'),
+  ).toHaveCount(0);
+});
