@@ -19,6 +19,7 @@ interface QuickEntryMessages {
   undo: string;
   needPayer: string;
   nothing: string;
+  foreign: Message;
 }
 
 /**
@@ -44,5 +45,6 @@ export const quickEntryMessages: Partial<Record<Locale, QuickEntryMessages>> = {
     undo: '元に戻す',
     needPayer: '支払った人を選ぶと追加できます',
     nothing: '金額が見つかりません。「宿48000あおい」のように書いてください。',
+    foreign: '外貨はまだ読み取れません（{amounts}）。{currency}に直した金額で書いてください。',
   },
 };

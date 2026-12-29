@@ -8,6 +8,7 @@ import { Notice, Panel, SectionHeader, SelectInput, TextArea } from '@/component
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
 import { quickEntryMessages } from '@/i18n/quick-entry';
+import { currencyNames } from '@/lib/domain/currency';
 import { MAX_QUICK_ENTRY_LENGTH, parseQuickEntry } from '@/lib/domain/quick-entry';
 import { triggerHaptic } from '@/lib/platform';
 import { isSharedStorageError, useWarikanStore } from '@/state/warikan-store';
@@ -47,14 +48,17 @@ export function QuickEntry() {
       /* 同上 */
     }
   }
-  const entries = useMemo(() => {
+  const { entries, foreign } = useMemo(() => {
     const seen = new Map<string, number>();
-    return parseQuickEntry(text, members, currency).map((entry) => {
+    const read = parseQuickEntry(text, members, currency);
+    const own = read.filter((entry) => entry.currency === currency);
+    const entries = own.map((entry) => {
       const base = `${entry.memo}|${entry.amount}`;
       const nth = seen.get(base) ?? 0;
       seen.set(base, nth + 1);
       return { ...entry, key: `${base}|${nth}` };
     });
+    return { entries, foreign: read.filter((entry) => entry.currency !== currency) };
   }, [text, members, currency]);
   if (!m) return null;
 
@@ -107,8 +111,16 @@ export function QuickEntry() {
         onChange={(event) => write(event.target.value)}
       />
 
-      {!!text.trim() && !entries.length && (
+      {!!text.trim() && !entries.length && !foreign.length && (
         <p className="mt-2 text-sm text-muted-foreground">{m.nothing}</p>
+      )}
+      {!!foreign.length && (
+        <Notice>
+          {t(m.foreign, {
+            amounts: list(foreign.map((entry) => money(entry.amount, entry.currency))),
+            currency: currencyNames(locale)(currency),
+          })}
+        </Notice>
       )}
       {!!rows.length && (
         <>

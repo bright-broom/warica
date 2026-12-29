@@ -66,3 +66,13 @@ test('added payments can be undone, and an unfinished sentence survives moving a
   await expect(list).toHaveCount(0);
   await expect(text).toHaveValue('宿48000あおい、昼食三千円はる');
 });
+
+test('an amount in another currency is not taken as yen', async ({ page }) => {
+  await page.goto('/payments');
+  const text = page.getByLabel('支払いの文');
+  await text.fill('夕食30ドルあおい');
+  await expect(page.getByText('外貨はまだ読み取れません')).toContainText('$30.00');
+  await expect(page.getByTestId('quick-entry-preview')).toHaveCount(0);
+  await text.fill('夕食30ドルあおい、宿48000はる');
+  await expect(page.getByTestId('quick-entry-preview').locator('li')).toHaveCount(1);
+});
