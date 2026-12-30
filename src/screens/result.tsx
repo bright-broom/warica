@@ -247,6 +247,7 @@ export default function ResultPage() {
           )}
         </Panel>
         <div className="min-w-0 space-y-3 sm:space-y-5">
+          <AppOffer />
           <Panel>
             <SectionHeader title={m.breakdown} />
             <div className="divide-y divide-border">
@@ -276,7 +277,6 @@ export default function ResultPage() {
           {m.nextEvent}
         </ActionLink>
       </ActionRow>
-      <AppOffer />
     </>
   );
 }

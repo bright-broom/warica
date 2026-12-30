@@ -19,7 +19,7 @@ export function AppOffer() {
     <Panel data-testid="app-offer">
       <SectionHeader title={m.nextTitle} description={m.nextDescription} />
       <ActionRow>
-        <AppStoreLink primary />
+        <AppStoreLink primary place="result" />
       </ActionRow>
     </Panel>
   );

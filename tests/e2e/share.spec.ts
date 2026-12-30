@@ -55,6 +55,31 @@ test('the shared page is readable, accessible and rejects a broken link', async 
   await expect(page.getByRole('heading', { name: '精算結果を表示できません' })).toBeVisible();
 });
 
+test('iPhone visitors can always reach the app from a shared result', async ({ browser }) => {
+  const open = async (userAgent: string) => {
+    const context = await browser.newContext({
+      locale: 'ja-JP',
+      userAgent,
+      viewport: { width: 390, height: 664 },
+    });
+    const page = await context.newPage();
+    await page.goto(`/share#${hash}`);
+    await expect(page.getByTestId('shared-transfers')).toBeVisible();
+    // 画面の最後のフッタにある、同じ名前のリンクは数えない
+    return page.locator('a[href*="ct=web-share"]');
+  };
+  // 送金一覧を下へ送らなくても見えていて、案内は1つだけ
+  const onPhone = await open(
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/16.0.0',
+  );
+  await expect(onPhone).toHaveCount(1);
+  await expect(onPhone).toBeInViewport({ ratio: 1 });
+  await expect(onPhone).toHaveAttribute('href', /id6842946495\?pt=\d+&ct=web-share&mt=8$/);
+  const elsewhere = await open('Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/140.0');
+  await expect(elsewhere).toHaveCount(1);
+  await expect(elsewhere).not.toBeInViewport();
+});
+
 test('articles and support are in the static HTML, with a link to the App Store', async ({
   page,
   request,
