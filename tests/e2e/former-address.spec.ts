@@ -16,6 +16,8 @@ async function serveBoth(page: Page, baseURL: string) {
   );
 }
 test.beforeEach(async ({ page, baseURL }) => serveBoth(page, baseURL!));
+// 確認が終わった後に残る先読みの通信で、失敗にしない
+test.afterEach(async ({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
 
 test('a new visitor to the former address moves to the same page', async ({ page }) => {
   await page.goto(`${former}/en/privacy?from=x#top`);
