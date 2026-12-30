@@ -7,6 +7,7 @@ import { site } from '@/config/site';
 import { palette, themeVariables } from '@/design/theme';
 import { loadMessages } from '@/i18n';
 import { formerAddressScript } from '@/lib/former-address';
+import { missingFileScript } from '@/lib/missing-file';
 import { I18nProvider } from '@/i18n/context';
 import { defaultLocale, directionOf, localizePath, locales, type Locale } from '@/i18n/locales';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
@@ -109,6 +110,11 @@ export async function RootDocument({
       className={`${numerals.variable} ${letters.variable} ${extendedLetters.variable}`}
       style={themeVariables}
     >
+      {/* 部品の読み込みより先に動かすため、body ではなく head に置く。規則の案内先は Pages Router 用で、App Router では head を直接書く */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: missingFileScript }} />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: formerAddressScript }} />
         <I18nProvider locale={locale} messages={await loadMessages(locale)}>

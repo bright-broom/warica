@@ -3,6 +3,8 @@
  * 書き込まれたスクリプトの実行と、ほかのサイトへの送信を、ブラウザに止めてもらうため。
  * Next が HTML に直接書くスクリプトはページごとに違うので、内容の印（ハッシュ）で許可する。
  * frame-ancestors は HTML からは指定できないため、public/_headers に置く。
+ * 受け取れなかった部品を取り直すスクリプト（src/lib/missing-file.ts）は、いちばん前へ移す。
+ * Next は部品とデザインの読み込みを先に書くため、そのままではデザインを待つ間の失敗を見逃す。
  * iOS アプリ用の書き出しには入れない（アプリに同梱した画面だけを開き、Capacitor が自分のスクリプトを足すため）。
  */
 import { createHash } from 'node:crypto';
@@ -11,6 +13,7 @@ import { join } from 'node:path';
 
 const HEAD = '<head><meta charSet="utf-8"/>';
 const INLINE = /<script((?:\s[^>]*)?)>([\s\S]*?)<\/script[^>]*>/gi;
+const RECOVERY = /<script>(?:(?!<\/script>)[\s\S])*?warica-missing-file[\s\S]*?<\/script>/;
 const hash = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
 function policy(html) {
@@ -41,10 +44,12 @@ if (process.env.CAPACITOR_BUILD === '1') {
     const html = await readFile(path, 'utf8');
     // 入れる場所が見つからないまま公開しないように、ここで止める
     if (html.split(HEAD).length !== 2) throw new Error(`Unexpected <head>: ${path}`);
+    const recovery = html.match(RECOVERY)?.[0];
+    if (!recovery) throw new Error(`Recovery script not found: ${path}`);
     const meta = `<meta http-equiv="Content-Security-Policy" content="${policy(html)}"/>`;
     await writeFile(
       path,
-      html.replace(HEAD, () => HEAD + meta),
+      html.replace(recovery, () => '').replace(HEAD, () => HEAD + meta + recovery),
     );
     pages += 1;
   }
