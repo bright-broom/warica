@@ -6,7 +6,7 @@ minimumReleaseAge: 4320
 
 # 依存先が固定している古い版を、修正済みの版に置き換える。依存先が追いついたら外す
 overrides:
-  '@capacitor/cli>tar': ^8.0.0
+  '@capacitor/cli>tar': ^8.1.5
   cross-spawn: ^7.1.0
   minimatch@10: ^11.0.10
   minimatch@11: ^11.0.10
