@@ -96,7 +96,7 @@ App Store の検索は名前・サブタイトル・キーワードを合わせ�
 - **サブタイトル**：`旅行・飲み会・グループの会計をかんたん計算`
 - **キーワード**：`わりかん,ワリカン,割勘,建て替え,幹事,旅費,送金,シェア,友達,カップル,同棲,合宿,サークル,BBQ,女子会,お金,支払い,メモ,ランチ,ドライブ`
 - **プロモーション用テキスト**：`忘年会・新年会・旅行の精算に。立て替えを記録するだけで、誰が誰にいくら送るかが分かります。結果はリンクで送れるので、友だちはアプリがなくても見られます。`
-- **サポートURL**：`https://warica.brightbroom.dpdns.org/support`／**マーケティングURL**：`https://warica.brightbroom.dpdns.org`
+- **サポートURL**：`https://warica.bright-broom.com/support`／**マーケティングURL**：`https://warica.bright-broom.com`（1.8 から。1.7 までは `https://warica.brightbroom.dpdns.org`）
 - **画像**：`pnpm images:store`（macOS で実行）の出力。iPhone 6.9／6.3インチ、iPad 13インチを各5枚
 
 ## 1. 技術構成とネイティブ統合
@@ -110,7 +110,7 @@ App Store の検索は名前・サブタイトル・キーワードを合わせ�
   - `@capacitor/status-bar` / `@capacitor/keyboard`: Safe Area・ステータスバー・キーボード表示制御
 - **プライバシーマニフェスト**: `ios/App/App/PrivacyInfo.xcprivacy` 配置済み（`NSPrivacyTracking = false`, `UserDefaults = CA92.1`）
 - **Info.plist**: 日本語 (`ja`)、`arm64`、`ITSAppUsesNonExemptEncryption = false`、`LSApplicationQueriesSchemes = [paypay]` 設定済み
-- **プライバシーポリシー画面**: `/privacy`（Web 公開 URL: `https://warica.brightbroom.dpdns.org/privacy` を App Store Connect の Privacy Policy URL にそのまま指定可能）
+- **プライバシーポリシー画面**: `/privacy`（Web 公開 URL: `https://warica.bright-broom.com/privacy` を App Store Connect の Privacy Policy URL にそのまま指定可能）
 
 ## 2. ビルド・同期コマンド
 
@@ -157,7 +157,7 @@ pnpm ios:open
   > ・完全オフライン動作・データはすべて端末内のみに保存
 - **キーワード（100文字以内）**:
   > 割り勘,わりかん,立て替え,精算,旅行,飲み会,食事,計算,PayPay,グループ,会計,ワリカ
-- **プライバシーポリシー URL**: `https://warica.brightbroom.dpdns.org/privacy`（2026-12-04 に Vercel から変更）
+- **プライバシーポリシー URL**: `https://warica.bright-broom.com/privacy`（1.8 から。1.7 までは `https://warica.brightbroom.dpdns.org/privacy`）
 - **サポート URL**: `https://github.com/bright-broom/warica`（または専用サポートページ）
 
 ## 5. App Privacy（プライバシーのプラクティス）回答ガイド
@@ -190,7 +190,7 @@ PRIVACY
 - The stored ciphertext is deleted 90 days after the last change, or immediately when a user ends sharing for everyone.
 - IP addresses are used only for rate limiting and are not stored by the app's service.
 - There are no accounts, analytics, advertising, tracking or third-party SDKs that collect data.
-- Privacy policy: https://warica.brightbroom.dpdns.org/privacy
+- Privacy policy: https://warica.bright-broom.com/privacy
 
 SHARED CONTENT
 There is no public feed, search, profile, chat or contact with strangers. Only people who receive a private invite link from the user can see an event. Any participant can leave, or end sharing for everyone.

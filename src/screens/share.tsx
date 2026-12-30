@@ -5,7 +5,7 @@ import { ArrowRight, FileWarning } from 'lucide-react';
 import { ActionLink } from '@/components/actions';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { AppStoreLink } from '@/components/site/AppStoreLink';
-import { ActionRow, EmptyState, PageHeader, Panel, SectionHeader } from '@/components/ui';
+import { ActionRow, EmptyState, NextStep, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { routes } from '@/config/navigation';
 import { decodeSharedResult, type SharedResult } from '@/lib/domain/share-link';
 import { isAppleMobileBrowser } from '@/lib/platform';
@@ -82,8 +82,7 @@ export default function SharePage() {
       <Panel>
         <SectionHeader title={m.nextTitle} description={m.nextDescription} />
         <ActionRow>
-          {/* iPhone と iPad ではアプリを、ほかの端末ではブラウザ版を目立たせる */}
-          <AppStoreLink primary={appFirst} />
+          {!appFirst && <AppStoreLink place="share" />}
           <ActionLink
             href={href(routes.members)}
             icon={ArrowRight}
@@ -94,6 +93,12 @@ export default function SharePage() {
           </ActionLink>
         </ActionRow>
       </Panel>
+      {/* iPhone と iPad では、送金の件数が多くても最初の画面からアプリを選べるようにする */}
+      {appFirst && (
+        <NextStep>
+          <AppStoreLink primary place="share" />
+        </NextStep>
+      )}
     </>
   );
 }
