@@ -6,7 +6,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { loadPage } from '../src/i18n';
 import { allLocales } from '../src/i18n/locales';
-import { storeText } from '../src/i18n/store/text';
+import { storeText, usKeywords } from '../src/i18n/store/text';
 
 const limits = {
   name: 30,
@@ -33,11 +33,14 @@ for (const { code, appStore } of allLocales) {
     ].join('\n\n'),
     whatsNew: [abroad].map(({ title, body }) => `• ${title}\n${body}`).join('\n\n'),
   };
-  for (const [key, limit] of Object.entries(limits)) {
-    const { length } = text[key as keyof typeof limits];
-    if (!length || length > limit) throw new Error(`${code} ${key}: ${length}/${limit}`);
+  for (const store of appStore) {
+    const localized = store === 'en-US' ? { ...text, keywords: usKeywords } : text;
+    for (const [key, limit] of Object.entries(limits)) {
+      const { length } = localized[key as keyof typeof limits];
+      if (!length || length > limit) throw new Error(`${store} ${key}: ${length}/${limit}`);
+    }
+    result[store] = localized;
   }
-  for (const store of appStore) result[store] = text;
 }
 await mkdir('artifacts/store', { recursive: true });
 await writeFile('artifacts/store/metadata.json', JSON.stringify(result, null, 1));
