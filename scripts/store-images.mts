@@ -4,6 +4,7 @@
  *   pnpm images:store          … 全言語
  *   pnpm images:store ja en    … 言語を選ぶ
  *   pnpm images:store --og-only … OGP だけ
+ *   pnpm images:store ja --page=nomikai … 目的別のストアページ用（artifacts/store/ja-nomikai/）
  * ストア用は artifacts/store/<言語>/（Git 管理外）、OGP は public/og.png に出す。
  * 見出しと画面の文は、すべて src/i18n の訳を使う。
  * iOS と同じ書体になるよう、ストア用は macOS で実行する。ほかの環境で並びだけを見るときは STORE_BROWSER=chrome を付ける。
@@ -11,7 +12,7 @@
  */
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium, webkit, type Browser, type Page } from '@playwright/test';
-import { guideExample } from '../src/content/guides';
+import { guideExample, type GuideSlug } from '../src/content/guides';
 import { palette } from '../src/design/theme';
 import { quickEntryMessages } from '../src/i18n/quick-entry';
 import type { Content } from '../src/i18n/content/types';
@@ -33,6 +34,8 @@ type Scene = {
   content: Content;
   messages: Awaited<ReturnType<typeof loadMessages>>;
   event: WarikanState;
+  /** 「ひとことで入力」に書く例 */
+  quickText: string;
 };
 type Shot = {
   name: string;
@@ -57,6 +60,34 @@ const headings: Partial<Record<Locale, Record<string, string>>> = {
     share: '結果はリンクで、\n全員に一度で送る',
   },
 };
+/** 目的別のストアページ。例のイベント、画像の並び、見出しを、その目的に合わせる（日本語のみ） */
+const purposes: Record<
+  string,
+  {
+    slug: GuideSlug;
+    eventName: string;
+    people: string[];
+    quickText: string;
+    headings: Record<string, string>;
+  }
+> = {
+  nomikai: {
+    slug: 'nomikai',
+    eventName: '飲み会',
+    people: ['部長', 'さき', 'けん', 'みお'],
+    quickText: '1次会21000部長\n2次会9200けん さき以外',
+    headings: {
+      split: '多めに払う人がいる\n飲み会の割り勘に',
+      share: '誰がいくら払うか、\nリンクで一度に送る',
+      together: 'QRコードで招待、\nみんなで記録',
+      quick: '一次会も二次会も、\n書くだけでまとめて入力',
+      result: '最後に送る金額まで、\n自動で計算',
+    },
+  },
+};
+const purposeName = process.argv.find((value) => value.startsWith('--page='))?.slice(7);
+const purpose = purposeName ? purposes[purposeName] : undefined;
+if (purposeName && !purpose) throw new Error(`Unknown page: ${purposeName}`);
 const at = (scene: Scene, path: string) => base + localizePath(path, scene.locale);
 async function fillExpense(page: Page, scene: Scene) {
   const { payments: labels } = scene.messages;
@@ -97,7 +128,7 @@ const shots: Shot[] = [
       const labels = quickEntryMessages[scene.locale]!;
       await page.goto(at(scene, '/payments'));
       const field = page.getByLabel(labels.label);
-      await field.fill('宿48000あおい、タクシー3200はる ゆい以外');
+      await field.fill(scene.quickText);
       await field.blur();
       await page.getByTestId('quick-entry-preview').waitFor();
       await field.evaluate((element) => {
@@ -332,16 +363,36 @@ const browser = await (process.env.STORE_BROWSER === 'chrome'
   : webkit.launch());
 async function sceneFor(locale: Locale): Promise<Scene> {
   const [{ content }, messages] = await Promise.all([loadPage(locale), loadMessages(locale)]);
-  return { locale, content, messages, event: guideExample('ryokou', locale, content) };
+  const example = guideExample(purpose?.slug ?? 'ryokou', locale, content);
+  return {
+    locale,
+    content,
+    messages,
+    event: purpose
+      ? {
+          ...example,
+          eventName: purpose.eventName,
+          members: example.members.map((member, i) => ({ ...member, name: purpose.people[i] })),
+        }
+      : example,
+    quickText: purpose?.quickText ?? '宿48000あおい、タクシー3200はる ゆい以外',
+  };
 }
 const requested = process.argv.slice(2).filter(isLocale);
-const targets = requested.length ? requested : locales.map(({ code }) => code);
+const targets = purpose
+  ? (['ja'] as const)
+  : requested.length
+    ? requested
+    : locales.map(({ code }) => code);
 for (const locale of process.argv.includes('--og-only') ? [] : targets) {
   const scene = await sceneFor(locale);
-  await mkdir(`${out}/${locale}`, { recursive: true });
-  const shown = shots.filter(
-    ({ only, except }) => (!only || only.includes(locale)) && !except?.includes(locale),
-  );
+  const directory = `${out}/${locale}${purposeName ? `-${purposeName}` : ''}`;
+  await mkdir(directory, { recursive: true });
+  const shown = purpose
+    ? Object.keys(purpose.headings).map((name) => shots.find((shot) => shot.name === name)!)
+    : shots.filter(
+        ({ only, except }) => (!only || only.includes(locale)) && !except?.includes(locale),
+      );
   for (const device of devices) {
     for (const [index, shot] of shown.entries()) {
       const image = await capture(browser, shot, scene, device.screen, 3);
@@ -352,7 +403,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         browser,
         locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines(headings[locale]?.[shot.name] ?? shot.caption(scene))}</span></h1>
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines((purpose?.headings ?? headings[locale])?.[shot.name] ?? shot.caption(scene))}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
@@ -362,10 +413,14 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         </div>`,
         { width: device.w, height: device.h },
         device.scale,
-        `${out}/${locale}/${device.id}-${index + 1}-${shot.name}.jpg`,
+        `${directory}/${device.id}-${index + 1}-${shot.name}.jpg`,
       );
     }
   }
+}
+if (purpose) {
+  await browser.close();
+  process.exit();
 }
 const icon = `data:image/svg+xml;base64,${(await readFile('public/brand-icon.svg')).toString('base64')}`;
 const preview = await capture(
