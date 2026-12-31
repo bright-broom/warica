@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { addPaymentButton, amountField, paymentRows } from './support/screen';
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -18,10 +19,10 @@ test('the web app can be installed, and opens without a connection', async ({
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   // 1回目の読み込みは制御の前。2回目で、使うファイルが保存される
   await page.reload();
-  await page.getByLabel('金額', { exact: true }).fill('3000');
+  await amountField(page).fill('3000');
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('3000');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
-  await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(1);
+  await expect(amountField(page)).toHaveValue('3000');
+  await addPaymentButton(page).click();
+  await expect(paymentRows(page)).toHaveCount(1);
 });

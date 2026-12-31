@@ -1,6 +1,15 @@
-import { chosenPayers, openDetails, payer } from './payment-form';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
 import { expect, test, type Page } from '@playwright/test';
+import {
+  addPayment,
+  addPaymentButton,
+  amountField,
+  chosenPayers,
+  openDetails,
+  participantBox,
+  payer,
+  paymentRows,
+} from './support/screen';
+import { seedEvent } from './support/storage';
 
 const members = ['あおい', 'はる', 'りく'].map((name, i) => ({ id: `m${i}`, name }));
 async function start(page: Page, count = 0, people = members) {
@@ -13,21 +22,19 @@ async function start(page: Page, count = 0, people = members) {
     participantIds: people.map(({ id }) => id),
     createdAt,
   }));
-  const raw = serializeState({
+  await seedEvent(page, {
     eventName: '旅行',
     members: people,
     payments,
     lastUpdated: createdAt,
   });
-  await page.goto('/about');
-  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, raw]);
   await page.goto('/payments');
 }
 
 test('a payment is added right beside the amount, and appears just below', async ({ page }) => {
   await start(page, 1);
-  const amount = page.getByLabel('金額', { exact: true });
-  const add = page.getByRole('button', { name: 'この支払いを追加する' });
+  const amount = amountField(page);
+  const add = addPaymentButton(page);
   const [a, b] = [(await amount.boundingBox())!, (await add.boundingBox())!];
   // 同じ高さに並び、入力欄のすぐ右にある
   expect(Math.abs(a.y + a.height / 2 - (b.y + b.height / 2))).toBeLessThan(8);
@@ -36,7 +43,7 @@ test('a payment is added right beside the amount, and appears just below', async
   await amount.fill('3000');
   await expect(page.locator('#payment-status')).toHaveText('1人あたり ¥1,000');
   await add.click();
-  const first = page.getByTestId('payment-list').locator('li').first();
+  const first = paymentRows(page).first();
   await expect(first).toContainText('¥3,000');
   await expect(first).toContainText('支払った人：はる');
   await expect(amount).toBeFocused();
@@ -44,7 +51,7 @@ test('a payment is added right beside the amount, and appears just below', async
   await expect(payer(page, 'はる')).toBeChecked();
   await amount.fill('500');
   await amount.press('Enter');
-  await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(3);
+  await expect(paymentRows(page)).toHaveCount(3);
 });
 
 test('the next step stays within reach on long pages, but not over the keyboard', async ({
@@ -55,9 +62,9 @@ test('the next step stays within reach on long pages, but not over the keyboard'
   await start(page, 15);
   const next = page.getByRole('link', { name: '精算結果を見る' });
   await expect(next).toBeInViewport({ ratio: 1 });
-  await page.getByLabel('金額', { exact: true }).focus();
+  await amountField(page).focus();
   await expect(next).not.toBeInViewport();
-  await page.getByLabel('金額', { exact: true }).blur();
+  await amountField(page).blur();
   await next.click();
   await expect(page.getByRole('link', { name: '支払いを追加・編集する' })).toBeInViewport({
     ratio: 1,
@@ -66,7 +73,7 @@ test('the next step stays within reach on long pages, but not over the keyboard'
 
 test('details open by themselves only when someone is left out', async ({ page }) => {
   await start(page);
-  const name = page.getByRole('checkbox', { name: 'りく', exact: true });
+  const name = participantBox(page, 'りく');
   await expect(name).toBeHidden();
   await openDetails(page);
   await name.uncheck();
@@ -83,7 +90,6 @@ test('many members are chosen from a list instead of filling the screen', async 
   );
   await expect(chosenPayers(page)).toHaveCount(0);
   await page.getByLabel('支払った人', { exact: true }).selectOption({ label: '参加者9' });
-  await page.getByLabel('金額', { exact: true }).fill('900');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPayment(page, '900');
   await expect(page.getByTestId('payment-list')).toContainText('支払った人：参加者9');
 });

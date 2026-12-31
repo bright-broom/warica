@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { site } from '../../src/config/site';
-import { STORAGE_KEY, serializeState } from '../../src/lib/persistence/storage';
 import { trip } from '../fixtures';
+import { eventNameField } from './support/screen';
+import { seedEvent } from './support/storage';
 
 const former = `https://${site.formerHost}`;
 
@@ -26,12 +27,9 @@ test('a new visitor to the former address moves to the same page', async ({ page
 });
 
 test('a visitor whose records are at the former address stays there', async ({ page }) => {
-  await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), [
-    STORAGE_KEY,
-    serializeState(trip),
-  ] as const);
+  await seedEvent(page, trip);
   await page.goto(`${former}/`);
-  await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue(trip.eventName);
+  await expect(eventNameField(page)).toHaveValue(trip.eventName);
   await expect(page).toHaveURL(`${former}/`);
 });
 
@@ -40,6 +38,6 @@ test('the installed app stays at the former address', async ({ page }) => {
     Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true }),
   );
   await page.goto(`${former}/`);
-  await expect(page.getByLabel('イベント名', { exact: true })).toBeVisible();
+  await expect(eventNameField(page)).toBeVisible();
   await expect(page).toHaveURL(`${former}/`);
 });

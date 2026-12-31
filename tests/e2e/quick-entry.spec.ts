@@ -1,14 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { trip } from '../fixtures';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+import { paymentRows } from './support/screen';
+import { seedEvent } from './support/storage';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(
-    ([key, raw]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
-    },
-    [STORAGE_KEY, serializeState({ ...trip, payments: [] })] as const,
-  );
+  await seedEvent(page, { ...trip, payments: [] });
 });
 
 test('one sentence becomes several checked payments', async ({ page }) => {
@@ -21,7 +17,7 @@ test('one sentence becomes several checked payments', async ({ page }) => {
   await expect(preview.locator('li').last()).toContainText('あおい、はる、ゆいで割る');
   await page.getByRole('button', { name: '2件を追加する' }).click();
   await expect(page.getByLabel('支払いの文')).toHaveValue('');
-  const list = page.getByTestId('payment-list').locator('li');
+  const list = paymentRows(page);
   await expect(list).toHaveCount(2);
   await page.reload();
   await expect(list).toHaveCount(2);
@@ -40,7 +36,7 @@ test('an unknown payer must be chosen, and a wrong row can be dropped', async ({
     trip.members.find(({ name }) => name === 'はる')!.id,
   );
   await page.getByRole('button', { name: '2件を追加する' }).click();
-  await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(2);
+  await expect(paymentRows(page)).toHaveCount(2);
   await text.fill('楽しかった');
   await expect(page.getByText('金額が見つかりません', { exact: false })).toBeVisible();
 });
@@ -56,7 +52,7 @@ test('added payments can be undone, and an unfinished sentence survives moving a
 }) => {
   await page.goto('/payments');
   const text = page.getByLabel('支払いの文');
-  const list = page.getByTestId('payment-list').locator('li');
+  const list = paymentRows(page);
   await text.fill('宿48000あおい、昼食三千円はる');
   await page.reload();
   await expect(text).toHaveValue('宿48000あおい、昼食三千円はる');

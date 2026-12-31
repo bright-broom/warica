@@ -1,10 +1,11 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { directionOf, locales, localizePath } from '../../src/i18n/locales';
 import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
 import { toShared } from '../../src/lib/together/merge';
 import { deriveKeys, newSecret, seal } from '../../src/lib/together/room';
 import type { WarikanState } from '../../src/lib/domain/types';
+import { collectPageErrors, expectAccessible } from './support/checks';
+import { seedEvent } from './support/storage';
 
 const state: WarikanState = {
   eventName: 'Trip',
@@ -23,7 +24,6 @@ const state: WarikanState = {
   currency: 'EUR',
   lastUpdated: '2026-12-27T00:00:00.000Z',
 };
-const seed = [STORAGE_KEY, serializeState(state)] as const;
 const room = newSecret();
 /** 共有しているイベント。サーバーの代わりに、同じ内容を暗号化して返す */
 const shared = serializeState({ ...state, room });
@@ -39,7 +39,7 @@ for (const { code } of others) {
     await page.addInitScript(
       ([key, raw, together]) =>
         localStorage.setItem(key, location.pathname.endsWith('/events') ? together : raw),
-      [...seed, shared] as const,
+      [STORAGE_KEY, serializeState(state), shared] as const,
     );
     const body = Buffer.from(await seal((await deriveKeys(room)).key, toShared(state)));
     await page.route('**/api/rooms/*', (route) =>
@@ -113,12 +113,11 @@ for (const { code } of others) {
 
 test('right-to-left screens are accessible', async ({ page }) => {
   test.skip(!locales.some(({ code }) => code === 'ar'), 'Arabic is not released yet.');
-  await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+  await seedEvent(page, state);
   for (const path of ['/ar/payments', '/ar/result']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-    expect(report.violations).toEqual([]);
+    await expectAccessible(page);
   }
 });
 
@@ -141,7 +140,7 @@ test.describe('a first visit from the United States', () => {
 });
 
 test('the language can be changed without losing the saved event', async ({ page }) => {
-  await page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), seed);
+  await seedEvent(page, state);
   await page.goto('/');
   await page.getByLabel('言語').selectOption('en');
   await expect(page).toHaveURL(/\/en$/);
@@ -170,15 +169,11 @@ test('every script and style of each page loads, with names Cloudflare serves as
 
 test('amounts read the same in every browser', async ({ page }) => {
   // HUF の小数の桁数は、ブラウザによって答えが違う
-  const raw = serializeState({
+  await seedEvent(page, {
     ...state,
     currency: 'HUF',
     payments: [{ ...state.payments[0], amount: 96000, split: undefined }],
   });
-  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
-    STORAGE_KEY,
-    raw,
-  ] as const);
   await page.goto('/en/result');
   await expect(page.getByTestId('transfer-list')).toContainText('32,000');
   await expect(page.getByTestId('transfer-list')).not.toContainText('.00');
@@ -187,8 +182,7 @@ test('amounts read the same in every browser', async ({ page }) => {
 // 書き出した環境とブラウザで、通貨や数字の書き方が違う言語。ずれると画面全体が作り直される
 for (const locale of ['ar', 'uk', 'pa']) {
   test(`the ${locale} pages keep the exported page when they start`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', ({ message }) => errors.push(message));
+    const errors = collectPageErrors(page);
     for (const path of ['', '/about', '/guide/ryokou', '/guide/keisha']) {
       await page.goto(`/${locale}${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

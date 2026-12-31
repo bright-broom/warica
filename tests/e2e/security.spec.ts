@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { paymentRows } from './support/screen';
 
 /** 許可していない読み込みや実行が止められた記録を集める */
 async function violations(page: Page) {
@@ -38,7 +39,7 @@ test('every kind of page works under its content security policy', async ({ page
   await page.goto('/payments');
   await page.getByLabel('支払いの文').fill('宿3000A');
   await page.getByRole('button', { name: '1件を追加する' }).click();
-  await expect(page.getByTestId('payment-list').locator('li')).toHaveCount(1);
+  await expect(paymentRows(page)).toHaveCount(1);
   await page.getByRole('link', { name: '精算結果を見る' }).click();
   await expect(page.getByTestId('transfer-list')).toBeVisible();
   expect(found).toEqual([]);

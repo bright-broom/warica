@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
-import { goToStep } from './page-arrows';
+import { addPayment, eventNameField } from './support/screen';
+import { goToStep } from './support/steps';
 
 test('page and inner content stay within the viewport across all three steps', async ({
   page,
   isMobile,
 }) => {
   await page.goto('/payments');
-  await page.getByLabel('金額', { exact: true }).fill('3000');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPayment(page, '3000');
   // The root can fit while the independently scrolling main still overflows.
   for (const width of isMobile ? [320, 375, 390, 430, 640, 844, 1023] : [1024, 1440]) {
     await page.setViewportSize({ width, height: width === 844 ? 390 : 800 });
     await page.goto('/');
-    await expect(page.getByLabel('イベント名', { exact: true })).toHaveValue('みんなでごはん');
+    await expect(eventNameField(page)).toHaveValue('みんなでごはん');
     for (const path of ['/', '/payments', '/result'] as const) {
       await goToStep(page, path);
       const dimensions = await page.evaluate(() => {
