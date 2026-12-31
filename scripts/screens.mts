@@ -54,6 +54,12 @@ const sheets: { name: string; width: number; height: number; screens: Screen[] }
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 await mkdir(out, { recursive: true });
+// 開発サーバーは、変更をすぐには反映しない。待ってから一度ずつ開き、古い見た目が混ざらないようにする
+if (!process.env.SCREENS_URL) {
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  for (const { path, locale = 'ja' } of sheets.flatMap(({ screens }) => screens))
+    await fetch(base + localizePath(path, locale));
+}
 for (const { name, width, height, screens } of sheets) {
   const phone = width < 640;
   const images: string[] = [];

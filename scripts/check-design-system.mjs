@@ -50,7 +50,9 @@ function hardcodedText(file, source) {
 const LOOK =
   /^(?:text-(?:xs|sm|base|lg|xl|\dxl|\[|muted|main|sub|accent)|font-|leading-|tracking-|bg-|rounded|border|divide-|shadow|accent-|underline|ring-)/;
 function hardcodedLook(file, source) {
-  if (!file.endsWith('.tsx') || file.startsWith('src/components/ui/')) return;
+  // ui/ のうち、shadcn/ui から入れた基礎部品だけは除く
+  const primitive = file.startsWith('src/components/ui/') && !/\/(?:index|stage)\.tsx$/.test(file);
+  if (!file.endsWith('.tsx') || primitive) return;
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const visit = (node) => {
     if (ts.isImportDeclaration(node)) return;

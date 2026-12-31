@@ -124,6 +124,9 @@
   }
 
   /* ---- 面 ---- */
+  .s-panel {
+    @apply rounded-panel shadow-none;
+  }
   .s-card {
     @apply rounded-panel bg-muted;
   }
@@ -136,6 +139,33 @@
   }
   .s-mark {
     @apply bg-main text-sub;
+  }
+  /* 次へ進む操作を置く、下の台 */
+  .s-dock {
+    @apply rounded-[1.625rem] bg-main text-sub;
+  }
+  .s-badge {
+    @apply rounded-full border-0 bg-muted text-xs font-bold text-main tabular-nums;
+  }
+  /* 重ねた人の印を、柚子色の面で切り分ける */
+  .s-ring {
+    @apply ring-2 ring-accent;
+  }
+  .s-info {
+    @apply border-border bg-muted;
+  }
+  .s-alert {
+    @apply border-main accent-faint;
+  }
+  /* 入力欄。文字は 16px より小さくしない */
+  .s-field {
+    @apply rounded-control text-base text-main shadow-none placeholder:text-muted-foreground focus-visible:ring-main/15 disabled:opacity-40;
+  }
+  .s-field-stage {
+    @apply rounded-none text-2xl font-extrabold tracking-tight sm:text-4xl;
+  }
+  .t-amount-field {
+    @apply text-3xl font-bold tracking-tight tabular-nums;
   }
   /* 押せるものと、丸いもの */
   .s-control {
