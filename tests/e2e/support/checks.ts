@@ -14,6 +14,15 @@ export const auditAccessibility = (page: Page) =>
 
 /** WCAG 2.1 の A と AA の、機械で分かる問題がない */
 export async function expectAccessible(page: Page) {
+  // 現れる途中の薄い色を、読みにくい色と取り違えない
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        ({ playState, effect }) =>
+          playState !== 'running' || effect?.getComputedTiming().iterations === Infinity,
+      ),
+  );
   expect((await auditAccessibility(page)).violations).toEqual([]);
 }
 
