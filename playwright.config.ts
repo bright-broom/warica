@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 const externalURL = process.env.PLAYWRIGHT_BASE_URL;
+// Playwright の Chromium の代わりに、入っている Chrome を使うとき：PLAYWRIGHT_CHANNEL=chrome
+const channel = process.env.PLAYWRIGHT_CHANNEL;
 const baseURL = externalURL || 'http://127.0.0.1:3100';
 export default defineConfig({
   testDir: './tests/e2e',
@@ -18,11 +20,15 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { browserName: 'chromium', viewport: { width: 1440, height: 1100 } } },
+    {
+      name: 'desktop',
+      use: { browserName: 'chromium', channel, viewport: { width: 1440, height: 1100 } },
+    },
     {
       name: 'mobile',
       use: {
         browserName: 'chromium',
+        channel,
         viewport: { width: 320, height: 800 },
         isMobile: true,
         hasTouch: true,

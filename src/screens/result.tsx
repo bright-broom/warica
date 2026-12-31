@@ -102,7 +102,7 @@ export default function ResultPage() {
           </Link>
         </Notice>
       )}
-      <div className="split-columns space-y-5 sm:space-y-7">
+      <div className="split-columns stack">
         <Panel>
           <SectionHeader title={m.transfers}>
             <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
@@ -218,7 +218,7 @@ export default function ResultPage() {
             </section>
           )}
         </Panel>
-        <div className="min-w-0 space-y-5 sm:space-y-7">
+        <div className="min-w-0 stack">
           <AppOffer />
           <Panel>
             <SectionHeader title={m.breakdown} />

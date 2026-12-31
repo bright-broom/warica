@@ -326,6 +326,8 @@ pnpm check               # 書式・lint・デザイン規約・文書のリン�
 pnpm format              # 書式を直す
 
 pnpm exec playwright install chromium webkit
+pnpm screens after                 # 主な画面を一度に撮る（pnpm dev を開いておく。artifacts/screens/）
+pnpm test:look                     # 見た目に関わる E2E だけ（約2分）
 pnpm test:e2e --workers=3          # 3100番で配信中のビルドを使う。なければ pnpm start で起動する
 pnpm test:e2e --project=mobile-webkit
 ```
@@ -369,7 +371,7 @@ pnpm deploy:production   # 本番に出す
 公開した URL に対して E2E を流すこともできます。
 
 ```sh
-PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:e2e --workers=2
+PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:live
 ```
 
 ## 関連ドキュメント

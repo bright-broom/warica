@@ -180,7 +180,7 @@ export function CalculatorScreen() {
             </Field>
           </div>
         </Panel>
-        <div className="space-y-5 sm:space-y-7">
+        <div className="stack">
           <Panel tone="accent" role="region" aria-label={m.result} aria-live="polite">
             <h2 className="text-sm font-semibold">{m.result}</h2>
             {result ? (

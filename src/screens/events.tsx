@@ -90,9 +90,7 @@ export default function EventsPage() {
   return (
     <>
       <Stage parts={state.members.length}>
-        <h1 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
-          {m.title}
-        </h1>
+        <h1 className="page-title">{m.title}</h1>
         <h2 className="mt-3 text-sm font-bold">{m.current}</h2>
         <div className="mt-1 flex items-start justify-between gap-4">
           <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">

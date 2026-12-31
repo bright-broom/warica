@@ -113,7 +113,7 @@ export default function MembersPage() {
         />
       </Stage>
       <div className="split-columns">
-        <div className="space-y-5 sm:space-y-7">
+        <div className="stack">
           <Panel>
             <SectionHeader title={m.title}>
               <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>

@@ -63,7 +63,7 @@ export function AboutScreen({ content, i18n }: PageData) {
             ))}
           </ul>
         </Panel>
-        <Panel role="group" aria-label={about.screenPayment}>
+        <Panel role="group" aria-label={about.screenPayment} className="lg:border-t-0! lg:pt-0!">
           <p className="text-sm font-semibold">{payment.memo}</p>
           <p
             className="text-3xl font-extrabold tracking-tight tabular-nums"

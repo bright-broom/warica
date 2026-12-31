@@ -191,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ref={mainRef}
         id="main"
         tabIndex={-1}
-        className="relative min-h-0 min-w-0 space-y-5 px-(--gutter) scroll-pt-4 scroll-pb-24 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:flex-1 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-7 lg:pb-12"
+        className="relative min-h-0 min-w-0 stack px-(--gutter) scroll-pt-4 scroll-pb-24 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:flex-1 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none lg:pb-12"
       >
         {(suggested || storageError || workspace.storageError || notice || message) && (
           <div data-ui="stage-top" className="space-y-3 pb-3">
