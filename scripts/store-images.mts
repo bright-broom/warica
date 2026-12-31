@@ -126,10 +126,12 @@ const shots: Shot[] = [
       await page.getByTestId('quick-entry-preview').waitFor();
       await field.evaluate((element) => {
         const main = document.querySelector('#main');
-        const panel = element.closest('[data-slot="card"]') ?? element;
+        const panel =
+          element.closest('[data-slot="card"]')?.querySelector('[data-ui="section-header"]') ??
+          element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 14;
       });
     },
   },
@@ -146,10 +148,12 @@ const shots: Shot[] = [
       await page.getByText(scene.messages.together.synced, { exact: true }).waitFor();
       await code.evaluate((element) => {
         const main = document.querySelector('#main');
-        const panel = element.closest('[data-slot="card"]') ?? element;
+        const panel =
+          element.closest('[data-slot="card"]')?.querySelector('[data-ui="section-header"]') ??
+          element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 14;
       });
     },
   },
@@ -178,10 +182,12 @@ const shots: Shot[] = [
       await rate.blur();
       await amount.evaluate((element) => {
         const main = document.querySelector('#main');
-        const panel = element.closest('[data-slot="card"]') ?? element;
+        const panel =
+          element.closest('[data-slot="card"]')?.querySelector('[data-ui="section-header"]') ??
+          element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 14;
       });
     },
   },
@@ -240,6 +246,8 @@ async function capture(
     isMobile: true,
     hasTouch: true,
     locale: scene.locale,
+    // 面のふちが割れる動きの途中を写さない
+    reducedMotion: 'reduce',
     // 見本の共有の応答を、公開先のサーバーの代わりに返すため
     bypassCSP: true,
   });
