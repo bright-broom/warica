@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { guideSlugs, type GuideSlug } from '@/content/guides';
 import { loadPage } from '@/i18n';
-import { defaultLocale, isLocale, locales, type Locale } from '@/i18n/locales';
+import { calculatorPath, defaultLocale, isLocale, locales, type Locale } from '@/i18n/locales';
+import { calculatorText } from '@/i18n/calculator';
 import { AboutScreen } from './about';
+import { CalculatorScreen } from './calculator';
 import { pageMetadata } from './document';
 import EventsPage from './events';
 import { GuideScreen } from './guide';
@@ -80,6 +82,11 @@ export const about = definePage(
   '/about',
   (page) => <AboutScreen {...page} />,
   ({ content }) => ({ title: content.about.title, description: content.about.description }),
+);
+export const calculator = definePage(
+  calculatorPath,
+  () => <CalculatorScreen />,
+  () => ({ title: calculatorText.metaTitle, description: calculatorText.metaDescription }),
 );
 export const support = definePage(
   '/support',

@@ -8,14 +8,16 @@ import { Button } from '@/components/ui/button';
 import { site } from '@/config/site';
 import { guideSlugs } from '@/content/guides';
 import { LanguageSelect } from '@/components/site/LanguageSelect';
+import { calculatorText } from '@/i18n/calculator';
 import { useI18n } from '@/i18n/context';
+import { calculatorPath, defaultLocale } from '@/i18n/locales';
 import { isNativeApp, shareNativeText } from '@/lib/platform';
 
 const linkStyle = 'inline-flex min-h-8 items-center underline underline-offset-4';
 
 /** アプリの紹介と、使い方・サポートへのリンク。静的な HTML にも含めて、検索から読めるようにする。 */
 export function SiteFooter() {
-  const { messages, href } = useI18n();
+  const { messages, href, locale } = useI18n();
   const m = messages.site;
   // 書き出した HTML は Web 版の表示。iOS アプリの中では、起動後にアプリ向けの操作へ替える
   const [native, setNative] = useState(false);
@@ -52,6 +54,13 @@ export function SiteFooter() {
               {m.about}
             </Link>
           </li>
+          {locale === defaultLocale && (
+            <li>
+              <Link href={calculatorPath} className={linkStyle}>
+                {calculatorText.link}
+              </Link>
+            </li>
+          )}
           {guideSlugs.map((slug) => (
             <li key={slug}>
               <Link href={href(`/guide/${slug}`)} className={linkStyle}>

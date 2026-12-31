@@ -136,6 +136,12 @@ export function splitLocale(path: string): { locale: Locale; path: string } {
     : { locale: defaultLocale, path };
 }
 
+/** 金額と人数だけで1人分を出すページ */
+export const calculatorPath = '/keisan';
+/** 日本語にしかないページ。ほかの言語では、代わりに紹介のページを開く */
+const japaneseOnlyPaths: readonly string[] = [calculatorPath];
+export const isJapaneseOnly = (path: string): boolean => japaneseOnlyPaths.includes(path);
+
 export function localizePath(path: string, locale: Locale): string {
   if (locale === defaultLocale) return path;
   return path === '/' ? `/${locale}` : `/${locale}${path}`;
