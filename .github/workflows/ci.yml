@@ -48,8 +48,9 @@ jobs:
       - run: pnpm build
       - if: matrix.browser == 'webkit'
         run: pnpm exec playwright install --with-deps webkit
+      # WebKit は3つ以上同時に動かすと描画が遅れ、ダイアログのテストが時間切れになることがある
       - if: matrix.browser == 'webkit'
-        run: pnpm test:e2e --project=mobile-webkit --workers=3 --shard=${{ matrix.shard }}/4
+        run: pnpm test:e2e --project=mobile-webkit --workers=2 --shard=${{ matrix.shard }}/4
       # 書体の配布元が遅い日があるので、一度取ったものを使い回す
       - if: matrix.browser == 'chrome'
         id: fonts
