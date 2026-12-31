@@ -49,20 +49,20 @@ jobs:
       - if: matrix.browser == 'webkit'
         run: pnpm exec playwright install --with-deps webkit
       - if: matrix.browser == 'webkit'
-        run: pnpm test:e2e --project=mobile-webkit --shard=${{ matrix.shard }}/4
+        run: pnpm test:e2e --project=mobile-webkit --workers=3 --shard=${{ matrix.shard }}/4
       # 書体の配布元が遅い日があるので、一度取ったものを使い回す
       - if: matrix.browser == 'chrome'
         id: fonts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/fonts
-          key: noto-1
+          key: noto-2
       - if: matrix.browser == 'chrome' && steps.fonts.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/fonts && cd ~/fonts
-          sudo apt-get update -qq && apt-get download fonts-noto-core fonts-noto-cjk
+          sudo apt-get update -qq && apt-get download fonts-noto-core fonts-noto-mono fonts-noto-cjk
       - if: matrix.browser == 'chrome'
-        run: sudo dpkg -i ~/fonts/*.deb && fc-cache -f && test -n "$(fc-list :lang=kn)"
+        run: sudo dpkg -i ~/fonts/*.deb
       - if: matrix.browser == 'chrome'
         run: pnpm test:e2e --project=desktop --project=mobile --shard=${{ matrix.shard }}/4
         env:
