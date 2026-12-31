@@ -13,7 +13,7 @@ export function StepProgress({ steps, path }: { steps: readonly Step[]; path: st
   return (
     <ol
       aria-label={messages.steps.progress}
-      className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 text-xs font-semibold lg:hidden"
+      className="flex shrink-0 gap-1 pb-3 text-xs font-bold lg:hidden"
     >
       {steps.map((step, index) => {
         const active = index === currentIndex;
@@ -23,24 +23,18 @@ export function StepProgress({ steps, path }: { steps: readonly Step[]; path: st
           <li
             key={step.href}
             aria-current={active ? 'step' : undefined}
-            className={cx('space-y-1.5', active ? 'font-bold text-main' : 'text-muted-foreground')}
+            className={cx(
+              'flex min-h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2 text-center leading-4',
+              active ? 'bg-main text-sub' : done ? 'text-main' : 'text-muted-foreground',
+            )}
           >
-            <span
-              aria-hidden="true"
-              className={cx(
-                'block h-1.5 rounded-full',
-                active ? 'accent-surface' : done ? 'bg-main' : 'bg-border',
-              )}
-            />
-            <span className="flex items-center gap-1 px-0.5">
-              {done && (
-                <>
-                  <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                  <span className="sr-only">{messages.common.completedStep}</span>
-                </>
-              )}
-              <span className="min-w-0 wrap-break-word">{step.label}</span>
-            </span>
+            {done && (
+              <>
+                <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                <span className="sr-only">{messages.common.completedStep}</span>
+              </>
+            )}
+            <span className="min-w-0 wrap-break-word">{step.label}</span>
           </li>
         );
       })}

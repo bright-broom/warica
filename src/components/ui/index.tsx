@@ -21,13 +21,15 @@ import { Field as FieldPrimitive, FieldLabel } from './field';
 import { Alert, AlertDescription } from './alert';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible';
 import { Button } from './button';
+import { Stage } from './stage';
 
 // アプリ固有のプリセット。振る舞いは shadcn/ui の基礎部品が持ち、見た目の決まりをここに集める。
 export const cx = cn;
+export { Stage };
 
 const panelTones = {
   default: '',
-  accent: 'text-main',
+  accent: 'p-4 text-main sm:p-6',
 };
 export function Panel({
   tone = 'default',
@@ -40,7 +42,7 @@ export function Panel({
       data-ui="panel"
       data-tone={tone}
       className={cn(
-        '@container block min-w-0 rounded-panel px-4 py-3 shadow-none sm:p-6',
+        '@container block min-w-0 rounded-panel p-0 shadow-none',
         panelTones[tone],
         className,
       )}
@@ -48,26 +50,26 @@ export function Panel({
   );
 }
 
-/** 画面の見出し。何をする画面かを最初に伝える。段階は手順のナビ・進み具合が示す。 */
+/** 画面の見出し。柚子色の面に置き、何をする画面かを最初に伝える。parts は Stage と同じ（人数） */
 export function PageHeader({
   step,
   title,
+  parts,
   children,
 }: {
   step?: string;
   title: string;
+  parts?: number;
   children?: ReactNode;
 }) {
   return (
-    <div className="space-y-1 px-1 sm:space-y-2 sm:pt-1">
-      {step && <p className="text-xs font-semibold text-muted-foreground">{step}</p>}
-      <h1 className="text-2xl leading-tight font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-      {children && (
-        <div className="max-w-3xl text-sm leading-6 text-pretty text-muted-foreground">
-          {children}
-        </div>
-      )}
-    </div>
+    <Stage parts={parts} className="space-y-1 sm:space-y-2">
+      {step && <p className="text-xs font-bold">{step}</p>}
+      <h1 className="text-3xl leading-tight font-extrabold tracking-tight wrap-anywhere sm:text-5xl">
+        {title}
+      </h1>
+      {children && <div className="max-w-3xl text-sm leading-6 text-pretty">{children}</div>}
+    </Stage>
   );
 }
 
@@ -83,7 +85,7 @@ export function SectionHeader({
   return (
     <CardHeader data-ui="section-header" className="mb-2 grid gap-1 p-0 sm:mb-4">
       <div className="flex min-h-8 items-center gap-2">
-        <CardTitle className="text-lg font-bold" role="heading" aria-level={2}>
+        <CardTitle className="text-xl font-extrabold tracking-tight" role="heading" aria-level={2}>
           {title}
         </CardTitle>
         <div className="ms-auto flex items-center gap-2">{children}</div>
@@ -101,7 +103,7 @@ export function Badge({ children, className, ...props }: HTMLAttributes<HTMLSpan
       {...props}
       data-ui="badge"
       className={cn(
-        'gap-1.5 rounded-full border-0 bg-muted px-2.5 py-1 text-xs font-medium text-main tabular-nums',
+        'gap-1.5 rounded-full border-0 bg-muted px-3 py-1 text-xs font-bold text-main tabular-nums',
         className,
       )}
     >
@@ -139,6 +141,9 @@ const fieldStyle =
   'min-h-control min-w-0 rounded-control px-4 py-3 text-base text-main shadow-none placeholder:text-muted-foreground focus-visible:ring-main/15 disabled:opacity-40';
 const inputVariants = {
   default: '',
+  /** 柚子色の面に直接書く欄。枠ではなく下線だけにする */
+  stage:
+    'h-14 rounded-none px-0 py-0 text-2xl font-extrabold tracking-tight md:text-2xl sm:h-16 sm:text-4xl',
   amount: 'h-16 ps-10 pe-3 text-3xl font-bold tracking-tight tabular-nums',
 };
 export function TextInput({
@@ -149,7 +154,13 @@ export function TextInput({
   variant?: keyof typeof inputVariants;
   ref?: Ref<HTMLInputElement>;
 }) {
-  return <Input {...props} className={cn(fieldStyle, inputVariants[variant], className)} />;
+  return (
+    <Input
+      {...props}
+      data-look={variant}
+      className={cn(fieldStyle, inputVariants[variant], className)}
+    />
+  );
 }
 export function SelectInput({
   className,
@@ -248,10 +259,22 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   const Heading = `h${headingLevel}` as const;
+  // 画面全体の案内は、ほかの画面と同じく柚子色の面に出す
+  if (headingLevel === 1)
+    return (
+      <Stage className="space-y-3 text-sm leading-6 wrap-anywhere">
+        <Icon size={32} aria-hidden="true" />
+        <h1 className="text-2xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+          {title}
+        </h1>
+        {children && <div className="max-w-prose">{children}</div>}
+        {action && <div className="flex flex-wrap justify-end gap-2 pt-1">{action}</div>}
+      </Stage>
+    );
   return (
     <div
       data-ui="empty-state"
-      className="flex flex-col items-start gap-2 rounded-panel border border-dashed border-input px-4 py-4 text-sm leading-6 wrap-anywhere sm:px-8 sm:py-8"
+      className="flex flex-col items-start gap-2 rounded-panel bg-muted px-4 py-4 text-sm leading-6 wrap-anywhere sm:px-8 sm:py-8"
     >
       <Icon size={28} className="text-muted-foreground" aria-hidden="true" />
       <Heading className="text-base font-semibold text-main">{title}</Heading>
@@ -266,7 +289,9 @@ export function AvatarStack({ names, max = 6 }: { names: readonly string[]; max?
   return (
     <div aria-hidden="true" className="flex -space-x-2">
       {names.slice(0, max).map((name, index) => (
-        <Avatar key={`${index}-${name}`} name={name} index={index} size="sm" />
+        <span key={`${index}-${name}`} className="rounded-full ring-2 ring-accent">
+          <Avatar name={name} index={index} size="sm" />
+        </span>
       ))}
     </div>
   );
@@ -285,16 +310,21 @@ export function ActionRow({ children }: { children: ReactNode }) {
 }
 
 /**
- * 次の画面へ進む操作。スマホでは画面の下に固定し、長い画面でも最後まで送らずに押せるようにする。
- * 本文の下の余白のぶんだけ下げて、画面の端にそろえる。
+ * 次の画面へ進む操作を置く、墨茶の台。左に、いまの状態か押せない理由（info）を添える。
+ * スマホでは画面の下に浮かせ、長い画面でも最後まで送らずに押せるようにする。
  * 文字を入力している間は、キーボードの上の狭い場所をふさがないように固定を外す（globals.css）。
  */
-export function NextStep({ children }: { children: ReactNode }) {
+export function NextStep({ info, children }: { info?: ReactNode; children: ReactNode }) {
   return (
     <div
       data-ui="next-step"
-      className="z-10 flex justify-end border-t border-border bg-canvas pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] max-lg:sticky max-lg:bottom-[calc(-0.5rem-env(safe-area-inset-bottom))] lg:border-0"
+      className="z-10 -mx-2 flex items-center justify-end gap-3 rounded-[1.625rem] bg-main p-2 text-sub sticky bottom-0 lg:bottom-4 lg:ms-auto lg:me-0 lg:w-fit lg:min-w-96"
     >
+      {info && (
+        <div className="min-w-20 flex-1 ps-3 text-sm leading-5 font-bold wrap-anywhere tabular-nums">
+          {info}
+        </div>
+      )}
       {children}
     </div>
   );

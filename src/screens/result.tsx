@@ -17,20 +17,19 @@ import { ActionButton, ActionLink, IconAction } from '@/components/actions';
 import {
   ActionRow,
   Avatar,
-  AvatarStack,
   Badge,
   EmptyState,
   Field,
   Help,
   NextStep,
   Notice,
-  PageHeader,
   Panel,
   SectionHeader,
   TextArea,
   cx,
 } from '@/components/ui';
 import { AppOffer } from '@/components/site/AppOffer';
+import { EventStage } from '@/components/layout/EventStage';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { PayPayTransfer } from '@/components/result/PayPayTransfer';
 import { paypayAvailable, payPayUrlFor, settlementKey } from '@/lib/domain/paypay';
@@ -48,8 +47,7 @@ export default function ResultPage() {
   const i18n = useI18n();
   const { messages, t, money, href, explain } = i18n;
   const m = messages.result;
-  const { state, balances, settlements, paid, total, currency, markPaid, undoPaid } =
-    useWarikanStore();
+  const { state, balances, settlements, paid, currency, markPaid, undoPaid } = useWarikanStore();
   const [error, setError] = useState<Problem | null>(null);
   const [message, setMessage] = useState('');
   const [showText, setShowText] = useState(false);
@@ -94,7 +92,7 @@ export default function ResultPage() {
   }
   return (
     <>
-      <PageHeader title={m.title} />
+      <EventStage title={m.title} />
       {error && <Notice alert>{explain(error)}</Notice>}
       {state.payments.some((p) => p.needsReview) && (
         <Notice>
@@ -104,33 +102,7 @@ export default function ResultPage() {
           </Link>
         </Notice>
       )}
-      <Panel tone="accent" aria-label={m.summary}>
-        <div className="flex items-start justify-between gap-4">
-          <p className="min-w-0 font-bold wrap-anywhere">{state.eventName}</p>
-          <AvatarStack names={state.members.map((member) => member.name)} />
-        </div>
-        <dl className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-2">
-          <div className="me-auto">
-            <dt className="text-sm font-semibold">{messages.shell.total}</dt>
-            <dd className="text-4xl leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
-              {money(total, currency)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold">{m.members}</dt>
-            <dd className="text-lg font-bold tabular-nums">
-              {t(messages.common.people, { count: state.members.length })}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold">{m.payments}</dt>
-            <dd className="text-lg font-bold tabular-nums">
-              {t(messages.common.items, { count: state.payments.length })}
-            </dd>
-          </div>
-        </dl>
-      </Panel>
-      <div className="split-columns space-y-3 sm:space-y-5">
+      <div className="split-columns space-y-5 sm:space-y-7">
         <Panel>
           <SectionHeader title={m.transfers}>
             <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
@@ -173,11 +145,11 @@ export default function ResultPage() {
             </div>
           )}
           {settlements.length ? (
-            <ol data-testid="transfer-list" className="divide-y divide-border">
+            <ol data-testid="transfer-list" className="space-y-3">
               {settlements.map((settlement) => (
                 <li
                   key={`${state.eventName}-${settlementKey(settlement)}`}
-                  className="space-y-1 py-3 first:pt-1 last:pb-0"
+                  className="space-y-2 rounded-panel bg-muted p-3 pt-4 sm:p-5"
                 >
                   <TransferFlow
                     from={{ name: settlement.from, index: order(settlement.fromId) }}
@@ -246,7 +218,7 @@ export default function ResultPage() {
             </section>
           )}
         </Panel>
-        <div className="min-w-0 space-y-3 sm:space-y-5">
+        <div className="min-w-0 space-y-5 sm:space-y-7">
           <AppOffer />
           <Panel>
             <SectionHeader title={m.breakdown} />
@@ -267,7 +239,14 @@ export default function ResultPage() {
           <PaymentHistory />
         </div>
       </div>
-      <NextStep>
+      <NextStep
+        info={
+          <>
+            <span className="block text-xs font-normal">{m.transfers}</span>
+            {t(messages.common.items, { count: settlements.length })}
+          </>
+        }
+      >
         <ActionLink href={href(routes.payments)} icon={ArrowLeft}>
           {m.editPayments}
         </ActionLink>

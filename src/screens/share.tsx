@@ -5,7 +5,15 @@ import { ArrowRight, FileWarning } from 'lucide-react';
 import { ActionLink } from '@/components/actions';
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { AppStoreLink } from '@/components/site/AppStoreLink';
-import { ActionRow, EmptyState, NextStep, PageHeader, Panel, SectionHeader } from '@/components/ui';
+import {
+  ActionRow,
+  EmptyState,
+  NextStep,
+  PageHeader,
+  Panel,
+  SectionHeader,
+  Stage,
+} from '@/components/ui';
 import { routes } from '@/config/navigation';
 import { decodeSharedResult, type SharedResult } from '@/lib/domain/share-link';
 import { isAppleMobileBrowser } from '@/lib/platform';
@@ -44,12 +52,14 @@ export default function SharePage() {
   const people = [...new Set(transfers.flatMap(({ from, to }) => [from, to]))];
   return (
     <>
-      <PageHeader step={m.step} title={eventName || messages.common.defaultEvent}>
-        {m.lead}
-      </PageHeader>
-      <Panel tone="accent" aria-label={messages.result.summary}>
-        <p className="text-sm font-semibold">{messages.shell.total}</p>
-        <p className="text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl">
+      <Stage parts={memberCount} role="group" aria-label={messages.result.summary}>
+        <p className="text-xs font-bold">{m.step}</p>
+        <h1 className="text-xl font-extrabold tracking-tight wrap-anywhere">
+          {eventName || messages.common.defaultEvent}
+        </h1>
+        <p className="mt-1 text-sm leading-6">{m.lead}</p>
+        <p className="mt-3 text-sm font-semibold">{messages.shell.total}</p>
+        <p className="text-5xl leading-none font-extrabold tracking-tighter tabular-nums sm:text-7xl">
           {money(total, currency)}
         </p>
         <p className="mt-3 text-sm font-semibold tabular-nums">
@@ -58,13 +68,13 @@ export default function SharePage() {
             payments: t(messages.common.items, { count: paymentCount }),
           })}
         </p>
-      </Panel>
+      </Stage>
       <Panel>
         <SectionHeader title={t(m.transfers, { count: transfers.length })} />
         {transfers.length ? (
-          <ol data-testid="shared-transfers" className="divide-y divide-border">
+          <ol data-testid="shared-transfers" className="space-y-3">
             {transfers.map(({ from, to, amount }) => (
-              <li key={`${from}-${to}`} className="py-5 first:pt-1 last:pb-0">
+              <li key={`${from}-${to}`} className="rounded-panel bg-muted px-3 py-5">
                 <TransferFlow
                   from={{ name: from, index: people.indexOf(from) }}
                   to={{ name: to, index: people.indexOf(to) }}

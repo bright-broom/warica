@@ -3,8 +3,9 @@ import { useI18n } from '@/i18n/context';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { ActionButton, ActionLink } from '@/components/actions';
-import { ActionRow, NextStep, Notice, PageHeader, cx } from '@/components/ui';
+import { ActionRow, NextStep, Notice, cx } from '@/components/ui';
 import { PaymentEditor } from '@/components/payments/PaymentEditor';
+import { EventStage } from '@/components/layout/EventStage';
 import { QuickEntry } from '@/components/payments/QuickEntry';
 import { PaymentHistory } from '@/components/payments/PaymentHistory';
 import { routes } from '@/config/navigation';
@@ -24,30 +25,10 @@ export default function PaymentsPage() {
   }
   return (
     <>
-      {/* 見出しと合計を1行に並べ、入力欄を上に寄せる */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <PageHeader title={m.title} />
-        <dl
-          aria-label={m.recorded}
-          className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 rounded-control accent-surface px-3 py-1 text-xs lg:hidden"
-        >
-          <div className="flex items-baseline gap-2">
-            <dt className="font-semibold">{messages.shell.total}</dt>
-            <dd className="text-xl leading-8 font-extrabold tracking-tight tabular-nums">
-              {money(total, currency)}
-            </dd>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <dt className="sr-only">{m.records}</dt>
-            <dd className="tabular-nums">
-              {t(messages.common.items, { count: state.payments.length })}
-            </dd>
-          </div>
-        </dl>
-      </div>
+      <EventStage title={m.title} />
       {state.payments.some((p) => p.needsReview) && <Notice>{m.legacyNotice}</Notice>}
-      <div className={cx('space-y-3 sm:space-y-5', state.payments.length && 'split-columns')}>
-        <div className="space-y-3 sm:space-y-5">
+      <div className={cx('space-y-5 sm:space-y-7', state.payments.length && 'split-columns')}>
+        <div className="space-y-5 sm:space-y-7">
           <QuickEntry />
           <PaymentEditor onDone={complete} />
         </div>
@@ -63,7 +44,16 @@ export default function PaymentsPage() {
           />
         )}
       </div>
-      <NextStep>
+      <NextStep
+        info={
+          <>
+            {money(total, currency)}
+            <span className="block text-xs font-normal">
+              {t(messages.common.items, { count: state.payments.length })}
+            </span>
+          </>
+        }
+      >
         {state.payments.length ? (
           <ActionLink href={href(routes.result)} icon={ArrowRight} trailingIcon variant="primary">
             {m.seeResult}

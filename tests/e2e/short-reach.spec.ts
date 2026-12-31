@@ -71,6 +71,31 @@ test('the next step stays within reach on long pages, but not over the keyboard'
   });
 });
 
+test('the returning step does not swallow a press on the button beside a field', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'The fixed step applies to phones.');
+  await start(page);
+  await page.goto('/');
+  const add = page.getByRole('button', { name: '追加', exact: true });
+  await page.getByLabel('メンバーの名前', { exact: true }).fill('ゆい');
+  // 入力中は台が退く。いつも台がある画面の下端まで、追加ボタンを動かしてから押す
+  const gap = await add.evaluate((button) => {
+    const main = document.querySelector('main')!;
+    const fromBottom = () => window.innerHeight - button.getBoundingClientRect().bottom;
+    main.style.paddingTop = `${Math.max(0, fromBottom() - 30)}px`;
+    return fromBottom();
+  });
+  expect(gap).toBeLessThan(40);
+  const box = (await add.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(120);
+  await page.mouse.up();
+  await expect(page.getByTestId('member-list')).toContainText('ゆい');
+});
+
 test('details open by themselves only when someone is left out', async ({ page }) => {
   await start(page);
   const name = participantBox(page, 'りく');

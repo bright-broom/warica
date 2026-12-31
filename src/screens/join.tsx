@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { ArrowRight, FileWarning, RefreshCw } from 'lucide-react';
 import { ActionButton, ActionLink } from '@/components/actions';
-import { ActionRow, AvatarStack, EmptyState, Notice, PageHeader, Panel } from '@/components/ui';
+import { ActionRow, AvatarStack, EmptyState, Notice, PageHeader } from '@/components/ui';
 import { canOpen, routes } from '@/config/navigation';
 import { useI18n } from '@/i18n/context';
 import type { Notice as Problem } from '@/i18n/error';
@@ -107,12 +107,13 @@ export default function JoinPage() {
   }
   return (
     <>
-      <PageHeader step={m.joinTitle} title={event.eventName || messages.common.untitledEvent}>
+      <PageHeader
+        step={m.joinTitle}
+        title={event.eventName || messages.common.untitledEvent}
+        parts={event.members.length}
+      >
         {m.joinLead}
-      </PageHeader>
-      {error && <Notice alert>{explain(error)}</Notice>}
-      <Panel tone="accent">
-        <div className="flex items-center justify-between gap-4">
+        <div className="mt-3 flex items-center justify-between gap-4">
           <p className="min-w-0 text-sm font-semibold tabular-nums">
             {t(messages.events.summary, {
               members: t(messages.common.people, { count: event.members.length }),
@@ -122,7 +123,8 @@ export default function JoinPage() {
           </p>
           <AvatarStack names={event.members.map((member) => member.name)} />
         </div>
-      </Panel>
+      </PageHeader>
+      {error && <Notice alert>{explain(error)}</Notice>}
       <ActionRow>
         <ActionButton
           icon={ArrowRight}

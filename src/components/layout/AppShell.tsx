@@ -25,12 +25,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
-import { EventSidebar } from '@/components/layout/EventSidebar';
+import { StepNav } from '@/components/layout/StepNav';
 import { useLeaveWarning, useStartup, useVisibleField } from '@/components/layout/shell-effects';
 import { StepProgress } from '@/components/layout/StepProgress';
 import { useBackup } from '@/components/layout/use-backup';
 import { ActionButton, ActionLink } from '@/components/actions';
-import { EmptyState, Notice, cx } from '@/components/ui';
+import { EmptyState, Notice, Stage } from '@/components/ui';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { canOpen, navigation, normalizePath, routes } from '@/config/navigation';
 import { useWarikanStore } from '@/state/warikan-store';
@@ -125,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="mx-auto min-h-dvh max-w-[84rem] px-4 max-lg:flex max-lg:h-dvh max-lg:flex-col sm:px-8 lg:px-12"
+      className="@container min-h-dvh max-lg:flex max-lg:h-dvh max-lg:flex-col"
       data-testid="app-shell"
     >
       <a
@@ -134,174 +134,177 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {messages.common.skipToContent}
       </a>
-      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 max-[22rem]:gap-1 pt-[env(safe-area-inset-top)] sm:min-h-20">
-        <Link
-          href={href(routes.members)}
-          className="flex min-w-0 items-center gap-2.5 rounded-control max-[22rem]:gap-1.5"
-          aria-label={m.home}
-        >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-control accent-surface">
-            <Split size={20} strokeWidth={2.4} aria-hidden="true" />
-          </span>
-          <span className="text-2xl font-extrabold tracking-tight max-[22rem]:text-xl">warica</span>
-          <span className="hidden truncate text-sm leading-8 text-muted-foreground sm:inline">
-            {m.tagline}
-          </span>
-        </Link>
-        {!isDocument && (
-          <div className="flex items-center gap-1 max-[22rem]:gap-0">
-            {path !== routes.events && (
-              <Button
-                asChild
-                variant="ghost"
-                className="h-control min-w-control gap-2 px-3 text-sm max-[22rem]:gap-1 max-[22rem]:px-1.5 text-muted-foreground"
-              >
-                <Link href={href(routes.events)} aria-label={m.eventList} title={m.eventList}>
-                  <CalendarDays className="size-[18px] max-[22rem]:hidden" aria-hidden="true" />
-                  <span>{m.events}</span>
-                </Link>
-              </Button>
-            )}
-            {current && (
-              <Button
-                variant="ghost"
-                className="h-control min-w-control gap-2 px-3 text-sm text-muted-foreground disabled:opacity-40"
-                aria-label={resetLabel}
-                title={resetLabel}
-                disabled={!usable}
-                onClick={(event) => {
-                  event.currentTarget.focus();
-                  void reset();
-                }}
-              >
-                <RotateCcw className="size-[18px]" aria-hidden="true" />
-                <span className="hidden sm:inline">{resetLabel}</span>
-              </Button>
-            )}
-          </div>
-        )}
-      </header>
-      {current && <StepProgress steps={steps} path={path} />}
-      <div
-        className={cx(
-          'grid min-h-0 items-start gap-6 max-lg:flex-1 max-lg:grid-rows-[minmax(0,1fr)] lg:gap-10',
-          !isDocument && 'lg:grid-cols-[16rem_minmax(0,1fr)]',
-        )}
-      >
-        {!isDocument && <EventSidebar steps={steps} path={path} usable={usable} />}
-        <main
-          ref={mainRef}
-          id="main"
-          tabIndex={-1}
-          className="relative min-h-0 min-w-0 space-y-3 scroll-pt-4 scroll-pb-20 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:h-full max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-5 lg:pb-12"
-        >
-          {suggested && (
-            <div className="flex justify-end" lang={suggested}>
-              <ActionButton icon={Languages} onClick={() => openInLanguage(suggested, pathname)}>
-                {locales.find(({ code }) => code === suggested)!.name}
-              </ActionButton>
+      <header className="z-20 shrink-0 accent-surface lg:sticky lg:top-0 px-(--gutter) pt-[env(safe-area-inset-top)]">
+        <div className="flex min-h-16 items-center justify-between gap-3 max-[22rem]:gap-1 lg:min-h-20">
+          <Link
+            href={href(routes.members)}
+            className="flex min-w-0 items-center gap-2.5 rounded-control max-[22rem]:gap-1.5"
+            aria-label={m.home}
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-main text-accent">
+              <Split size={20} strokeWidth={2.4} aria-hidden="true" />
+            </span>
+            <span className="text-2xl font-extrabold tracking-tight max-[22rem]:text-xl">
+              warica
+            </span>
+            <span className="hidden truncate text-sm leading-8 sm:inline lg:hidden xl:inline">
+              {m.tagline}
+            </span>
+          </Link>
+          {current && <StepNav steps={steps} path={path} usable={usable} />}
+          {!isDocument && (
+            <div className="flex items-center gap-1 max-[22rem]:gap-0">
+              {path !== routes.events && (
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="h-control min-w-control gap-2 px-3 text-sm max-[22rem]:gap-1 max-[22rem]:px-1.5 hover:bg-main/10"
+                >
+                  <Link href={href(routes.events)} aria-label={m.eventList} title={m.eventList}>
+                    <CalendarDays className="size-[18px] max-[22rem]:hidden" aria-hidden="true" />
+                    <span>{m.events}</span>
+                  </Link>
+                </Button>
+              )}
+              {current && (
+                <Button
+                  variant="ghost"
+                  className="h-control min-w-control gap-2 px-3 text-sm hover:bg-main/10 disabled:opacity-40"
+                  aria-label={resetLabel}
+                  title={resetLabel}
+                  disabled={!usable}
+                  onClick={(event) => {
+                    event.currentTarget.focus();
+                    void reset();
+                  }}
+                >
+                  <RotateCcw className="size-[18px]" aria-hidden="true" />
+                  <span className="hidden sm:inline lg:hidden xl:inline">{resetLabel}</span>
+                </Button>
+              )}
             </div>
           )}
-          {(storageError || workspace.storageError) && (
-            <Notice alert>
-              {storageError && <p>{explain(storageError)}</p>}
-              {workspace.storageError && <p>{explain(workspace.storageError)}</p>}
-              <div className="mt-3 ms-auto flex w-fit flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
-                {storageConflict && (
-                  <ActionButton
-                    icon={RefreshCw}
-                    variant="primary"
-                    onClick={() => void loadLatest()}
-                  >
-                    {m.loadLatest}
-                  </ActionButton>
-                )}
-                <ActionButton icon={RotateCcw} onClick={retry}>
-                  {m.retrySave}
-                </ActionButton>
-                <ActionButton icon={ArrowDownToLine} onClick={exportBackup} disabled={!usable}>
-                  {m.exportBackup}
-                </ActionButton>
-                <ActionButton
-                  icon={ArrowUpFromLine}
-                  onClick={() => inputRef.current?.click()}
-                  disabled={!isLoaded}
-                >
-                  {m.importBackup}
+        </div>
+        {current && <StepProgress steps={steps} path={path} />}
+      </header>
+      <main
+        ref={mainRef}
+        id="main"
+        tabIndex={-1}
+        className="relative min-h-0 min-w-0 space-y-5 px-(--gutter) scroll-pt-4 scroll-pb-24 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:flex-1 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-7 lg:pb-12"
+      >
+        {(suggested || storageError || workspace.storageError || notice || message) && (
+          <div data-ui="stage-top" className="space-y-3 pb-3">
+            {suggested && (
+              <div className="flex justify-end" lang={suggested}>
+                <ActionButton icon={Languages} onClick={() => openInLanguage(suggested, pathname)}>
+                  {locales.find(({ code }) => code === suggested)!.name}
                 </ActionButton>
               </div>
-            </Notice>
-          )}
-          {notice && <Notice>{explain(notice)}</Notice>}
-          {message && <Notice>{message}</Notice>}
-          {isDocument ? (
-            children
-          ) : !isLoaded ? (
-            <div className="flex justify-center py-20" role="status">
+            )}
+            {(storageError || workspace.storageError) && (
+              <Notice alert>
+                {storageError && <p>{explain(storageError)}</p>}
+                {workspace.storageError && <p>{explain(workspace.storageError)}</p>}
+                <div className="mt-3 ms-auto flex w-fit flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
+                  {storageConflict && (
+                    <ActionButton
+                      icon={RefreshCw}
+                      variant="primary"
+                      onClick={() => void loadLatest()}
+                    >
+                      {m.loadLatest}
+                    </ActionButton>
+                  )}
+                  <ActionButton icon={RotateCcw} onClick={retry}>
+                    {m.retrySave}
+                  </ActionButton>
+                  <ActionButton icon={ArrowDownToLine} onClick={exportBackup} disabled={!usable}>
+                    {m.exportBackup}
+                  </ActionButton>
+                  <ActionButton
+                    icon={ArrowUpFromLine}
+                    onClick={() => inputRef.current?.click()}
+                    disabled={!isLoaded}
+                  >
+                    {m.importBackup}
+                  </ActionButton>
+                </div>
+              </Notice>
+            )}
+            {notice && <Notice>{explain(notice)}</Notice>}
+            {message && <Notice>{message}</Notice>}
+          </div>
+        )}
+        {isDocument ? (
+          children
+        ) : !isLoaded ? (
+          <Stage>
+            <div className="flex justify-center py-6" role="status">
               <Spinner className="size-6 motion-reduce:animate-none" aria-hidden="true" />
               <span className="sr-only">{messages.common.loading}</span>
             </div>
-          ) : loadBlocked ? (
-            <EmptyState icon={ShieldCheck} title={m.checkData} headingLevel={1}>
-              {m.checkDataReason}
-            </EmptyState>
-          ) : workspace.readBlocked && path !== routes.result ? (
-            <EmptyState
-              icon={FileWarning}
-              title={m.checkDraft}
-              headingLevel={1}
-              action={
-                <>
-                  {path !== routes.members && (
-                    <ActionLink href={href(routes.members)} icon={ArrowLeft}>
-                      {m.backToMembers}
-                    </ActionLink>
-                  )}
-                  <ActionButton icon={Trash2} onClick={() => void discardBrokenDraft()}>
-                    {m.discardDraftResume}
-                  </ActionButton>
-                </>
-              }
-            >
-              {m.checkDraftReason}
-            </EmptyState>
-          ) : current && !current.ready && current.blockedTitle ? (
-            <EmptyState
-              icon={current.icon}
-              title={current.blockedTitle}
-              headingLevel={1}
-              action={
-                <ActionLink
-                  href={href(current.recoveryHref!)}
-                  icon={ArrowRight}
-                  trailingIcon
-                  variant="primary"
-                >
-                  {current.recoveryLabel}
-                </ActionLink>
-              }
-            >
-              {current.blockedReason}
-            </EmptyState>
-          ) : (
-            <Fragment key={store.eventRevision}>{children}</Fragment>
-          )}
-          {(isDocument || path === routes.members) && <SiteFooter />}
-          <Input
-            ref={inputRef}
-            type="file"
-            accept=".json,application/json"
-            aria-label={m.backupFile}
-            className="hidden"
-            onChange={({ currentTarget: input }) =>
-              // 同じファイルをもう一度選べるように、読み終えたら空に戻す
-              void importBackup(input.files?.[0]).finally(() => {
-                input.value = '';
-              })
+          </Stage>
+        ) : loadBlocked ? (
+          <EmptyState icon={ShieldCheck} title={m.checkData} headingLevel={1}>
+            {m.checkDataReason}
+          </EmptyState>
+        ) : workspace.readBlocked && path !== routes.result ? (
+          <EmptyState
+            icon={FileWarning}
+            title={m.checkDraft}
+            headingLevel={1}
+            action={
+              <>
+                {path !== routes.members && (
+                  <ActionLink href={href(routes.members)} icon={ArrowLeft}>
+                    {m.backToMembers}
+                  </ActionLink>
+                )}
+                <ActionButton icon={Trash2} onClick={() => void discardBrokenDraft()}>
+                  {m.discardDraftResume}
+                </ActionButton>
+              </>
             }
-          />
-        </main>
-      </div>
+          >
+            {m.checkDraftReason}
+          </EmptyState>
+        ) : current && !current.ready && current.blockedTitle ? (
+          <EmptyState
+            icon={current.icon}
+            title={current.blockedTitle}
+            headingLevel={1}
+            action={
+              <ActionLink
+                href={href(current.recoveryHref!)}
+                icon={ArrowRight}
+                trailingIcon
+                variant="primary"
+              >
+                {current.recoveryLabel}
+              </ActionLink>
+            }
+          >
+            {current.blockedReason}
+          </EmptyState>
+        ) : (
+          <Fragment key={store.eventRevision}>{children}</Fragment>
+        )}
+        {(isDocument || path === routes.members) && <SiteFooter />}
+        <Input
+          ref={inputRef}
+          type="file"
+          accept=".json,application/json"
+          aria-label={m.backupFile}
+          className="hidden"
+          onChange={({ currentTarget: input }) =>
+            // 同じファイルをもう一度選べるように、読み終えたら空に戻す
+            void importBackup(input.files?.[0]).finally(() => {
+              input.value = '';
+            })
+          }
+        />
+      </main>
     </div>
   );
 }
