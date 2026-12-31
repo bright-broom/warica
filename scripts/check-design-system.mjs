@@ -10,7 +10,7 @@ const TEXT_PROPS =
 /** 訳さない文字。アプリの名前と URL だけ */
 const BRAND = /^(?:warica|https:.*)$/i;
 /** 画面に出る文字を、コードに直接書いた場所を見つける */
-function hardcodedText(file, source) {
+function hardcodedText(file, source, { onlyNonLatin = false } = {}) {
   if (file.startsWith('src/i18n/')) return;
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const report = (node, text) => {
@@ -19,7 +19,7 @@ function hardcodedText(file, source) {
   };
   const visit = (node) => {
     if (ts.isJsxText(node)) {
-      if (/\p{L}/u.test(node.text) && !BRAND.test(node.text.trim())) report(node, node.text);
+      if (/[\p{L}・]/u.test(node.text)) report(node, node.text);
     } else if (
       ts.isStringLiteralLike(node) ||
       ts.isTemplateHead(node) ||
@@ -30,8 +30,9 @@ function hardcodedText(file, source) {
         (ts.isJsxAttribute(parent) || ts.isPropertyAssignment(parent)) && parent.name.getText();
       // 英字以外の文字はどこにあっても文とみなす。英字は、文を渡す属性にあるときだけ調べる
       if (
-        /[^\P{L}A-Za-z]/u.test(node.text) ||
-        (property &&
+        /[^\P{L}A-Za-z]|・/u.test(node.text) ||
+        (!onlyNonLatin &&
+          property &&
           TEXT_PROPS.test(property) &&
           /[A-Za-z]/.test(node.text) &&
           !BRAND.test(node.text))
@@ -124,6 +125,38 @@ async function inspect(directory) {
   }
 }
 await inspect('src');
+
+/** 画面の外（ストアの画像・iPhone アプリの設定・サーバー）でも、文は src/i18n、色は theme.ts から受け取る */
+const HEX = /#[\da-f]{6}\b|#[\da-f]{3}\b/gi;
+const outside = [
+  'capacitor.config.ts',
+  ...(await readdir('scripts')).map((name) => join('scripts', name)),
+  ...(await readdir('worker')).map((name) => join('worker', name)),
+].filter((path) => /\.(?:ts|mts|mjs)$/.test(path));
+for (const file of outside) {
+  const source = await readFile(file, 'utf8');
+  hardcodedText(file, source, { onlyNonLatin: true });
+  if (HEX.test(source)) errors.push(`${file}: import colors from src/design/theme.ts`);
+  HEX.lastIndex = 0;
+}
+
+/** 書き出したファイルは theme.ts を読めない。色を変えたら pnpm generate:icons で作り直す */
+const theme = (await readFile('src/design/theme.ts', 'utf8')).toUpperCase();
+const stale = (file) => errors.push(`${file}: colors differ from theme.ts (pnpm generate:icons)`);
+const icon = await readFile('public/brand-icon.svg', 'utf8');
+if ((icon.match(HEX) ?? []).some((color) => !theme.includes(color.toUpperCase())))
+  stale('public/brand-icon.svg');
+const launch = 'ios/App/App/Base.lproj/LaunchScreen.storyboard';
+const channels = (await readFile(launch, 'utf8'))
+  .match(/<color key="backgroundColor" red="([^"]*)" green="([^"]*)" blue="([^"]*)"/)
+  .slice(1)
+  .map((value) =>
+    Math.round(Number(value) * 255)
+      .toString(16)
+      .padStart(2, '0'),
+  );
+if (!theme.includes(`ACCENT: '#${channels.join('').toUpperCase()}'`)) stale(launch);
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;

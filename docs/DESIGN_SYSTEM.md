@@ -14,6 +14,10 @@ Tailwind CSS 4、shadcn/ui（Radix）、Lucide で3画面を作っています�
 | 見出し・金額・補足などの文字、カード・台・線                       | `src/design/roles.css` |
 | 角の丸み・左右の余白・色の濃淡、柚子色の面のふち、ボタン・選ぶもの | `src/app/globals.css`  |
 
+画面に出す文は、コードに書かず `src/i18n/` に置く。画面の文は `messages/`、紹介やガイドは `content/`、ストアの文と画像の見出しは `store/`、情報の区切りの記号は `format.ts`。アプリ名と URL は `src/config/site.ts` に置く。
+
+`pnpm check:design` は、画面だけでなく `scripts/`・`worker/`・`capacitor.config.ts` の文と色も調べる。`theme.ts` を読めないファイル（ファビコンと、iPhone アプリの起動画面）は、色を変えたら `pnpm generate:icons` で作り直す。色が食い違うと、同じ検査で止まる。
+
 進め方：
 
 1. `pnpm dev` を開いたまま `pnpm screens before` で撮る

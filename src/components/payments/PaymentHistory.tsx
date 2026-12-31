@@ -1,5 +1,6 @@
 'use client';
 import { useI18n } from '@/i18n/context';
+import { SEPARATOR } from '@/i18n/format';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
@@ -160,8 +161,9 @@ export function PaymentHistory({
                     {payment.foreign && (
                       <p className="tabular-nums" suppressHydrationWarning>
                         <bdi dir="ltr">
-                          {money(payment.foreign.amount, payment.foreign.currency)} ・ 1{' '}
-                          {payment.foreign.currency} = {payment.foreign.rate} {currency}
+                          {money(payment.foreign.amount, payment.foreign.currency)}
+                          {SEPARATOR}1 {payment.foreign.currency} = {payment.foreign.rate}{' '}
+                          {currency}
                         </bdi>
                       </p>
                     )}

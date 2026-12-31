@@ -9,7 +9,7 @@
  */
 import { mkdir } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
-import { themeVariables } from '../src/design/theme';
+import { palette, themeVariables } from '../src/design/theme';
 import { guideExample } from '../src/content/guides';
 import { loadPage } from '../src/i18n';
 import type { Locale } from '../src/i18n/locales';
@@ -100,7 +100,7 @@ for (const { name, width, height, screens } of sheets) {
     deviceScaleFactor: 1.3,
   });
   await sheet.setContent(
-    `<body style="margin:0;padding:16px;display:grid;grid-template-columns:repeat(${columns},${cell}px);gap:16px;background:#d8d8d8">${images
+    `<body style="margin:0;padding:16px;display:grid;grid-template-columns:repeat(${columns},${cell}px);gap:16px;background:color-mix(in srgb,${palette.main} 18%,white)">${images
       .map((image) => `<img src="${image}" style="width:100%;display:block">`)
       .join('')}</body>`,
   );

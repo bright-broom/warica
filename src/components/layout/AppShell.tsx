@@ -1,5 +1,6 @@
 'use client';
 import { useI18n } from '@/i18n/context';
+import { site } from '@/config/site';
 import { locales, splitLocale } from '@/i18n/locales';
 import { openInLanguage } from '@/i18n/preference';
 import Link from 'next/link';
@@ -144,7 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="flex size-9 shrink-0 items-center justify-center s-logo">
               <Split size={20} strokeWidth={2.4} aria-hidden="true" />
             </span>
-            <span className="t-logo">warica</span>
+            <span className="t-logo">{site.wordmark}</span>
             <span className="hidden truncate t-sm sm:inline lg:hidden xl:inline">{m.tagline}</span>
           </Link>
           {current && <StepNav steps={steps} path={path} usable={usable} />}
