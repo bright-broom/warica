@@ -6,7 +6,8 @@ const config: CapacitorConfig = {
   webDir: 'out',
   ios: {
     contentInset: 'never',
-    backgroundColor: '#FFFFFE',
+    // 起動画面から最初の表示までの間も、柚子色のまま続ける
+    backgroundColor: '#FFCE2E',
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     limitsNavigationsToAppBoundDomains: false,

@@ -252,8 +252,9 @@
 [data-ui='stage'] [data-ui='choice'] {
   background-color: var(--app-paper);
 }
-[data-ui='choice'][data-state='on'],
-[data-ui='stage'] [data-ui='choice'][data-state='on'] {
+/* data-state は吹き出し（Tooltip）に上書きされるので、選択中かは aria-checked で見る */
+[data-ui='choice'][aria-checked='true'],
+[data-ui='stage'] [data-ui='choice'][aria-checked='true'] {
   background-color: var(--brand-main);
   color: var(--brand-sub);
 }
