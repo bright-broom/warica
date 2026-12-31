@@ -12,9 +12,16 @@
  */
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium, webkit, type Browser, type Page } from '@playwright/test';
-import { guideExample, type GuideSlug } from '../src/content/guides';
+import { guideExample } from '../src/content/guides';
 import { palette } from '../src/design/theme';
 import { quickEntryMessages } from '../src/i18n/quick-entry';
+import {
+  foreignMemo,
+  imageHeadings,
+  imagePurposes,
+  ogText,
+  quickEntrySample,
+} from '../src/i18n/store/images';
 import type { Content } from '../src/i18n/content/types';
 import { loadMessages, loadPage } from '../src/i18n';
 import { directionOf, isLocale, locales, localizePath, type Locale } from '../src/i18n/locales';
@@ -51,42 +58,8 @@ type Shot = {
   /** 共有しているイベントとして開く。サーバーの代わりに、同じ内容を暗号化して返す */
   room?: boolean;
 };
-/** 日本語は、検索する人の困りごとに合わせて見出しを書く。ほかの言語は content の訳を使う */
-const headings: Partial<Record<Locale, Record<string, string>>> = {
-  ja: {
-    quick: 'ひとこと書けば、\nまとめて入力',
-    foreign: '海外の支払いも、\nレートを入れて割り勘',
-    split: '飲まない人は外す、\n多めの人は比率で',
-    share: '結果はリンクで、\n全員に一度で送る',
-  },
-};
-/** 目的別のストアページ。例のイベント、画像の並び、見出しを、その目的に合わせる（日本語のみ） */
-const purposes: Record<
-  string,
-  {
-    slug: GuideSlug;
-    eventName: string;
-    people: string[];
-    quickText: string;
-    headings: Record<string, string>;
-  }
-> = {
-  nomikai: {
-    slug: 'nomikai',
-    eventName: '飲み会',
-    people: ['部長', 'さき', 'けん', 'みお'],
-    quickText: '1次会21000部長\n2次会9200けん さき以外',
-    headings: {
-      split: '多めに払う人がいる\n飲み会の割り勘に',
-      share: '誰がいくら払うか、\nリンクで一度に送る',
-      together: 'QRコードで招待、\nみんなで記録',
-      quick: '一次会も二次会も、\n書くだけでまとめて入力',
-      result: '最後に送る金額まで、\n自動で計算',
-    },
-  },
-};
 const purposeName = process.argv.find((value) => value.startsWith('--page='))?.slice(7);
-const purpose = purposeName ? purposes[purposeName] : undefined;
+const purpose = purposeName ? imagePurposes[purposeName] : undefined;
 if (purposeName && !purpose) throw new Error(`Unknown page: ${purposeName}`);
 const at = (scene: Scene, path: string) => base + localizePath(path, scene.locale);
 async function fillExpense(page: Page, scene: Scene) {
@@ -173,7 +146,7 @@ const shots: Shot[] = [
     open: async (page, scene) => {
       const { payments: labels, members } = scene.messages;
       await page.goto(at(scene, '/payments'));
-      await page.getByLabel(labels.memo).fill('ランチ');
+      await page.getByLabel(labels.memo).fill(foreignMemo);
       await page.getByLabel(members.currency).selectOption('USD');
       const amount = page.getByLabel(labels.amount, { exact: true });
       await amount.fill('64');
@@ -376,7 +349,7 @@ async function sceneFor(locale: Locale): Promise<Scene> {
           members: example.members.map((member, i) => ({ ...member, name: purpose.people[i] })),
         }
       : example,
-    quickText: purpose?.quickText ?? '宿48000あおい、タクシー3200はる ゆい以外',
+    quickText: purpose?.quickText ?? quickEntrySample,
   };
 }
 const requested = process.argv.slice(2).filter(isLocale);
@@ -404,7 +377,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         browser,
         locale,
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
-          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines((purpose?.headings ?? headings[locale])?.[shot.name] ?? shot.caption(scene))}</span></h1>
+          <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines((purpose?.headings ?? imageHeadings[locale])?.[shot.name] ?? shot.caption(scene))}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
             <div style="background:${palette.accent};border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
@@ -437,8 +410,8 @@ await compose(
   `<div style="width:1200px;height:630px;background:${palette.accent};display:flex;align-items:center;gap:56px;padding:0 0 0 76px;overflow:hidden">
     <div style="flex:1">
       <div style="display:flex;align-items:center;gap:18px"><img src="${icon}" style="width:64px;border:2px solid ${palette.main};border-radius:16px"><span style="font-size:42px;font-weight:700">WARICA</span></div>
-      <p style="font-size:58px;line-height:1.35;font-weight:700;margin-top:34px">誰が誰に、<br>いくら送る？</p>
-      <p style="font-size:28px;line-height:1.6;margin-top:24px">立て替えを記録するだけの<br>無料の割り勘アプリ</p>
+      <p style="font-size:58px;line-height:1.35;font-weight:700;margin-top:34px">${ogText.heading.split('\n').join('<br>')}</p>
+      <p style="font-size:28px;line-height:1.6;margin-top:24px">${ogText.body.split('\n').join('<br>')}</p>
     </div>
     <div style="width:470px;margin:90px 60px 0 0;align-self:flex-start;padding:8px;background:${palette.main};border-radius:36px"><img src="${preview}" style="display:block;width:100%;border-radius:28px"></div>
   </div>`,

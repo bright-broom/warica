@@ -7,6 +7,9 @@ export type Plural = { readonly other: string } & Partial<
 export type Message = string | Plural;
 export type Params = Readonly<Record<string, string | number>>;
 
+/** 短い情報を横に並べるときの区切り。どの言語でも同じ記号を使う */
+export const SEPARATOR = ' ・ ';
+
 /**
  * 文の {name} を値に置き換える。数は、その言語の桁区切りで表示する。
  * 数で形が変わる文は、count の値で形を選ぶ。

@@ -29,6 +29,7 @@
   - マージの前：CIの`verify`が成功し、確認用URLで`PLAYWRIGHT_BASE_URL=<URL> pnpm test:live`（公開先で変わりうる主な流れだけ）が成功すること。
   - 1つ直すたびにpushしない。直しをまとめてからpushし、CIを待つ間に次の作業を進める。
 - 画面のコードに、文字・色・面・線・角の丸みを直接書かない。`src/design/roles.css`の役割の名前を使う（`pnpm check:design`が止める）。見た目だけの変更は、[デザインを変えるとき](docs/DESIGN_SYSTEM.md#デザインを変えるとき)の3ファイルだけで済ませる。
+- 画面・ストアの画像・スクリプトに、利用者が読む文と色コードを直接書かない。文は`src/i18n/`、色は`src/design/theme.ts`、アプリ名とURLは`src/config/site.ts`に置く（`pnpm check:design`が止める）。
 - READMEの画像とストアの画像は、デザインを変えるたびには作り直さない。アプリの次の版を出すときにまとめて作る。
 - CI成功、公開URLのHTTP成功、本番での操作確認、実機確認、PayPayの実送金を別々の事実として扱う。実送金を伴う検証は、明示的な承認がある場合だけ行う。
 

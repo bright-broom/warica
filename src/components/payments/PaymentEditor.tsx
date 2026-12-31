@@ -1,5 +1,6 @@
 'use client';
 import { useI18n } from '@/i18n/context';
+import { SEPARATOR } from '@/i18n/format';
 import type { Notice as Problem } from '@/i18n/error';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
@@ -459,7 +460,7 @@ export function PaymentEditor({
               <span className="truncate">{m.participants}</span>
               <span className="ms-auto shrink-0 t-hint tabular-nums">
                 {t(m.selectedCount, { selected: selected.length, total: members.length })}
-                {' ・ '}
+                {SEPARATOR}
                 {splitChoices.find(({ label }) => label === splitLabel)!.short}
               </span>
               <ChevronDown

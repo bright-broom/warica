@@ -1,13 +1,15 @@
 import type { CapacitorConfig } from '@capacitor/cli';
+import { palette } from './src/design/theme';
+import { site } from './src/config/site';
 
 const config: CapacitorConfig = {
   appId: 'app.warica.ios',
-  appName: 'WARICA',
+  appName: site.name,
   webDir: 'out',
   ios: {
     contentInset: 'never',
     // 起動画面から最初の表示までの間も、柚子色のまま続ける
-    backgroundColor: '#FFCE2E',
+    backgroundColor: palette.accent,
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     limitsNavigationsToAppBoundDomains: false,
@@ -16,7 +18,6 @@ const config: CapacitorConfig = {
     StatusBar: {
       overlaysWebView: true,
       style: 'LIGHT',
-      backgroundColor: '#FFFFFE',
     },
     Keyboard: {
       resizeOnFullScreen: true,
