@@ -89,6 +89,7 @@ test('articles and support are in the static HTML, with a link to the App Store'
     '/guide/nomikai',
     '/guide/keisha',
     '/guide/hasuu',
+    '/keisan',
     '/about',
     '/support',
     '/privacy',

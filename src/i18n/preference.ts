@@ -1,4 +1,12 @@
-import { isLocale, localizePath, matchLocale, splitLocale, type Locale } from './locales';
+import {
+  defaultLocale,
+  isJapaneseOnly,
+  isLocale,
+  localizePath,
+  matchLocale,
+  splitLocale,
+  type Locale,
+} from './locales';
 
 const LOCALE_KEY = 'warica-locale';
 
@@ -19,7 +27,11 @@ export function openInLanguage(locale: Locale, path: string, remember = true): v
     /* 覚えられなくても、いまの表示は切り替える */
   }
   const url = new URL(window.location.href);
-  url.pathname = localizePath(splitLocale(path).path, locale);
+  const target = splitLocale(path.replace(/(.)\/$/, '$1')).path;
+  url.pathname = localizePath(
+    locale !== defaultLocale && isJapaneseOnly(target) ? '/about' : target,
+    locale,
+  );
   window.location.assign(url);
 }
 

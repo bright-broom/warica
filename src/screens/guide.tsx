@@ -1,5 +1,5 @@
 import { TransferFlow } from '@/components/result/TransferFlow';
-import { StartLink } from '@/components/site/PageLinks';
+import { CalculatorLink, StartLink } from '@/components/site/PageLinks';
 import { ActionRow, PageHeader, Panel, SectionHeader } from '@/components/ui';
 import { guideExample, type GuideSlug } from '@/content/guides';
 import type { PageData } from '@/i18n';
@@ -75,6 +75,7 @@ export function GuideScreen({ slug, content, i18n }: PageData & { slug: GuideSlu
         </Panel>
       ))}
       <ActionRow>
+        {slug !== 'ryokou' && <CalculatorLink />}
         <StartLink>{content.guide.start}</StartLink>
       </ActionRow>
     </>

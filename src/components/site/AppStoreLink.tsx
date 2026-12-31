@@ -12,7 +12,7 @@ export function AppStoreLink({
   place = 'site',
 }: {
   primary?: boolean;
-  place?: 'site' | 'share' | 'result';
+  place?: 'site' | 'share' | 'result' | 'keisan';
 }) {
   const { messages } = useI18n();
   // Windows や Android のアプリの中では、ほかの端末のストアへ案内しない

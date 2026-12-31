@@ -9,7 +9,14 @@ import { loadMessages } from '@/i18n';
 import { formerAddressScript } from '@/lib/former-address';
 import { missingFileScript } from '@/lib/missing-file';
 import { I18nProvider } from '@/i18n/context';
-import { defaultLocale, directionOf, localizePath, locales, type Locale } from '@/i18n/locales';
+import {
+  defaultLocale,
+  directionOf,
+  isJapaneseOnly,
+  localizePath,
+  locales,
+  type Locale,
+} from '@/i18n/locales';
 import { PaymentWorkspaceProvider } from '@/state/payment-workspace';
 import { TogetherProvider } from '@/state/together';
 import { WarikanProvider } from '@/state/warikan-store';
@@ -75,7 +82,12 @@ export function pageMetadata(locale: Locale, path: string, text: PageText): Meta
     title,
     ...(description ? { description } : {}),
     ...(index
-      ? { alternates: { canonical: url, languages: languageUrls(path) } }
+      ? {
+          alternates: {
+            canonical: url,
+            ...(isJapaneseOnly(path) ? {} : { languages: languageUrls(path) }),
+          },
+        }
       : { robots: { index: false } }),
     // iPhone の Safari で、App Store への案内を画面上部に出す
     itunes: { appId: site.appStoreId },
