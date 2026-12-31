@@ -9,6 +9,7 @@
  */
 import { mkdir } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
+import { themeVariables } from '../src/design/theme';
 import { guideExample } from '../src/content/guides';
 import { loadPage } from '../src/i18n';
 import type { Locale } from '../src/i18n/locales';
@@ -54,12 +55,6 @@ const sheets: { name: string; width: number; height: number; screens: Screen[] }
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 await mkdir(out, { recursive: true });
-// 開発サーバーは、変更をすぐには反映しない。待ってから一度ずつ開き、古い見た目が混ざらないようにする
-if (!process.env.SCREENS_URL) {
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-  for (const { path, locale = 'ja' } of sheets.flatMap(({ screens }) => screens))
-    await fetch(base + localizePath(path, locale));
-}
 for (const { name, width, height, screens } of sheets) {
   const phone = width < 640;
   const images: string[] = [];
@@ -83,6 +78,12 @@ for (const { name, width, height, screens } of sheets) {
     await page.locator('main h1').first().waitFor();
     // 開発サーバーが隅に出す印は写さない
     await page.addStyleTag({ content: 'nextjs-portal{display:none}' });
+    // 開発サーバーは、theme.ts の色を変えても一部の画面に古い色を出し続ける。いまの色を直接渡す
+    if (!process.env.SCREENS_URL)
+      await page.evaluate((variables) => {
+        for (const [key, value] of Object.entries(variables))
+          document.documentElement.style.setProperty(key, String(value));
+      }, themeVariables);
     await page.waitForTimeout(300);
     const image = await page.screenshot();
     await context.close();

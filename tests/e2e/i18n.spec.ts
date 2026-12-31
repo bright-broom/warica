@@ -5,6 +5,7 @@ import { toShared } from '../../src/lib/together/merge';
 import { deriveKeys, newSecret, seal } from '../../src/lib/together/room';
 import type { WarikanState } from '../../src/lib/domain/types';
 import { collectPageErrors, expectAccessible } from './support/checks';
+import { chooseLanguage } from './support/steps';
 import { seedEvent } from './support/storage';
 
 const state: WarikanState = {
@@ -142,8 +143,7 @@ test.describe('a first visit from the United States', () => {
 test('the language can be changed without losing the saved event', async ({ page }) => {
   await seedEvent(page, state);
   await page.goto('/');
-  await page.getByLabel('言語').selectOption('en');
-  await expect(page).toHaveURL(/\/en$/);
+  await chooseLanguage(page, 'en', /\/en$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByTestId('member-list')).toContainText('Alexandra');
 });
@@ -160,6 +160,8 @@ test('every script and style of each page loads, with names Cloudflare serves as
   page.on('requestfailed', (request) => {
     // Cloudflare が本番で差し込むアクセス解析は、わざと止めている（security.spec.ts）
     if (new URL(request.url()).host === 'static.cloudflareinsights.com') return;
+    // 次の画面の先読みは、ページを移ると途中で止まる。止まったときの文言はブラウザごとに違う
+    if (new URL(request.url()).searchParams.has('_rsc')) return;
     if (request.failure()?.errorText !== 'net::ERR_ABORTED') broken.push(request.url());
   });
   for (const path of ['/', '/en', '/about', '/en/guide/ryokou'])
