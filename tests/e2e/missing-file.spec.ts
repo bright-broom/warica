@@ -1,6 +1,6 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { expect, test } from '@playwright/test';
+import { expect, test, type APIRequestContext } from '@playwright/test';
 
 // 新しい版への切り替わりの途中に、画面の部品を1つだけ受け取れない状況を作る
 const part = /\/_next\/static\/chunks\/main-app-[^/]+\.js$/;
@@ -10,7 +10,7 @@ test.use({ serviceWorkers: 'block' });
  * 本物のサイトの手前に立ち、部品の要求が missing 回になるまで、保存期間の長い404を返す。
  * page.route は使わない。Playwright がブラウザの保存を止めるので、保存された404から直ることを確かめられない
  */
-async function siteMissingPart(origin: string, missing: number) {
+async function siteMissingPart(site: APIRequestContext, missing: number) {
   const seen = { requests: 0 };
   const server: Server = createServer((request, response) => {
     void (async () => {
@@ -22,13 +22,15 @@ async function siteMissingPart(origin: string, missing: number) {
         response.end('Not found');
         return;
       }
-      const answer = await fetch(new URL(request.url!, origin));
-      const headers = Object.fromEntries(answer.headers);
+      // 取りに行く先は、試すサイト（baseURL）の中だけ
+      const { pathname, search } = new URL(request.url!, 'http://site.test');
+      const answer = await site.get(`.${pathname}${search}`);
+      const headers = { ...answer.headers() };
       delete headers['content-encoding'];
       delete headers['content-length'];
       delete headers['transfer-encoding'];
-      response.writeHead(answer.status, headers);
-      response.end(Buffer.from(await answer.arrayBuffer()));
+      response.writeHead(answer.status(), headers);
+      response.end(await answer.body());
     })().catch(() => response.destroy());
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -45,9 +47,9 @@ async function siteMissingPart(origin: string, missing: number) {
 
 test('a page recovers when the browser has stored that a file is missing', async ({
   page,
-  baseURL,
+  request,
 }) => {
-  const site = await siteMissingPart(baseURL!, 1);
+  const site = await siteMissingPart(request, 1);
   try {
     await page.goto(site.url);
     // 画面が動いていることを、操作して確かめる
@@ -59,9 +61,9 @@ test('a page recovers when the browser has stored that a file is missing', async
   }
 });
 
-test('a page does not reload forever when a file stays missing', async ({ page, baseURL }) => {
+test('a page does not reload forever when a file stays missing', async ({ page, request }) => {
   test.setTimeout(60_000);
-  const site = await siteMissingPart(baseURL!, Infinity);
+  const site = await siteMissingPart(request, Infinity);
   try {
     let loads = 0;
     page.on('load', () => (loads += 1));
