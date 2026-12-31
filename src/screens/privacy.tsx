@@ -11,11 +11,11 @@ export function PrivacyScreen({ content: { privacy }, i18n }: PageData) {
       </PageHeader>
       <Panel>
         <SectionHeader title={privacy.heading} />
-        <div className="space-y-4 text-sm leading-7 text-main">
+        <div className="space-y-4 t-prose t-ink">
           {Object.entries(privacy.sections).map(([key, { title, body }]) => (
             <section key={key} className="space-y-1">
-              <h2 className="font-semibold">{title}</h2>
-              <p className="text-muted-foreground">{body}</p>
+              <h2 className="t-strong">{title}</h2>
+              <p className="t-quiet">{body}</p>
             </section>
           ))}
         </div>

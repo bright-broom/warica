@@ -114,7 +114,7 @@ export default function JoinPage() {
       >
         {m.joinLead}
         <div className="mt-3 flex items-center justify-between gap-4">
-          <p className="min-w-0 text-sm font-semibold tabular-nums">
+          <p className="min-w-0 t-label tabular-nums">
             {t(messages.events.summary, {
               members: t(messages.common.people, { count: event.members.length }),
               payments: t(messages.common.items, { count: event.payments.length }),
@@ -136,7 +136,7 @@ export default function JoinPage() {
           {m.join}
         </ActionButton>
       </ActionRow>
-      <p className="px-1 text-xs leading-5 text-muted-foreground">{m.storing}</p>
+      <p className="px-1 t-note">{m.storing}</p>
     </>
   );
 }

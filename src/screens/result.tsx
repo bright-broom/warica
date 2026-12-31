@@ -97,18 +97,18 @@ export default function ResultPage() {
       {state.payments.some((p) => p.needsReview) && (
         <Notice>
           {m.legacyNotice}{' '}
-          <Link className="underline underline-offset-4" href={href(routes.payments)}>
+          <Link className="t-link" href={href(routes.payments)}>
             {m.legacyAction}
           </Link>
         </Notice>
       )}
-      <div className="split-columns space-y-5 sm:space-y-7">
+      <div className="split-columns stack">
         <Panel>
           <SectionHeader title={m.transfers}>
             <Badge>{t(messages.common.items, { count: settlements.length })}</Badge>
           </SectionHeader>
           <div className="mb-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-            <p className="min-w-28 flex-1 text-xs leading-5 text-muted-foreground">{m.shareHint}</p>
+            <p className="min-w-28 flex-1 t-note">{m.shareHint}</p>
             <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row">
               {shareUrl && !state.payments.some((p) => p.needsReview) && (
                 <ActionButton
@@ -129,7 +129,7 @@ export default function ResultPage() {
             </div>
           </div>
           {/* コピーの結果と、コピーできなかったときの文章は、押したボタンのすぐ下に出す */}
-          <p className={message ? '-mt-2 mb-4 text-sm leading-6' : 'sr-only'} role="status">
+          <p className={message ? '-mt-2 mb-4 t-body' : 'sr-only'} role="status">
             {message}
           </p>
           {showText && (
@@ -149,7 +149,7 @@ export default function ResultPage() {
               {settlements.map((settlement) => (
                 <li
                   key={`${state.eventName}-${settlementKey(settlement)}`}
-                  className="space-y-2 rounded-panel bg-muted p-3 pt-4 sm:p-5"
+                  className="space-y-2 s-card p-3 pt-4 sm:p-5"
                 >
                   <TransferFlow
                     from={{ name: settlement.from, index: order(settlement.fromId) }}
@@ -166,7 +166,7 @@ export default function ResultPage() {
                     />
                     <ActionButton
                       icon={Check}
-                      className="h-11 px-3 text-sm"
+                      className="h-11 px-3 t-sm"
                       disabled={state.payments.some((p) => p.needsReview)}
                       aria-label={t(m.markPaid, { from: settlement.from, to: settlement.to })}
                       onClick={() => {
@@ -194,13 +194,13 @@ export default function ResultPage() {
             </EmptyState>
           )}
           {!!paid.length && (
-            <section aria-label={m.paidTitle} className="mt-5 border-t border-border pt-4">
-              <h3 className="mb-1 text-sm font-semibold">{m.paidTitle}</h3>
-              <ul data-testid="paid-list" className="divide-y divide-border">
+            <section aria-label={m.paidTitle} className="mt-5 l-top pt-4">
+              <h3 className="mb-1 t-label">{m.paidTitle}</h3>
+              <ul data-testid="paid-list" className="l-list">
                 {paid.map((item, index) => (
                   <li key={index} className="flex items-center gap-2 py-1">
                     <Check className="size-4 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 flex-1 text-sm wrap-anywhere text-muted-foreground tabular-nums">
+                    <span className="min-w-0 flex-1 t-sub wrap-anywhere tabular-nums">
                       {t(messages.text.transfer, {
                         from: item.from,
                         to: item.to,
@@ -218,11 +218,11 @@ export default function ResultPage() {
             </section>
           )}
         </Panel>
-        <div className="min-w-0 space-y-5 sm:space-y-7">
+        <div className="min-w-0 stack">
           <AppOffer />
           <Panel>
             <SectionHeader title={m.breakdown} />
-            <div className="divide-y divide-border">
+            <div className="l-list">
               {balances.map((balance) => (
                 <BalanceRow
                   key={balance.memberId}
@@ -242,7 +242,7 @@ export default function ResultPage() {
       <NextStep
         info={
           <>
-            <span className="block text-xs font-normal">{m.transfers}</span>
+            <span className="block t-xs t-normal">{m.transfers}</span>
             {t(messages.common.items, { count: settlements.length })}
           </>
         }
@@ -286,30 +286,25 @@ function BalanceRow({
       <Avatar name={balance.memberName} index={index} />
       <div className="min-w-0">
         <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 tabular-nums">
-          <dt className="min-w-0 font-bold wrap-anywhere">
+          <dt className="min-w-0 t-heavy wrap-anywhere">
             {balance.memberName}
-            <span className="ms-2 text-xs font-normal whitespace-nowrap text-muted-foreground">
-              {status}
-            </span>
+            <span className="ms-2 t-hint whitespace-nowrap">{status}</span>
           </dt>
-          <dd className="text-lg font-extrabold tracking-tight">
+          <dd className="t-amount-sm">
             {balance.balance === 0 ? '—' : money(Math.abs(balance.balance), currency)}
           </dd>
         </dl>
-        <div
-          aria-hidden="true"
-          className="relative my-1 h-2 overflow-hidden rounded-full bg-border"
-        >
+        <div aria-hidden="true" className="relative my-1 h-2 overflow-hidden s-track">
           <span
             className={cx(
               'absolute inset-y-0',
-              balance.balance > 0 ? 'start-1/2 accent-surface' : 'end-1/2 bg-main',
+              balance.balance > 0 ? 'start-1/2 s-bar-accent' : 'end-1/2 s-bar',
             )}
             style={{ width }}
           />
-          <span className="absolute inset-y-0 start-1/2 -ms-px w-0.5 bg-paper" />
+          <span className="absolute inset-y-0 start-1/2 -ms-px w-0.5 s-bar-gap" />
         </div>
-        <dl className="flex flex-wrap gap-x-4 text-xs leading-5 text-muted-foreground tabular-nums">
+        <dl className="flex flex-wrap gap-x-4 t-note tabular-nums">
           <div className="flex gap-1.5">
             <dt>{m.paid}</dt>
             <dd>{money(balance.paid, currency)}</dd>

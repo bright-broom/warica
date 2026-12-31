@@ -20,23 +20,20 @@ export function StepNav({
       <ol className="flex gap-1">
         {steps.map((step) => {
           const active = path === step.href;
-          const style = cx(
-            'flex h-11 items-center rounded-full px-5 text-sm font-bold',
-            active && 'bg-main text-sub',
-          );
+          const style = cx('flex h-11 items-center s-pill px-5 t-sm t-heavy', active && 's-mark');
           return (
             <li key={step.href}>
               {step.ready && usable ? (
                 <Link
                   href={href(step.href)}
-                  className={cx(style, !active && 'hover:bg-main/10')}
+                  className={cx(style, !active && 's-ghost')}
                   aria-current={active ? 'step' : undefined}
                 >
                   {step.label}
                 </Link>
               ) : (
                 <span
-                  className={cx(style, !active && 'cursor-not-allowed text-muted-foreground')}
+                  className={cx(style, !active && 'cursor-not-allowed t-quiet')}
                   aria-disabled="true"
                   title={step.blockedTitle}
                 >

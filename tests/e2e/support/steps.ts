@@ -18,3 +18,11 @@ export async function goToStep(page: Page, destination: '/' | '/payments' | '/re
   }
   expect(new URL(page.url()).pathname).toBe(destination);
 }
+
+/** 画面の準備が終わる前に選ぶと、切り替わらないことがある。混んだ環境でも確かめられるよう、移るまで選び直す */
+export async function chooseLanguage(page: Page, code: string, expected: RegExp) {
+  await expect(async () => {
+    if (!expected.test(page.url())) await page.getByLabel('言語').selectOption(code);
+    await expect(page).toHaveURL(expected, { timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
+}

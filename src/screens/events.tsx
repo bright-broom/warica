@@ -90,17 +90,13 @@ export default function EventsPage() {
   return (
     <>
       <Stage parts={state.members.length}>
-        <h1 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
-          {m.title}
-        </h1>
-        <h2 className="mt-3 text-sm font-bold">{m.current}</h2>
+        <h1 className="t-page">{m.title}</h1>
+        <h2 className="mt-3 t-sm t-heavy">{m.current}</h2>
         <div className="mt-1 flex items-start justify-between gap-4">
-          <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">
-            {nameOf(state)}
-          </p>
+          <p className="min-w-0 t-title wrap-anywhere">{nameOf(state)}</p>
           <AvatarStack names={state.members.map((member) => member.name)} />
         </div>
-        <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
+        <p className="mt-1 t-label tabular-nums">{summary(state)}</p>
       </Stage>
       {error && <Notice alert>{explain(error)}</Notice>}
       <TogetherPanel />
@@ -128,12 +124,12 @@ export default function EventsPage() {
             <Badge>{t(messages.common.items, { count: archive.events.length })}</Badge>
           </SectionHeader>
           {archive.events.length ? (
-            <ul data-testid="event-list" className="divide-y divide-border">
+            <ul data-testid="event-list" className="l-list">
               {archive.events.map((event) => (
                 <li key={event.id} className="flex items-center gap-2 py-1.5">
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold wrap-anywhere">{nameOf(event.state)}</p>
-                    <p className="text-xs leading-5 text-muted-foreground tabular-nums">
+                    <p className="t-strong wrap-anywhere">{nameOf(event.state)}</p>
+                    <p className="t-note tabular-nums">
                       {event.state ? summary(event.state) : m.unreadableReason}
                       <br />
                       {t(m.savedAt, { date: date(event.savedAt) })}

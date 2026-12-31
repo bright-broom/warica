@@ -25,7 +25,7 @@ export function PayerField({
       <Field id="payer" label={m.payer}>
         <SelectInput
           id="payer"
-          className="text-lg font-semibold"
+          className="t-lg t-strong"
           value={value}
           onChange={(event) => onChange(event.target.value)}
         >
@@ -44,7 +44,7 @@ export function PayerField({
     );
   return (
     <div className="space-y-2">
-      <p aria-hidden="true" className="text-sm font-semibold">
+      <p aria-hidden="true" className="t-label">
         {m.payer}
       </p>
       <ToggleGroup
@@ -63,7 +63,7 @@ export function PayerField({
             value={member.id}
             data-payer
             aria-label={member.name}
-            className="h-control max-w-full min-w-0 gap-1.5 rounded-control ps-1.5 pe-3 text-sm font-semibold"
+            className="h-control max-w-full min-w-0 gap-1.5 s-control ps-1.5 pe-3 t-label"
           >
             <Avatar name={member.name} index={index} size="sm" />
             <span className="truncate">{member.name}</span>

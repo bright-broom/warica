@@ -38,7 +38,7 @@ export function IconAction({
           type={type}
           variant={variants[variant]}
           size="icon"
-          className={cn('aria-pressed:accent-soft', disabledStyle, className)}
+          className={cn(disabledStyle, className)}
           aria-label={label}
         >
           <Icon className="size-5" aria-hidden="true" />
@@ -71,7 +71,7 @@ function Content({ children, icon: Icon, trailingIcon }: TextProps) {
     </>
   );
 }
-const textStyle = 'h-12 gap-2 px-5 text-[0.9375rem]';
+const textStyle = 'h-12 gap-2 px-5 t-action';
 
 export function ActionButton({
   children,

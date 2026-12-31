@@ -43,6 +43,40 @@ function hardcodedText(file, source) {
   visit(tree);
 }
 
+/**
+ * 画面のコードに見た目を直接書くと、デザインを変えるたびに全部の画面を直すことになる。
+ * 文字・色・面・線・角の丸みは src/design/roles.css の役割（t- s- l-）を使う。並べ方と余白はそのまま書いてよい。
+ */
+const LOOK =
+  /^(?:text-(?:xs|sm|base|lg|xl|\dxl|\[|muted|main|sub|accent)|font-|leading-|tracking-|bg-|rounded|border|divide-|shadow|accent-|underline|ring-)/;
+function hardcodedLook(file, source) {
+  // ui/ のうち、shadcn/ui から入れた基礎部品だけは除く
+  const primitive = file.startsWith('src/components/ui/') && !/\/(?:index|stage)\.tsx$/.test(file);
+  if (!file.endsWith('.tsx') || primitive) return;
+  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node)) return;
+    if (
+      ts.isStringLiteralLike(node) ||
+      ts.isTemplateHead(node) ||
+      ts.isTemplateMiddleOrTemplateTail(node)
+    ) {
+      // 「sm:」などの条件を外して、クラスの本体だけを見る
+      const found = node.text
+        .split(/\s+/)
+        .filter((name) => LOOK.test(name.replace(/^(?:[^\s[\]:]|\[[^\]]*\])*:(?=[a-z-])/, '')));
+      if (found.length) {
+        const { line } = tree.getLineAndCharacterOfPosition(node.getStart());
+        errors.push(
+          `${file}:${line + 1}: use a role from src/design/roles.css (${found.join(' ')})`,
+        );
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(tree);
+}
+
 async function inspect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
@@ -54,6 +88,7 @@ async function inspect(directory) {
     const source = await readFile(path, 'utf8');
     const file = relative('.', path);
     if (/\.tsx?$/.test(file)) hardcodedText(file, source);
+    hardcodedLook(file, source);
     if (
       file !== 'src/design/theme.ts' &&
       /#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch|oklab)\s*\(/i.test(source)

@@ -13,7 +13,7 @@ export function StepProgress({ steps, path }: { steps: readonly Step[]; path: st
   return (
     <ol
       aria-label={messages.steps.progress}
-      className="flex shrink-0 gap-1 pb-3 text-xs font-bold lg:hidden"
+      className="flex shrink-0 gap-1 pb-3 t-label-sm lg:hidden"
     >
       {steps.map((step, index) => {
         const active = index === currentIndex;
@@ -24,8 +24,8 @@ export function StepProgress({ steps, path }: { steps: readonly Step[]; path: st
             key={step.href}
             aria-current={active ? 'step' : undefined}
             className={cx(
-              'flex min-h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2 text-center leading-4',
-              active ? 'bg-main text-sub' : done ? 'text-main' : 'text-muted-foreground',
+              'flex min-h-8 min-w-0 flex-1 items-center justify-center gap-1 s-pill px-2 text-center',
+              active ? 's-mark' : done ? 't-ink' : 't-quiet',
             )}
           >
             {done && (

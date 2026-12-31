@@ -53,16 +53,12 @@ export default function SharePage() {
   return (
     <>
       <Stage parts={memberCount} role="group" aria-label={messages.result.summary}>
-        <p className="text-xs font-bold">{m.step}</p>
-        <h1 className="text-xl font-extrabold tracking-tight wrap-anywhere">
-          {eventName || messages.common.defaultEvent}
-        </h1>
-        <p className="mt-1 text-sm leading-6">{m.lead}</p>
-        <p className="mt-3 text-sm font-semibold">{messages.shell.total}</p>
-        <p className="text-5xl leading-none font-extrabold tracking-tighter tabular-nums sm:text-7xl">
-          {money(total, currency)}
-        </p>
-        <p className="mt-3 text-sm font-semibold tabular-nums">
+        <p className="t-label-sm">{m.step}</p>
+        <h1 className="t-section wrap-anywhere">{eventName || messages.common.defaultEvent}</h1>
+        <p className="mt-1 t-body">{m.lead}</p>
+        <p className="mt-3 t-label">{messages.shell.total}</p>
+        <p className="t-total">{money(total, currency)}</p>
+        <p className="mt-3 t-label tabular-nums">
           {t(m.summary, {
             members: t(messages.common.people, { count: memberCount }),
             payments: t(messages.common.items, { count: paymentCount }),
@@ -74,7 +70,7 @@ export default function SharePage() {
         {transfers.length ? (
           <ol data-testid="shared-transfers" className="space-y-3">
             {transfers.map(({ from, to, amount }) => (
-              <li key={`${from}-${to}`} className="rounded-panel bg-muted px-3 py-5">
+              <li key={`${from}-${to}`} className="s-card px-3 py-5">
                 <TransferFlow
                   from={{ name: from, index: people.indexOf(from) }}
                   to={{ name: to, index: people.indexOf(to) }}
@@ -86,7 +82,7 @@ export default function SharePage() {
             ))}
           </ol>
         ) : (
-          <p className="text-sm">{m.none}</p>
+          <p className="t-sm">{m.none}</p>
         )}
       </Panel>
       <Panel>
