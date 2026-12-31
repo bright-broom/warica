@@ -55,7 +55,8 @@ test('a page recovers when the browser has stored that a file is missing', async
     // 画面が動いていることを、操作して確かめる
     await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
     await expect(page).toHaveURL(/\/payments$/);
-    expect(site.seen.requests).toBe(2);
+    // Safari は、開き直したときにもう一度取りに来る
+    expect(site.seen.requests).toBeGreaterThan(1);
   } finally {
     site.close();
   }
