@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useRef } from 'react';
 import type {
   HTMLAttributes,
   InputHTMLAttributes,
@@ -315,8 +316,34 @@ export function ActionRow({ children }: { children: ReactNode }) {
  * 文字を入力している間は、キーボードの上の狭い場所をふさがないように固定を外す（globals.css）。
  */
 export function NextStep({ info, children }: { info?: ReactNode; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // 入力欄のすぐ横のボタンを押すと、欄から離れた瞬間に台が下へ戻り、押している指の上に重なる。
+  // ほかの操作を押している間は台が反応しないようにして、押した操作が消えるのを防ぐ。
+  // CSS の :active は、押した部品が消えると Safari で解除されないことがあるので使わない
+  useEffect(() => {
+    const dock = ref.current!;
+    let timer = 0;
+    const press = (event: PointerEvent) => {
+      clearTimeout(timer);
+      dock.style.pointerEvents = dock.contains(event.target as Node) ? '' : 'none';
+    };
+    // 離した直後に届くクリックまで待つ
+    const release = () => {
+      timer = window.setTimeout(() => (dock.style.pointerEvents = ''), 0);
+    };
+    document.addEventListener('pointerdown', press, true);
+    document.addEventListener('pointerup', release, true);
+    document.addEventListener('pointercancel', release, true);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('pointerdown', press, true);
+      document.removeEventListener('pointerup', release, true);
+      document.removeEventListener('pointercancel', release, true);
+    };
+  }, []);
   return (
     <div
+      ref={ref}
       data-ui="next-step"
       className="z-10 -mx-2 flex items-center justify-end gap-3 rounded-[1.625rem] bg-main p-2 text-sub sticky bottom-0 lg:bottom-4 lg:ms-auto lg:me-0 lg:w-fit lg:min-w-96"
     >

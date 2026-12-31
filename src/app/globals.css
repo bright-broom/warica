@@ -266,13 +266,6 @@
   background-color: var(--brand-accent);
   color: var(--brand-main);
 }
-/*
- * 入力欄のすぐ横のボタンを押すと、欄から離れた瞬間に台が下へ戻り、押している指の上に重なる。
- * ほかの操作を押している間は台が反応しないようにして、押した操作が消えるのを防ぐ。
- */
-main:has(:active) [data-ui='next-step']:not(:active) {
-  pointer-events: none;
-}
 /* 戻る操作と、まだ押せない操作は、台の色になじませて目立たせない */
 [data-ui='next-step'] :is([data-variant='outline'], :disabled)[data-ui='button'] {
   background-color: color-mix(in srgb, var(--brand-sub) 18%, var(--brand-main));
