@@ -13,10 +13,10 @@ import {
   Badge,
   Field,
   Notice,
-  PageHeader,
   Panel,
   SectionHeader,
   SelectInput,
+  Stage,
   TextInput,
 } from '@/components/ui';
 import { JoinPayments } from '@/components/payments/JoinPayments';
@@ -89,165 +89,180 @@ export default function MembersPage() {
   }
   return (
     <>
-      <PageHeader title={m.title} />
-      <Panel>
-        <Field id="event-name" label={m.eventName}>
-          <TextInput
-            id="event-name"
-            className="text-lg font-semibold"
-            value={state.eventName}
-            onChange={(e) => show(setEventName(e.target.value))}
-            placeholder={m.eventPlaceholder}
-            maxLength={50}
-            autoComplete="off"
-          />
-        </Field>
-        <div className="mt-2">
+      <Stage parts={state.members.length}>
+        <h1 className="sr-only">{m.title}</h1>
+        <div className="flex items-end justify-between gap-3">
+          <Label htmlFor="event-name" className="pb-1 text-sm font-bold">
+            {m.eventName}
+          </Label>
           <ChoiceChips
             label={m.suggestions}
-            hint={m.pick}
             value={state.eventName}
             onValueChange={(value) => show(setEventName(value))}
             choices={eventChoices}
           />
         </div>
-        <div className="mt-3 flex items-center justify-between gap-4 sm:block">
-          <Label htmlFor="currency" className="shrink-0 text-sm font-semibold sm:mb-2">
-            {m.currency}
-          </Label>
-          <div className="min-w-0 flex-1">
-            <SelectInput
-              id="currency"
-              value={currency}
-              disabled={currencyLocked}
-              aria-describedby={currencyLocked ? 'currency-hint' : undefined}
-              onChange={(e) => {
-                if (isCurrency(e.target.value)) show(setCurrency(e.target.value));
-              }}
-            >
-              {currencies.map((code) => (
-                <NativeSelectOption key={code} value={code}>
-                  {`${code} — ${nameOfCurrency(code)}`}
-                </NativeSelectOption>
-              ))}
-            </SelectInput>
-          </div>
-        </div>
-        {currencyLocked && (
-          <p id="currency-hint" className="mt-1 text-xs text-muted-foreground">
-            {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
-          </p>
-        )}
-      </Panel>
-      <Panel>
-        <SectionHeader title={m.title}>
-          <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>
-        </SectionHeader>
-        <form className="flex items-end gap-2" onSubmit={add}>
-          <div className="min-w-0 flex-1">
-            <Field id="member-name" label={m.name}>
-              <TextInput
-                id="member-name"
-                ref={nameRef}
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  setError(null);
-                }}
-                placeholder={m.namePlaceholder}
-                maxLength={20}
-                autoComplete="off"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && composing(e)) e.preventDefault();
-                }}
-              />
-            </Field>
-          </div>
-          <ActionButton type="submit" icon={Plus} disabled={!name.trim()}>
-            {m.add}
-          </ActionButton>
-        </form>
-        {error && (
-          <div className="mt-3">
-            <Notice alert>{explain(error)}</Notice>
-          </div>
-        )}
-        {state.members.length ? (
-          <ul data-testid="member-list" className="mt-2 divide-y divide-border">
-            {state.members.map((member, index) => (
-              <li key={member.id} className="min-w-0 py-1">
-                <div className="flex min-h-10 min-w-0 items-center gap-2">
-                  {editId === member.id ? (
-                    <div className="flex min-w-0 flex-1 items-center gap-1">
-                      <Label htmlFor="edit-member" className="sr-only">
-                        {m.newName}
-                      </Label>
-                      <TextInput
-                        id="edit-member"
-                        value={editName}
-                        onChange={(e) => setEditName(e.target.value)}
-                        maxLength={20}
-                        autoFocus
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !composing(e)) {
-                            e.preventDefault();
-                            saveEdit();
-                          }
-                          if (e.key === 'Escape') setEditId(null);
-                        }}
-                      />
-                      <IconAction
-                        label={m.saveName}
-                        icon={Check}
-                        variant="primary"
-                        onClick={saveEdit}
-                      />
-                      <IconAction label={m.cancelEdit} icon={X} onClick={() => setEditId(null)} />
-                    </div>
-                  ) : (
-                    <>
-                      <Avatar name={member.name} index={index} />
-                      <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
-                        {member.name}
-                      </span>
-                      <IconAction
-                        icon={Pencil}
-                        label={t(m.editName, { name: member.name })}
-                        onClick={() => {
-                          setEditId(member.id);
-                          setEditName(member.name);
-                          setError(null);
-                        }}
-                      />
-                      <IconAction
-                        icon={X}
-                        label={t(m.remove, { name: member.name })}
-                        onClick={() => show(removeMember(member.id))}
-                      />
-                    </>
-                  )}
-                </div>
-                {canJoin(member.id) && (
-                  <JoinPayments
-                    member={member}
-                    open={joining === member.id}
-                    onOpenChange={(open) => setJoining(open ? member.id : null)}
+        <TextInput
+          id="event-name"
+          variant="stage"
+          value={state.eventName}
+          onChange={(e) => show(setEventName(e.target.value))}
+          placeholder={m.eventPlaceholder}
+          maxLength={50}
+          autoComplete="off"
+        />
+      </Stage>
+      <div className="split-columns">
+        <div className="space-y-5 sm:space-y-7">
+          <Panel>
+            <SectionHeader title={m.title}>
+              <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>
+            </SectionHeader>
+            <form className="flex items-end gap-2" onSubmit={add}>
+              <div className="min-w-0 flex-1">
+                <Field id="member-name" label={m.name}>
+                  <TextInput
+                    id="member-name"
+                    ref={nameRef}
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setError(null);
+                    }}
+                    placeholder={m.namePlaceholder}
+                    maxLength={20}
+                    autoComplete="off"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && composing(e)) e.preventDefault();
+                    }}
                   />
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-5 text-sm text-muted-foreground">{m.empty}</p>
-        )}
-      </Panel>
-      <TogetherPanel />
-      {!payments.ready && (
-        <p className="px-1 text-end text-sm text-muted-foreground" role="status">
-          {payments.blockedReason}
-        </p>
-      )}
-      <NextStep>
+                </Field>
+              </div>
+              <ActionButton type="submit" icon={Plus} variant="primary" disabled={!name.trim()}>
+                {m.add}
+              </ActionButton>
+            </form>
+            {error && (
+              <div className="mt-3">
+                <Notice alert>{explain(error)}</Notice>
+              </div>
+            )}
+            {state.members.length ? (
+              <ul data-testid="member-list" className="mt-3 divide-y divide-border">
+                {state.members.map((member, index) => (
+                  <li key={member.id} className="min-w-0 py-1">
+                    <div className="flex min-h-10 min-w-0 items-center gap-2">
+                      {editId === member.id ? (
+                        <div className="flex min-w-0 flex-1 items-center gap-1">
+                          <Label htmlFor="edit-member" className="sr-only">
+                            {m.newName}
+                          </Label>
+                          <TextInput
+                            id="edit-member"
+                            value={editName}
+                            onChange={(e) => setEditName(e.target.value)}
+                            maxLength={20}
+                            autoFocus
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' && !composing(e)) {
+                                e.preventDefault();
+                                saveEdit();
+                              }
+                              if (e.key === 'Escape') setEditId(null);
+                            }}
+                          />
+                          <IconAction
+                            label={m.saveName}
+                            icon={Check}
+                            variant="primary"
+                            onClick={saveEdit}
+                          />
+                          <IconAction
+                            label={m.cancelEdit}
+                            icon={X}
+                            onClick={() => setEditId(null)}
+                          />
+                        </div>
+                      ) : (
+                        <>
+                          <Avatar name={member.name} index={index} />
+                          <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
+                            {member.name}
+                          </span>
+                          <IconAction
+                            icon={Pencil}
+                            label={t(m.editName, { name: member.name })}
+                            onClick={() => {
+                              setEditId(member.id);
+                              setEditName(member.name);
+                              setError(null);
+                            }}
+                          />
+                          <IconAction
+                            icon={X}
+                            label={t(m.remove, { name: member.name })}
+                            onClick={() => show(removeMember(member.id))}
+                          />
+                        </>
+                      )}
+                    </div>
+                    {canJoin(member.id) && (
+                      <JoinPayments
+                        member={member}
+                        open={joining === member.id}
+                        onOpenChange={(open) => setJoining(open ? member.id : null)}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-5 text-sm text-muted-foreground">{m.empty}</p>
+            )}
+          </Panel>
+          <Panel>
+            <div className="flex items-center justify-between gap-6">
+              <Label htmlFor="currency" className="shrink-0 text-sm font-semibold">
+                {m.currency}
+              </Label>
+              <div className="min-w-0 max-w-72 flex-1">
+                <SelectInput
+                  id="currency"
+                  value={currency}
+                  disabled={currencyLocked}
+                  aria-describedby={currencyLocked ? 'currency-hint' : undefined}
+                  onChange={(e) => {
+                    if (isCurrency(e.target.value)) show(setCurrency(e.target.value));
+                  }}
+                >
+                  {currencies.map((code) => (
+                    <NativeSelectOption key={code} value={code}>
+                      {`${code} — ${nameOfCurrency(code)}`}
+                    </NativeSelectOption>
+                  ))}
+                </SelectInput>
+              </div>
+            </div>
+            {currencyLocked && (
+              <p id="currency-hint" className="mt-2 text-end text-xs text-muted-foreground">
+                {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
+              </p>
+            )}
+          </Panel>
+        </div>
+        <TogetherPanel />
+      </div>
+      <NextStep
+        info={
+          payments.ready ? (
+            t(i18n.messages.common.people, { count: state.members.length })
+          ) : (
+            <span role="status" className="block text-xs leading-4">
+              {payments.blockedReason}
+            </span>
+          )
+        }
+      >
         {payments.ready ? (
           <ActionLink href={href(routes.payments)} icon={ArrowRight} trailingIcon variant="primary">
             {i18n.messages.steps.addPayments}

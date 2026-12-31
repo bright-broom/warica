@@ -31,7 +31,7 @@
     var(--brand-main) 9%,
     color-mix(in srgb, var(--brand-accent) 22%, var(--brand-sub))
   );
-  --input: color-mix(in srgb, var(--brand-main) 32%, var(--brand-sub));
+  --input: color-mix(in srgb, var(--brand-main) 42%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
   --app-font: var(--font-numerals), var(--font-letters), var(--font-letters-extended), sans-serif;
@@ -39,6 +39,10 @@
   --app-panel-radius: 1.25rem;
   --app-canvas: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-sub));
   --app-paper: color-mix(in srgb, var(--brand-sub) 15%, white);
+  /* 押せる面・選ぶ枠の地 */
+  --app-soft: color-mix(in srgb, var(--brand-accent) 20%, var(--app-paper));
+  /* 本文の左右の余白。広い画面では本文を 68rem に収め、柚子色の面だけを端まで広げる */
+  --gutter: max(1rem, 50cqw - 34rem);
 }
 
 /*
@@ -114,10 +118,14 @@
 
 @layer base {
   html {
-    @apply bg-canvas text-main font-sans antialiased scroll-pt-4 scroll-pb-6 tabular-nums lg:scroll-pb-8;
+    @apply bg-paper text-main font-sans antialiased scroll-pt-4 scroll-pb-6 tabular-nums lg:scroll-pt-28 lg:scroll-pb-8;
   }
   body {
     @apply min-w-0 leading-relaxed;
+  }
+  /* 日本語の見出しは、言葉の途中で折り返さない（対応するブラウザだけ） */
+  :lang(ja) :is(h1, h2) {
+    word-break: auto-phrase;
   }
   /* 韓国語は、単語の途中ではなく空白で折り返す */
   :lang(ko) {
@@ -145,18 +153,69 @@
 }
 
 /* 共通部品の見た目。ページ側では className を足さず、ここと ui/index.tsx で管理する。 */
+/* 白い紙の上の1区切り。箱で囲まず、上の線と余白で分ける */
 [data-ui='panel'] {
-  border: 1px solid color-mix(in srgb, var(--brand-main) 7%, var(--brand-sub));
-  background-color: var(--app-paper);
+  border: 0;
+  background-color: transparent;
+}
+[data-ui='panel'][data-tone='default']:not(:first-child, [data-ui='stage'] + *),
+.split-columns > * + *:not([data-ui='panel']) > [data-ui='panel']:first-child {
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-top: 1.25rem;
+}
+[data-ui='section-header'] {
+  border: 0;
+}
+/* 柚子色の面。本文の余白を打ち消して、画面の端まで広げる */
+:is([data-ui='stage'], [data-ui='stage-top']) {
+  position: relative;
+  margin-inline: calc(-1 * var(--gutter));
+}
+:is([data-ui='stage'] > div, [data-ui='stage-top']) {
+  background-color: var(--brand-accent);
+  padding-inline: var(--gutter);
+}
+[data-ui='stage-top']:has(+ [data-ui='stage']) {
+  margin-block-end: 0;
+}
+[data-ui='stage'] > svg {
+  display: block;
+  width: 100%;
+  height: 1.125rem;
+  margin-top: -1px;
+  fill: var(--brand-accent);
+  transform-origin: top;
+  animation: divide 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* 人が増減すると、ふちの山が割れ直す */
+@keyframes divide {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+@media (width >= 64rem) {
+  [data-ui='stage'] > svg {
+    height: 1.75rem;
+  }
+}
+/* 先頭より上へ引っぱったときに、白い地を見せない */
+@media (width < 64rem) {
+  main > :is([data-ui='stage'], [data-ui='stage-top']):first-child::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 100dvh;
+    background-color: var(--brand-accent);
+  }
 }
 /* 支払いの編集中は、どのパネルを直しているかを枠で示す */
 [data-ui='panel'][data-editing='yes'] {
-  border-color: var(--brand-main);
-  border-width: 2px;
+  outline: 2px solid var(--brand-main);
+  outline-offset: 0.75rem;
 }
-/* 画面でいちばん伝えたい金額を載せる面。1画面に1つだけ置く */
+/* 本文の中で強調する金額の面 */
 [data-ui='panel'][data-tone='accent'] {
-  border-color: var(--brand-accent);
   background-color: var(--brand-accent);
 }
 :is([data-slot='input'], [data-slot='textarea'], [data-slot='native-select']) {
@@ -182,21 +241,54 @@
 [data-ui='button'][data-variant='ghost'] {
   border-color: transparent;
 }
+/* 選ぶものは枠を付けず、淡い面で示す。選んだものは墨茶に反転させる */
 [data-ui='choice'] {
-  border: 1px solid var(--input);
+  background-color: var(--app-soft);
+  color: var(--brand-main);
+}
+[data-ui='stage'] [data-ui='choice'] {
   background-color: var(--app-paper);
 }
-[data-ui='choice'][data-state='on'] {
+[data-ui='choice'][data-state='on'],
+[data-ui='stage'] [data-ui='choice'][data-state='on'] {
+  background-color: var(--brand-main);
+  color: var(--brand-sub);
+}
+/* 台の上の操作は柚子色にして、墨茶の地から浮かせる */
+[data-ui='next-step'] [data-ui='button'] {
+  flex-shrink: 1;
+  height: auto;
+  min-height: 3.5rem;
+  padding-block: 0.375rem;
+  line-height: 1.35;
+  border: 0;
+  border-radius: 1.125rem;
+  background-color: var(--brand-accent);
+  color: var(--brand-main);
+}
+/* 戻る操作と、まだ押せない操作は、台の色になじませて目立たせない */
+[data-ui='next-step'] :is([data-variant='outline'], :disabled)[data-ui='button'] {
+  background-color: color-mix(in srgb, var(--brand-sub) 18%, var(--brand-main));
+  color: var(--brand-sub);
+  opacity: 1;
+}
+[data-ui='next-step'] :disabled[data-ui='button'] {
+  color: color-mix(in srgb, var(--brand-sub) 62%, var(--brand-main));
+}
+[data-ui='next-step'] :focus-visible {
+  outline-color: var(--brand-sub);
+}
+[data-slot='input'][data-look='stage'] {
+  border-width: 0 0 3px;
   border-color: var(--brand-main);
-  /* 上の紙の色が accent-soft を打ち消すので、選択中の面もここで塗る */
-  background-color: color-mix(in srgb, var(--brand-accent) 38%, var(--app-paper));
+  background-color: transparent;
+  box-shadow: none;
 }
 [data-slot='label']:has([data-slot='checkbox']) {
-  border: 1px solid var(--input);
-  background-color: var(--app-paper);
+  background-color: var(--app-canvas);
 }
 [data-slot='label']:has([data-state='checked']) {
-  border-color: var(--brand-main);
+  background-color: var(--app-soft);
 }
 [data-slot='alert-dialog-content'] {
   border: 1px solid var(--border);
@@ -222,19 +314,29 @@
 }
 
 /* 幅の広い PC では、入力と記録・結果と内訳を左右に並べて一度に見えるようにする */
-@media (width >= 85rem) {
+@media (width >= 64rem) {
   .split-columns {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: start;
-    gap: 1.25rem;
+    gap: 3.5rem;
   }
   .split-columns > * {
     margin-block: 0;
   }
+  .split-columns > [data-ui='panel'],
+  .split-columns > * > [data-ui='panel']:first-child {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+  }
 }
 
 /* 文字を入力している間は、下に固定した操作を元の位置に戻す（キーボードの上をふさがない） */
+@media (width >= 40rem) {
+  :root {
+    --gutter: max(2rem, 50cqw - 34rem);
+  }
+}
 main:has(input:focus, textarea:focus) [data-ui='next-step'] {
   position: static;
 }

@@ -2,7 +2,7 @@ import { ArrowLeftRight, Calculator, CircleCheck, Globe, Link2, Scale } from 'lu
 import { TransferFlow } from '@/components/result/TransferFlow';
 import { AppStoreLink } from '@/components/site/AppStoreLink';
 import { StartLink } from '@/components/site/PageLinks';
-import { ActionRow, Avatar, Panel } from '@/components/ui';
+import { ActionRow, Avatar, Panel, Stage } from '@/components/ui';
 import { guideExample } from '@/content/guides';
 import type { PageData } from '@/i18n';
 import { calculateShares, settlementPlan, totalAmount } from '@/lib/domain/calculations';
@@ -29,7 +29,7 @@ export function AboutScreen({ content, i18n }: PageData) {
   const shares = calculateShares(payment);
   return (
     <>
-      <Panel tone="accent" className="py-8 sm:py-12">
+      <Stage parts={trip.members.length} className="pt-5 sm:pt-10">
         <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-6xl">
           {about.heading}
         </h1>
@@ -40,8 +40,8 @@ export function AboutScreen({ content, i18n }: PageData) {
             <StartLink>{about.start}</StartLink>
           </ActionRow>
         </div>
-      </Panel>
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+      </Stage>
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         <Panel role="group" aria-label={about.screenResult}>
           <p className="text-sm font-semibold">{trip.eventName}</p>
           <p
@@ -105,7 +105,7 @@ export function AboutScreen({ content, i18n }: PageData) {
           })}
         </dl>
       </Panel>
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         <Panel>
           <h2 className="text-xl font-extrabold tracking-tight">{about.stepsTitle}</h2>
           <ol className="mt-4 space-y-3">

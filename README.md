@@ -56,7 +56,7 @@ App Store 版は審査を通ってから公開されるため、新しい機能�
 
 ## 使い方
 
-3つの画面を順に進みます。いまの段階は、スマホでは上の帯、PC では左の手順で分かります。
+3つの画面を順に進みます。いまの段階は、画面の上に並ぶ手順で分かります。
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ flowchart LR
 <table>
   <tr>
     <td><img src="docs/images/members.png" width="250" alt="メンバーの画面。イベント名「京都旅行」、通貨の日本円、登録したメンバー。" /></td>
-    <td><img src="docs/images/desktop-result.png" width="600" alt="PC幅の精算結果の画面。左にイベントの概要と手順、右に合計と送金の一覧。" /></td>
+    <td><img src="docs/images/desktop-result.png" width="600" alt="PC幅の精算結果の画面。上に手順と合計、下に送金の一覧と一人ずつの内訳。" /></td>
   </tr>
 </table>
 

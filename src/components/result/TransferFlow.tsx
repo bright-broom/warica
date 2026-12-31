@@ -28,7 +28,7 @@ export function TransferFlow({
   const { messages, t, money } = useI18n();
   const m = messages.result;
   const label = money(amount, currency);
-  const text = 'text-xl leading-7 font-extrabold tracking-tight tabular-nums @lg:text-2xl';
+  const text = 'text-2xl leading-8 font-extrabold tracking-tight tabular-nums @lg:text-3xl';
   async function copyAmount() {
     try {
       await navigator.clipboard.writeText(plainAmount(amount, currency));

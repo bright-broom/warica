@@ -16,7 +16,11 @@ export function GuideScreen({ slug, content, i18n }: PageData & { slug: GuideSlu
   const order = (id: string) => members.findIndex((member) => member.id === id);
   return (
     <>
-      <PageHeader step={content.guide.step} title={messages.site.guides[slug]}>
+      <PageHeader
+        step={content.guide.step}
+        title={messages.site.guides[slug]}
+        parts={members.length}
+      >
         {guide.lead}
       </PageHeader>
       <Panel>
@@ -46,7 +50,7 @@ export function GuideScreen({ slug, content, i18n }: PageData & { slug: GuideSlu
           ))}
         </ul>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.note}</p>
-        <div className="mt-4 rounded-control accent-faint p-4">
+        <div className="mt-4 rounded-panel bg-muted p-4">
           <h2 className="text-sm font-semibold">
             {t(content.guide.transfers, { count: transfers.length })}
           </h2>

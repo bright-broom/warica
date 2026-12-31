@@ -15,9 +15,9 @@ import {
   Badge,
   EmptyState,
   Notice,
-  PageHeader,
   Panel,
   SectionHeader,
+  Stage,
 } from '@/components/ui';
 import { canOpen, routes } from '@/config/navigation';
 import { totalAmount } from '@/lib/domain/calculations';
@@ -89,10 +89,11 @@ export default function EventsPage() {
 
   return (
     <>
-      <PageHeader title={m.title} />
-      {error && <Notice alert>{explain(error)}</Notice>}
-      <Panel tone="accent">
-        <h2 className="text-sm font-semibold">{m.current}</h2>
+      <Stage parts={state.members.length}>
+        <h1 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
+          {m.title}
+        </h1>
+        <h2 className="mt-3 text-sm font-bold">{m.current}</h2>
         <div className="mt-1 flex items-start justify-between gap-4">
           <p className="min-w-0 text-2xl font-extrabold tracking-tight wrap-anywhere">
             {nameOf(state)}
@@ -100,7 +101,8 @@ export default function EventsPage() {
           <AvatarStack names={state.members.map((member) => member.name)} />
         </div>
         <p className="mt-1 text-sm font-semibold tabular-nums">{summary(state)}</p>
-      </Panel>
+      </Stage>
+      {error && <Notice alert>{explain(error)}</Notice>}
       <TogetherPanel />
       <Panel>
         <SectionHeader title={m.startTitle} />

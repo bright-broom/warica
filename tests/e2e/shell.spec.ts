@@ -31,17 +31,17 @@ test('all routes inherit the shared theme and keep a single persistent shell', a
     .getByTestId('app-shell')
     .evaluate((shell) => shell.setAttribute('data-persisted', 'yes'));
   const primary = page.getByRole('link', { name: '支払いを記録する', exact: true });
+  // 色は1か所で決め、どの画面にも届く。下の台は墨茶の地、台の上の操作は柚子色
+  const dock = page.locator('[data-ui="next-step"]');
   await page.mouse.move(0, 0);
-  const originalColor = await primary.evaluate(
-    (element) => getComputedStyle(element).backgroundColor,
-  );
+  const originalColor = await dock.evaluate((element) => getComputedStyle(element).backgroundColor);
   await page.evaluate(() => {
     document.documentElement.style.setProperty('--brand-main', 'var(--brand-accent)');
   });
   await expect
-    .poll(() => primary.evaluate((element) => getComputedStyle(element).backgroundColor))
+    .poll(() => dock.evaluate((element) => getComputedStyle(element).backgroundColor))
     .not.toBe(originalColor);
-  const inheritedColor = await primary.evaluate(
+  const inheritedColor = await dock.evaluate(
     (element) => getComputedStyle(element).backgroundColor,
   );
   await primary.click();
@@ -160,8 +160,9 @@ test('mobile actions stay in the right half with usable touch targets', async ({
     );
     expect(targets.length).toBeGreaterThan(0);
     for (const { box, label } of targets) {
-      expect(box!.x + box!.width / 2, label || 'right half').toBeGreaterThanOrEqual(
-        page.viewportSize()!.width / 2,
+      // 送金の金額は画面の中央に置くので、1px 未満の端数は許す
+      expect(box!.x + box!.width / 2, label || 'right half').toBeGreaterThan(
+        page.viewportSize()!.width / 2 - 1,
       );
       expect(box!.width, label || 'touch width').toBeGreaterThanOrEqual(44);
       expect(box!.height, label || 'touch height').toBeGreaterThanOrEqual(44);
