@@ -1,12 +1,13 @@
 /*
  * App Store Connect に入れる文を、訳（src/i18n）から組み立てて書き出す。
  *   pnpm metadata:store … artifacts/store/metadata.json（Git 管理外）
- * 日本語の説明文だけは App Store Connect にある文を使うため、ここでは出さない。
+ * 日本語は App Store Connect にある文を使うため、ここでは出さない（新機能の文だけは whats-new.ts にある）。
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { loadPage } from '../src/i18n';
 import { allLocales } from '../src/i18n/locales';
 import { storeText, usKeywords } from '../src/i18n/store/text';
+import { whatsNew } from '../src/i18n/store/whats-new';
 
 const limits = {
   name: 30,
@@ -31,7 +32,7 @@ for (const { code, appStore } of allLocales) {
       ...[settle, link, fair, exact, paid, abroad].map(({ title, body }) => `■ ${title}\n${body}`),
       `■ ${about.privacyTitle}\n${about.privacyBody}`,
     ].join('\n\n'),
-    whatsNew: [abroad].map(({ title, body }) => `• ${title}\n${body}`).join('\n\n'),
+    whatsNew: whatsNew[code],
   };
   for (const store of appStore) {
     const localized = store === 'en-US' ? { ...text, keywords: usKeywords } : text;

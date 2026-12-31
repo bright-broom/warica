@@ -109,14 +109,7 @@ const shots: Shot[] = [
     caption: ({ content }) => content.about.heading,
     open: async (page, scene) => {
       await page.goto(at(scene, '/result'));
-      const list = page.getByTestId('transfer-list');
-      await list.waitFor();
-      await list.evaluate((element) => {
-        const main = document.querySelector('#main');
-        if (main)
-          main.scrollTop +=
-            element.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
-      });
+      await page.getByTestId('transfer-list').waitFor();
     },
   },
   {
@@ -136,7 +129,7 @@ const shots: Shot[] = [
         const panel = element.closest('[data-slot="card"]') ?? element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
       });
     },
   },
@@ -156,7 +149,7 @@ const shots: Shot[] = [
         const panel = element.closest('[data-slot="card"]') ?? element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
       });
     },
   },
@@ -188,7 +181,7 @@ const shots: Shot[] = [
         const panel = element.closest('[data-slot="card"]') ?? element;
         if (main)
           main.scrollTop +=
-            panel.getBoundingClientRect().top - main.getBoundingClientRect().top - 16;
+            panel.getBoundingClientRect().top - main.getBoundingClientRect().top + 2;
       });
     },
   },
@@ -405,7 +398,7 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
         `<div style="width:${device.w}px;height:${device.h}px;background:${background};text-align:center;padding-top:${phone ? 62 : 96}px">
           <h1 style="font-size:${device.type}px;line-height:1.4;font-weight:700;text-wrap:balance;height:${device.type * 2.8}px;padding:0 6%;display:grid;align-content:center"><span>${lines((purpose?.headings ?? headings[locale])?.[shot.name] ?? shot.caption(scene))}</span></h1>
           <div style="width:${device.inner + 16}px;margin:${phone ? 34 : 60}px auto 0;direction:ltr;padding:8px 8px 0;background:${palette.main};border-radius:${phone ? '50px 50px 0 0' : '36px 36px 0 0'}">
-            <div style="background:color-mix(in srgb, ${palette.accent} 12%, ${palette.sub});border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
+            <div style="background:${palette.accent};border-radius:${phone ? '42px 42px 0 0' : '28px 28px 0 0'};overflow:hidden">
               ${strip ? `<div style="height:${strip}px;padding-top:10px"><div style="width:84px;height:23px;margin:auto;border-radius:12px;background:${palette.main}"></div></div>` : ''}
               <img src="${image}" style="display:block;width:100%">
             </div>

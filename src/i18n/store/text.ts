@@ -14,7 +14,7 @@ export const usKeywords =
  * 名前は、検索される言葉を先に、WARICA を後に置く（2026-12-28 の検索で、名前が検索語で始まるアプリが上位に多かったため）。
  * 日本語の名前は、いちばん多い検索の候補「割り勘アプリ」をそのまま入れる（2026-12-29）。根拠は docs/APP_STORE_RELEASE.md。
  * 名前とサブタイトルに使った語は検索語に重ねない。他社の名前は入れない。
- * 説明文・新機能・画像の見出しは content の訳から組み立てる（scripts/store-metadata.mts）。
+ * 新機能は whats-new.ts に置く。説明文・画像の見出しは content の訳から組み立てる（scripts/store-metadata.mts）。
  */
 export const storeText: Record<Locale, { name: string; subtitle: string; keywords: string }> = {
   ja: {

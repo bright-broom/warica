@@ -5,6 +5,7 @@ import {
   addPaymentButton,
   amountField,
   answer,
+  createEvent,
   eventNameField,
   loadLatestButton,
   memberNameField,
@@ -204,4 +205,21 @@ test('mobile actions stay in the right half with usable touch targets', async ({
   await offerBackup(page, emptyEvent);
   await rightHandActions();
   await answer(page, 'キャンセル');
+});
+
+test('the chosen option looks different from the others', async ({ page }) => {
+  const background = (name: string) =>
+    page
+      .getByRole('radio', { name, exact: true })
+      .evaluate((element) => getComputedStyle(element).backgroundColor);
+  await createEvent(page, '旅行', ['あおい', 'はる']);
+  // 支払った人と割り方は別の部品なので、どちらも確かめる
+  const chosen = await background('あおい');
+  expect(chosen).not.toBe(await background('はる'));
+  await page.getByRole('button', { name: /^割り勘に含める人/ }).click();
+  for (const name of ['比率で割る', '均等に割る']) {
+    await page.getByRole('radio', { name, exact: true }).click();
+    await expect.poll(() => background(name)).toBe(chosen);
+    expect(await background('金額を決める')).not.toBe(chosen);
+  }
 });
