@@ -72,7 +72,7 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
           }}
         >
           <AlertDialogContent
-            className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-panel border-main/15"
+            className="max-h-[calc(100dvh-2rem)] overflow-y-auto s-dialog"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               // 閉じる動きの間に利用者が別の欄へ移っていたら、そのフォーカスを奪わない
@@ -85,7 +85,7 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
             <AlertDialogHeader>
               <Icon className="mb-2 size-6" aria-hidden="true" />
               <AlertDialogTitle>{request?.title}</AlertDialogTitle>
-              <AlertDialogDescription className="leading-6 wrap-anywhere">
+              <AlertDialogDescription className="t-body wrap-anywhere">
                 {request?.description}
               </AlertDialogDescription>
             </AlertDialogHeader>

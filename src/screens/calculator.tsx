@@ -92,7 +92,7 @@ export function CalculatorScreen() {
             <div className="relative">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-2xl font-bold"
+                className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 t-2xl t-heavy"
               >
                 ¥
               </span>
@@ -110,18 +110,18 @@ export function CalculatorScreen() {
               />
             </div>
             {input && !valid && (
-              <p id="total-error" className="text-sm leading-6">
+              <p id="total-error" className="t-body">
                 {m.amountError}
               </p>
             )}
           </Field>
-          <ul className="mt-3 divide-y divide-border">
+          <ul className="mt-3 l-list">
             {kinds.map((kind) => {
               const name = m.groups[kind];
               return (
                 <li key={kind} className="py-2">
                   <div className="flex items-center gap-1">
-                    <span className="min-w-0 flex-1 font-semibold">{name}</span>
+                    <span className="min-w-0 flex-1 t-strong">{name}</span>
                     <IconAction
                       label={t(m.remove, { name })}
                       icon={Minus}
@@ -131,7 +131,7 @@ export function CalculatorScreen() {
                     />
                     <output
                       aria-label={name}
-                      className="w-14 text-center text-lg font-bold tabular-nums"
+                      className="w-14 text-center t-lg t-heavy tabular-nums"
                     >
                       {t(m.count, { count: counts[kind] })}
                     </output>
@@ -180,27 +180,24 @@ export function CalculatorScreen() {
             </Field>
           </div>
         </Panel>
-        <div className="space-y-5 sm:space-y-7">
+        <div className="stack">
           <Panel tone="accent" role="region" aria-label={m.result} aria-live="polite">
-            <h2 className="text-sm font-semibold">{m.result}</h2>
+            <h2 className="t-label">{m.result}</h2>
             {result ? (
               <>
-                <ul className="mt-1 divide-y divide-main/15">
+                <ul className="mt-1 l-list-strong">
                   {lines.map(({ kind, each, count }) => (
                     <li key={kind} className="flex items-baseline justify-between gap-3 py-2">
-                      <span className="min-w-0 text-sm font-semibold">
+                      <span className="min-w-0 t-label">
                         {nameOf(kind)} {t(m.count, { count })}
                       </span>
-                      <span
-                        className="text-3xl font-extrabold tracking-tight tabular-nums"
-                        suppressHydrationWarning
-                      >
+                      <span className="t-amount-lg" suppressHydrationWarning>
                         {money(each, 'JPY')}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-1 text-sm leading-6" suppressHydrationWarning>
+                <p className="mt-1 t-body" suppressHydrationWarning>
                   {result.extra ? t(m.extra, { amount: money(result.extra, 'JPY') }) : m.exact}
                 </p>
                 <div className="mt-3 flex justify-end">
@@ -214,7 +211,7 @@ export function CalculatorScreen() {
                 </div>
               </>
             ) : (
-              <p className="mt-2 text-sm leading-6">{m.resultEmpty}</p>
+              <p className="mt-2 t-body">{m.resultEmpty}</p>
             )}
           </Panel>
           {failed && <Notice alert>{m.copyFailed}</Notice>}
@@ -230,7 +227,7 @@ export function CalculatorScreen() {
       {m.sections.map((section) => (
         <Panel key={section.title}>
           <SectionHeader title={section.title} />
-          <div className="space-y-3 text-sm leading-7">
+          <div className="space-y-3 t-prose">
             {section.body.split('\n').map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

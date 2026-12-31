@@ -315,8 +315,8 @@ export function PaymentEditor({
                       数字は右から左の言語でも左から書くので、記号も左に置く */}
                   <span
                     className={cx(
-                      'pointer-events-none absolute top-1/2 start-3 flex -translate-y-1/2 items-center gap-1 text-muted-foreground',
-                      foreign ? 'text-base font-semibold' : 'text-xl',
+                      'pointer-events-none absolute top-1/2 start-3 flex -translate-y-1/2 items-center gap-1 t-quiet',
+                      foreign ? 't-base t-strong' : 't-xl',
                     )}
                     aria-hidden="true"
                   >
@@ -324,7 +324,7 @@ export function PaymentEditor({
                     <ChevronDown className="size-3.5 shrink-0" />
                   </span>
                   <div
-                    className="absolute inset-y-0 start-0 z-10 overflow-hidden rounded-control has-focus-visible:outline-2 has-focus-visible:outline-main"
+                    className="absolute inset-y-0 start-0 z-10 overflow-hidden s-control has-focus-visible:outline-2 has-focus-visible:outline-main"
                     style={{ width: symbolWidth }}
                   >
                     <div className="opacity-0">
@@ -385,7 +385,7 @@ export function PaymentEditor({
             </ActionButton>
           </div>
           {foreign && (
-            <div className="space-y-2 rounded-control bg-muted p-3">
+            <div className="space-y-2 s-inset p-3">
               <div className="grid grid-cols-2 items-end gap-3">
                 <RateField
                   id="rate"
@@ -418,11 +418,11 @@ export function PaymentEditor({
                   />
                 </Field>
               </div>
-              <p id="rate-hint" className="text-xs leading-5 text-muted-foreground">
+              <p id="rate-hint" className="t-note">
                 {m.rateHint}
               </p>
               {canAlignRates && (
-                <Label className="flex min-h-control cursor-pointer items-center gap-3 text-sm font-semibold">
+                <Label className="flex min-h-control cursor-pointer items-center gap-3 t-label">
                   <Checkbox
                     checked={sameRate}
                     onCheckedChange={(checked) => setSameRate(checked === true)}
@@ -435,16 +435,12 @@ export function PaymentEditor({
           <p
             id="payment-status"
             aria-live="polite"
-            className={
-              amountError
-                ? 'text-sm font-medium text-main'
-                : 'text-end text-xs leading-5 text-muted-foreground tabular-nums'
-            }
+            className={amountError ? 't-label t-ink' : 'text-end t-note tabular-nums'}
           >
             {amountError || blocker || (
               <>
                 {m.each}{' '}
-                <strong className="text-base font-extrabold text-main">
+                <strong className="t-base t-heavy t-ink">
                   {least === most
                     ? money(least, currency)
                     : t(m.range, { min: money(least, currency), max: money(most, currency) })}
@@ -458,10 +454,10 @@ export function PaymentEditor({
           <CollapsibleTrigger asChild>
             <Button
               variant="ghost"
-              className="group h-11 w-full justify-between gap-2 rounded-control border-t border-border px-1 text-sm font-semibold"
+              className="group h-11 w-full justify-between gap-2 s-control l-top px-1 t-label"
             >
               <span className="truncate">{m.participants}</span>
-              <span className="ms-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums">
+              <span className="ms-auto shrink-0 t-hint tabular-nums">
                 {t(m.selectedCount, { selected: selected.length, total: members.length })}
                 {' ・ '}
                 {splitChoices.find(({ label }) => label === splitLabel)!.short}
@@ -477,7 +473,7 @@ export function PaymentEditor({
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <FieldLegend className="sr-only">{m.participants}</FieldLegend>
                 <ActionButton
-                  className="ms-auto h-11 px-3 text-sm"
+                  className="ms-auto h-11 px-3 t-sm"
                   variant="ghost"
                   onClick={() =>
                     updateDraft({
@@ -493,11 +489,11 @@ export function PaymentEditor({
                   <Label
                     key={member.id}
                     htmlFor={`participant-${member.id}`}
-                    className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 rounded-control ps-2.5 pe-0 text-sm font-semibold has-data-[state=checked]:accent-faint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
+                    className="relative flex min-h-control max-w-full cursor-pointer flex-row-reverse items-center gap-3 s-pick ps-2.5 pe-0 t-label has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-main"
                   >
                     <Checkbox
                       id={`participant-${member.id}`}
-                      className="relative size-control rounded-control border-0 shadow-none after:absolute after:inset-3.5 after:rounded-sm after:border after:border-input data-[state=checked]:bg-transparent data-[state=checked]:text-sub data-[state=checked]:after:border-main data-[state=checked]:after:bg-main [&_[data-slot=checkbox-indicator]]:relative [&_[data-slot=checkbox-indicator]]:z-10 [&_svg]:size-3.5"
+                      className="relative size-control s-pick-box after:absolute after:inset-3.5 [&_[data-slot=checkbox-indicator]]:relative [&_[data-slot=checkbox-indicator]]:z-10 [&_svg]:size-3.5"
                       checked={participants.includes(member.id)}
                       onCheckedChange={(checked) =>
                         updateDraft({
@@ -530,7 +526,7 @@ export function PaymentEditor({
               )}
             </FieldSet>
             <div className="space-y-3">
-              <p className="hidden text-sm font-semibold sm:block">{m.split}</p>
+              <p className="hidden t-label sm:block">{m.split}</p>
               <ChoiceChips
                 label={m.split}
                 hint={m.split}
@@ -546,17 +542,17 @@ export function PaymentEditor({
                 choices={splitChoices}
               />
               {draft.split && (
-                <div className="rounded-control bg-muted p-3">
-                  <p className="mb-2 text-xs leading-5 text-muted-foreground">
+                <div className="s-inset p-3">
+                  <p className="mb-2 t-note">
                     {draft.split.type === 'ratio' ? m.ratioHint : m.amountSplitHint}
                   </p>
                   <ul className="space-y-2">
                     {selected.map((member, i) => (
                       <li key={member.id} className="flex items-center gap-3">
-                        <span className="min-w-0 flex-1 text-sm font-semibold wrap-anywhere">
+                        <span className="min-w-0 flex-1 t-label wrap-anywhere">
                           {member.name}
                           {!!shares.length && (
-                            <span className="block text-xs font-normal text-muted-foreground tabular-nums">
+                            <span className="block t-hint tabular-nums">
                               {money(shares[i], currency)}
                             </span>
                           )}

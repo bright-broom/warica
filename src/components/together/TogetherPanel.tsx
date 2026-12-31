@@ -87,20 +87,16 @@ export function TogetherPanel() {
       {error && <Notice alert>{explain(error)}</Notice>}
       {room ? (
         <>
-          <p
-            role="status"
-            data-testid="together-status"
-            className={cx('text-sm leading-6', error && 'mt-4')}
-          >
+          <p role="status" data-testid="together-status" className={cx('t-body', error && 'mt-4')}>
             {status === 'off' ? m.syncing : m[status]}
           </p>
-          <p id="invite-link" className="mt-2 text-sm font-semibold">
+          <p id="invite-link" className="mt-2 t-label">
             {m.inviteLink}
           </p>
           <div className="mt-2 flex items-center gap-1">
             <Button
               variant="outline"
-              className="h-control min-w-0 flex-1 justify-start rounded-control px-3 font-normal"
+              className="h-control min-w-0 flex-1 justify-start s-control px-3 t-normal"
               aria-describedby="invite-link"
               onClick={() => void send(room)}
             >
@@ -131,10 +127,10 @@ export function TogetherPanel() {
           {codeFor === room && (
             <div className="mt-4 flex flex-col items-center gap-2">
               <QrCode value={link(room)} label={m.code} />
-              <p className="text-center text-sm leading-6">{m.codeHint}</p>
+              <p className="text-center t-body">{m.codeHint}</p>
             </div>
           )}
-          <p role="status" className={copied ? 'mt-2 text-sm leading-6' : 'sr-only'}>
+          <p role="status" className={copied ? 'mt-2 t-body' : 'sr-only'}>
             {copied && messages.result.copied}
           </p>
           {manual && (
@@ -150,11 +146,11 @@ export function TogetherPanel() {
               </Field>
             </div>
           )}
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">{m.storing}</p>
+          <p className="mt-2 t-note">{m.storing}</p>
           <div className="mt-2 flex flex-wrap justify-end gap-1">
             <ActionButton
               variant="ghost"
-              className="px-3 text-sm"
+              className="px-3 t-sm"
               disabled={busy}
               onClick={() => void end(false)}
             >
@@ -162,7 +158,7 @@ export function TogetherPanel() {
             </ActionButton>
             <ActionButton
               variant="ghost"
-              className="px-3 text-sm"
+              className="px-3 t-sm"
               disabled={busy}
               onClick={() => void end(true)}
             >
@@ -179,7 +175,7 @@ export function TogetherPanel() {
               (error || ended) && 'mt-4',
             )}
           >
-            <p className="min-w-40 flex-1 text-xs leading-5 text-muted-foreground">{m.storing}</p>
+            <p className="min-w-40 flex-1 t-note">{m.storing}</p>
             <ActionButton
               icon={Users}
               disabled={busy || !isLoaded || loadBlocked}

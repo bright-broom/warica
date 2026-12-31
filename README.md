@@ -251,15 +251,15 @@ flowchart TB
 
 ## 技術構成とディレクトリ
 
-| 用途           | 使っているもの                                                                                       |
-| -------------- | ---------------------------------------------------------------------------------------------------- |
-| フレームワーク | Next.js 15（App Router、静的書き出し）、React 19、TypeScript                                         |
-| 見た目         | Tailwind CSS 4、shadcn/ui（Radix）、Lucide。色は [`src/design/theme.ts`](src/design/theme.ts) で管理 |
-| iPhone アプリ  | Capacitor 7（iOS 15 以降）                                                                           |
-| 共有の保存先   | Cloudflare Workers、Durable Object（SQLite）                                                         |
-| テスト         | Node の test runner（tsx）、Playwright（Chromium・WebKit）、axe-core                                 |
-| 静的検査       | ESLint、Prettier、knip（未使用コード）、デザイン規約・文の直書き・文書のリンクの検査                 |
-| 配信           | Cloudflare Workers の静的アセット（Wrangler）                                                        |
+| 用途           | 使っているもの                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| フレームワーク | Next.js 15（App Router、静的書き出し）、React 19、TypeScript                                                                             |
+| 見た目         | Tailwind CSS 4、shadcn/ui（Radix）、Lucide。色は [`theme.ts`](src/design/theme.ts)、文字や面の役割は [`roles.css`](src/design/roles.css) |
+| iPhone アプリ  | Capacitor 7（iOS 15 以降）                                                                                                               |
+| 共有の保存先   | Cloudflare Workers、Durable Object（SQLite）                                                                                             |
+| テスト         | Node の test runner（tsx）、Playwright（Chromium・WebKit）、axe-core                                                                     |
+| 静的検査       | ESLint、Prettier、knip（未使用コード）、デザイン規約・文の直書き・文書のリンクの検査                                                     |
+| 配信           | Cloudflare Workers の静的アセット（Wrangler）                                                                                            |
 
 ```text
 src/
@@ -279,7 +279,7 @@ src/
     together/             暗号化・サーバーとの通信・変更の統合
     platform.ts           iOS の機能（共有・触覚・レビュー・保存の写し）
   i18n/                   対応言語と、言語ごとの文・ガイド・ストアの文
-  content/・config/・design/  ガイドの計算例、公開先と画面の順番、色とフォント
+  content/・config/・design/  ガイドの計算例、公開先と画面の順番、色・役割・フォント
 worker/                   みんなで記録の API（/api/rooms/）
 ios/                      iPhone アプリのプロジェクト（Capacitor）
 public/                   配信ヘッダー、オフライン用の sw.js、アイコン
@@ -326,6 +326,8 @@ pnpm check               # 書式・lint・デザイン規約・文書のリン�
 pnpm format              # 書式を直す
 
 pnpm exec playwright install chromium webkit
+pnpm screens after                 # 主な画面を一度に撮る（pnpm dev を開いておく。artifacts/screens/）
+pnpm test:look                     # 見た目に関わる E2E だけ（約2分）
 pnpm test:e2e --workers=3          # 3100番で配信中のビルドを使う。なければ pnpm start で起動する
 pnpm test:e2e --project=mobile-webkit
 ```
@@ -369,7 +371,7 @@ pnpm deploy:production   # 本番に出す
 公開した URL に対して E2E を流すこともできます。
 
 ```sh
-PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:e2e --workers=2
+PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:live
 ```
 
 ## 関連ドキュメント

@@ -123,37 +123,27 @@ export function QuickEntry() {
       <TextArea
         id="quick-entry"
         aria-label={m.label}
-        className="field-sizing-content min-h-12 py-2 text-base leading-7"
+        className="t-field field-sizing-content min-h-12 py-2"
         maxLength={MAX_QUICK_ENTRY_LENGTH}
         placeholder={m.placeholder}
         value={text}
         onChange={(event) => write(event.target.value)}
       />
 
-      {!!text.trim() && !entries.length && (
-        <p className="mt-2 text-sm text-muted-foreground">{m.nothing}</p>
-      )}
+      {!!text.trim() && !entries.length && <p className="mt-2 t-sub">{m.nothing}</p>}
       {!!rows.length && (
         <>
-          <ul
-            aria-label={m.preview}
-            className="mt-4 divide-y divide-border border-y border-border"
-            data-testid="quick-entry-preview"
-          >
+          <ul aria-label={m.preview} className="mt-4 l-list l-y" data-testid="quick-entry-preview">
             {rows.map(({ key, amount, total, memo, payerId, participantIds, currency: paidIn }) => {
               const name = memo || m.noMemo;
               return (
                 <li key={key} className="space-y-2 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="min-w-0 flex-1 text-sm font-semibold wrap-anywhere">
-                      {name}
-                    </span>
-                    <strong className="text-lg font-extrabold tabular-nums">
+                    <span className="min-w-0 flex-1 t-label wrap-anywhere">{name}</span>
+                    <strong className="t-amount-sm">
                       {money(amount, paidIn)}
                       {paidIn !== currency && total !== null && (
-                        <span className="block text-end text-xs font-normal text-muted-foreground">
-                          {money(total, currency)}
-                        </span>
+                        <span className="block text-end t-hint">{money(total, currency)}</span>
                       )}
                     </strong>
                     <IconAction
@@ -179,7 +169,7 @@ export function QuickEntry() {
                       </NativeSelectOption>
                     ))}
                   </SelectInput>
-                  <p className="text-xs leading-5 text-muted-foreground wrap-anywhere">
+                  <p className="t-note wrap-anywhere">
                     {!participantIds.length
                       ? m.nobody
                       : participantIds.length === members.length
@@ -212,9 +202,7 @@ export function QuickEntry() {
               {t(m.add, { count: rows.length })}
             </ActionButton>
             {!ready && (
-              <p className="text-xs text-muted-foreground">
-                {converted ? m.needPayer : messages.payments.needRate}
-              </p>
+              <p className="t-hint">{converted ? m.needPayer : messages.payments.needRate}</p>
             )}
           </div>
         </>

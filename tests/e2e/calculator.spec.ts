@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readClipboard } from './support/clipboard';
+import { chooseLanguage } from './support/steps';
 
 test('the calculator splits a bill by weight on one screen and saves nothing', async ({ page }) => {
   await page.goto('/keisan');
@@ -37,6 +38,5 @@ test('the calculator exists only in Japanese', async ({ page, request }) => {
   expect((await request.get('/en/keisan')).status()).toBe(404);
   await page.goto('/keisan');
   expect(await page.locator('link[hreflang]').count()).toBe(0);
-  await page.getByLabel('言語').selectOption('en');
-  await expect(page).toHaveURL(/\/en\/about$/);
+  await chooseLanguage(page, 'en', /\/en\/about$/);
 });

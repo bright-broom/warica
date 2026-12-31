@@ -1,5 +1,8 @@
+/* 役割（roles）は、Tailwind のどの指定よりも後に置く */
+@layer theme, base, components, utilities, roles;
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../design/roles.css';
 
 /*
  * WARICA は明るい配色だけを持つ（layout.tsx の colorScheme: 'light'）。

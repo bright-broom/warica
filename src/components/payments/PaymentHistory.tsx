@@ -104,7 +104,7 @@ export function PaymentHistory({
               <Search
                 size={18}
                 aria-hidden="true"
-                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 t-quiet"
               />
             </div>
             {query && (
@@ -123,11 +123,7 @@ export function PaymentHistory({
         <p
           role="status"
           aria-atomic="true"
-          className={
-            query || lastPage > 0
-              ? 'mb-2 text-end text-xs text-muted-foreground tabular-nums'
-              : 'sr-only'
-          }
+          className={query || lastPage > 0 ? 'mb-2 text-end t-hint tabular-nums' : 'sr-only'}
         >
           <span className="sr-only">{m.showing}</span>
           {matching.length
@@ -139,7 +135,7 @@ export function PaymentHistory({
             : t(messages.common.items, { count: 0 })}
         </p>
         {visible.length ? (
-          <ul data-testid="payment-list" className="divide-y divide-border">
+          <ul data-testid="payment-list" className="l-list">
             {visible.map((payment) => {
               const payer = names.get(payment.payerId);
               return (
@@ -148,11 +144,11 @@ export function PaymentHistory({
                   className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 first:pt-0 last:pb-0"
                 >
                   <Avatar name={payer ?? '?'} index={order.get(payment.payerId) ?? 0} />
-                  <div className="min-w-0 text-xs leading-5 text-muted-foreground wrap-anywhere">
-                    <h3 className="text-base font-bold text-main">{titleOf(payment)}</h3>
+                  <div className="min-w-0 t-note wrap-anywhere">
+                    <h3 className="t-base t-heavy t-ink">{titleOf(payment)}</h3>
                     <p>
                       {m.payer}
-                      <span className="font-medium text-main">{payer}</span>
+                      <span className="t-strong t-ink">{payer}</span>
                     </p>
                     <p>
                       {m.participants}
@@ -170,16 +166,14 @@ export function PaymentHistory({
                       </p>
                     )}
                     {payment.needsReview && (
-                      <p className="inline-flex items-center gap-1.5 font-medium text-main">
+                      <p className="inline-flex items-center gap-1.5 t-strong t-ink">
                         <TriangleAlert size={14} aria-hidden="true" />
                         {m.needsReview}
                       </p>
                     )}
                   </div>
                   <div className="flex flex-col items-end">
-                    <strong className="text-lg leading-6 font-extrabold tracking-tight tabular-nums">
-                      {money(payment.amount, currency)}
-                    </strong>
+                    <strong className="t-amount-sm">{money(payment.amount, currency)}</strong>
                     {onEdit && (
                       <div className="-me-2 flex">
                         <IconAction
@@ -224,12 +218,9 @@ export function PaymentHistory({
           </EmptyState>
         )}
         {lastPage > 0 && (
-          <nav
-            aria-label={m.pages}
-            className="mt-5 flex items-center justify-end gap-2 border-t border-border pt-3"
-          >
+          <nav aria-label={m.pages} className="mt-5 flex items-center justify-end gap-2 l-top pt-3">
             <span
-              className="me-1 text-xs text-muted-foreground tabular-nums"
+              className="me-1 t-hint tabular-nums"
               aria-label={t(m.page, { total: lastPage + 1, page: currentPage + 1 })}
             >
               {currentPage + 1} / {lastPage + 1}

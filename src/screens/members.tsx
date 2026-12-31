@@ -92,7 +92,7 @@ export default function MembersPage() {
       <Stage parts={state.members.length}>
         <h1 className="sr-only">{m.title}</h1>
         <div className="flex items-end justify-between gap-3">
-          <Label htmlFor="event-name" className="pb-1 text-sm font-bold">
+          <Label htmlFor="event-name" className="pb-1 t-sm t-heavy">
             {m.eventName}
           </Label>
           <ChoiceChips
@@ -113,7 +113,7 @@ export default function MembersPage() {
         />
       </Stage>
       <div className="split-columns">
-        <div className="space-y-5 sm:space-y-7">
+        <div className="stack">
           <Panel>
             <SectionHeader title={m.title}>
               <Badge>{t(i18n.messages.common.people, { count: state.members.length })}</Badge>
@@ -148,7 +148,7 @@ export default function MembersPage() {
               </div>
             )}
             {state.members.length ? (
-              <ul data-testid="member-list" className="mt-3 divide-y divide-border">
+              <ul data-testid="member-list" className="mt-3 l-list">
                 {state.members.map((member, index) => (
                   <li key={member.id} className="min-w-0 py-1">
                     <div className="flex min-h-10 min-w-0 items-center gap-2">
@@ -186,7 +186,7 @@ export default function MembersPage() {
                       ) : (
                         <>
                           <Avatar name={member.name} index={index} />
-                          <span className="ms-1 min-w-0 flex-1 font-semibold wrap-anywhere">
+                          <span className="ms-1 min-w-0 flex-1 t-strong wrap-anywhere">
                             {member.name}
                           </span>
                           <IconAction
@@ -217,12 +217,12 @@ export default function MembersPage() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-5 text-sm text-muted-foreground">{m.empty}</p>
+              <p className="mt-5 t-sub">{m.empty}</p>
             )}
           </Panel>
           <Panel>
             <div className="flex items-center justify-between gap-6">
-              <Label htmlFor="currency" className="shrink-0 text-sm font-semibold">
+              <Label htmlFor="currency" className="shrink-0 t-label">
                 {m.currency}
               </Label>
               <div className="min-w-0 max-w-72 flex-1">
@@ -244,7 +244,7 @@ export default function MembersPage() {
               </div>
             </div>
             {currencyLocked && (
-              <p id="currency-hint" className="mt-2 text-end text-xs text-muted-foreground">
+              <p id="currency-hint" className="mt-2 text-end t-hint">
                 {state.payments.length ? m.currencyLocked : i18n.messages.together.currencyLocked}
               </p>
             )}
@@ -257,7 +257,7 @@ export default function MembersPage() {
           payments.ready ? (
             t(i18n.messages.common.people, { count: state.members.length })
           ) : (
-            <span role="status" className="block text-xs leading-4">
+            <span role="status" className="block t-xs">
               {payments.blockedReason}
             </span>
           )

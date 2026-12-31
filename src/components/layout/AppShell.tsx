@@ -129,27 +129,23 @@ export function AppShell({ children }: { children: ReactNode }) {
       data-testid="app-shell"
     >
       <a
-        className="sr-only z-50 rounded-control bg-main p-4 text-sub focus:not-sr-only focus:fixed focus:top-4"
+        className="sr-only z-50 s-control s-mark p-4 focus:not-sr-only focus:fixed focus:top-4"
         href="#main"
       >
         {messages.common.skipToContent}
       </a>
-      <header className="z-20 shrink-0 accent-surface lg:sticky lg:top-0 px-(--gutter) pt-[env(safe-area-inset-top)]">
+      <header className="z-20 shrink-0 s-stage lg:sticky lg:top-0 px-(--gutter) pt-[env(safe-area-inset-top)]">
         <div className="flex min-h-16 items-center justify-between gap-3 max-[22rem]:gap-1 lg:min-h-20">
           <Link
             href={href(routes.members)}
-            className="flex min-w-0 items-center gap-2.5 rounded-control max-[22rem]:gap-1.5"
+            className="flex min-w-0 items-center gap-2.5 s-control max-[22rem]:gap-1.5"
             aria-label={m.home}
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-main text-accent">
+            <span className="flex size-9 shrink-0 items-center justify-center s-logo">
               <Split size={20} strokeWidth={2.4} aria-hidden="true" />
             </span>
-            <span className="text-2xl font-extrabold tracking-tight max-[22rem]:text-xl">
-              warica
-            </span>
-            <span className="hidden truncate text-sm leading-8 sm:inline lg:hidden xl:inline">
-              {m.tagline}
-            </span>
+            <span className="t-logo">warica</span>
+            <span className="hidden truncate t-sm sm:inline lg:hidden xl:inline">{m.tagline}</span>
           </Link>
           {current && <StepNav steps={steps} path={path} usable={usable} />}
           {!isDocument && (
@@ -158,7 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Button
                   asChild
                   variant="ghost"
-                  className="h-control min-w-control gap-2 px-3 text-sm max-[22rem]:gap-1 max-[22rem]:px-1.5 hover:bg-main/10"
+                  className="h-control min-w-control gap-2 px-3 t-sm max-[22rem]:gap-1 max-[22rem]:px-1.5 s-ghost"
                 >
                   <Link href={href(routes.events)} aria-label={m.eventList} title={m.eventList}>
                     <CalendarDays className="size-[18px] max-[22rem]:hidden" aria-hidden="true" />
@@ -169,7 +165,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {current && (
                 <Button
                   variant="ghost"
-                  className="h-control min-w-control gap-2 px-3 text-sm hover:bg-main/10 disabled:opacity-40"
+                  className="h-control min-w-control gap-2 px-3 t-sm s-ghost disabled:opacity-40"
                   aria-label={resetLabel}
                   title={resetLabel}
                   disabled={!usable}
@@ -191,7 +187,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ref={mainRef}
         id="main"
         tabIndex={-1}
-        className="relative min-h-0 min-w-0 space-y-5 px-(--gutter) scroll-pt-4 scroll-pb-24 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:flex-1 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none sm:space-y-7 lg:pb-12"
+        className="relative min-h-0 min-w-0 stack px-(--gutter) scroll-pt-4 scroll-pb-24 pb-[calc(0.5rem+env(safe-area-inset-bottom))] outline-none max-lg:flex-1 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-x-none lg:pb-12"
       >
         {(suggested || storageError || workspace.storageError || notice || message) && (
           <div data-ui="stage-top" className="space-y-3 pb-3">

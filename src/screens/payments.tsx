@@ -27,8 +27,8 @@ export default function PaymentsPage() {
     <>
       <EventStage title={m.title} />
       {state.payments.some((p) => p.needsReview) && <Notice>{m.legacyNotice}</Notice>}
-      <div className={cx('space-y-5 sm:space-y-7', state.payments.length && 'split-columns')}>
-        <div className="space-y-5 sm:space-y-7">
+      <div className={cx('stack', state.payments.length && 'split-columns')}>
+        <div className="stack">
           <QuickEntry />
           <PaymentEditor onDone={complete} />
         </div>
@@ -48,7 +48,7 @@ export default function PaymentsPage() {
         info={
           <>
             {money(total, currency)}
-            <span className="block text-xs font-normal">
+            <span className="block t-xs t-normal">
               {t(messages.common.items, { count: state.payments.length })}
             </span>
           </>

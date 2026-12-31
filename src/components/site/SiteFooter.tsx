@@ -13,7 +13,7 @@ import { useI18n } from '@/i18n/context';
 import { calculatorPath, defaultLocale } from '@/i18n/locales';
 import { isNativeApp, shareNativeText } from '@/lib/platform';
 
-const linkStyle = 'inline-flex min-h-8 items-center underline underline-offset-4';
+const linkStyle = 'inline-flex min-h-8 items-center t-link';
 
 /** アプリの紹介と、使い方・サポートへのリンク。静的な HTML にも含めて、検索から読めるようにする。 */
 export function SiteFooter() {
@@ -23,7 +23,7 @@ export function SiteFooter() {
   const [native, setNative] = useState(false);
   useEffect(() => setNative(isNativeApp()), []);
   return (
-    <footer className="mt-4 space-y-2 border-t border-border px-1 pt-3 text-xs leading-5 sm:mt-8 sm:space-y-4 sm:pt-6 sm:text-sm sm:leading-6">
+    <footer className="mt-4 space-y-2 l-top px-1 pt-3 t-footer sm:mt-8 sm:space-y-4 sm:pt-6">
       {native ? (
         <div className="flex flex-wrap justify-end gap-2">
           <ActionButton
@@ -37,7 +37,7 @@ export function SiteFooter() {
           >
             {m.tellFriends}
           </ActionButton>
-          <Button asChild variant="outline" className="gap-2 px-5 text-[0.9375rem]">
+          <Button asChild variant="outline" className="gap-2 px-5 t-action">
             <a href={site.reviewUrl} target="_blank" rel="noreferrer">
               <Star className="size-[18px]" aria-hidden="true" />
               <span>{m.writeReview}</span>
@@ -45,7 +45,7 @@ export function SiteFooter() {
           </Button>
         </div>
       ) : (
-        <p className="max-w-prose text-muted-foreground">{m.intro}</p>
+        <p className="max-w-prose t-quiet">{m.intro}</p>
       )}
       <nav aria-label={m.links}>
         <ul className="flex flex-wrap gap-x-4">
