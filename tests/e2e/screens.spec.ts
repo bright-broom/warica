@@ -1,14 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { trip as event } from '../fixtures';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+import { addPaymentButton, amountField } from './support/screen';
+import { seedEvent } from './support/storage';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(
-    ([key, raw]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
-    },
-    [STORAGE_KEY, serializeState(event)] as const,
-  );
+  await seedEvent(page, event);
 });
 
 test('the next amount field is not hidden when the keyboard shrinks a small phone', async ({
@@ -19,9 +15,9 @@ test('the next amount field is not hidden when the keyboard shrinks a small phon
   const width = page.viewportSize()!.width;
   await page.setViewportSize({ width, height: 667 });
   await page.goto('/payments');
-  const amount = page.getByLabel('金額', { exact: true });
+  const amount = amountField(page);
   await amount.fill('9600');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPaymentButton(page).click();
   await expect(amount).toBeFocused();
   // 金額欄が画面の下寄りにある位置から、iPhone SE で数字キーボードと補助バーが出たときの高さへ
   await page.getByRole('main').evaluate((main) => main.scrollTo({ top: 0 }));

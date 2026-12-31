@@ -1,21 +1,26 @@
-import { chosenPayers, openDetails, payer } from './payment-form';
-import { goToStep } from './page-arrows';
-import { savedEmptyEvent } from './saved-empty-event';
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { DRAFT_KEY, emptyWorkspace, serializeDraft } from '../../src/lib/persistence/payment-draft';
-import { STORAGE_KEY } from '../../src/lib/persistence/storage';
+import { expectAccessible } from './support/checks';
+import {
+  addMembers,
+  addPayment,
+  addPaymentButton,
+  amountField,
+  chosenPayers,
+  createEvent,
+  memoField,
+  openDetails,
+  participantBox,
+  payer,
+  paymentRows,
+} from './support/screen';
+import { goToStep } from './support/steps';
+import { savedEmptyEvent, savedEvent } from './support/storage';
 
 test.use({ storageState: savedEmptyEvent });
 
 async function setup(page: Page) {
-  await page.goto('/');
-  await page.getByLabel('イベント名', { exact: true }).fill('旅行');
-  for (const name of ['あおい', 'はる', 'りく']) {
-    await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
-    await page.getByRole('button', { name: '追加', exact: true }).click();
-  }
-  await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
+  await createEvent(page, '旅行', ['あおい', 'はる', 'りく']);
 }
 
 for (const restored of [false, true]) {
@@ -24,10 +29,7 @@ for (const restored of [false, true]) {
   }) => {
     await setup(page);
     if (restored) {
-      const stamp = await page.evaluate(
-        (key) => JSON.parse(localStorage.getItem(key)!).data.lastUpdated,
-        STORAGE_KEY,
-      );
+      const stamp = (await savedEvent(page)).lastUpdated;
       const workspace = emptyWorkspace();
       workspace.draft.amount = '3001';
       workspace.draft.memo = '入力途中';
@@ -37,25 +39,22 @@ for (const restored of [false, true]) {
       });
       await page.reload();
     } else {
-      await page.getByLabel('金額', { exact: true }).fill('3001');
-      await page.getByLabel('何の支払い？').fill('入力途中');
+      await amountField(page).fill('3001');
+      await memoField(page).fill('入力途中');
     }
     await goToStep(page, '/');
     await page.getByRole('button', { name: 'あおいを削除', exact: true }).click();
     await goToStep(page, '/payments');
-    const submit = page.getByRole('button', { name: 'この支払いを追加する', exact: true });
+    const submit = addPaymentButton(page);
     await expect(chosenPayers(page)).toHaveCount(0);
     await expect(submit).toBeDisabled();
     await page.reload();
-    await expect(page.getByLabel('金額', { exact: true })).toHaveValue('3001');
-    await expect(page.getByLabel('何の支払い？')).toHaveValue('入力途中');
+    await expect(amountField(page)).toHaveValue('3001');
+    await expect(memoField(page)).toHaveValue('入力途中');
     await expect(chosenPayers(page)).toHaveCount(0);
     await payer(page, 'はる').click();
     if (!restored) {
-      const report = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      expect(report.violations).toEqual([]);
+      await expectAccessible(page);
     }
     await expect(submit).toBeDisabled();
     // An implicit form submission must not filter invalid IDs and bypass the review.
@@ -66,7 +65,7 @@ for (const restored of [false, true]) {
     await page.getByRole('button', { name: '対象者の変更を確認', exact: true }).click();
     await expect(submit).toBeEnabled();
     await submit.click();
-    const row = page.getByTestId('payment-list').locator('li');
+    const row = paymentRows(page);
     await expect(row).toHaveCount(1);
     await expect(row).toContainText('支払った人：はる');
     await expect(row).toContainText('対象：はる、りく');
@@ -80,24 +79,23 @@ test('everyone stays everyone when a member is added, and a smaller selection is
   await setup(page);
   const addLater = async (name: string) => {
     await goToStep(page, '/');
-    await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
-    await page.getByRole('button', { name: '追加', exact: true }).click();
+    await addMembers(page, [name]);
     await goToStep(page, '/payments');
   };
-  await page.getByLabel('金額', { exact: true }).fill('3000');
+  await amountField(page).fill('3000');
   await addLater('そら');
   await openDetails(page);
-  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).toBeChecked();
+  await expect(participantBox(page, 'そら')).toBeChecked();
   await page.reload();
   await openDetails(page);
-  await expect(page.getByRole('checkbox', { name: 'そら', exact: true })).toBeChecked();
-  await page.getByRole('button', { name: 'この支払いを追加する', exact: true }).click();
+  await expect(participantBox(page, 'そら')).toBeChecked();
+  await addPaymentButton(page).click();
   await expect(page.getByTestId('payment-list')).toContainText('そら');
 
-  await page.getByRole('checkbox', { name: 'りく', exact: true }).uncheck();
+  await participantBox(page, 'りく').uncheck();
   await addLater('ゆい');
-  await expect(page.getByRole('checkbox', { name: 'ゆい', exact: true })).not.toBeChecked();
-  await expect(page.getByRole('checkbox', { name: 'りく', exact: true })).not.toBeChecked();
+  await expect(participantBox(page, 'ゆい')).not.toBeChecked();
+  await expect(participantBox(page, 'りく')).not.toBeChecked();
 });
 
 test('editing a saved payment cannot hide an invalid member selection in the separate new draft', async ({
@@ -107,29 +105,25 @@ test('editing a saved payment cannot hide an invalid member selection in the sep
   await payer(page, 'りく').click();
   await openDetails(page);
   await page.getByRole('button', { name: '全員の選択を解除', exact: true }).click();
-  await page.getByRole('checkbox', { name: 'りく', exact: true }).check();
-  await page.getByLabel('金額', { exact: true }).fill('1000');
-  await page.getByLabel('何の支払い？').fill('登録済み');
-  await page.getByRole('button', { name: 'この支払いを追加する', exact: true }).click();
+  await participantBox(page, 'りく').check();
+  await addPayment(page, '1000', '登録済み');
   await payer(page, 'あおい').click();
   await page.getByRole('button', { name: '全員を選択', exact: true }).click();
-  await page.getByLabel('金額', { exact: true }).fill('777');
-  await page.getByLabel('何の支払い？').fill('次の支払い');
+  await amountField(page).fill('777');
+  await memoField(page).fill('次の支払い');
   await page.getByRole('button', { name: '登録済みを編集', exact: true }).click();
   await goToStep(page, '/');
   await page.getByRole('button', { name: 'あおいを削除', exact: true }).click();
   await goToStep(page, '/payments');
-  await expect(page.getByLabel('何の支払い？')).toHaveValue('登録済み');
+  await expect(memoField(page)).toHaveValue('登録済み');
   await page.reload();
-  await expect(page.getByLabel('何の支払い？')).toHaveValue('登録済み');
-  await page.getByLabel('金額', { exact: true }).fill('2000');
+  await expect(memoField(page)).toHaveValue('登録済み');
+  await amountField(page).fill('2000');
   await page.getByRole('button', { name: '変更を保存する', exact: true }).click();
   await expect(page.getByTestId('payment-list')).toContainText('¥2,000');
-  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('777');
-  await expect(page.getByLabel('何の支払い？')).toHaveValue('次の支払い');
+  await expect(amountField(page)).toHaveValue('777');
+  await expect(memoField(page)).toHaveValue('次の支払い');
   await expect(chosenPayers(page)).toHaveCount(0);
-  await expect(
-    page.getByRole('button', { name: 'この支払いを追加する', exact: true }),
-  ).toBeDisabled();
+  await expect(addPaymentButton(page)).toBeDisabled();
   await expect(page.getByRole('button', { name: '対象者の変更を確認', exact: true })).toBeVisible();
 });

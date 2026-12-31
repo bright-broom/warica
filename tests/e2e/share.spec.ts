@@ -1,9 +1,10 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { encodeSharedResult } from '../../src/lib/domain/share-link';
-import { serializeState } from '../../src/lib/persistence/storage';
+import { expectAccessible, expectNoOverflow } from './support/checks';
+import { captureClipboard, copiedText } from './support/clipboard';
+import { addPayment } from './support/screen';
+import { savedRaw, seedEvent } from './support/storage';
 
-const key = 'warican-app-data-v2';
 const hash = encodeSharedResult({
   eventName: '京都旅行',
   currency: 'JPY',
@@ -17,40 +18,29 @@ const hash = encodeSharedResult({
 })!;
 
 test('a copied link opens the same result without touching the saved event', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: {
-        writeText: async (text: string) => {
-          (window as unknown as { __copied: string }).__copied = text;
-        },
-      },
-    });
-  });
+  await captureClipboard(page);
   await page.goto('/');
   await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
-  await page.getByLabel('金額', { exact: true }).fill('3000');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPayment(page, '3000');
   await page.getByRole('link', { name: '精算結果を見る' }).click();
   await page.getByRole('button', { name: '共有リンク' }).click();
-  const copied = () => page.evaluate(() => (window as unknown as { __copied: string }).__copied);
+  const copied = () => copiedText(page);
   await expect.poll(copied).toContain('/share#');
   const url = new URL(await copied());
   await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
   await expect.poll(copied).toContain('WARICA（無料の割り勘アプリ）で計算');
-  const before = await page.evaluate((k) => localStorage.getItem(k), key);
+  const before = await savedRaw(page);
   await page.goto(`/share${url.hash}`);
   await expect(page.getByTestId('shared-transfers')).toContainText('¥1,500');
-  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBe(before);
+  expect(await savedRaw(page)).toBe(before);
 });
 
 test('the shared page is readable, accessible and rejects a broken link', async ({ page }) => {
   await page.goto(`/share#${hash}`);
   await expect(page.getByRole('heading', { level: 1, name: '京都旅行' })).toBeVisible();
   await expect(page.getByTestId('shared-transfers').locator('li')).toHaveCount(2);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-  expect(report.violations).toEqual([]);
+  await expectNoOverflow(page);
+  await expectAccessible(page);
   await page.evaluate(() => (location.hash = '#broken'));
   await expect(page.getByRole('heading', { name: '精算結果を表示できません' })).toBeVisible();
 });
@@ -99,11 +89,8 @@ test('articles and support are in the static HTML, with a link to the App Store'
     expect(html).toContain('id6842946495');
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-      true,
-    );
-    const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-    expect(report.violations).toEqual([]);
+    await expectNoOverflow(page);
+    await expectAccessible(page);
   }
 });
 
@@ -134,7 +121,7 @@ for (const [device, userAgent, primary] of [
 test('the settled screen offers the app only to people on an iPhone browser', async ({
   browser,
 }) => {
-  const saved = serializeState({
+  const settled = {
     eventName: '新年会',
     members: [
       { id: 'a', name: 'あおい' },
@@ -151,13 +138,10 @@ test('the settled screen offers the app only to people on an iPhone browser', as
       },
     ],
     lastUpdated: '2026-12-29T00:00:00.000Z',
-  });
+  };
   const offerFor = async (userAgent: string) => {
     const context = await browser.newContext({ locale: 'ja-JP', userAgent });
-    await context.addInitScript(([name, value]) => localStorage.setItem(name, value), [
-      key,
-      saved,
-    ] as const);
+    await seedEvent(context, settled);
     const page = await context.newPage();
     await page.goto('/result');
     await expect(page.getByTestId('transfer-list')).toBeVisible();

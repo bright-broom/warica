@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readClipboard } from './support/clipboard';
 
 test('the calculator splits a bill by weight on one screen and saves nothing', async ({ page }) => {
   await page.goto('/keisan');
@@ -27,7 +28,7 @@ test('the calculator copies the result as text', async ({ page, browserName, con
   await page.goto('/keisan');
   await page.getByRole('button', { name: '結果をコピー' }).click();
   await expect(page.getByRole('button', { name: 'コピーしました' })).toBeVisible();
-  const text = await page.evaluate(() => navigator.clipboard.readText());
+  const text = await readClipboard(page);
   expect(text).toContain('ふつうの人');
   expect(text).toContain('https://warica.bright-broom.com/keisan');
 });

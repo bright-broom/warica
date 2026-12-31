@@ -1,29 +1,24 @@
-import { openDetails } from './payment-form';
 import { expect, test } from '@playwright/test';
 import { trip } from '../fixtures';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
+import { addPaymentButton, amountField, openDetails, paymentRows } from './support/screen';
+import { seedEvent } from './support/storage';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(
-    ([key, raw]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
-    },
-    [STORAGE_KEY, serializeState(trip)] as const,
-  );
+  await seedEvent(page, trip);
 });
 
 test('an expense can be split by ratio, then edited into fixed amounts', async ({ page }) => {
   await page.goto('/payments');
-  const list = page.getByTestId('payment-list').locator('li').first();
-  await page.getByLabel('金額', { exact: true }).fill('10000');
+  const list = paymentRows(page).first();
+  await amountField(page).fill('10000');
   await openDetails(page);
   await page.getByRole('radio', { name: '比率で割る' }).click();
   await page.getByLabel('あおいの比率').fill('2');
   await expect(page.getByText('¥2,000〜¥4,000')).toBeVisible();
   await page.getByLabel('はるの比率').fill('0');
-  await expect(page.getByRole('button', { name: 'この支払いを追加する' })).toBeDisabled();
+  await expect(addPaymentButton(page)).toBeDisabled();
   await page.getByLabel('はるの比率').fill('');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPaymentButton(page).click();
   await expect(list).toContainText('あおい ¥4,000');
 
   // 次の支払いは均等に戻る

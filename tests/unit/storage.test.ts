@@ -12,6 +12,7 @@ import {
 } from '../../src/lib/persistence/storage';
 import { emptyState, type WarikanState } from '../../src/lib/domain/types';
 import { MAX_PAYMENTS } from '../../src/lib/domain/validation';
+import { memory } from './memory';
 
 const event: WarikanState = {
   ...emptyState(),
@@ -31,16 +32,6 @@ const event: WarikanState = {
     },
   ],
 };
-function memory() {
-  const values = new Map<string, string>();
-  return {
-    values,
-    getItem: (key: string) => values.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      values.set(key, value);
-    },
-  };
-}
 function container(data: unknown, version = '3.0.0') {
   const raw = JSON.stringify(data);
   let hash = 0;

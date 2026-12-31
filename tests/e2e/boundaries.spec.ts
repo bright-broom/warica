@@ -1,12 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
-import {
-  MAX_FILE_SIZE,
-  parseState,
-  serializeState,
-  STORAGE_KEY,
-} from '../../src/lib/persistence/storage';
+import { MAX_FILE_SIZE, parseState, serializeState } from '../../src/lib/persistence/storage';
 import { DRAFT_KEY, emptyWorkspace, serializeDraft } from '../../src/lib/persistence/payment-draft';
 import type { Payment, WarikanState } from '../../src/lib/domain/types';
+import {
+  addPaymentButton,
+  amountField,
+  answer,
+  eventNameField,
+  retryButton,
+} from './support/screen';
+import { savedRaw, seedEvent } from './support/storage';
 
 /*
  * 2026-09-14 の棚卸しで再現した境界条件（docs/verification/2026-09-14-boundary-cases.json）の回帰テスト。
@@ -19,22 +22,20 @@ const members = [
 ];
 const stamp = '2026-11-25T00:00:00.000Z';
 
-async function seed(page: Page, state: WarikanState, draft?: string) {
+/** 入力途中の下書きも入れる。開き直しても、もう一度は入れない */
+async function seedDraft(page: Page, draft: string) {
   await page.addInitScript(
-    ({ storageKey, raw, draftKey, draftRaw }) => {
-      if (localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, raw);
-      if (draftRaw && sessionStorage.getItem('seeded') === null) {
-        sessionStorage.setItem(draftKey, draftRaw);
-        sessionStorage.setItem('seeded', 'yes');
-      }
+    ([key, raw]) => {
+      if (sessionStorage.getItem('seeded') !== null) return;
+      sessionStorage.setItem(key, raw);
+      sessionStorage.setItem('seeded', 'yes');
     },
-    { storageKey: STORAGE_KEY, raw: serializeState(state), draftKey: DRAFT_KEY, draftRaw: draft },
+    [DRAFT_KEY, draft] as const,
   );
 }
 
 async function storedState(page: Page) {
-  const raw = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
-  const parsed = parseState(raw!);
+  const parsed = parseState(await savedRaw(page));
   if (!parsed.ok) throw new Error(parsed.error.key);
   return parsed.data;
 }
@@ -42,10 +43,10 @@ async function storedState(page: Page) {
 test('WAR-001: amounts in exponent, hex or signed notation are rejected and kept for correction', async ({
   page,
 }) => {
-  await seed(page, { eventName: '旅行', members, payments: [], lastUpdated: stamp });
+  await seedEvent(page, { eventName: '旅行', members, payments: [], lastUpdated: stamp });
   await page.goto('/payments');
-  const amount = page.getByLabel('金額', { exact: true });
-  const add = page.getByRole('button', { name: 'この支払いを追加する' });
+  const amount = amountField(page);
+  const add = addPaymentButton(page);
   for (const value of ['1e3', '0x10', '-100', '1.5', '1,0']) {
     await amount.fill(value);
     await expect(amount).toHaveValue(value);
@@ -62,9 +63,9 @@ test('WAR-001: amounts in exponent, hex or signed notation are rejected and kept
 });
 
 test('WAR-002: an oversized paste cannot create an unreadable draft', async ({ page }) => {
-  await seed(page, { eventName: '旅行', members, payments: [], lastUpdated: stamp });
+  await seedEvent(page, { eventName: '旅行', members, payments: [], lastUpdated: stamp });
   await page.goto('/payments');
-  const amount = page.getByLabel('金額', { exact: true });
+  const amount = amountField(page);
   await amount.focus();
   await page.evaluate((text) => {
     const input = document.activeElement as HTMLInputElement;
@@ -74,7 +75,7 @@ test('WAR-002: an oversized paste cannot create an unreadable draft', async ({ p
   }, '9'.repeat(10_001));
   expect((await amount.inputValue()).length).toBeLessThanOrEqual(20);
   await page.reload();
-  await expect(page.getByLabel('金額', { exact: true })).toBeVisible();
+  await expect(amountField(page)).toBeVisible();
   await expect(page.getByRole('heading', { name: '下書きを確認してください' })).toHaveCount(0);
 });
 
@@ -91,26 +92,23 @@ test('WAR-002: an existing unreadable draft can be discarded after confirmation 
   };
   const broken = emptyWorkspace();
   broken.draft = { payerId: 'a', amount: '9'.repeat(10_001), memo: '', participantIds: null };
-  await seed(
-    page,
-    { eventName: '旅行', members, payments: [payment], lastUpdated: stamp },
-    serializeDraft(broken, stamp),
-  );
+  await seedEvent(page, { eventName: '旅行', members, payments: [payment], lastUpdated: stamp });
+  await seedDraft(page, serializeDraft(broken, stamp));
   await page.goto('/payments');
   await expect(page.getByRole('heading', { name: '下書きを確認してください' })).toBeVisible();
-  await expect(page.getByLabel('金額', { exact: true })).toHaveCount(0);
+  await expect(amountField(page)).toHaveCount(0);
 
   const discard = page.getByRole('button', { name: '下書きを破棄して再開' });
   await discard.click();
-  await page.getByRole('alertdialog').getByRole('button', { name: 'キャンセル' }).click();
+  await answer(page, 'キャンセル');
   await expect(page.getByRole('heading', { name: '下書きを確認してください' })).toBeVisible();
 
   await discard.click();
-  await page.getByRole('alertdialog').getByRole('button', { name: '下書きを破棄する' }).click();
-  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('');
+  await answer(page, '下書きを破棄する');
+  await expect(amountField(page)).toHaveValue('');
   await expect(page.getByTestId('payment-list')).toContainText('夕食');
   await page.reload();
-  await expect(page.getByLabel('金額', { exact: true })).toBeVisible();
+  await expect(amountField(page)).toBeVisible();
   expect((await storedState(page)).payments).toHaveLength(1);
 });
 
@@ -156,9 +154,9 @@ test('WAR-003: hitting the storage limit explains why and offers the backup acti
   const bytes = new Blob([serializeState(state)]).size;
   expect(bytes).toBeLessThanOrEqual(MAX_FILE_SIZE);
   expect(bytes).toBeGreaterThan(MAX_FILE_SIZE - 40);
-  await seed(page, state);
+  await seedEvent(page, state);
   await page.goto('/');
-  const name = page.getByLabel('イベント名', { exact: true });
+  const name = eventNameField(page);
   await expect(name).toHaveValue('E');
   await name.fill('E'.repeat(50));
 
@@ -172,6 +170,6 @@ test('WAR-003: hitting the storage limit explains why and offers the backup acti
 
   // 保存済みのイベントは変わっていない。再試行で案内は消える
   expect((await storedState(page)).eventName).toBe('E');
-  await page.getByRole('button', { name: '保存を再試行', exact: true }).click();
+  await retryButton(page).click();
   await expect(alert).toHaveCount(0);
 });

@@ -284,7 +284,7 @@ worker/                   みんなで記録の API（/api/rooms/）
 ios/                      iPhone アプリのプロジェクト（Capacitor）
 public/                   配信ヘッダー、オフライン用の sw.js、アイコン
 scripts/                  書き出しの仕上げ、アイコン・ストア用画像の生成、規約と文書の検査
-tests/unit/・tests/e2e/   単体テストと、ブラウザでの操作テスト
+tests/unit/・tests/e2e/   単体テストと、ブラウザでの操作テスト（共通の操作と確かめ方は tests/e2e/support/）
 ```
 
 ## 開発

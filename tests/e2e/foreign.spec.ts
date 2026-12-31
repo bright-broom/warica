@@ -1,22 +1,17 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { trip } from '../fixtures';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
-import { openDetails } from './payment-form';
+import { expectAccessible } from './support/checks';
+import { addPaymentButton, amountField, openDetails, paymentRows } from './support/screen';
+import { seedEvent } from './support/storage';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(
-    ([key, raw]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
-    },
-    [STORAGE_KEY, serializeState({ ...trip, payments: [] })] as const,
-  );
+  await seedEvent(page, { ...trip, payments: [] });
   await page.goto('/payments');
 });
-const amount = (page: Page) => page.getByLabel('金額', { exact: true });
+const amount = (page: Page) => amountField(page);
 const rate = (page: Page) => page.locator('#rate');
-const add = (page: Page) => page.getByRole('button', { name: 'この支払いを追加する' });
-const rows = (page: Page) => page.getByTestId('payment-list').locator('li');
+const add = (page: Page) => addPaymentButton(page);
+const rows = (page: Page) => paymentRows(page);
 
 test('a payment in dollars is settled in yen, and the rate carries over', async ({ page }) => {
   await page.getByLabel('通貨').selectOption('USD');
@@ -102,8 +97,5 @@ test('fixed shares are entered in the currency paid, and still add up', async ({
       ),
     )
     .toBe(0);
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(violations).toEqual([]);
+  await expectAccessible(page);
 });

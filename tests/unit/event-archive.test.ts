@@ -13,17 +13,7 @@ import {
 } from '../../src/lib/persistence/event-archive';
 import { emptyState, initialState } from '../../src/lib/domain/types';
 import { examples, trip } from '../fixtures';
-
-const memory = (failing = false) => {
-  const data = new Map<string, string>();
-  return {
-    getItem: (key: string) => data.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      if (failing) throw new Error('quota');
-      data.set(key, value);
-    },
-  };
-};
+import { memory } from './memory';
 
 test('events survive a save and keep their order and full content', () => {
   const storage = memory();

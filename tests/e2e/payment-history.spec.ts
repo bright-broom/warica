@@ -1,10 +1,12 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
-import { goToStep } from './page-arrows';
+import { expectAccessible, expectNoOverflow } from './support/checks';
+import { denyClipboard } from './support/clipboard';
+import { amountField, answer, memoField } from './support/screen';
+import { goToStep } from './support/steps';
+import { savedEvent, seedEvent } from './support/storage';
 
 async function seed(page: Page, count: number) {
-  const raw = serializeState({
+  await seedEvent(page, {
     eventName: '旅行',
     lastUpdated: '2026-09-13T00:00:00.000Z',
     members: [
@@ -20,12 +22,6 @@ async function seed(page: Page, count: number) {
       createdAt: '2026-09-13T00:00:00.000Z',
     })),
   });
-  await page.addInitScript(
-    ({ key, raw }) => {
-      if (localStorage.getItem(key) === null) localStorage.setItem(key, raw);
-    },
-    { key: STORAGE_KEY, raw },
-  );
   await page.goto('/payments');
 }
 
@@ -52,24 +48,11 @@ test('both routes bound history rendering and search all records without filteri
   await search.fill('0001');
   await expect(rows).toHaveCount(1);
   await expect(page.getByTestId('transfer-list')).toContainText('¥500,000');
-  await page.evaluate(() =>
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: {
-        writeText: async () => {
-          throw new Error('denied');
-        },
-      },
-    }),
-  );
+  await denyClipboard(page);
   await page.getByRole('button', { name: '送金一覧を一括コピー' }).click();
   await expect(page.getByLabel('共有用テキスト')).toHaveValue(/合計 ¥1,001,000 \/ 2人 \/ 1,000件/);
   await expect(page.getByLabel('共有用テキスト')).toHaveValue(/はる → あおい：¥500,000/);
-  const stored = await page.evaluate(
-    (key) => JSON.parse(localStorage.getItem(key)!).data.payments.length,
-    STORAGE_KEY,
-  );
-  expect(stored).toBe(1_000);
+  expect((await savedEvent(page)).payments).toHaveLength(1_000);
 });
 
 test('paging preserves drafts, clamps after deletion and edits the selected older record', async ({
@@ -80,8 +63,8 @@ test('paging preserves drafts, clamps after deletion and edits the selected olde
   const history = page.getByRole('region', { name: '支払いの記録', exact: true });
   const rows = history.getByTestId('payment-list').locator('li');
   const older = history.getByRole('button', { name: '古い支払いのページ' });
-  await page.getByLabel('金額', { exact: true }).fill('777');
-  await page.getByLabel('何の支払い？').fill('入力途中');
+  await amountField(page).fill('777');
+  await memoField(page).fill('入力途中');
   await older.click();
   await expect(rows.first()).toContainText('記録 0021');
   await expect(history).toBeFocused();
@@ -91,10 +74,7 @@ test('paging preserves drafts, clamps after deletion and edits the selected olde
   await expect(rows).toHaveCount(1);
   await expect(older).toBeDisabled();
   await history.getByRole('button', { name: '記録 0001を削除', exact: true }).click();
-  await page
-    .getByRole('alertdialog')
-    .getByRole('button', { name: '削除する', exact: true })
-    .click();
+  await answer(page, '削除する');
   await expect(rows).toHaveCount(20);
   await expect(rows.first()).toContainText('記録 0021');
   await expect(rows.last()).toContainText('記録 0002');
@@ -102,13 +82,13 @@ test('paging preserves drafts, clamps after deletion and edits the selected olde
   await page.keyboard.press('Enter');
   await expect(rows.first()).toContainText('記録 0041');
   await expect(history).toBeFocused();
-  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('777');
+  await expect(amountField(page)).toHaveValue('777');
   await history.getByRole('searchbox').fill('0002');
   await expect(rows).toHaveCount(1);
   await history.getByRole('button', { name: '記録 0002を編集', exact: true }).click();
-  await expect(page.getByLabel('何の支払い？')).toHaveValue('記録 0002');
-  await page.getByLabel('何の支払い？').fill('修正済み');
-  await expect(page.getByLabel('金額', { exact: true })).toHaveValue('1001');
+  await expect(memoField(page)).toHaveValue('記録 0002');
+  await memoField(page).fill('修正済み');
+  await expect(amountField(page)).toHaveValue('1001');
   await page.getByRole('button', { name: '変更を保存する', exact: true }).click();
   await expect(history.getByText('見つかりませんでした')).toBeVisible();
   await history.getByRole('button', { name: '履歴の検索をクリア' }).click();
@@ -123,13 +103,8 @@ test('paging preserves drafts, clamps after deletion and edits the selected olde
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
-  const report = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(report.violations).toEqual([]);
+  await expectNoOverflow(page);
+  await expectAccessible(page);
   await page.reload();
   await history.getByRole('searchbox').fill('修正済み');
   await expect(rows).toHaveCount(1);

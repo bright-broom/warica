@@ -1,6 +1,16 @@
-import { savedEmptyEvent } from './saved-empty-event';
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { auditAccessibility } from './support/checks';
+import {
+  addMembers,
+  addPaymentButton,
+  amountField,
+  answer,
+  eventNameField,
+  loadLatestButton,
+  renameInAnotherTab,
+  resetButton,
+} from './support/screen';
+import { savedEmptyEvent } from './support/storage';
 
 test.use({ storageState: savedEmptyEvent });
 
@@ -38,9 +48,7 @@ test('all pages and confirmation expose accessible names and readable text', asy
         ),
       )
       .toBe(0);
-    const report = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
+    const report = await auditAccessibility(page);
     await testInfo.attach(`accessibility-${name}`, {
       body: JSON.stringify(report, null, 2),
       contentType: 'application/json',
@@ -56,44 +64,34 @@ test('all pages and confirmation expose accessible names and readable text', asy
       .toEqual([]);
   };
   await page.goto('/');
-  await expect(page.getByLabel('イベント名', { exact: true })).toBeVisible();
+  await expect(eventNameField(page)).toBeVisible();
   await scan('members');
-  await page.getByLabel('イベント名', { exact: true }).fill('週末の京都旅行');
-  for (const name of ['あおい', 'はる', 'りく']) {
-    await page.getByLabel('メンバーの名前', { exact: true }).fill(name);
-    await page.getByRole('button', { name: '追加', exact: true }).click();
-  }
+  await eventNameField(page).fill('週末の京都旅行');
+  await addMembers(page, ['あおい', 'はる', 'りく']);
   await scan('members-populated');
   await page.getByRole('link', { name: '支払いを記録する', exact: true }).click();
-  await expect(page.getByLabel('金額', { exact: true })).toBeVisible();
+  await expect(amountField(page)).toBeVisible();
   await scan('payments-empty');
-  await page.getByLabel('金額', { exact: true }).fill('12800');
+  await amountField(page).fill('12800');
   await page.getByLabel('宿泊', { exact: true }).click();
   await scan('payments');
-  await page.getByRole('button', { name: 'この支払いを追加する' }).click();
+  await addPaymentButton(page).click();
   await expect(page.getByTestId('payment-list')).toBeVisible();
   await scan('payment-history');
   await page.getByRole('link', { name: '精算結果を見る' }).click();
   await expect(page.getByTestId('transfer-list')).toBeVisible();
   await scan('result');
-  const other = await context.newPage();
-  await other.goto('/');
-  await other.getByLabel('イベント名', { exact: true }).fill('別タブの更新');
-  await expect(
-    page.getByRole('button', { name: '最新の保存データを読み込む', exact: true }),
-  ).toBeVisible();
+  const other = await renameInAnotherTab(context, '別タブの更新');
+  await expect(loadLatestButton(page)).toBeVisible();
   await scan('storage-conflict');
-  await page.getByRole('button', { name: '最新の保存データを読み込む', exact: true }).click();
+  await loadLatestButton(page).click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
   await scan('conflict-confirmation');
-  await page
-    .getByRole('alertdialog')
-    .getByRole('button', { name: 'キャンセル', exact: true })
-    .click();
+  await answer(page, 'キャンセル');
   await other.close();
-  await page.getByRole('button', { name: '支払いをリセット', exact: true }).focus();
+  await resetButton(page).focus();
   await scan('refresh');
-  await page.getByRole('button', { name: '支払いをリセット', exact: true }).click();
+  await resetButton(page).click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
   await scan('confirmation');
 });
