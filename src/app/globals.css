@@ -1,5 +1,8 @@
+/* 役割（roles）は、Tailwind のどの指定よりも後に置く */
+@layer theme, base, components, utilities, roles;
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../design/roles.css';
 
 /*
  * WARICA は明るい配色だけを持つ（layout.tsx の colorScheme: 'light'）。
@@ -153,18 +156,6 @@
 }
 
 /* 共通部品の見た目。ページ側では className を足さず、ここと ui/index.tsx で管理する。 */
-/* 画面のまとまりどうしの間隔と、画面の見出し。変えるときはここだけを直す */
-@utility stack {
-  & > :not(:last-child) {
-    margin-block-end: 1.25rem;
-    @variant sm {
-      margin-block-end: 1.75rem;
-    }
-  }
-}
-@utility page-title {
-  @apply text-3xl leading-tight font-extrabold tracking-tight wrap-anywhere sm:text-5xl;
-}
 /* 白い紙の上の1区切り。箱で囲まず、上の線と余白で分ける */
 [data-ui='panel'] {
   border: 0;

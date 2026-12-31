@@ -66,7 +66,7 @@ export function PageHeader({
   return (
     <Stage parts={parts} className="space-y-1 sm:space-y-2">
       {step && <p className="text-xs font-bold">{step}</p>}
-      <h1 className="page-title">{title}</h1>
+      <h1 className="t-page">{title}</h1>
       {children && <div className="max-w-3xl text-sm leading-6 text-pretty">{children}</div>}
     </Stage>
   );

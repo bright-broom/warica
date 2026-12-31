@@ -33,7 +33,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        # chrome は、GitHub の環境に最初から入っている Chrome を使い、ブラウザの用意を省く
+        browser: [chrome, webkit]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -43,12 +45,18 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium webkit
-      - run: pnpm test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+      - if: matrix.browser == 'webkit'
+        run: pnpm exec playwright install --with-deps webkit
+      - if: matrix.browser == 'webkit'
+        run: pnpm test:e2e --project=mobile-webkit --shard=${{ matrix.shard }}/4
+      - if: matrix.browser == 'chrome'
+        run: pnpm test:e2e --project=desktop --project=mobile --shard=${{ matrix.shard }}/4
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: browser-test-results-${{ matrix.shard }}
+          name: browser-test-results-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
 

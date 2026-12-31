@@ -12,7 +12,7 @@ export function LanguageSelect() {
   const path = usePathname();
   return (
     <div className="flex min-w-32 flex-1 items-center gap-2 sm:max-w-64">
-      <Label htmlFor="language" className="shrink-0 text-xs font-semibold">
+      <Label htmlFor="language" className="shrink-0 t-xs t-strong">
         {messages.common.language}
       </Label>
       <SelectInput

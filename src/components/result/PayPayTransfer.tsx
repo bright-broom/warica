@@ -65,7 +65,7 @@ export function PayPayTransfer({
     <Collapsible open={open} onOpenChange={setOpen} className="col-span-full min-w-0">
       <div className="flex flex-wrap items-center justify-end gap-1">
         {url && (
-          <Button asChild variant="outline" className="gap-2 rounded-control">
+          <Button asChild variant="outline" className="gap-2 s-control">
             <a
               href={url}
               target="_blank"
@@ -87,7 +87,7 @@ export function PayPayTransfer({
           ref={trigger}
           variant="ghost"
           size={url ? 'icon' : 'default'}
-          className="gap-2 rounded-control"
+          className="gap-2 s-control"
           aria-label={t(url ? m.edit : m.register, names)}
           aria-expanded={open}
           aria-controls={`${inputId}-editor`}
@@ -107,14 +107,7 @@ export function PayPayTransfer({
         {children}
       </div>
       {url && !open && (
-        <p
-          role="status"
-          className={
-            handedOff
-              ? 'mt-2 text-end text-sm font-semibold'
-              : 'mt-2 text-end text-xs text-muted-foreground'
-          }
-        >
+        <p role="status" className={handedOff ? 'mt-2 text-end t-label' : 'mt-2 text-end t-hint'}>
           {handedOff
             ? t(m.afterOpen, {
                 amount: money(settlement.amount, 'JPY'),
@@ -134,7 +127,7 @@ export function PayPayTransfer({
             event.preventDefault();
             save(input);
           }}
-          className="mt-3 space-y-3 rounded-control border border-border bg-muted p-3"
+          className="mt-3 space-y-3 s-inset l-box p-3"
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
               event.stopPropagation();
@@ -142,15 +135,10 @@ export function PayPayTransfer({
             }
           }}
         >
-          <p className="text-sm leading-6 wrap-anywhere">{t(m.forAll, { name: settlement.to })}</p>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <p className="t-body wrap-anywhere">{t(m.forAll, { name: settlement.to })}</p>
+          <p className="t-note">
             {m.howToBody}{' '}
-            <a
-              href={PAYPAY_GUIDE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4"
-            >
+            <a href={PAYPAY_GUIDE_URL} target="_blank" rel="noopener noreferrer" className="t-link">
               {m.guide}
             </a>
           </p>
@@ -187,7 +175,7 @@ export function PayPayTransfer({
             />
           </Field>
           {error && (
-            <p id={`${inputId}-error`} role="alert" className="text-sm font-medium text-main">
+            <p id={`${inputId}-error`} role="alert" className="t-label t-ink">
               {error}
             </p>
           )}

@@ -20,11 +20,7 @@ export function AppStoreLink({
   useEffect(() => setInstalled(isInstalledApp()), []);
   if (installed) return null;
   return (
-    <Button
-      asChild
-      variant={primary ? 'default' : 'outline'}
-      className="h-12 gap-2 px-5 text-[0.9375rem]"
-    >
+    <Button asChild variant={primary ? 'default' : 'outline'} className="h-12 gap-2 px-5 t-action">
       <a href={`${site.appStoreUrl}?pt=${site.appStoreProvider}&ct=web-${place}&mt=8`}>
         <Smartphone className="size-[18px]" aria-hidden="true" />
         <span>{messages.site.getApp}</span>

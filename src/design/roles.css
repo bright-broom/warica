@@ -1,0 +1,214 @@
+/*
+ * 見た目の役割。画面のコードは、文字の大きさ・太さ・色・面・線・角の丸みを直接書かず、この名前だけを使う。
+ * デザインを変えるときは、このファイルと globals.css の変数だけを直せば、全部の画面が変わる。
+ * 画面に直接書くと、pnpm check:design が止める。
+ * 役割は、共通の部品の元の指定より必ず優先される（roles の層）。同じ要素に重ねたときは、下に書いたものが勝つ。
+ *   t- 文字 ／ s- 面 ／ l- 線 ／ stack まとまりの間隔
+ */
+
+@layer roles {
+  /* ---- 文字：見出し ---- */
+  .t-hero {
+    @apply text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-6xl;
+  }
+  .t-page {
+    @apply text-3xl leading-tight font-extrabold tracking-tight wrap-anywhere sm:text-5xl;
+  }
+  .t-title {
+    @apply text-2xl font-extrabold tracking-tight;
+  }
+  /* ロゴの文字。いちばん狭い画面では小さくする */
+  .t-logo {
+    @apply text-2xl font-extrabold tracking-tight max-[22rem]:text-xl;
+  }
+  .t-section {
+    @apply text-xl font-extrabold tracking-tight;
+  }
+  /* ---- 文字：金額と数 ---- */
+  .t-total {
+    @apply text-5xl leading-none font-extrabold tracking-tighter tabular-nums sm:text-7xl;
+  }
+  .t-amount-lg {
+    @apply text-3xl font-extrabold tracking-tight tabular-nums;
+  }
+  .t-amount {
+    @apply text-2xl leading-8 font-extrabold tracking-tight tabular-nums @lg:text-3xl;
+  }
+  .t-amount-sm {
+    @apply text-lg leading-6 font-extrabold tracking-tight tabular-nums;
+  }
+  /* ---- 文字：本文 ---- */
+  .t-lead {
+    @apply text-base leading-7 sm:text-lg;
+  }
+  .t-prose {
+    @apply text-sm leading-7;
+  }
+  .t-body {
+    @apply text-sm leading-6;
+  }
+  .t-name {
+    @apply text-sm leading-5 font-bold;
+  }
+  .t-label {
+    --tw-leading: initial;
+    @apply text-sm font-semibold;
+  }
+  .t-label-sm {
+    --tw-leading: initial;
+    @apply text-xs font-bold;
+  }
+  /* ---- 文字：補足 ---- */
+  .t-sub {
+    @apply text-sm text-muted-foreground;
+  }
+  .t-note {
+    @apply text-xs leading-5 text-muted-foreground;
+  }
+  .t-hint {
+    @apply text-xs font-normal text-muted-foreground;
+  }
+  /* ---- 文字：大きさだけ（太さや色は、まわりに合わせる） ---- */
+  /* 大きめの操作の文字 */
+  .t-action {
+    font-size: 0.9375rem;
+    line-height: inherit;
+  }
+  /* 複数行の入力欄。16px より小さくすると、iPhone で押したときに画面が拡大する */
+  .t-field {
+    @apply text-base leading-7;
+  }
+  .t-xs {
+    --tw-leading: initial;
+    @apply text-xs;
+  }
+  .t-sm {
+    --tw-leading: initial;
+    @apply text-sm;
+  }
+  .t-base {
+    @apply text-base;
+  }
+  .t-lg {
+    @apply text-lg;
+  }
+  .t-xl {
+    @apply text-xl;
+  }
+  .t-2xl {
+    @apply text-2xl;
+  }
+  /* フッター。スマホでは小さくして、本文の邪魔をしない */
+  .t-footer {
+    @apply text-xs leading-5 sm:text-sm sm:leading-6;
+  }
+
+  /* ---- 文字：文の一部だけを変える ---- */
+  .t-strong {
+    @apply font-semibold;
+  }
+  .t-heavy {
+    @apply font-bold;
+  }
+  .t-normal {
+    @apply font-normal;
+  }
+  .t-quiet {
+    @apply text-muted-foreground;
+  }
+  .t-ink {
+    @apply text-main;
+  }
+  .t-link {
+    @apply underline underline-offset-4;
+  }
+
+  /* ---- 面 ---- */
+  .s-card {
+    @apply rounded-panel bg-muted;
+  }
+  .s-inset {
+    @apply rounded-control bg-muted;
+  }
+  /* ヘッダーなど、柚子色の面と同じ地 */
+  .s-stage {
+    @apply accent-surface;
+  }
+  .s-mark {
+    @apply bg-main text-sub;
+  }
+  /* 押せるものと、丸いもの */
+  .s-control {
+    @apply rounded-control;
+  }
+  .s-pill {
+    @apply rounded-full;
+  }
+  /* 柚子色の面の上の、枠のない操作 */
+  .s-ghost {
+    @apply hover:bg-main/10;
+  }
+  .s-logo {
+    @apply rounded-control bg-main text-accent;
+  }
+  /* アイコンの候補。スマホは小さなタイル、広い画面は横長 */
+  .s-tile {
+    @apply rounded-control text-[0.625rem] leading-none font-semibold tracking-tighter sm:rounded-full sm:text-sm sm:tracking-normal;
+  }
+  /* 選べる行と、その中のチェック */
+  .s-pick {
+    @apply rounded-control has-data-[state=checked]:accent-faint;
+  }
+  .s-pick-box {
+    @apply rounded-control border-0 shadow-none after:rounded-sm after:border after:border-input data-[state=checked]:bg-transparent data-[state=checked]:text-sub data-[state=checked]:after:border-main data-[state=checked]:after:bg-main;
+  }
+  .s-dialog {
+    @apply rounded-panel border-main/15;
+  }
+  /* 帯のグラフと矢印の線 */
+  .s-track {
+    @apply rounded-full bg-border;
+  }
+  .s-bar {
+    @apply bg-main;
+  }
+  .s-bar-accent {
+    @apply bg-accent;
+  }
+  .s-bar-gap {
+    @apply bg-paper;
+  }
+
+  /* ---- 線 ---- */
+  .l-list {
+    @apply divide-y divide-border;
+  }
+  .l-top {
+    @apply border-t border-border;
+  }
+
+  .l-y {
+    @apply border-y border-border;
+  }
+  .l-box {
+    @apply border border-border;
+  }
+  /* 柚子色の面の中の一覧 */
+  .l-list-strong {
+    @apply divide-y divide-main/15;
+  }
+  /* 2列に並べたとき、右の列の上の線を消す */
+  .l-none-lg {
+    @apply lg:border-t-0! lg:pt-0!;
+  }
+
+  /* ---- まとまりの間隔 ---- */
+  .stack {
+    & > :not(:last-child) {
+      margin-block-end: 1.25rem;
+      @variant sm {
+        margin-block-end: 1.75rem;
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@
  *   pnpm screens before … 変える前に撮る
  *   pnpm screens after  … 変えた後に撮る（名前は自由）
  * artifacts/screens/<名前>/（Git 管理外）に、スマホ・PC・狭い画面と長い言語の3枚を出す。
+ *   pnpm screens after --full … 下まで続く長い画面で撮る。見た目を変えない直しで、違いがないことを確かめるとき
  * SCREENS_URL=<URL> で、確認用 URL や本番も撮れる。
  */
 import { mkdir } from 'node:fs/promises';
@@ -17,7 +18,9 @@ import { serializeState, STORAGE_KEY } from '../src/lib/persistence/storage';
 
 type Screen = { path: string; locale?: Locale; empty?: boolean };
 const base = process.env.SCREENS_URL ?? 'http://127.0.0.1:3000';
-const out = `artifacts/screens/${process.argv[2] ?? 'now'}`;
+const args = process.argv.slice(2);
+const full = args.includes('--full');
+const out = `artifacts/screens/${args.find((value) => !value.startsWith('--')) ?? 'now'}${full ? '-full' : ''}`;
 const example = async (locale: Locale) =>
   guideExample('ryokou', locale, (await loadPage(locale)).content);
 const shared = `/share#${encodeSharedResult(toSharedResult(await example('ja')))}`;
@@ -56,7 +59,7 @@ for (const { name, width, height, screens } of sheets) {
   const images: string[] = [];
   const capture = async ({ path, locale = 'ja', empty }: Screen) => {
     const context = await browser.newContext({
-      viewport: { width, height },
+      viewport: { width, height: full ? 2600 : height },
       deviceScaleFactor: 2,
       isMobile: phone,
       hasTouch: phone,
