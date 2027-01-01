@@ -21,12 +21,16 @@ function policy(html) {
     .filter(([, attributes]) => !/\ssrc=/i.test(attributes))
     .map(([, , text]) => hash(text));
   return Object.entries({
-    'default-src': ["'self'"],
+    // 書いていない種類は、すべて止める
+    'default-src': ["'none'"],
     'script-src': ["'self'", ...new Set(scripts)],
     // 部品（ダイアログ・通知など）が、位置や大きさを style で書く
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", 'data:'],
-    'object-src': ["'none'"],
+    'font-src': ["'self'"],
+    'connect-src': ["'self'"],
+    'manifest-src': ["'self'"],
+    'worker-src': ["'self'"],
     'base-uri': ["'self'"],
     'form-action': ["'self'"],
   })

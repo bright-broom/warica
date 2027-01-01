@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { networkOf } from './network';
 
 /*
  * 「みんなで記録」の置き場所。内容は端末で暗号化してから届くため、ここでは読めない。
@@ -13,10 +14,13 @@ interface Env {
   ROOMS: DurableObjectNamespace<Room>;
   CREATE_LIMIT?: RateLimit;
   REQUEST_LIMIT?: RateLimit;
+  LARGE_LIMIT?: RateLimit;
 }
 
 /** 保存できる大きさ。SQLite 版の Durable Object は1件2MBまで */
 const MAX_BODY = 1_900_000;
+/** これより大きい書き込みは、回数を別に絞る。ふつうのイベントは数十KBに収まる */
+const LARGE_BODY = 128_000;
 /** 最後の更新から消すまでの期間 */
 const LIFETIME = 90 * 24 * 60 * 60 * 1000;
 const MAX_LISTENERS = 200;
@@ -30,6 +34,9 @@ const headers = {
   'Access-Control-Max-Age': '86400',
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
+  // public/_headers は画面にしか付かないので、ここでも付ける
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
 };
 const reply = (status: number, body: BodyInit | null = null, revision?: number) =>
   new Response(body, {
@@ -116,8 +123,9 @@ export class Room extends DurableObject<Env> {
     this.ctx.acceptWebSocket(server);
     return new Response(null, { status: 101, webSocket: client });
   }
-  async webSocketMessage() {
-    /* 端末からの連絡は受け取らない */
+  /** 端末からの連絡は受け取らない。送り続けて負荷をかけられないよう、届いたら切る */
+  async webSocketMessage(socket: WebSocket) {
+    socket.close(1008, 'read only');
   }
   async webSocketClose(socket: WebSocket) {
     socket.close();
@@ -129,7 +137,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const [, id, live] =
     new URL(request.url).pathname.match(/^\/api\/rooms\/([0-9a-f]{64})(\/live)?$/) ?? [];
   if (!id) return reply(404);
-  const key = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const key = networkOf(request.headers.get('CF-Connecting-IP'));
   if (env.REQUEST_LIMIT && !(await env.REQUEST_LIMIT.limit({ key })).success) return reply(429);
   const room = env.ROOMS.get(env.ROOMS.idFromName(id));
   if (live)
@@ -152,11 +160,22 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (request.method !== 'POST' && request.method !== 'PUT') return reply(405);
   if (Number(request.headers.get('Content-Length')) > MAX_BODY) return reply(413);
+  if (
+    request.method === 'POST' &&
+    env.CREATE_LIMIT &&
+    !(await env.CREATE_LIMIT.limit({ key })).success
+  )
+    return reply(429);
   const body = await readBody(request);
   if (!body) return reply(413);
   if (!body.byteLength) return reply(400);
+  if (
+    body.byteLength > LARGE_BODY &&
+    env.LARGE_LIMIT &&
+    !(await env.LARGE_LIMIT.limit({ key })).success
+  )
+    return reply(429);
   if (request.method === 'POST') {
-    if (env.CREATE_LIMIT && !(await env.CREATE_LIMIT.limit({ key })).success) return reply(429);
     const revision = await room.create(body);
     return revision ? reply(201, null, revision) : reply(409);
   }

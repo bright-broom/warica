@@ -1,6 +1,7 @@
 import type { Result, WarikanState } from './types';
 import { MAX_MEMBERS, MAX_PAYMENTS } from './validation';
 import { failure } from '@/i18n/error';
+import { plainText } from '../plain-text';
 import { settlementPlan, totalAmount } from './calculations';
 import { defaultCurrency, isCurrency, maxAmount, type Currency } from './currency';
 
@@ -86,7 +87,7 @@ export function decodeSharedResult(hash: string): Result<SharedResult> {
       !integer(paymentCount, 1, MAX_PAYMENTS) ||
       !Array.isArray(names) ||
       names.length > memberCount ||
-      !names.every((name) => text(name, 20) && !!name.trim()) ||
+      !names.every((name) => text(name, 20) && !!plainText(name).trim()) ||
       !Array.isArray(flat) ||
       flat.length % 3 !== 0 ||
       flat.length / 3 > memberCount - 1
@@ -102,11 +103,22 @@ export function decodeSharedResult(hash: string): Result<SharedResult> {
         !integer(amount, 1, maxTotal)
       )
         return invalid;
-      transfers.push({ from: names[from] as string, to: names[to] as string, amount });
+      transfers.push({
+        from: plainText(names[from] as string),
+        to: plainText(names[to] as string),
+        amount,
+      });
     }
     return {
       ok: true,
-      data: { eventName, currency: code, total, memberCount, paymentCount, transfers },
+      data: {
+        eventName: plainText(eventName),
+        currency: code,
+        total,
+        memberCount,
+        paymentCount,
+        transfers,
+      },
     };
   } catch {
     return invalid;
