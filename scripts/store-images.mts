@@ -18,6 +18,7 @@ import { quickEntryMessages } from '../src/i18n/quick-entry';
 import {
   foreignMemo,
   imageHeadings,
+  imageOrder,
   imagePurposes,
   ogText,
   quickEntrySample,
@@ -362,8 +363,9 @@ for (const locale of process.argv.includes('--og-only') ? [] : targets) {
   const scene = await sceneFor(locale);
   const directory = `${out}/${locale}${purposeName ? `-${purposeName}` : ''}`;
   await mkdir(directory, { recursive: true });
-  const shown = purpose
-    ? Object.keys(purpose.headings).map((name) => shots.find((shot) => shot.name === name)!)
+  const order = purpose ? Object.keys(purpose.headings) : imageOrder[locale];
+  const shown = order
+    ? order.map((name) => shots.find((shot) => shot.name === name)!)
     : shots.filter(
         ({ only, except }) => (!only || only.includes(locale)) && !except?.includes(locale),
       );
