@@ -91,6 +91,10 @@ export const sl: Messages = {
     discardDraftResume: 'Zavrzi in nadaljuj',
     draftDiscarded: 'Nedokončani vnos je zavržen. Lahko nadaljujete.',
     backToMembers: 'Nazaj na Osebe',
+    crashTitle: 'Tega zaslona ni bilo mogoče prikazati',
+    crashReason:
+      'Vaši shranjeni zapisi niso izbrisani. Če ponovno nalaganje ne pomaga, najprej izvozite varnostno kopijo.',
+    reload: 'Naloži znova',
   },
   members: {
     title: 'Osebe',

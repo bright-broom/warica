@@ -89,6 +89,10 @@ export const ca: Messages = {
     discardDraftResume: 'Descarta i continua',
     draftDiscarded: 'S’ha descartat allò que estava a mitges. Pots continuar.',
     backToMembers: 'Torna a Persones',
+    crashTitle: 'No s’ha pogut mostrar aquesta pantalla',
+    crashReason:
+      'Els registres desats no s’han esborrat. Si tornar a carregar no ho soluciona, exporta primer una còpia de seguretat.',
+    reload: 'Torna a carregar',
   },
   members: {
     title: 'Persones',

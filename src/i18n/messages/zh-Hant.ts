@@ -82,6 +82,9 @@ export const zhHant: Messages = {
     discardDraftResume: '放棄並繼續',
     draftDiscarded: '已放棄未完成的輸入，可以繼續使用。',
     backToMembers: '返回成員頁面',
+    crashTitle: '無法顯示此畫面',
+    crashReason: '已儲存的記錄沒有被刪除。如果重新載入後仍未恢復，請先匯出備份。',
+    reload: '重新載入',
   },
   members: {
     title: '成員',

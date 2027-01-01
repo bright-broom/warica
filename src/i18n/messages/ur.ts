@@ -87,6 +87,10 @@ export const ur: Messages = {
     discardDraftResume: 'چھوڑ کر آگے بڑھیں',
     draftDiscarded: 'نامکمل اندراج چھوڑ دیا گیا۔ آپ آگے بڑھ سکتے ہیں۔',
     backToMembers: 'افراد پر واپس جائیں',
+    crashTitle: 'یہ اسکرین نہیں دکھائی جا سکی',
+    crashReason:
+      'آپ کا محفوظ ریکارڈ حذف نہیں ہوا۔ اگر دوبارہ لوڈ کرنے سے ٹھیک نہ ہو تو پہلے بیک اپ برآمد کریں۔',
+    reload: 'دوبارہ لوڈ کریں',
   },
   members: {
     title: 'افراد',

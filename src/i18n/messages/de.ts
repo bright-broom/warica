@@ -89,6 +89,10 @@ export const de: Messages = {
     discardDraftResume: 'Verwerfen und fortfahren',
     draftDiscarded: 'Die angefangene Eingabe wurde verworfen. Du kannst weitermachen.',
     backToMembers: 'Zurück zu Personen',
+    crashTitle: 'Diese Ansicht konnte nicht angezeigt werden',
+    crashReason:
+      'Deine gespeicherten Einträge wurden nicht gelöscht. Wenn Neuladen nicht hilft, exportiere zuerst eine Sicherung.',
+    reload: 'Neu laden',
   },
   members: {
     title: 'Personen',

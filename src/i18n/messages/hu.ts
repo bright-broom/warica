@@ -88,6 +88,10 @@ export const hu: Messages = {
     discardDraftResume: 'Elvetés és folytatás',
     draftDiscarded: 'A befejezetlen bevitel elvetve. Folytathatod.',
     backToMembers: 'Vissza a résztvevőkhöz',
+    crashTitle: 'A képernyő nem jeleníthető meg',
+    crashReason:
+      'A mentett adataid nem törlődtek. Ha az újratöltés nem segít, előbb exportálj biztonsági mentést.',
+    reload: 'Újratöltés',
   },
   members: {
     title: 'Résztvevők',

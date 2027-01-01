@@ -87,6 +87,10 @@ export const fi: Messages = {
     discardDraftResume: 'Hylkää ja jatka',
     draftDiscarded: 'Keskeneräinen syöttö hylättiin. Voit jatkaa.',
     backToMembers: 'Takaisin kohtaan Henkilöt',
+    crashTitle: 'Näyttöä ei voitu näyttää',
+    crashReason:
+      'Tallennettuja tietojasi ei ole poistettu. Jos uudelleenlataus ei auta, vie ensin varmuuskopio.',
+    reload: 'Lataa uudelleen',
   },
   members: {
     title: 'Henkilöt',

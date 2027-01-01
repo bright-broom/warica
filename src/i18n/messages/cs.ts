@@ -91,6 +91,10 @@ export const cs: Messages = {
     discardDraftResume: 'Zahodit a pokračovat',
     draftDiscarded: 'Rozepsaný záznam byl zahozen. Můžete pokračovat.',
     backToMembers: 'Zpět na Osoby',
+    crashTitle: 'Tuto obrazovku se nepodařilo zobrazit',
+    crashReason:
+      'Vaše uložené záznamy nebyly smazány. Pokud opětovné načtení nepomůže, nejprve exportujte zálohu.',
+    reload: 'Načíst znovu',
   },
   members: {
     title: 'Osoby',

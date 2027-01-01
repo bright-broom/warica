@@ -86,6 +86,10 @@ export const bn: Messages = {
     discardDraftResume: 'বাদ দিয়ে এগোন',
     draftDiscarded: 'অসমাপ্ত লেখা বাদ দেওয়া হয়েছে। আপনি এগোতে পারেন।',
     backToMembers: 'সদস্য পাতায় ফিরুন',
+    crashTitle: 'এই স্ক্রিনটি দেখানো যায়নি',
+    crashReason:
+      'আপনার সংরক্ষিত রেকর্ড মুছে ফেলা হয়নি। আবার লোড করেও ঠিক না হলে আগে ব্যাকআপ এক্সপোর্ট করুন।',
+    reload: 'আবার লোড করুন',
   },
   members: {
     title: 'সদস্য',

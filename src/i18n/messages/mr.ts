@@ -86,6 +86,10 @@ export const mr: Messages = {
     discardDraftResume: 'टाकून पुढे जा',
     draftDiscarded: 'अपूर्ण नोंद टाकून दिली. तुम्ही पुढे जाऊ शकता.',
     backToMembers: 'लोक वर परत जा',
+    crashTitle: 'ही स्क्रीन दाखवता आली नाही',
+    crashReason:
+      'तुमच्या जतन केलेल्या नोंदी हटवलेल्या नाहीत. पुन्हा लोड करूनही ठीक न झाल्यास, आधी बॅकअप निर्यात करा.',
+    reload: 'पुन्हा लोड करा',
   },
   members: {
     title: 'लोक',
