@@ -76,7 +76,8 @@ function CrashScreen() {
             </>
           }
         >
-          {m.crashReason}
+          {/* 書き出すものがない人に、書き出しを勧めない */}
+          {saved !== null && m.crashReason}
         </EmptyState>
         {message && <Notice>{message}</Notice>}
       </main>

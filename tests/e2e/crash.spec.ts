@@ -2,11 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { trip } from '../fixtures';
 import { expectAccessible, expectNoOverflow } from './support/checks';
-import { eventNameField, paymentRows } from './support/screen';
+import { eventNameField, memberRows, paymentRows } from './support/screen';
 import { savedRaw, seedEvent } from './support/storage';
 
 /** 金額の表示を壊してから支払いの画面へ移り、画面の部品の中でエラーを起こす */
 async function crash(page: Page) {
+  // 読み込みの途中で壊すと、リンクを押す前に画面が切り替わる
+  await expect(memberRows(page)).toHaveCount(trip.members.length);
   await page.evaluate(() => {
     const fail = () => {
       throw new Error('synthetic render failure');
