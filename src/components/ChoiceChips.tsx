@@ -4,8 +4,11 @@ import { cx } from './ui';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
-/** short はスマホでアイコンの下に出す短い名前。読み上げ名（label）に含まれる言葉にする */
-type Choice = { label: string; short: string; icon: LucideIcon };
+/**
+ * short はスマホでアイコンの下に出す短い名前。読み上げ名（label）に含まれる言葉にする。
+ * value は選んだものの値。書かないときは label がそのまま値になる（入力欄に入れる言葉の候補）
+ */
+type Choice = { value?: string; label: string; short: string; icon: LucideIcon };
 
 /**
  * よく使う値をワンタップで入れる候補。選ぶと入力欄の値が置き換わる。
@@ -43,11 +46,11 @@ export function ChoiceChips({
           if (next) onValueChange(next);
         }}
       >
-        {choices.map(({ label, short, icon: Icon }) => (
-          <Tooltip key={label}>
+        {choices.map(({ label, value = label, short, icon: Icon }) => (
+          <Tooltip key={value}>
             <TooltipTrigger asChild>
               <ToggleGroupItem
-                value={label}
+                value={value}
                 aria-label={label}
                 className="s-tile h-12 w-auto min-w-[2.875rem] flex-col gap-0.5 px-0.5 py-0 sm:h-11 sm:w-auto sm:flex-row sm:gap-2 sm:px-4"
               >
