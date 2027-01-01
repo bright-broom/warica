@@ -81,13 +81,17 @@ test('the returning step does not swallow a press on the button beside a field',
   const add = page.getByRole('button', { name: '追加', exact: true });
   await page.getByLabel('メンバーの名前', { exact: true }).fill('ゆい');
   // 入力中は台が退く。いつも台がある画面の下端まで、追加ボタンを動かしてから押す
-  const gap = await add.evaluate((button) => {
-    const main = document.querySelector('main')!;
-    const fromBottom = () => window.innerHeight - button.getBoundingClientRect().bottom;
-    main.style.paddingTop = `${Math.max(0, fromBottom() - 30)}px`;
-    return fromBottom();
-  });
-  expect(gap).toBeLessThan(40);
+  const fromBottom = () =>
+    add.evaluate((button) => window.innerHeight - button.getBoundingClientRect().bottom);
+  const before = await fromBottom();
+  await page.evaluate(
+    (padding) => {
+      document.querySelector('main')!.style.paddingTop = `${padding}px`;
+    },
+    Math.max(0, before - 30),
+  );
+  // 「動きを減らす」設定では、変えた余白が次の描画で効く。届くのを待つ
+  await expect.poll(fromBottom).toBeLessThan(40);
   const box = (await add.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
