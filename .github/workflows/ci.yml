@@ -27,7 +27,7 @@ jobs:
       - run: pnpm audit --audit-level=high
 
   # E2E は時間がかかるので、分けて同時に動かす。全体の時間は、いちばん遅い組で決まる。
-  # WebKit は遅く、組ごとの差も大きいので、Chrome より多く分ける（数は shard・exclude・SHARDS でそろえる）
+  # 数を変えるときは、shard と、下の2つの --shard の分母をそろえる
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -38,11 +38,6 @@ jobs:
         # 書体は入っていないので、45言語の文字の幅を確かめられるように足す
         browser: [chrome, webkit]
         shard: [1, 2, 3, 4, 5, 6]
-        exclude:
-          - { browser: chrome, shard: 5 }
-          - { browser: chrome, shard: 6 }
-    env:
-      SHARDS: ${{ matrix.browser == 'webkit' && 6 || 4 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -56,7 +51,7 @@ jobs:
         run: pnpm exec playwright install --with-deps webkit
       # WebKit は3つ以上同時に動かすと描画が遅れ、ダイアログのテストが時間切れになることがある
       - if: matrix.browser == 'webkit'
-        run: pnpm test:e2e --project=mobile-webkit --workers=2 --shard=${{ matrix.shard }}/$SHARDS
+        run: pnpm test:e2e --project=mobile-webkit --workers=2 --shard=${{ matrix.shard }}/6
       # 書体の配布元が遅い日があるので、一度取ったものを使い回す
       - if: matrix.browser == 'chrome'
         id: fonts
@@ -71,7 +66,7 @@ jobs:
       - if: matrix.browser == 'chrome'
         run: sudo dpkg -i ~/fonts/*.deb
       - if: matrix.browser == 'chrome'
-        run: pnpm test:e2e --project=desktop --project=mobile --shard=${{ matrix.shard }}/$SHARDS
+        run: pnpm test:e2e --project=desktop --project=mobile --shard=${{ matrix.shard }}/6
         env:
           PLAYWRIGHT_CHANNEL: chrome
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
