@@ -89,6 +89,10 @@ export const da: Messages = {
     discardDraftResume: 'Kassér og fortsæt',
     draftDiscarded: 'Den påbegyndte indtastning er kasseret. Du kan fortsætte.',
     backToMembers: 'Tilbage til Personer',
+    crashTitle: 'Skærmen kunne ikke vises',
+    crashReason:
+      'Dine gemte data er ikke slettet. Hvis det ikke hjælper at genindlæse, så eksportér først en sikkerhedskopi.',
+    reload: 'Genindlæs',
   },
   members: {
     title: 'Personer',

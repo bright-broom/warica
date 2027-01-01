@@ -89,6 +89,10 @@ export const ptPT: Messages = {
     discardDraftResume: 'Descartar e continuar',
     draftDiscarded: 'O que não foi concluído foi descartado. Pode continuar.',
     backToMembers: 'Voltar a Pessoas',
+    crashTitle: 'Não foi possível mostrar este ecrã',
+    crashReason:
+      'Os seus registos guardados não foram apagados. Se recarregar não resolver, exporte primeiro uma cópia de segurança.',
+    reload: 'Recarregar',
   },
   members: {
     title: 'Pessoas',

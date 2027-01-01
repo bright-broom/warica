@@ -89,6 +89,10 @@ export const hr: Messages = {
     discardDraftResume: 'Odbaci i nastavi',
     draftDiscarded: 'Nedovršeni unos je odbačen. Možete nastaviti.',
     backToMembers: 'Natrag na Osobe',
+    crashTitle: 'Ovaj zaslon nije moguće prikazati',
+    crashReason:
+      'Vaši spremljeni zapisi nisu izbrisani. Ako ponovno učitavanje ne pomogne, najprije izvezite sigurnosnu kopiju.',
+    reload: 'Učitaj ponovno',
   },
   members: {
     title: 'Osobe',

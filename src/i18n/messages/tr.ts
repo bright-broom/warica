@@ -87,6 +87,10 @@ export const tr: Messages = {
     discardDraftResume: 'Sil ve devam et',
     draftDiscarded: 'Yarım kalan giriş silindi. Devam edebilirsiniz.',
     backToMembers: 'Kişiler ekranına dön',
+    crashTitle: 'Bu ekran gösterilemedi',
+    crashReason:
+      'Kayıtlı verileriniz silinmedi. Yeniden yüklemek işe yaramazsa önce bir yedek dışa aktarın.',
+    reload: 'Yeniden yükle',
   },
   members: {
     title: 'Kişiler',

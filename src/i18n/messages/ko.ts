@@ -84,6 +84,10 @@ export const ko: Messages = {
     discardDraftResume: '버리고 계속하기',
     draftDiscarded: '작성 중인 내용을 버렸어요. 계속 입력할 수 있어요.',
     backToMembers: '멤버로 돌아가기',
+    crashTitle: '화면을 표시할 수 없습니다',
+    crashReason:
+      '저장된 기록은 삭제되지 않았습니다. 새로고침해도 해결되지 않으면 먼저 백업을 내보내세요.',
+    reload: '새로고침',
   },
   members: {
     title: '멤버',

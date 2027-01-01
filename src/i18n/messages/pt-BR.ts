@@ -89,6 +89,10 @@ export const ptBR: Messages = {
     discardDraftResume: 'Descartar e continuar',
     draftDiscarded: 'O que não foi concluído foi descartado. Você pode continuar.',
     backToMembers: 'Voltar para Pessoas',
+    crashTitle: 'Não foi possível mostrar esta tela',
+    crashReason:
+      'Seus registros salvos não foram apagados. Se recarregar não resolver, exporte um backup primeiro.',
+    reload: 'Recarregar',
   },
   members: {
     title: 'Pessoas',

@@ -86,6 +86,10 @@ export const pa: Messages = {
     discardDraftResume: 'ਛੱਡ ਕੇ ਅੱਗੇ ਵਧੋ',
     draftDiscarded: 'ਅਧੂਰੀ ਐਂਟਰੀ ਛੱਡ ਦਿੱਤੀ ਗਈ। ਤੁਸੀਂ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ।',
     backToMembers: 'ਲੋਕ ’ਤੇ ਵਾਪਸ ਜਾਓ',
+    crashTitle: 'ਇਹ ਸਕ੍ਰੀਨ ਨਹੀਂ ਦਿਖਾਈ ਜਾ ਸਕੀ',
+    crashReason:
+      'ਤੁਹਾਡੇ ਸੰਭਾਲੇ ਹੋਏ ਰਿਕਾਰਡ ਮਿਟਾਏ ਨਹੀਂ ਗਏ। ਜੇ ਮੁੜ ਲੋਡ ਕਰਨ ਨਾਲ ਠੀਕ ਨਾ ਹੋਵੇ, ਤਾਂ ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ।',
+    reload: 'ਮੁੜ ਲੋਡ ਕਰੋ',
   },
   members: {
     title: 'ਲੋਕ',

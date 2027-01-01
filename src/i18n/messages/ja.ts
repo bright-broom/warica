@@ -83,6 +83,10 @@ export const ja = {
     discardDraftResume: '下書きを破棄して再開',
     draftDiscarded: '下書きを破棄しました。入力を再開できます。',
     backToMembers: 'メンバーに戻る',
+    crashTitle: '画面を表示できませんでした',
+    crashReason:
+      '保存した記録は消していません。開き直しても直らないときは、先にバックアップを書き出してください。',
+    reload: '開き直す',
   },
   members: {
     title: 'メンバー',

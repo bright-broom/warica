@@ -87,6 +87,10 @@ export const it: Messages = {
     discardDraftResume: 'Scarta e continua',
     draftDiscarded: 'L’inserimento in corso è stato scartato. Puoi continuare.',
     backToMembers: 'Torna a Persone',
+    crashTitle: 'Impossibile mostrare questa schermata',
+    crashReason:
+      'I dati salvati non sono stati eliminati. Se ricaricare non risolve il problema, esporta prima un backup.',
+    reload: 'Ricarica',
   },
   members: {
     title: 'Persone',

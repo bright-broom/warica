@@ -243,6 +243,15 @@ export function loadFromStorage(storage?: StoragePort): LoadResult {
   }
 }
 
+/** 保存されている文字を、読み解かずにそのまま返す。本体がなければ控え。どちらもなければ null */
+export function savedSnapshot(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(BACKUP_KEY);
+  } catch {
+    return null;
+  }
+}
+
 /** Compare before writing to avoid silently overwriting another tab's changes. */
 export function saveToStorage(
   state: WarikanState,

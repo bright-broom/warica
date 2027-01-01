@@ -89,6 +89,10 @@ export const fr: Messages = {
     discardDraftResume: 'Abandonner et continuer',
     draftDiscarded: 'La saisie en cours a été abandonnée. Vous pouvez continuer.',
     backToMembers: 'Retour à Personnes',
+    crashTitle: 'Impossible d’afficher cet écran',
+    crashReason:
+      'Vos données enregistrées n’ont pas été supprimées. Si le rechargement ne suffit pas, exportez d’abord une sauvegarde.',
+    reload: 'Recharger',
   },
   members: {
     title: 'Personnes',

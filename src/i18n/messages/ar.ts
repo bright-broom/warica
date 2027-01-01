@@ -94,6 +94,9 @@ export const ar: Messages = {
     discardDraftResume: 'تجاهل ومتابعة',
     draftDiscarded: 'تم تجاهل الإدخال غير المكتمل. يمكنك المتابعة.',
     backToMembers: 'العودة إلى الأشخاص',
+    crashTitle: 'تعذّر عرض هذه الشاشة',
+    crashReason: 'لم تُحذف سجلاتك المحفوظة. إذا لم تنجح إعادة التحميل، فصدّر نسخة احتياطية أولاً.',
+    reload: 'إعادة التحميل',
   },
   members: {
     title: 'الأشخاص',

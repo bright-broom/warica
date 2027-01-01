@@ -87,6 +87,10 @@ export const hi: Messages = {
     discardDraftResume: 'छोड़कर आगे बढ़ें',
     draftDiscarded: 'अधूरी प्रविष्टि छोड़ दी गई। आप आगे बढ़ सकते हैं।',
     backToMembers: 'लोग पर वापस जाएँ',
+    crashTitle: 'यह स्क्रीन नहीं दिखाई जा सकी',
+    crashReason:
+      'आपके सहेजे गए रिकॉर्ड हटाए नहीं गए हैं। अगर दोबारा लोड करने से ठीक न हो, तो पहले बैकअप निर्यात करें।',
+    reload: 'दोबारा लोड करें',
   },
   members: {
     title: 'लोग',

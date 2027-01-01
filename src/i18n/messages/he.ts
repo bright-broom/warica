@@ -88,6 +88,9 @@ export const he: Messages = {
     discardDraftResume: 'השלכה והמשך',
     draftDiscarded: 'הרישום שלא הושלם הושלך. אפשר להמשיך.',
     backToMembers: 'חזרה לאנשים',
+    crashTitle: 'לא ניתן להציג את המסך הזה',
+    crashReason: 'הרשומות השמורות שלך לא נמחקו. אם טעינה מחדש לא עוזרת, יש לייצא קודם גיבוי.',
+    reload: 'טעינה מחדש',
   },
   members: {
     title: 'אנשים',

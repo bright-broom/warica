@@ -87,6 +87,10 @@ export const gu: Messages = {
     discardDraftResume: 'છોડીને આગળ વધો',
     draftDiscarded: 'અધૂરી નોંધ છોડી દીધી. તમે આગળ વધી શકો છો.',
     backToMembers: 'લોકો પર પાછા જાઓ',
+    crashTitle: 'આ સ્ક્રીન બતાવી શકાઈ નથી',
+    crashReason:
+      'તમારા સાચવેલા રેકોર્ડ કાઢી નાખવામાં આવ્યા નથી. ફરી લોડ કરવાથી ઠીક ન થાય, તો પહેલા બેકઅપ નિકાસ કરો.',
+    reload: 'ફરી લોડ કરો',
   },
   members: {
     title: 'લોકો',

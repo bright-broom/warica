@@ -82,6 +82,9 @@ export const zhHans: Messages = {
     discardDraftResume: '放弃并继续',
     draftDiscarded: '已放弃未完成的输入，可以继续使用。',
     backToMembers: '返回成员页面',
+    crashTitle: '无法显示此画面',
+    crashReason: '已保存的记录没有被删除。如果重新加载后仍未恢复，请先导出备份。',
+    reload: '重新加载',
   },
   members: {
     title: '成员',

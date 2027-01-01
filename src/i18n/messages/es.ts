@@ -88,6 +88,10 @@ export const es: Messages = {
     discardDraftResume: 'Descartar y continuar',
     draftDiscarded: 'Se descartó lo que estaba a medias. Puedes continuar.',
     backToMembers: 'Volver a Personas',
+    crashTitle: 'No se pudo mostrar esta pantalla',
+    crashReason:
+      'Tus registros guardados no se han borrado. Si al recargar no se soluciona, exporta primero una copia de seguridad.',
+    reload: 'Recargar',
   },
   members: {
     title: 'Personas',

@@ -91,6 +91,10 @@ export const ro: Messages = {
     discardDraftResume: 'Abandonează și continuă',
     draftDiscarded: 'Completarea neterminată a fost abandonată. Poți continua.',
     backToMembers: 'Înapoi la Persoane',
+    crashTitle: 'Acest ecran nu a putut fi afișat',
+    crashReason:
+      'Înregistrările salvate nu au fost șterse. Dacă reîncărcarea nu ajută, exportă mai întâi o copie de rezervă.',
+    reload: 'Reîncarcă',
   },
   members: {
     title: 'Persoane',
