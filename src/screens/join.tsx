@@ -13,7 +13,7 @@ import { defaultCurrency } from '@/lib/domain/currency';
 import type { Base } from '@/lib/together/base';
 import { deriveKeys, readRoom, type RoomProblem } from '@/lib/together/room';
 import { secretFrom } from '@/lib/together/secret';
-import { useLeaveDraft } from '@/state/leave-draft';
+import { useLeaveDraft } from '@/components/payments/leave-draft';
 import { useWarikanStore } from '@/state/warikan-store';
 
 type Found = { secret: string; base: Base };

@@ -2,7 +2,7 @@
 import { CalendarDays } from 'lucide-react';
 import { useConfirmation } from '@/components/layout/ApplicationUI';
 import { useI18n } from '@/i18n/context';
-import { usePaymentWorkspace } from './payment-workspace';
+import { usePaymentWorkspace } from '@/state/payment-workspace';
 
 /** 別のイベントへ移る前に、入力途中の支払いがあるときだけ、消えることを確かめる */
 export function useLeaveDraft() {
