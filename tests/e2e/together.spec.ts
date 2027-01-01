@@ -201,6 +201,26 @@ test('the server stops reading a body that is too large, even without its length
   expect(removed.status).toBe(204);
 });
 
+test('the server hangs up on a listener that talks, and its answers carry their own protection', async ({
+  baseURL,
+}) => {
+  const { id, token } = await deriveKeys(newSecret());
+  const address = `${baseURL}/api/rooms/${id}`;
+  const headers = { Authorization: `Bearer ${token}` };
+  const created = await fetch(address, { method: 'POST', headers, body: 'sealed' });
+  expect(created.status).toBe(201);
+  expect(created.headers.get('strict-transport-security')).toContain('max-age=');
+  expect(created.headers.get('content-security-policy')).toContain("default-src 'none'");
+  const code = await new Promise<number>((resolve, reject) => {
+    const socket = new WebSocket(`${address.replace(/^http/, 'ws')}/live`);
+    socket.onopen = () => socket.send('hello');
+    socket.onclose = (event) => resolve(event.code);
+    socket.onerror = () => reject(new Error('The live connection failed'));
+  });
+  expect(code).toBe(1008);
+  expect((await fetch(address, { method: 'DELETE', headers })).status).toBe(204);
+});
+
 test('a failed start explains itself without touching the text below', async ({ page }) => {
   await page.route('**/api/rooms/*', (route) => route.abort());
   await page.goto('/');

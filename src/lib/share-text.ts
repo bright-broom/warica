@@ -3,6 +3,7 @@ import { site } from '@/config/site';
 import { settlementPlan, totalAmount } from './domain/calculations';
 import { defaultCurrency } from './domain/currency';
 import { retainPayPayReceivers } from './domain/paypay';
+import { plainText } from './plain-text';
 import type { WarikanState } from './domain/types';
 
 /** 共有する文章。最後に、何で計算したかと開き方を付ける */
@@ -13,7 +14,7 @@ export function settlementText(state: WarikanState, { messages, t, money, href }
   // 受け取った人がそのまま送れるように、受け取る人のリンクを1人1回だけ付ける
   const links = retainPayPayReceivers(state).flatMap(({ memberId, url }) => {
     const transfer = pending.find(({ toId }) => toId === memberId);
-    return transfer ? ['', `PayPay → ${transfer.to}`, url] : [];
+    return transfer ? ['', `PayPay → ${plainText(transfer.to)}`, url] : [];
   });
   return [
     t(text.heading, { event: state.eventName || common.defaultEvent }),

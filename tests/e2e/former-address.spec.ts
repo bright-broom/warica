@@ -5,11 +5,12 @@ import { eventNameField } from './support/screen';
 import { seedEvent } from './support/storage';
 
 const former = `https://${site.formerHost}`;
+const plain = site.origin.replace('https:', 'http:');
 
 /** 前の URL といまの URL の両方で、テスト中の画面を返す */
 async function serveBoth(page: Page, baseURL: string) {
   await page.route(
-    (url) => [former, site.origin].includes(url.origin),
+    (url) => [former, plain, site.origin].includes(url.origin),
     async (route) => {
       const { pathname, search } = new URL(route.request().url());
       await route.fulfill({ response: await route.fetch({ url: baseURL + pathname + search }) });
@@ -40,4 +41,24 @@ test('the installed app stays at the former address', async ({ page }) => {
   await page.goto(`${former}/`);
   await expect(eventNameField(page)).toBeVisible();
   await expect(page).toHaveURL(`${former}/`);
+});
+
+test('a page opened without encryption moves to https, keeping the link', async ({ page }) => {
+  await page.goto(`${plain}/join#${'x'.repeat(22)}`);
+  await expect(page).toHaveURL(`${site.origin}/join#${'x'.repeat(22)}`);
+});
+
+test('records saved without encryption are not left behind', async ({ page }) => {
+  await seedEvent(page, trip);
+  const shown: string[] = [];
+  page.on('response', (response) => {
+    if (response.request().isNavigationRequest() && response.status() === 200)
+      shown.push(new URL(response.url()).origin);
+  });
+  await page.goto(`${plain}/`);
+  // http の画面が一度も出ていなければ、送ったのはブラウザで、画面のスクリプトではない。
+  // 出た後に移ったときは、飛ばさずに下の確認で失敗させる
+  test.skip(!shown.includes(plain), `The browser itself upgraded to https: ${shown.join(', ')}`);
+  await expect(eventNameField(page)).toHaveValue(trip.eventName);
+  await expect(page).toHaveURL(`${plain}/`);
 });

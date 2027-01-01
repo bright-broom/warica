@@ -15,10 +15,11 @@
   },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
-  // 同じ IP アドレスからの回数の上限（60秒あたり）
+  // 同じ回線（IPv6 は先頭の64ビット）からの回数の上限（60秒あたり）。LARGE は128KBを超える書き込み
   "ratelimits": [
     { "name": "CREATE_LIMIT", "namespace_id": "2701", "simple": { "limit": 60, "period": 60 } },
     { "name": "REQUEST_LIMIT", "namespace_id": "2702", "simple": { "limit": 900, "period": 60 } },
+    { "name": "LARGE_LIMIT", "namespace_id": "2703", "simple": { "limit": 20, "period": 60 } },
   ],
   // プルリクエストごとの確認用プレビュー。共有イベントの置き場所は、本番ともほかのプレビューとも別になる
   "previews": {
