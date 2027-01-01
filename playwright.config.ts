@@ -43,6 +43,9 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
         isMobile: true,
         hasTouch: true,
+        // Linux の WebKit は、ダイアログが開く動きの最中に、まれにページごと固まる（WAR-016）。
+        // 「動きを減らす」設定で動かす。動きのある表示は、Chrome の2つの構成で確かめる
+        contextOptions: { reducedMotion: 'reduce' },
       },
     },
   ],

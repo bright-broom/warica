@@ -122,6 +122,8 @@ test('closing a confirmation does not take focus back from a field the user move
   await offerBackup(page, emptyEvent);
   const dialog = page.getByRole('alertdialog');
   await expect(dialog.getByRole('button', { name: 'キャンセル' })).toBeFocused();
+  // This case needs the closing animation, which the WebKit project turns off.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   // Close, then move to another field while the closing animation is still running
   // (the focus trap is already released then, as it was on the CI runner).
   await page.evaluate(async () => {
