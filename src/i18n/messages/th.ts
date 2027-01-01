@@ -85,6 +85,9 @@ export const th: Messages = {
     discardDraftResume: 'ทิ้งแล้วทำต่อ',
     draftDiscarded: 'ทิ้งรายการที่กรอกค้างไว้แล้ว ทำต่อได้เลย',
     backToMembers: 'กลับไปหน้าสมาชิก',
+    crashTitle: 'ไม่สามารถแสดงหน้าจอนี้ได้',
+    crashReason: 'ข้อมูลที่บันทึกไว้ไม่ได้ถูกลบ หากโหลดใหม่แล้วยังไม่หาย โปรดส่งออกข้อมูลสำรองก่อน',
+    reload: 'โหลดใหม่',
   },
   members: {
     title: 'สมาชิก',

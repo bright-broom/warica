@@ -85,6 +85,10 @@ export const id: Messages = {
     discardDraftResume: 'Buang dan lanjutkan',
     draftDiscarded: 'Isian yang belum selesai telah dibuang. Anda dapat melanjutkan.',
     backToMembers: 'Kembali ke Anggota',
+    crashTitle: 'Layar ini tidak dapat ditampilkan',
+    crashReason:
+      'Catatan yang tersimpan tidak dihapus. Jika memuat ulang tidak membantu, ekspor cadangan terlebih dahulu.',
+    reload: 'Muat ulang',
   },
   members: {
     title: 'Anggota',

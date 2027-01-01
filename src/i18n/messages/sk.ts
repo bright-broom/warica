@@ -91,6 +91,10 @@ export const sk: Messages = {
     discardDraftResume: 'Zahodiť a pokračovať',
     draftDiscarded: 'Rozpísaný záznam bol zahodený. Môžete pokračovať.',
     backToMembers: 'Späť na Osoby',
+    crashTitle: 'Túto obrazovku sa nepodarilo zobraziť',
+    crashReason:
+      'Vaše uložené záznamy neboli vymazané. Ak opätovné načítanie nepomôže, najprv exportujte zálohu.',
+    reload: 'Načítať znova',
   },
   members: {
     title: 'Osoby',

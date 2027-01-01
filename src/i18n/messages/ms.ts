@@ -88,6 +88,10 @@ export const ms: Messages = {
     discardDraftResume: 'Buang dan teruskan',
     draftDiscarded: 'Isian yang belum siap telah dibuang. Anda boleh meneruskan.',
     backToMembers: 'Kembali ke Ahli',
+    crashTitle: 'Skrin ini tidak dapat dipaparkan',
+    crashReason:
+      'Rekod yang disimpan tidak dipadamkan. Jika muat semula tidak membantu, eksport sandaran dahulu.',
+    reload: 'Muat semula',
   },
   members: {
     title: 'Ahli',

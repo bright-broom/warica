@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { ApplicationUI } from '@/components/layout/ApplicationUI';
+import { CrashGuard } from '@/components/layout/CrashScreen';
 import { site } from '@/config/site';
 import { palette, themeVariables } from '@/design/theme';
 import { loadMessages } from '@/i18n';
@@ -130,15 +131,17 @@ export async function RootDocument({
       <body>
         <script dangerouslySetInnerHTML={{ __html: formerAddressScript }} />
         <I18nProvider locale={locale} messages={await loadMessages(locale)}>
-          <ApplicationUI>
-            <WarikanProvider>
-              <TogetherProvider>
-                <PaymentWorkspaceProvider>
-                  <AppShell>{children}</AppShell>
-                </PaymentWorkspaceProvider>
-              </TogetherProvider>
-            </WarikanProvider>
-          </ApplicationUI>
+          <CrashGuard>
+            <ApplicationUI>
+              <WarikanProvider>
+                <TogetherProvider>
+                  <PaymentWorkspaceProvider>
+                    <AppShell>{children}</AppShell>
+                  </PaymentWorkspaceProvider>
+                </TogetherProvider>
+              </WarikanProvider>
+            </ApplicationUI>
+          </CrashGuard>
         </I18nProvider>
       </body>
     </html>

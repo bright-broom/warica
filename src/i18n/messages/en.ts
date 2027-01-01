@@ -81,6 +81,10 @@ export const en: Messages = {
     discardDraftResume: 'Discard and continue',
     draftDiscarded: 'The unfinished entry was discarded. You can continue.',
     backToMembers: 'Back to People',
+    crashTitle: 'This screen couldn’t be shown',
+    crashReason:
+      'Your saved records have not been deleted. If reloading doesn’t help, export a backup first.',
+    reload: 'Reload',
   },
   members: {
     title: 'People',

@@ -89,6 +89,10 @@ export const nl: Messages = {
     discardDraftResume: 'Weggooien en doorgaan',
     draftDiscarded: 'De onvoltooide invoer is weggegooid. Je kunt verder.',
     backToMembers: 'Terug naar Personen',
+    crashTitle: 'Dit scherm kon niet worden getoond',
+    crashReason:
+      'Je opgeslagen gegevens zijn niet verwijderd. Helpt opnieuw laden niet, exporteer dan eerst een back-up.',
+    reload: 'Opnieuw laden',
   },
   members: {
     title: 'Personen',

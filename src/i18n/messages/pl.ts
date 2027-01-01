@@ -91,6 +91,10 @@ export const pl: Messages = {
     discardDraftResume: 'Odrzuć i kontynuuj',
     draftDiscarded: 'Niedokończony wpis został odrzucony. Możesz kontynuować.',
     backToMembers: 'Wróć do ekranu Osoby',
+    crashTitle: 'Nie udało się wyświetlić tego ekranu',
+    crashReason:
+      'Zapisane dane nie zostały usunięte. Jeśli ponowne wczytanie nie pomoże, najpierw wyeksportuj kopię zapasową.',
+    reload: 'Wczytaj ponownie',
   },
   members: {
     title: 'Osoby',

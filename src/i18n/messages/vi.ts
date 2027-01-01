@@ -85,6 +85,10 @@ export const vi: Messages = {
     discardDraftResume: 'Bỏ và tiếp tục',
     draftDiscarded: 'Đã bỏ nội dung đang nhập dở. Bạn có thể tiếp tục.',
     backToMembers: 'Quay lại Thành viên',
+    crashTitle: 'Không thể hiển thị màn hình này',
+    crashReason:
+      'Dữ liệu đã lưu của bạn không bị xóa. Nếu tải lại vẫn không được, hãy xuất bản sao lưu trước.',
+    reload: 'Tải lại',
   },
   members: {
     title: 'Thành viên',

@@ -89,6 +89,10 @@ export const sv: Messages = {
     discardDraftResume: 'Släng och fortsätt',
     draftDiscarded: 'Den påbörjade inmatningen har slängts. Du kan fortsätta.',
     backToMembers: 'Tillbaka till Personer',
+    crashTitle: 'Skärmen kunde inte visas',
+    crashReason:
+      'Dina sparade uppgifter har inte raderats. Om det inte hjälper att ladda om, exportera först en säkerhetskopia.',
+    reload: 'Ladda om',
   },
   members: {
     title: 'Personer',

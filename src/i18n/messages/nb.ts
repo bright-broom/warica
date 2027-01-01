@@ -89,6 +89,10 @@ export const nb: Messages = {
     discardDraftResume: 'Forkast og fortsett',
     draftDiscarded: 'Den påbegynte utfyllingen er forkastet. Du kan fortsette.',
     backToMembers: 'Tilbake til Personer',
+    crashTitle: 'Skjermen kunne ikke vises',
+    crashReason:
+      'De lagrede dataene dine er ikke slettet. Hvis det ikke hjelper å laste inn på nytt, eksporter en sikkerhetskopi først.',
+    reload: 'Last inn på nytt',
   },
   members: {
     title: 'Personer',
