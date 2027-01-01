@@ -23,6 +23,7 @@
     "check:design": "node scripts/check-design-system.mjs",
     "generate:icons": "tsx scripts/generate-brand-icon.mts",
     "check:unused": "knip",
+    "i18n": "tsx scripts/i18n.mts",
     "images:store": "tsx scripts/store-images.mts",
     "images:creative": "tsx scripts/store-creative.mts",
     "metadata:store": "tsx scripts/store-metadata.mts",
