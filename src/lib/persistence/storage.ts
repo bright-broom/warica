@@ -260,13 +260,9 @@ export function saveToStorage(
 ): SaveResult {
   try {
     storage ??= window.localStorage;
+    const conflict = { ok: false, code: 'conflict', error: notice('errors.conflict') } as const;
     const previous = storage.getItem(STORAGE_KEY);
-    if (previous !== expectedRaw)
-      return {
-        ok: false,
-        code: 'conflict',
-        error: notice('errors.conflict'),
-      };
+    if (previous !== expectedRaw) return conflict;
     const serialized = serializeState(state);
     const validated = parseState(serialized);
     if (!validated.ok) return { ...validated, code: 'invalid' };
@@ -278,6 +274,8 @@ export function saveToStorage(
         /* Main save can still succeed if storage is nearly full. */
       }
     }
+    // 上の検査は、記録が多いと時間がかかる。その間に別のタブが保存していたら、上書きしない
+    if (storage.getItem(STORAGE_KEY) !== expectedRaw) return conflict;
     storage.setItem(STORAGE_KEY, serialized);
     return { ok: true, data: serialized };
   } catch {

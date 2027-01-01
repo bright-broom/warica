@@ -271,3 +271,21 @@ test('large event saves retain the previous snapshot and reject a later invalid 
   assert.equal(storage.getItem(STORAGE_KEY), second.data);
   assert.equal(storage.getItem(BACKUP_KEY), first.data);
 });
+
+test('a save from another tab that lands in the middle of this one is not overwritten', () => {
+  const storage = memory();
+  const first = saveToStorage(event, null, storage);
+  assert.ok(first.ok);
+  const theirs = serializeState({ ...event, eventName: '別のタブ' });
+  // 前の内容を控えに写した直後に、別のタブが保存する
+  const interrupted = {
+    getItem: (key: string) => storage.getItem(key),
+    setItem(key: string, value: string) {
+      storage.setItem(key, value);
+      if (key === BACKUP_KEY) storage.setItem(STORAGE_KEY, theirs);
+    },
+  };
+  const saved = saveToStorage({ ...event, eventName: 'このタブ' }, first.data, interrupted);
+  assert.equal(saved.ok ? 'overwritten' : saved.code, 'conflict');
+  assert.equal(storage.getItem(STORAGE_KEY), theirs);
+});

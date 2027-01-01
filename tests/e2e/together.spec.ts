@@ -1,10 +1,12 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
+import { BACKUP_KEY, serializeState, STORAGE_KEY } from '../../src/lib/persistence/storage';
 import { deriveKeys, newSecret } from '../../src/lib/together/room';
 import { expectAccessible, expectNoOverflow } from './support/checks';
 import { captureClipboard, copiedText } from './support/clipboard';
 import { addMembers, addPayment, amountField, memoField } from './support/screen';
+import { savedEvent } from './support/storage';
 
 /** 別々の端末として、保存領域を分けて開く */
 async function device(browser: Browser): Promise<Page> {
@@ -99,6 +101,38 @@ test('two tabs of one browser keep up without a warning', async ({ browser }) =>
     await expect(history(page)).toContainText('タブ2', { timeout: 15_000 });
     await expect(page.getByText('別の画面で保存データが変更されました')).toHaveCount(0);
   }
+});
+
+test('a save that collides with another tab keeps the expenses of both', async ({ browser }) => {
+  const [a, b] = [await device(browser), await device(browser)];
+  const hash = await share(a);
+  await a.goto('/payments');
+  await addPayment(a, '300', '最初の支払い');
+  await join(b, hash);
+  // 相手に届いたら、最初の同期は終わっている
+  await expect(history(b)).toContainText('最初の支払い', { timeout: 15_000 });
+  const saved = await savedEvent(a);
+  const theirs = serializeState({
+    ...saved,
+    payments: [...saved.payments, { ...saved.payments[0], id: 'other-tab', memo: '別のタブ' }],
+  });
+  // このタブが保存している途中（控えを書いた直後）に、別のタブの保存が割り込む
+  await a.evaluate(
+    ([key, backup, raw]) => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) {
+        write.call(this, name, value);
+        if (name !== backup) return;
+        Storage.prototype.setItem = write;
+        write.call(this, key, raw);
+      };
+    },
+    [STORAGE_KEY, BACKUP_KEY, theirs] as const,
+  );
+  await addPayment(a, '500', 'このタブ');
+  for (const page of [a, b])
+    for (const memo of ['最初の支払い', '別のタブ', 'このタブ'])
+      await expect(history(page)).toContainText(memo, { timeout: 15_000 });
 });
 
 test('ending the share removes it from the server and leaves local copies', async ({ browser }) => {
