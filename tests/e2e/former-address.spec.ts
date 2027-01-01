@@ -50,7 +50,15 @@ test('a page opened without encryption moves to https, keeping the link', async 
 
 test('records saved without encryption are not left behind', async ({ page }) => {
   await seedEvent(page, trip);
+  const shown: string[] = [];
+  page.on('response', (response) => {
+    if (response.request().isNavigationRequest() && response.status() === 200)
+      shown.push(new URL(response.url()).origin);
+  });
   await page.goto(`${plain}/`);
+  // http の画面が一度も出ていなければ、送ったのはブラウザで、画面のスクリプトではない。
+  // 出た後に移ったときは、飛ばさずに下の確認で失敗させる
+  test.skip(!shown.includes(plain), `The browser itself upgraded to https: ${shown.join(', ')}`);
   await expect(eventNameField(page)).toHaveValue(trip.eventName);
   await expect(page).toHaveURL(`${plain}/`);
 });
