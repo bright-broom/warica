@@ -8,6 +8,7 @@ const config = [
       '.next/**',
       'out/**',
       'ios/**',
+      'artifacts/**',
       '.wrangler/**',
       'node_modules/**',
       'next-env.d.ts',

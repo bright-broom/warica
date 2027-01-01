@@ -319,6 +319,17 @@ pnpm ios:open            # Xcode で開く
 
 文は [`src/i18n/messages/`](src/i18n/messages) の言語ごとのファイルにあり、`ja.ts` が項目の基準です。項目の抜けは型検査、差し込む変数の過不足は単体テスト、画面への直書きは `pnpm lint` で見つかります。対応言語の一覧は [`locales.ts`](src/i18n/locales.ts) です。
 
+言語ごとのファイルは1つずつ開かず、まとめて直します。
+
+```sh
+pnpm -s i18n get messages.payments.amount > /tmp/text.json   # 全言語の文を出す（複数の項目も可）
+pnpm i18n apply /tmp/text.json                               # 直した JSON を、全言語のファイルに書き込む
+pnpm i18n apply /tmp/text.json --keep-others                 # 日本語だけを直し、ほかの訳はそのまま使う
+pnpm i18n review messages.payments.amount                    # ファイルを手で直した後、訳を確かめた印を付ける
+```
+
+項目を足すときは、新しい名前で全言語の文を書きます。`null` にすると全言語から消えます。抜け・変数の違い・訳し忘れが1つでもあれば、何も書き込みません。日本語を変えたのに、ほかの言語を確かめていない項目は、単体テストが知らせます（印は [`reviewed.json`](src/i18n/reviewed.json)）。
+
 ## テスト
 
 ```sh
