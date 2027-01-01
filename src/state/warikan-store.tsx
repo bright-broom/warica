@@ -55,6 +55,16 @@ import { isNativeApp, mirrorToNative, readMirrorFromNative } from '@/lib/platfor
 /** 画面上部の共通の保存エラーとして表示済みのエラーか（各画面で重ねて出さない） */
 export const isSharedStorageError = (error: Notice) => error.key === 'errors.capacity';
 
+/** 保存の途中で別のタブに先を越されたときに、書き直す回数 */
+const MAX_SAVES = 3;
+
+/** 金額や相手が変わって合わなくなった PayPay のリンクを落とす。残すと、保存の検査で断られる */
+const tidy = (state: WarikanState): WarikanState => ({
+  ...state,
+  ...(state.paypayLinks ? { paypayLinks: retainPayPayLinks(state) } : {}),
+  ...(state.paypayReceivers ? { paypayReceivers: retainPayPayReceivers(state) } : {}),
+});
+
 function readRaw(): string | null {
   try {
     return window.localStorage.getItem(STORAGE_KEY);
@@ -201,12 +211,7 @@ function useStore() {
 
   function commit(next: WarikanState): Result<void> {
     if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
-    const updated = {
-      ...next,
-      ...(next.paypayLinks ? { paypayLinks: retainPayPayLinks(next) } : {}),
-      ...(next.paypayReceivers ? { paypayReceivers: retainPayPayReceivers(next) } : {}),
-      lastUpdated: new Date().toISOString(),
-    };
+    let updated = tidy({ ...next, lastUpdated: new Date().toISOString() });
     if (new Blob([serializeState(updated)]).size > MAX_FILE_SIZE) {
       // 呼び出し側が戻り値を表示しない操作（イベント名の入力など）でも理由が伝わるよう、
       // 共通の保存エラーとして出す。バックアップ・再試行の操作もそこに並ぶ（WAR-003）。
@@ -216,16 +221,20 @@ function useStore() {
       return { ok: false, error };
     }
     const before = stateRef.current;
-    const raw = updated.room ? readRaw() : rawRef.current;
-    if (raw !== rawRef.current && adoptShared(raw))
-      Object.assign(
-        updated,
-        mergeShared(toShared(before), toShared(updated), toShared(stateRef.current)),
-      );
-    // One provider owns the state across routes. Synchronous saving also covers immediate reloads.
-    stateRef.current = updated;
-    setState(updated);
-    persist(updated);
+    // 共有中は、保存の途中で別のタブが書いても、その内容に自分の変更を重ねて書き直す。
+    // 古い内容で上書きすると、届いた支払いを「自分が消した」と取り違え、全員の記録から消してしまう
+    for (let attempt = 0; attempt < MAX_SAVES; attempt++) {
+      const raw = updated.room ? readRaw() : rawRef.current;
+      if (raw !== rawRef.current && adoptShared(raw))
+        updated = tidy({
+          ...updated,
+          ...mergeShared(toShared(before), toShared(updated), toShared(stateRef.current)),
+        });
+      // One provider owns the state across routes. Synchronous saving also covers immediate reloads.
+      stateRef.current = updated;
+      setState(updated);
+      if (persist(updated) || !updated.room || readRaw() === rawRef.current) break;
+    }
     return { ok: true, data: undefined };
   }
 
