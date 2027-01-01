@@ -1,7 +1,6 @@
 'use client';
 import { useI18n } from '@/i18n/context';
 import { failure, notice, type Notice } from '@/i18n/error';
-import { withRate } from '@/lib/domain/foreign';
 import { defaultCurrency, guessCurrency, type Currency } from '@/lib/domain/currency';
 
 import {
@@ -29,19 +28,11 @@ import {
   MAX_FILE_SIZE,
   STORAGE_KEY,
 } from '@/lib/persistence/storage';
+import * as edits from '@/lib/domain/event-edits';
 import {
-  MAX_MEMBERS,
-  MAX_PAYMENTS,
-  validateMemberName,
-  validateAmount,
-  validatePayment,
-} from '@/lib/domain/validation';
-import {
-  findPayPayUrl,
   payPayUrlFor,
   retainPayPayLinks,
   retainPayPayReceivers,
-  settlementKey,
   validatePayPayUrl,
 } from '@/lib/domain/paypay';
 import { setParticipation } from '@/lib/domain/late-member';
@@ -238,6 +229,10 @@ function useStore() {
     return { ok: true, data: undefined };
   }
 
+  /** 編集できたら保存する。できなければ、その理由を返す */
+  const apply = (result: Result<WarikanState>): Result<void> =>
+    result.ok ? commit(result.data) : result;
+
   // Replacing an event is destructive: durable storage must succeed before publishing
   // the new state or clearing drafts. Ordinary edits deliberately retain unsaved input.
   function replaceEvent(
@@ -344,83 +339,18 @@ function useStore() {
     setEventName(name: string) {
       return commit({ ...stateRef.current, eventName: name.slice(0, 50) });
     },
-    addMember(name: string): Result<void> {
-      const current = stateRef.current;
-      if (current.members.length >= MAX_MEMBERS) return failure('errors.memberLimit');
-      const result = validateMemberName(name, current.members);
-      if (!result.ok) return result;
-      return commit({
-        ...current,
-        members: [...current.members, { id: crypto.randomUUID(), name: result.data }],
-      });
-    },
-    editMember(id: string, name: string): Result<void> {
-      const current = stateRef.current;
-      const result = validateMemberName(
-        name,
-        current.members.filter((m) => m.id !== id),
-      );
-      if (!result.ok) return result;
-      return commit({
-        ...current,
-        members: current.members.map((m) => (m.id === id ? { ...m, name: result.data } : m)),
-      });
-    },
-    removeMember(id: string): Result<void> {
-      const current = stateRef.current;
-      if (current.payments.some((p) => p.payerId === id || p.participantIds.includes(id)))
-        return failure('errors.memberInUse');
-      if (current.paidTransfers?.some((item) => item.fromId === id || item.toId === id))
-        return failure('errors.memberInTransfer');
-      return commit({ ...current, members: current.members.filter((m) => m.id !== id) });
-    },
+    addMember: (name: string) => apply(edits.addMember(stateRef.current, name)),
+    editMember: (id: string, name: string) => apply(edits.editMember(stateRef.current, id, name)),
+    removeMember: (id: string) => apply(edits.removeMember(stateRef.current, id)),
     /** sameRate は、同じ外貨のほかの支払いも、このレートで計算し直す */
-    savePayment(input: PaymentInput, id?: string, sameRate = false): Result<void> {
-      const current = stateRef.current;
-      if (!id && current.payments.length >= MAX_PAYMENTS) return failure('errors.paymentLimit');
-      const result = validatePayment(input, current.members, current.currency);
-      if (!result.ok) return result;
-      if (id && !current.payments.some((p) => p.id === id)) return failure('errors.paymentMissing');
-      const saved = id
-        ? current.payments.map((p) =>
-            p.id === id ? { ...result.data, id, createdAt: p.createdAt } : p,
-          )
-        : [
-            ...current.payments,
-            { ...result.data, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
-          ];
-      const { foreign } = result.data;
-      if (!sameRate || !foreign) return commit({ ...current, payments: saved });
-      const payments = [];
-      for (const payment of saved) {
-        const next =
-          payment.id !== id && payment.foreign?.currency === foreign.currency
-            ? withRate(payment, foreign.rate, current.currency ?? defaultCurrency)
-            : payment;
-        // 1件でも直せないものがあれば、どれも変えない
-        if (!next || !validateAmount(next.amount, current.currency))
-          return failure('errors.foreignInvalid');
-        payments.push(next);
-      }
-      return commit({ ...current, payments });
-    },
+    savePayment: (input: PaymentInput, id?: string, sameRate = false) =>
+      apply(edits.savePayment(stateRef.current, input, id, sameRate)),
     /** まとめて追加する。1件でも登録できないものがあれば、どれも追加しない */
     savePayments(inputs: readonly PaymentInput[]): Result<{ ids: readonly string[] }> {
-      const current = stateRef.current;
-      if (current.payments.length + inputs.length > MAX_PAYMENTS)
-        return failure('errors.paymentLimit');
-      const added = [];
-      for (const input of inputs) {
-        const result = validatePayment(input, current.members, current.currency);
-        if (!result.ok) return result;
-        added.push({
-          ...result.data,
-          id: crypto.randomUUID(),
-          createdAt: new Date().toISOString(),
-        });
-      }
-      const saved = commit({ ...current, payments: [...current.payments, ...added] });
-      return saved.ok ? { ok: true, data: { ids: added.map(({ id }) => id) } } : saved;
+      const added = edits.addPayments(stateRef.current, inputs);
+      if (!added.ok) return added;
+      const saved = commit(added.data.state);
+      return saved.ok ? { ok: true, data: { ids: added.data.ids } } : saved;
     },
     /** 記録済みの支払いに、後から加わった人を含める。取り消すときは included を false にする */
     includeMember(memberId: string, paymentIds: readonly string[], included = true) {
@@ -430,45 +360,15 @@ function useStore() {
         payments: setParticipation(current, memberId, paymentIds, included),
       });
     },
-    removePayment(id: string) {
-      const payments = stateRef.current.payments.filter((p) => p.id !== id);
-      return commit({
-        ...stateRef.current,
-        payments,
-        // 支払いがなくなったら、送金済みの記録だけを残しても精算できない
-        ...(payments.length || !stateRef.current.paidTransfers ? {} : { paidTransfers: [] }),
-      });
-    },
-    setCurrency(currency: Currency): Result<void> {
-      const current = stateRef.current;
-      if (current.payments.length || current.room) return failure('errors.currencyLocked');
-      return commit({ ...current, currency });
-    },
+    removePayment: (id: string) => commit(edits.removePayment(stateRef.current, id)),
+    setCurrency: (currency: Currency) => apply(edits.setCurrency(stateRef.current, currency)),
     /** 送金済みにする。残りの送金がなくなったかを返す */
     markPaid(settlement: Settlement): Result<{ finished: boolean }> {
-      const current = stateRef.current;
-      const { pending } = settlementPlan(current);
-      if (
-        current.payments.some((payment) => payment.needsReview) ||
-        !pending.some((item) => settlementKey(item) === settlementKey(settlement))
-      )
-        return failure('errors.transferChanged');
-      const { fromId, toId, amount } = settlement;
-      const saved = commit({
-        ...current,
-        paidTransfers: [
-          ...(current.paidTransfers ?? []),
-          { id: crypto.randomUUID(), fromId, toId, amount },
-        ],
-      });
+      const { pending } = settlementPlan(stateRef.current);
+      const saved = apply(edits.markPaid(stateRef.current, settlement));
       return saved.ok ? { ok: true, data: { finished: pending.length === 1 } } : saved;
     },
-    undoPaid(index: number) {
-      return commit({
-        ...stateRef.current,
-        paidTransfers: (stateRef.current.paidTransfers ?? []).filter((_, i) => i !== index),
-      });
-    },
+    undoPaid: (index: number) => commit(edits.undoPaid(stateRef.current, index)),
     /** 支払いを消す。メンバーも消すときは、イベント名と通貨だけが残る */
     resetEvent(includeMembers: boolean): Result<void> {
       if (!isLoaded || loadBlocked) return failure('errors.notLoaded');
@@ -485,14 +385,7 @@ function useStore() {
     },
     /** 共有を始める前に、送金済みの印を端末どうしで見分けられるようにする */
     prepareSharing(): Result<SharedEvent> {
-      const current = stateRef.current;
-      const prepared = commit({
-        ...current,
-        paidTransfers: (current.paidTransfers ?? []).map((item) => ({
-          ...item,
-          id: item.id ?? crypto.randomUUID(),
-        })),
-      });
+      const prepared = commit(edits.identifyTransfers(stateRef.current));
       return prepared.ok ? { ok: true, data: toShared(stateRef.current) } : prepared;
     },
     /** いまのイベントを、共有しているイベントとして扱い始める */
@@ -540,30 +433,12 @@ function useStore() {
       return saveArchive(archive.data.filter((event) => event.id !== id));
     },
     /** 受け取る人の PayPay のリンクを登録する。貼り付けた文のままでよい。null のときは消す */
-    setPayPayReceiver(memberId: string, input: string | null): Result<void> {
-      const current = stateRef.current;
-      if (!current.members.some(({ id }) => id === memberId))
-        return failure('errors.transferChanged');
-      const url = input === null ? null : findPayPayUrl(input);
-      if (url && !url.ok) return url;
-      return commit({
-        ...current,
-        // 送金ごとの古いリンクが残ると、新しく登録したリンクより優先されてしまう
-        paypayLinks: (current.paypayLinks ?? []).filter(({ toId }) => toId !== memberId),
-        paypayReceivers: [
-          ...(current.paypayReceivers ?? []).filter((item) => item.memberId !== memberId),
-          ...(url ? [{ memberId, url: url.data }] : []),
-        ],
-      });
-    },
+    setPayPayReceiver: (memberId: string, input: string | null) =>
+      apply(edits.setPayPayReceiver(stateRef.current, memberId, input)),
     preparePayPayHandoff(settlement: Settlement, url: string): boolean {
       const current = stateRef.current;
-      const pending = settlementPlan(current).pending.some(
-        (item) => settlementKey(item) === settlementKey(settlement),
-      );
       if (
-        !pending ||
-        current.payments.some((payment) => payment.needsReview) ||
+        !edits.isPending(current, settlement) ||
         payPayUrlFor(current, settlement) !== url ||
         !validatePayPayUrl(url).ok ||
         loadBlocked ||

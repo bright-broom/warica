@@ -25,7 +25,7 @@ import { defaultCurrency } from '@/lib/domain/currency';
 import type { Result, WarikanState } from '@/lib/domain/types';
 import { readArchive, toArchivedEvent, type ArchivedEvent } from '@/lib/persistence/event-archive';
 import { requestReview, triggerHaptic } from '@/lib/platform';
-import { useLeaveDraft } from '@/state/leave-draft';
+import { useLeaveDraft } from '@/components/payments/leave-draft';
 import { useWarikanStore } from '@/state/warikan-store';
 
 export default function EventsPage() {

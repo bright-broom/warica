@@ -391,6 +391,7 @@ PLAYWRIGHT_BASE_URL=https://warica.bright-broom.com pnpm test:live
 
 - [AGENTS.md](AGENTS.md)：AI・開発者の作業の入口
 - [確認済み状態](docs/STATUS.md)・[残課題](docs/BACKLOG.md)：何をどこまで確認したかと、WAR-ID ごとの課題
+- [設計の考え方と進め方](docs/ARCHITECTURE.md)：どこを直すか、効率よく直す手順、測った結果
 - [デザイン管理ガイド](docs/DESIGN_SYSTEM.md)：色・共通部品・画面の作り方
 - [App Store リリースガイド](docs/APP_STORE_RELEASE.md)：署名・画像・申請の手順
 - [保存性能の計測](docs/STORAGE_PERFORMANCE.md)・[公開環境の検証記録](docs/PRODUCTION_VERIFICATION.md)：記載された日付時点の履歴
