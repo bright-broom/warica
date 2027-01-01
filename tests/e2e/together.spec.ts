@@ -108,7 +108,9 @@ test('a save that collides with another tab keeps the expenses of both', async (
   const hash = await share(a);
   await a.goto('/payments');
   await addPayment(a, '300', '最初の支払い');
-  await expect(status(a)).toHaveText('最新の内容です');
+  await join(b, hash);
+  // 相手に届いたら、最初の同期は終わっている
+  await expect(history(b)).toContainText('最初の支払い', { timeout: 15_000 });
   const saved = await savedEvent(a);
   const theirs = serializeState({
     ...saved,
@@ -128,7 +130,6 @@ test('a save that collides with another tab keeps the expenses of both', async (
     [STORAGE_KEY, BACKUP_KEY, theirs] as const,
   );
   await addPayment(a, '500', 'このタブ');
-  await join(b, hash);
   for (const page of [a, b])
     for (const memo of ['最初の支払い', '別のタブ', 'このタブ'])
       await expect(history(page)).toContainText(memo, { timeout: 15_000 });
