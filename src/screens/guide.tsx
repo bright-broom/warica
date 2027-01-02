@@ -16,11 +16,7 @@ export function GuideScreen({ slug, content, i18n }: PageData & { slug: GuideSlu
   const order = (id: string) => members.findIndex((member) => member.id === id);
   return (
     <>
-      <PageHeader
-        step={content.guide.step}
-        title={messages.site.guides[slug]}
-        parts={members.length}
-      >
+      <PageHeader step={content.guide.step} title={messages.site.guides[slug]}>
         {guide.lead}
       </PageHeader>
       <Panel>

@@ -83,9 +83,7 @@ export function CalculatorScreen() {
     setCounts((now) => ({ ...now, [kind]: Math.min(MAX_COUNT, Math.max(0, now[kind] + by)) }));
   return (
     <>
-      <PageHeader title={m.title} parts={people}>
-        {m.lead}
-      </PageHeader>
+      <PageHeader title={m.title}>{m.lead}</PageHeader>
       <div className="grid items-start gap-5 lg:grid-cols-2 lg:gap-12">
         <Panel>
           <Field id="total" label={m.amount}>

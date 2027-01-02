@@ -89,7 +89,7 @@ export default function MembersPage() {
   }
   return (
     <>
-      <Stage parts={state.members.length}>
+      <Stage>
         <h1 className="sr-only">{m.title}</h1>
         <div className="flex items-end justify-between gap-3">
           <Label htmlFor="event-name" className="pb-1 t-sm t-heavy">

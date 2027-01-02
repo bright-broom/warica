@@ -90,7 +90,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <Stage parts={state.members.length}>
+      <Stage>
         <h1 className="t-page">{m.title}</h1>
         <h2 className="mt-3 t-sm t-heavy">{m.current}</h2>
         <div className="mt-1 flex items-start justify-between gap-4">

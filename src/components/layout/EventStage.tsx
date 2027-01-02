@@ -8,7 +8,7 @@ export function EventStage({ title }: { title: string }) {
   const m = messages.shell;
   const { state, total, currency } = useWarikanStore();
   return (
-    <Stage parts={state.members.length} role="group" aria-label={m.eventSummary}>
+    <Stage role="group" aria-label={m.eventSummary}>
       <h1 className="sr-only">{title}</h1>
       <div className="flex items-center justify-between gap-4">
         <p className="min-w-0 t-heavy wrap-anywhere">{state.eventName || m.noEventName}</p>

@@ -29,7 +29,7 @@ export function AboutScreen({ content, i18n }: PageData) {
   const shares = calculateShares(payment);
   return (
     <>
-      <Stage parts={trip.members.length} className="pt-5 sm:pt-10">
+      <Stage className="pt-5 sm:pt-10">
         <h1 className="t-hero">{about.heading}</h1>
         <p className="mt-4 max-w-2xl t-lead">{about.lead}</p>
         <div className="mt-6">
