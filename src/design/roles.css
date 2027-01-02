@@ -213,8 +213,9 @@
   .s-bar {
     @apply bg-main;
   }
+  /* 受け取る人の帯。柚子色だけでは地に溶けるので、墨茶のふちで囲む（送る人は墨茶で塗る） */
   .s-bar-accent {
-    @apply bg-accent;
+    @apply rounded-e-full bg-accent inset-ring-[1.5px] inset-ring-main;
   }
   .s-bar-gap {
     @apply bg-paper;

@@ -257,6 +257,26 @@
   background-color: var(--brand-main);
   color: var(--brand-sub);
 }
+/*
+ * 重ねた・押したときは、同じ色を1段だけ濃くする。指では重ねた状態が残るので、マウスのときだけ変える。
+ * 墨茶の台の上は、淡い文字が読めなくなるので除く
+ */
+@media (hover: hover) {
+  [data-ui='button'][data-variant='outline']:hover:not(:disabled, [data-ui='next-step'] *),
+  [data-ui='choice'][aria-checked='false']:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--brand-accent) 38%, var(--app-paper));
+  }
+}
+[data-ui='button'][data-variant='outline']:active:not(:disabled, [data-ui='next-step'] *),
+[data-ui='choice'][aria-checked='false']:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--brand-accent) 55%, var(--app-paper));
+}
+/* キーボードで選んだ枠は、ナビと同じ、すき間を空けた線にそろえる。地が柚子色でも墨茶のボタンでも見える */
+:is([data-ui='button'], [data-ui='choice']):focus-visible {
+  outline: 2px solid var(--brand-main);
+  outline-offset: 2px;
+  box-shadow: none;
+}
 /* 台の上の操作は柚子色にして、墨茶の地から浮かせる */
 [data-ui='next-step'] [data-ui='button'] {
   flex-shrink: 1;
@@ -280,6 +300,13 @@
 }
 [data-ui='next-step'] :focus-visible {
   outline-color: var(--brand-sub);
+}
+/* 台の上の操作も、押したことを色で返す */
+[data-ui='next-step'] [data-ui='button']:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--brand-accent) 82%, var(--brand-main));
+}
+[data-ui='next-step'] [data-ui='button'][data-variant='outline']:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--brand-sub) 30%, var(--brand-main));
 }
 [data-slot='input'][data-look='stage'] {
   border-width: 0 0 3px;
