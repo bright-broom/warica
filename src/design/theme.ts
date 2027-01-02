@@ -11,6 +11,12 @@ export const palette = {
 } as const;
 
 /**
+ * 記録を消す操作と、失敗の知らせだけに使う赤茶。soft は知らせの地。
+ * 金額・送金・メンバーには使わない（払う人が責められているように見せないため）。意味は必ず文でも伝える。
+ */
+export const danger = { base: '#A3341F', soft: '#FFEDE6' } as const;
+
+/**
  * メンバーを見分けるための色。アバターの面だけに使い、名前か頭文字を必ず添える。
  * どの色も上に main の文字を載せて 7:1 以上になる明るさにそろえている。
  */
@@ -33,5 +39,7 @@ export const themeVariables = {
   '--brand-main': palette.main,
   '--brand-sub': palette.sub,
   '--brand-accent': palette.accent,
+  '--danger': danger.base,
+  '--danger-soft': danger.soft,
   ...Object.fromEntries(memberColors.map((color, index) => [`--member-${index + 1}`, color])),
 } as CSSProperties;

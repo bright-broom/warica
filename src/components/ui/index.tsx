@@ -197,7 +197,7 @@ export function Notice({ children, alert = false }: { children: ReactNode; alert
         alert ? 's-alert' : 's-info',
       )}
     >
-      <Icon size={19} aria-hidden="true" />
+      <Icon size={19} className={alert ? 't-danger' : undefined} aria-hidden="true" />
       <AlertDescription className="block min-w-0 t-body t-ink wrap-anywhere">
         {children}
       </AlertDescription>

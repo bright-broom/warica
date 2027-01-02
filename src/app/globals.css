@@ -34,7 +34,8 @@
     var(--brand-main) 9%,
     color-mix(in srgb, var(--brand-accent) 22%, var(--brand-sub))
   );
-  --input: color-mix(in srgb, var(--brand-main) 42%, var(--brand-sub));
+  /* 入力欄の枠。紙面の上で 3:1 以上を保つ濃さ */
+  --input: color-mix(in srgb, var(--brand-main) 50%, var(--brand-sub));
   --ring: var(--brand-main);
   --radius: 0.625rem;
   --app-font: var(--font-numerals), var(--font-letters), var(--font-letters-extended), sans-serif;
@@ -102,6 +103,8 @@
   --color-main: var(--brand-main);
   --color-sub: var(--brand-sub);
   --color-accent: var(--brand-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --font-sans: var(--app-font);
   --radius-control: var(--app-control-radius);
   --radius-panel: var(--app-panel-radius);

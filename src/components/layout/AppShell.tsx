@@ -97,6 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ].join(' '),
         action: m.resetAction,
         icon: RotateCcw,
+        removes: true,
       }))
     )
       return;
@@ -117,6 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         description: m.discardDraftDescription,
         action: m.discardDraftAction,
         icon: Trash2,
+        removes: true,
       }))
     )
       return;

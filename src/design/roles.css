@@ -119,6 +119,9 @@
   .t-ink {
     @apply text-main;
   }
+  .t-danger {
+    @apply text-danger;
+  }
   .t-link {
     @apply underline underline-offset-4;
   }
@@ -129,6 +132,10 @@
   }
   .s-card {
     @apply rounded-panel bg-muted;
+  }
+  /* 送金の1件。地は白のままにし、柚子色は上の面に譲る */
+  .s-transfer {
+    @apply rounded-panel border border-border bg-paper;
   }
   .s-inset {
     @apply rounded-control bg-muted;
@@ -154,8 +161,12 @@
   .s-info {
     @apply border-border bg-muted;
   }
+  /* 失敗の知らせ。赤茶は、ここと消す操作だけに使う */
   .s-alert {
-    @apply border-main accent-faint;
+    @apply border-danger bg-danger-soft;
+  }
+  .s-danger {
+    @apply bg-danger text-sub hover:bg-danger/90;
   }
   /* 入力欄。文字は 16px より小さくしない */
   .s-field {
