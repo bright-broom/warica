@@ -47,20 +47,18 @@ export function Panel({
   );
 }
 
-/** 画面の見出し。柚子色の面に置き、何をする画面かを最初に伝える。parts は Stage と同じ（人数） */
+/** 画面の見出し。柚子色の面に置き、何をする画面かを最初に伝える */
 export function PageHeader({
   step,
   title,
-  parts,
   children,
 }: {
   step?: string;
   title: string;
-  parts?: number;
   children?: ReactNode;
 }) {
   return (
-    <Stage parts={parts} className="space-y-1 sm:space-y-2">
+    <Stage className="space-y-1 sm:space-y-2">
       {step && <p className="t-label-sm">{step}</p>}
       <h1 className="t-page">{title}</h1>
       {children && <div className="max-w-3xl t-body text-pretty">{children}</div>}

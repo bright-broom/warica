@@ -107,11 +107,7 @@ export default function JoinPage() {
   }
   return (
     <>
-      <PageHeader
-        step={m.joinTitle}
-        title={event.eventName || messages.common.untitledEvent}
-        parts={event.members.length}
-      >
+      <PageHeader step={m.joinTitle} title={event.eventName || messages.common.untitledEvent}>
         {m.joinLead}
         <div className="mt-3 flex items-center justify-between gap-4">
           <p className="min-w-0 t-label tabular-nums">

@@ -185,24 +185,20 @@
 [data-ui='stage-top']:has(+ [data-ui='stage']) {
   margin-block-end: 0;
 }
-[data-ui='stage'] > svg {
+/* 面の下に重なる、角の丸い白い紙。次の中身との間は、紙の余白の分だけ詰める */
+[data-ui='stage']::after {
+  content: '';
   display: block;
-  width: 100%;
-  height: 1.125rem;
-  margin-top: -1px;
-  fill: var(--brand-accent);
-  transform-origin: top;
-  animation: divide 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-/* 人が増減すると、ふちの山が割れ直す */
-@keyframes divide {
-  from {
-    transform: scaleY(0.1);
-  }
+  height: 1.5rem;
+  margin-block: -1.5rem -0.875rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background-color: var(--app-paper);
 }
 @media (width >= 64rem) {
-  [data-ui='stage'] > svg {
-    height: 1.75rem;
+  [data-ui='stage']::after {
+    height: 2rem;
+    margin-block: -2rem -1rem;
+    border-radius: 2rem 2rem 0 0;
   }
 }
 /* 先頭より上へ引っぱったときに、白い地を見せない */

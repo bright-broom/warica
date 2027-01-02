@@ -52,7 +52,7 @@ export default function SharePage() {
   const people = [...new Set(transfers.flatMap(({ from, to }) => [from, to]))];
   return (
     <>
-      <Stage parts={memberCount} role="group" aria-label={messages.result.summary}>
+      <Stage role="group" aria-label={messages.result.summary}>
         <p className="t-label-sm">{m.step}</p>
         <h1 className="t-section wrap-anywhere">{eventName || messages.common.defaultEvent}</h1>
         <p className="mt-1 t-body">{m.lead}</p>

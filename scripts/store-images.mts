@@ -220,7 +220,7 @@ async function capture(
     isMobile: true,
     hasTouch: true,
     locale: scene.locale,
-    // 面のふちが割れる動きの途中を写さない
+    // 動きの途中を写さない
     reducedMotion: 'reduce',
     // 見本の共有の応答を、公開先のサーバーの代わりに返すため
     bypassCSP: true,
