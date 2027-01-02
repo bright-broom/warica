@@ -70,7 +70,7 @@ export default function SharePage() {
         {transfers.length ? (
           <ol data-testid="shared-transfers" className="space-y-3">
             {transfers.map(({ from, to, amount }) => (
-              <li key={`${from}-${to}`} className="s-card px-3 py-5">
+              <li key={`${from}-${to}`} className="s-transfer px-3 py-5">
                 <TransferFlow
                   from={{ name: from, index: people.indexOf(from) }}
                   to={{ name: to, index: people.indexOf(to) }}

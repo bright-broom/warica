@@ -149,7 +149,7 @@ export default function ResultPage() {
               {settlements.map((settlement) => (
                 <li
                   key={`${state.eventName}-${settlementKey(settlement)}`}
-                  className="space-y-2 s-card p-3 pt-4 sm:p-5"
+                  className="space-y-2 s-transfer p-3 pt-4 sm:p-5"
                 >
                   <TransferFlow
                     from={{ name: settlement.from, index: order(settlement.fromId) }}

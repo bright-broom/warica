@@ -72,6 +72,7 @@ export function TogetherPanel() {
       description: everyone ? m.stopDescription : m.leaveDescription,
       action: everyone ? m.stop : m.leave,
       icon: everyone ? Unlink : LogOut,
+      removes: everyone,
     });
     if (!accepted) return;
     await run(async () => {

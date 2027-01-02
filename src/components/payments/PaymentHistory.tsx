@@ -196,6 +196,7 @@ export function PaymentHistory({
                                 }),
                                 action: messages.common.delete,
                                 icon: Trash2,
+                                removes: true,
                               })
                             ) {
                               const removed = removePayment(payment.id);

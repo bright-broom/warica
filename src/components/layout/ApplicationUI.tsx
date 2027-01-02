@@ -12,6 +12,7 @@ import {
 import { TriangleAlert, type LucideIcon } from 'lucide-react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/sonner';
+import { cn } from '@/lib/utils';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,7 +24,14 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 
-type Confirmation = { title: string; description: string; action: string; icon?: LucideIcon };
+type Confirmation = {
+  title: string;
+  description: string;
+  action: string;
+  icon?: LucideIcon;
+  /** 記録を消す操作。押すボタンを赤茶にする */
+  removes?: boolean;
+};
 const ConfirmationContext = createContext<((request: Confirmation) => Promise<boolean>) | null>(
   null,
 );
@@ -83,7 +91,10 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
             }}
           >
             <AlertDialogHeader>
-              <Icon className="mb-2 size-6" aria-hidden="true" />
+              <Icon
+                className={cn('mb-2 size-6', request?.removes && 't-danger')}
+                aria-hidden="true"
+              />
               <AlertDialogTitle>{request?.title}</AlertDialogTitle>
               <AlertDialogDescription className="t-body wrap-anywhere">
                 {request?.description}
@@ -93,7 +104,12 @@ export function ApplicationUI({ children }: { children: ReactNode }) {
               <AlertDialogCancel onClick={() => finish(false)}>
                 {messages.common.cancel}
               </AlertDialogCancel>
-              <AlertDialogAction onClick={() => finish(true)}>{request?.action}</AlertDialogAction>
+              <AlertDialogAction
+                className={request?.removes ? 's-danger' : undefined}
+                onClick={() => finish(true)}
+              >
+                {request?.action}
+              </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

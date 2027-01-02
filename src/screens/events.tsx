@@ -79,6 +79,7 @@ export default function EventsPage() {
         description: t(m.removeDescription, { name: nameOf(event.state) }),
         action: messages.common.delete,
         icon: Trash2,
+        removes: true,
       }))
     )
       return;
