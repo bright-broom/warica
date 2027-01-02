@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "pnpm generate:icons && next build && node scripts/safe-chunk-names.mjs && node scripts/content-security-policy.mjs",
+    "build": "pnpm generate:icons && next build && node scripts/safe-chunk-names.mjs && node scripts/content-security-policy.mjs && node scripts/check-app-bundle.mjs",
     "build:ios": "CAPACITOR_BUILD=1 pnpm build && cap sync ios",
     "ios:sync": "cap sync ios",
     "ios:open": "cap open ios",

@@ -4,9 +4,11 @@ import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { ApplicationUI } from '@/components/layout/ApplicationUI';
 import { CrashGuard } from '@/components/layout/CrashScreen';
+import { isAppBuild } from '@/config/build';
 import { site } from '@/config/site';
 import { palette, themeVariables } from '@/design/theme';
 import { loadMessages } from '@/i18n';
+import { bundledMessagesPath, keepBundledMessages } from '@/i18n/bundled';
 import { formerAddressScript } from '@/lib/former-address';
 import { missingFileScript } from '@/lib/missing-file';
 import { I18nProvider } from '@/i18n/context';
@@ -86,7 +88,8 @@ export function pageMetadata(locale: Locale, path: string, text: PageText): Meta
       ? {
           alternates: {
             canonical: url,
-            ...(isJapaneseOnly(path) ? {} : { languages: languageUrls(path) }),
+            // アプリの中では使わないので、Web 版だけに入れる
+            ...(isAppBuild || isJapaneseOnly(path) ? {} : { languages: languageUrls(path) }),
           },
         }
       : { robots: { index: false } }),
@@ -116,6 +119,8 @@ export async function RootDocument({
   locale?: Locale;
   children: ReactNode;
 }) {
+  const messages = await loadMessages(locale);
+  if (isAppBuild) keepBundledMessages(locale, messages);
   return (
     <html
       lang={locale}
@@ -127,10 +132,13 @@ export async function RootDocument({
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: missingFileScript }} />
+        {/* 画面の部品が動く前に文をそろえるため、async にしない */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        {isAppBuild && <script src={bundledMessagesPath(locale)} />}
       </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: formerAddressScript }} />
-        <I18nProvider locale={locale} messages={await loadMessages(locale)}>
+        <I18nProvider locale={locale} messages={isAppBuild ? undefined : messages}>
           <CrashGuard>
             <ApplicationUI>
               <WarikanProvider>
