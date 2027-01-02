@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { bundledMessages } from './bundled';
 import { createI18n, type I18n } from './create';
 import type { Locale } from './locales';
 import type { Messages } from './types';
@@ -11,10 +12,14 @@ export function I18nProvider({
   children,
 }: {
   locale: Locale;
-  messages: Messages;
+  /** iOS アプリでは渡さず、言語のファイルから読む（bundled.ts） */
+  messages?: Messages;
   children: ReactNode;
 }) {
-  const value = useMemo(() => createI18n(locale, messages), [locale, messages]);
+  const value = useMemo(
+    () => createI18n(locale, messages ?? bundledMessages(locale)),
+    [locale, messages],
+  );
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 export function useI18n(): I18n {

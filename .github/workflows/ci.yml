@@ -27,6 +27,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      # iOS アプリ用の書き出しが、全言語の文を持ち、大きくなりすぎていないことを確かめる
+      - run: pnpm build
+        env:
+          CAPACITOR_BUILD: '1'
       - run: pnpm audit --audit-level=high
 
   # E2E は時間がかかるので、分けて同時に動かす。全体の時間は、いちばん遅い組で決まる。
